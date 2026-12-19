@@ -14,7 +14,7 @@ Flagent Enterprise is the commercial edition for teams that need multi-tenancy, 
 - **Slack notifications** — Configurable alerts (e.g. flag changes, anomalies) into your Slack workspace.
 - **Dedicated support** — Direct channel (email/chat) and SLA options.
 
-All of the above are part of the Enterprise build (see [Pricing and editions](pricing-and-editions.md) for the comparison table). No additional features are required to describe Enterprise; this page is the single place for the full capability list.
+All of the above are part of the Enterprise build. This page is the full capability list.
 
 ## For whom
 
@@ -28,4 +28,4 @@ Contact us for a demo or pilot:
 
 **max.developer.luxs@gmail.com**
 
-We can discuss your use case, deployment (on-premise or your cloud), and support level. Interested in a time-boxed pilot? See [Paid pilot](enterprise-pilot.md).
+We can discuss your use case, deployment (on-premise or your cloud), and support level.

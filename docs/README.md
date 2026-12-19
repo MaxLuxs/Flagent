@@ -28,10 +28,6 @@ Feature flags, A/B testing, dynamic configuration. Documentation index.
 
 ---
 
-## Flagent Cloud — Coming Soon
-
-Managed Flagent in the cloud — no setup, no maintenance. Fully managed feature flags and A/B testing as a service. [Join the waitlist](https://github.com/MaxLuxs/Flagent/issues/new?template=cloud_waitlist.md) to get notified when it's available. [Home](index.html)
-
 **Blog:** [Blog index](blog/index.html) — product updates and guides (e.g. [Feature flags the Kotlin way](blog/2026-03-feature-flags-kotlin-way.html), [Self-hosted Flagent + Ktor](blog/2026-03-self-hosted-flagent-ktor.html)).
 
 ---

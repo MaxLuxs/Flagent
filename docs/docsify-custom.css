@@ -161,7 +161,14 @@ body.docs-page .content {
   background: #faf7f0 !important;
   box-sizing: border-box !important;
   min-width: 0;
-  overflow-x: auto;
+  overflow: visible;
+}
+
+body.docs-page .markdown-section h1,
+body.docs-page .markdown-section h2,
+body.docs-page .markdown-section h3,
+body.docs-page .markdown-section h4 {
+  scroll-margin-top: 72px;
 }
 
 /* Footer: same column as content so sidebar does not overlap it */
@@ -260,8 +267,10 @@ body.docs-page .markdown-section pre code {
 
 body.docs-page .markdown-section table {
   width: 100%;
+  max-width: 100%;
   margin: 1em 0;
   border-collapse: collapse;
+  table-layout: fixed;
 }
 
 body.docs-page .markdown-section th,
@@ -269,6 +278,8 @@ body.docs-page .markdown-section td {
   border: 1px solid #cfc6b4;
   padding: 0.5rem 0.75rem;
   text-align: left;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 body.docs-page .markdown-section th {
@@ -299,7 +310,7 @@ body.docs-page .markdown-section .anchor {
 }
 
 /* ---- Mobile ---- */
-@media (max-width: 768px) {
+@media (max-width: 980px) {
   body.docs-page .sidebar {
     transform: translateX(-100%);
     transition: transform 0.2s ease;
@@ -310,7 +321,8 @@ body.docs-page .markdown-section .anchor {
     display: block !important;
     position: fixed !important;
     bottom: 1rem;
-    left: 1rem;
+    right: 1rem;
+    left: auto;
     z-index: 101;
     width: 44px;
     height: 44px;
@@ -328,7 +340,7 @@ body.docs-page .markdown-section .anchor {
 
   body.docs-page .content {
     margin-left: 0 !important;
-    padding: 1rem !important;
+    padding: 1rem 1rem 5rem !important;
   }
 
   body.docs-page .footer {

@@ -30,7 +30,6 @@
           <a href="sdk.html">SDKs</a>
           <a href="api-docs.html">API</a>
           <a href="docs.html" class="active">Docs</a>
-          <a href="pricing.html">Pricing</a>
           <a href="blog/index.html">Blog</a>
           <div class="lang-switcher">
             <button class="lang-btn active" data-lang="en">EN</button>
@@ -67,7 +66,6 @@
             <li><a href="quickstart.html">Quick Start</a></li>
             <li><a href="sdk.html">SDKs</a></li>
             <li><a href="docs.html#/guides/deployment.md">Deployment</a></li>
-            <li><a href="pricing.html">Pricing</a></li>
             <li><a href="blog/index.html">Blog</a></li>
           </ul>
         </div>
@@ -121,6 +119,8 @@
         loadSidebar: true,
         subMaxLevel: 3,
         homepage: 'README.md',
+        auto2top: true,
+        topMargin: 72,
         relativePath: false,
         search: 'auto',
         formatUpdated: '{YYYY}-{MM}-{DD}',
@@ -129,7 +129,25 @@
           buttonText: 'Copy',
           errorText: 'Error',
           successText: 'Copied!'
-        }
+        },
+        plugins: [
+          function (hook) {
+            hook.doneEach(function () {
+              var hash = location.hash || '';
+              var match = hash.match(/[?&]id=([^&]+)/);
+              if (match) {
+                var id = decodeURIComponent(match[1]);
+                var el = document.getElementById(id);
+                if (el) {
+                  var top = el.getBoundingClientRect().top + window.scrollY - 72;
+                  window.scrollTo(0, Math.max(0, top));
+                }
+                return;
+              }
+              window.scrollTo(0, 0);
+            });
+          }
+        ]
       };
     })();
   </script>

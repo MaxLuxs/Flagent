@@ -41,7 +41,6 @@
     <a href="#-key-features">Features</a> •
     <a href="#-sdks">SDKs</a> •
     <a href="#-use-cases">Use Cases</a> •
-    <a href="docs/guides/pricing-and-editions.md">Pricing & editions</a> •
     <a href="docs/guides/enterprise.md">Enterprise</a> •
     <a href="docs/guides/roadmap.md">Roadmap</a> •
     <a href="docs/blog/index.html">Blog</a>
@@ -52,11 +51,11 @@
 
 **Flagent** is a modern, production-ready feature flag and experimentation platform built with **Kotlin/Ktor**. The first Kotlin-native solution in the feature flags ecosystem, combining type-safety, coroutines, and clean architecture for high-performance feature management. Enterprise build adds multi-tenancy, SSO, RBAC, Smart Rollout and anomaly detection.
 
-**Problem -> Solution:** Teams need to ship features safely, run A/B tests, and roll back instantly without redeploys. Flagent gives you feature flags, experiments, gradual rollouts, kill switches, and optional crash-by-flag analytics in one self-hosted or (planned) cloud platform — with Kotlin-native SDKs and a single UI.
+**Problem -> Solution:** Teams need to ship features safely, run A/B tests, and roll back instantly without redeploys. Flagent gives you feature flags, experiments, gradual rollouts, kill switches, and optional crash-by-flag analytics in one self-hosted platform — with Kotlin-native SDKs and a single UI.
 
-**Full landing (product overview, pricing, CTA):** When running Flagent with the marketing landing enabled (`ENV_SHOW_LANDING=true`), open the app root (e.g. `http://localhost:18000`). See also [Documentation](https://maxluxs.github.io/Flagent/guides/getting-started.md) and [Pricing & editions](docs/guides/pricing-and-editions.md).
+**Documentation:** [Getting Started](docs/guides/getting-started.md) · [Configuration](docs/guides/configuration.md) · [Public site](https://maxluxs.github.io/Flagent/).
 
-**Project status:** Flagent is in **active development**; we ship updates regularly. **Flagent Cloud (SaaS)** is planned but not yet launched. We welcome [sponsors](https://github.com/sponsors/MaxLuxs) and community support — see [Roadmap](docs/guides/roadmap.md).
+**Project status:** Flagent is in **active development**; we ship updates regularly. Self-hosted builds are available now. We welcome [sponsors](https://github.com/sponsors/MaxLuxs) and community support — see [Roadmap](docs/guides/roadmap.md).
 
 ## 🎯 Why Flagent?
 
@@ -138,8 +137,8 @@ See [docker-compose.yml](docker-compose.yml) for PostgreSQL setup.
 | Dashboard | Flags list | Debug Console |
 |-----------|------------|---------------|
 | ![Dashboard](docs/assets/screenshots/screenshot-dashboard.png) | ![Flags list](docs/assets/screenshots/screenshot-flags-list.png) | ![Debug Console](docs/assets/screenshots/screenshot-debug-console.png) |
-| **Experiments (A/B)** | **Create Flag** | **Pricing** |
-| ![Experiments](docs/assets/screenshots/screenshot-experiments.png) | ![Create Flag](docs/assets/screenshots/screenshot-create-flag.png) | ![Pricing](docs/assets/screenshots/screenshot-pricing.png) |
+| **Experiments (A/B)** | **Create Flag** | **Flags list** |
+| ![Experiments](docs/assets/screenshots/screenshot-experiments.png) | ![Create Flag](docs/assets/screenshots/screenshot-create-flag.png) | ![Flags list](docs/assets/screenshots/screenshot-flags-list.png) |
 
 ### Environment Variables
 
@@ -431,7 +430,7 @@ Flagent is licensed under the **Apache License 2.0**. See [LICENSE](LICENSE) for
 
 ## 🗺️ Roadmap
 
-[Full roadmap](docs/guides/roadmap.md) — Phase 1 (Q1 2026) done (core, SDKs, import/export, Enterprise); Phase 2–4 planned (CLI, webhooks, .NET, Edge, audit, SaaS, AI, Terraform/K8s, SOC 2).
+[Full roadmap](docs/guides/roadmap.md) — Phase 1 (Q1 2026) done (core, SDKs, import/export, Enterprise); Phase 2–4 planned (CLI, webhooks, .NET, Edge, audit, AI, Terraform/K8s, SOC 2).
 
 ## 🎯 Use Cases
 
@@ -445,7 +444,7 @@ Sub-10ms p99 evaluation, EvalCache with TTL, horizontal scaling. [Benchmarks](do
 
 - 📖 [Documentation](https://maxluxs.github.io/Flagent/guides/getting-started.md) · [API Reference](https://maxluxs.github.io/Flagent) · [Samples](samples/README.md)
 - 🐳 [Container (GHCR)](https://github.com/MaxLuxs/Flagent/pkgs/container/flagent) · 📦 [Releases](https://github.com/MaxLuxs/Flagent/releases) · 🐛 [Issues](https://github.com/MaxLuxs/Flagent/issues)
-- 💝 [Sponsor](https://github.com/sponsors/MaxLuxs) · 📧 **Contact:** max.developer.luxs@gmail.com (support, professional services, Flagent Cloud when available)
+- 💝 [Sponsor](https://github.com/sponsors/MaxLuxs) · 📧 **Contact:** max.developer.luxs@gmail.com
 
 ---
 

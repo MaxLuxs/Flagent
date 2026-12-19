@@ -22,9 +22,9 @@
 
 **Flagent** — современная production-ready платформа для feature flags и экспериментов на **Kotlin/Ktor**. Первое Kotlin-native решение в экосистеме feature flags: type-safety, coroutines, чистая архитектура. Сборка Enterprise добавляет мультитенантность, SSO, RBAC, Smart Rollout и обнаружение аномалий.
 
-**Проблема → Решение:** Командам нужно безопасно выкатывать фичи, проводить A/B тесты и откатываться без редеплоя. Flagent даёт feature flags, эксперименты, постепенные раскаты, kill switches и опциональную аналитику крашей по флагам в одной self-hosted или (в планах) облачной платформе — с Kotlin-native SDK и единым UI.
+**Проблема → Решение:** Командам нужно безопасно выкатывать фичи, проводить A/B тесты и откатываться без редеплоя. Flagent даёт feature flags, эксперименты, постепенные раскаты, kill switches и опциональную аналитику крашей по флагам в одной self-hosted платформе — с Kotlin-native SDK и единым UI.
 
-**Полный лендинг (обзор продукта, тарифы, CTA):** При запуске Flagent с включённым маркетинговым лендингом (`ENV_SHOW_LANDING=true`) откройте корень приложения (например `http://localhost:18000`). См. также [Документация](https://maxluxs.github.io/Flagent/languages/ru/guides/getting-started.ru.md) и [Тарифы и издания](../guides/pricing-and-editions.md).
+**Документация:** [Getting Started](guides/getting-started.ru.md) · [Configuration](guides/configuration.ru.md).
 
 ## 🎯 Почему Flagent?
 
@@ -66,8 +66,8 @@ open http://localhost:18000
 | Дашборд | Список флагов | Debug Console |
 |---------|----------------|---------------|
 | ![Дашборд](docs/assets/screenshots/screenshot-dashboard.png) | ![Список флагов](docs/assets/screenshots/screenshot-flags-list.png) | ![Debug Console](docs/assets/screenshots/screenshot-debug-console.png) |
-| **Эксперименты (A/B)** | **Создание флага** | **Тарифы** |
-| ![Эксперименты](docs/assets/screenshots/screenshot-experiments.png) | ![Создание флага](docs/assets/screenshots/screenshot-create-flag.png) | ![Тарифы](docs/assets/screenshots/screenshot-pricing.png) |
+| **Эксперименты (A/B)** | **Создание флага** | **Список флагов** |
+| ![Эксперименты](docs/assets/screenshots/screenshot-experiments.png) | ![Создание флага](docs/assets/screenshots/screenshot-create-flag.png) | ![Список флагов](docs/assets/screenshots/screenshot-flags-list.png) |
 
 ## ✨ Ключевые возможности
 
@@ -248,7 +248,7 @@ Flagent полностью локализован для СНГ рынка:
 
 ## 📊 Roadmap
 
-[Полный roadmap](docs/guides/roadmap.md) — Фаза 1 (Q1 2026) сделана (ядро, SDK, импорт/экспорт, Enterprise); фазы 2–4 в планах (CLI, вебхуки, .NET, Edge, audit, SaaS, AI, Terraform/K8s, SOC 2).
+[Полный roadmap](docs/guides/roadmap.md) — Фаза 1 (Q1 2026) сделана (ядро, SDK, импорт/экспорт, Enterprise); фазы 2–4 в планах (CLI, вебхуки, .NET, Edge, audit, AI, Terraform/K8s, SOC 2).
 
 ## 📄 Лицензия
 
