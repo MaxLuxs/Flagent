@@ -152,9 +152,10 @@ fun Application.module() {
     logger.info { "Starting Flagent server on ${AppConfig.host}:${AppConfig.port}" }
 
     // Initialize database
-    try {
-        Database.init()
-        logger.info { "Database initialized successfully" }
+    val dbHolder = try {
+        Database.acquire().also {
+            logger.info { "Database initialized successfully" }
+        }
     } catch (e: Exception) {
         logger.error(e) { "Failed to initialize database" }
         throw e
@@ -342,7 +343,8 @@ fun Application.module() {
         recordingAndMetrics.evaluationEventRecorder?.stop()
         recordingAndMetrics.evaluationEventsCleanupJob?.stop()
         recordingAndMetrics.analyticsEventsCleanupJob?.stop()
-        Database.close()
+        services.webhookService.stop()
+        Database.release(dbHolder)
     }
 }
 

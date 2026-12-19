@@ -37,12 +37,17 @@ private val logger = KotlinLogging.logger {}
 object Database {
     private var dataSource: HikariDataSource? = null
     private var exposedDatabase: Database? = null
+    private var nextHolderId: Int = 0
+    // Application.module() holders of the singleton pool. Duplicate ApplicationStopped
+    // must not close a pool that a later module() already acquired.
+    private val holders = mutableSetOf<Int>()
 
     /**
      * Initialize database for tests with an explicit JDBC URL (e.g. from Testcontainers).
      * Runs Flyway for PostgreSQL; uses SchemaUtils for other drivers.
      * Safe to call multiple times: closes existing connection first.
      */
+    @Synchronized
     fun initForTests(jdbcUrl: String, driverClassName: String = "org.postgresql.Driver") {
         close()
         val isInMemorySqlite = jdbcUrl.contains(":memory:", ignoreCase = true)
@@ -85,9 +90,10 @@ object Database {
      * Supports PostgreSQL, MySQL, and SQLite
      * Safe to call multiple times (e.g. in tests): if already initialised (e.g. by [initForTests]), no-op.
      */
+    @Synchronized
     fun init() {
         if (exposedDatabase != null) return
-        close()
+        closePool()
         val dbDriver = when (AppConfig.dbDriver) {
             "postgres", "postgresql" -> "postgres"
             else -> AppConfig.dbDriver
@@ -300,9 +306,40 @@ object Database {
     }
 
     /**
+     * Open the pool if needed and keep it open until the matching [release].
+     * Used by [flagent.application.module] so a delayed or duplicate ApplicationStopped
+     * cannot close a pool that a later testApplication has already started using.
+     */
+    @Synchronized
+    fun acquire(): Int {
+        init()
+        val holderId = ++nextHolderId
+        holders.add(holderId)
+        return holderId
+    }
+
+    /**
+     * Drop one [acquire] holder. No-op if this holder was already released.
+     * Closes the pool only when no holders remain.
+     */
+    @Synchronized
+    fun release(holderId: Int) {
+        if (!holders.remove(holderId)) return
+        if (holders.isEmpty()) {
+            closePool()
+        }
+    }
+
+    /**
      * Close database connection
      */
+    @Synchronized
     fun close() {
+        holders.clear()
+        closePool()
+    }
+
+    private fun closePool() {
         dataSource?.close()
         dataSource = null
         exposedDatabase = null

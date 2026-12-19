@@ -318,7 +318,16 @@ jobs:
       - name: Install Playwright browsers
         run: cd frontend/e2e && npx playwright install --with-deps chromium
       - name: Build frontend for E2E
-        run: ./gradlew :frontend:jsBrowserDevelopmentWebpack -q
+        run: |
+          attempt=1
+          until ./gradlew :frontend:jsBrowserDevelopmentWebpack -q; do
+            if [ "$attempt" -ge 5 ]; then
+              exit 1
+            fi
+            echo "frontend webpack failed (attempt $attempt), retrying..."
+            sleep $((attempt * 20))
+            attempt=$((attempt + 1))
+          done
       # Playwright webServer (see frontend/e2e/playwright.config.ts) starts backend via :backend:runDev when CI=true
       - name: Run E2E tests (OSS edition)
         env:
