@@ -107,6 +107,8 @@ class AuthMiddlewareTest {
         every { AppConfig.cookieAuthUserFieldJWTClaim } returns "email"
         every { AppConfig.jwtAuthEnabled } returns false
         every { AppConfig.headerAuthEnabled } returns false
+        every { AppConfig.jwtAuthSecret } returns "test-secret"
+        every { AppConfig.jwtAuthSigningMethod } returns "HS256"
         
         val secret = "test-secret"
         val algorithm = Algorithm.HMAC256(secret)
@@ -153,6 +155,8 @@ class AuthMiddlewareTest {
         every { AppConfig.cookieAuthUserFieldJWTClaim } returns "email"
         every { AppConfig.jwtAuthEnabled } returns false
         every { AppConfig.headerAuthEnabled } returns false
+        every { AppConfig.jwtAuthSecret } returns "test-secret"
+        every { AppConfig.jwtAuthSigningMethod } returns "HS256"
         
         application {
             install(ContentNegotiation) {
@@ -231,8 +235,10 @@ class AuthMiddlewareTest {
         every { AppConfig.cookieAuthUserFieldJWTClaim } returns "email"
         every { AppConfig.jwtAuthEnabled } returns false
         every { AppConfig.headerAuthEnabled } returns false
+        every { AppConfig.jwtAuthSecret } returns ""
+        every { AppConfig.jwtAuthSigningMethod } returns "HS256"
         
-        // JWT token without verification - cookie auth extracts subject from JWT claim
+        // JWT token without a configured secret cannot be verified
         val token = "eyJhbGciOiJIUzI1NiIsImtpZCI6IjEyMzQ1In0.eyJzdWIiOiIxMjM0NTY3ODkwIiwiZW1haWwiOiJhYmNAZXhhbXBsZS5jb20iLCJpYXQiOjE1MTYyMzkwMjJ9.tzRXenFic8Eqg2awzO0eiX6Rozy_mmsJVzLJfUUfREI"
         
         application {
@@ -260,9 +266,8 @@ class AuthMiddlewareTest {
             cookie("CF_Authorization", token)
         }
         
-        // Should decode without verification
-        assertEquals(HttpStatusCode.OK, response.status)
-        assertTrue(response.bodyAsText().contains("abc@example.com"))
+        // Without a JWT secret the cookie token cannot be verified
+        assertEquals(HttpStatusCode.Unauthorized, response.status)
         
         unmockkObject(AppConfig)
     }
@@ -275,6 +280,8 @@ class AuthMiddlewareTest {
         every { AppConfig.cookieAuthUserFieldJWTClaim } returns "email"
         every { AppConfig.jwtAuthEnabled } returns false
         every { AppConfig.headerAuthEnabled } returns false
+        every { AppConfig.jwtAuthSecret } returns "test-secret"
+        every { AppConfig.jwtAuthSigningMethod } returns "HS256"
         
         // Create expired JWT token
         val secret = "test-secret"
@@ -309,9 +316,8 @@ class AuthMiddlewareTest {
             cookie("CF_Authorization", expiredToken)
         }
         
-        // JWT.decode() doesn't verify expiration, so it will decode successfully
-        assertEquals(HttpStatusCode.OK, response.status)
-        assertTrue(response.bodyAsText().contains("user@example.com"))
+        // Expired tokens must fail verification
+        assertEquals(HttpStatusCode.Unauthorized, response.status)
         
         unmockkObject(AppConfig)
     }
@@ -324,6 +330,8 @@ class AuthMiddlewareTest {
         every { AppConfig.cookieAuthUserFieldJWTClaim } returns "email"
         every { AppConfig.jwtAuthEnabled } returns false
         every { AppConfig.headerAuthEnabled } returns false
+        every { AppConfig.jwtAuthSecret } returns "test-secret"
+        every { AppConfig.jwtAuthSigningMethod } returns "HS256"
         
         // Create JWT with different secret
         val wrongSecret = "wrong-secret"
@@ -357,10 +365,8 @@ class AuthMiddlewareTest {
             cookie("CF_Authorization", token)
         }
         
-        // JWT.decode() doesn't verify signature, so it will decode successfully
-        // Should return 200 with email claim
-        assertEquals(HttpStatusCode.OK, response.status)
-        assertTrue(response.bodyAsText().contains("user@example.com"))
+        // Signature must be verified
+        assertEquals(HttpStatusCode.Unauthorized, response.status)
         
         unmockkObject(AppConfig)
     }
@@ -373,6 +379,8 @@ class AuthMiddlewareTest {
         every { AppConfig.cookieAuthUserFieldJWTClaim } returns "email"
         every { AppConfig.jwtAuthEnabled } returns false
         every { AppConfig.headerAuthEnabled } returns false
+        every { AppConfig.jwtAuthSecret } returns "test-secret"
+        every { AppConfig.jwtAuthSigningMethod } returns "HS256"
         
         application {
             install(ContentNegotiation) {

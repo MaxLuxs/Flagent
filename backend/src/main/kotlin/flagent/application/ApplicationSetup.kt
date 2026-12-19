@@ -186,7 +186,11 @@ fun createServices(
         recordingAndMetrics.firebaseAnalyticsReporter,
         recordingAndMetrics.evaluationEventRecorder
     )
-    val flagSnapshotService = FlagSnapshotService(repos.flagSnapshotRepository, repos.flagRepository)
+    val flagSnapshotService = FlagSnapshotService(
+        repos.flagSnapshotRepository,
+        repos.flagRepository,
+        cacheAndSync.evalCache
+    )
     val flagEntityTypeService = FlagEntityTypeService(repos.flagEntityTypeRepository)
     val segmentService = SegmentService(
         repos.segmentRepository,
@@ -221,7 +225,8 @@ fun createServices(
         distributionService,
         flagEntityTypeService,
         eventBus,
-        webhookService
+        webhookService,
+        cacheAndSync.evalCache
     )
     val tagService = TagService(repos.tagRepository, repos.flagRepository, flagSnapshotService)
     val exportService = ExportService(

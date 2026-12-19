@@ -3,17 +3,16 @@ package flagent.middleware
 import flagent.config.AppConfig
 import io.ktor.http.*
 import io.ktor.server.application.*
+import io.ktor.server.application.pluginOrNull
 import io.ktor.server.auth.*
 import io.ktor.server.auth.jwt.*
 import io.ktor.server.request.*
 import io.ktor.server.response.*
+import io.ktor.server.routing.Route
+import io.ktor.server.routing.RoutingRoot
 import com.auth0.jwt.JWT
-import com.auth0.jwt.algorithms.Algorithm
 import com.auth0.jwt.exceptions.JWTVerificationException
-import java.security.KeyFactory
-import java.security.interfaces.RSAPublicKey
-import java.security.spec.X509EncodedKeySpec
-import java.util.Base64
+import flagent.util.JwtUtils
 
 /**
  * Authentication middleware interface
@@ -37,30 +36,10 @@ fun io.ktor.server.auth.AuthenticationConfig.addJwtProvider() {
     if (secret.isEmpty()) {
         throw IllegalStateException("JWT_AUTH_SECRET is required when JWT_AUTH_ENABLED=true")
     }
-    val algorithm = when (AppConfig.jwtAuthSigningMethod) {
-        "HS256" -> Algorithm.HMAC256(secret)
-        "HS512" -> Algorithm.HMAC512(secret)
-        "RS256" -> {
-            try {
-                val publicKeyPEM = secret
-                    .replace("-----BEGIN PUBLIC KEY-----", "")
-                    .replace("-----END PUBLIC KEY-----", "")
-                    .replace("-----BEGIN RSA PUBLIC KEY-----", "")
-                    .replace("-----END RSA PUBLIC KEY-----", "")
-                    .replace("\\s".toRegex(), "")
-                    .replace("\n", "")
-                    .replace("\r", "")
-                    .replace(" ", "")
-                val decoded = Base64.getDecoder().decode(publicKeyPEM)
-                val keySpec = X509EncodedKeySpec(decoded)
-                val keyFactory = KeyFactory.getInstance("RSA")
-                val publicKey = keyFactory.generatePublic(keySpec) as RSAPublicKey
-                Algorithm.RSA256(publicKey, null)
-            } catch (e: Exception) {
-                throw IllegalArgumentException("Failed to parse RSA public key for RS256: ${e.message}", e)
-            }
-        }
-        else -> throw IllegalArgumentException("Unsupported JWT signing method: ${AppConfig.jwtAuthSigningMethod}")
+    val algorithm = try {
+        JwtUtils.algorithm(secret, AppConfig.jwtAuthSigningMethod)
+    } catch (e: Exception) {
+        throw IllegalArgumentException("Failed to configure JWT algorithm: ${e.message}", e)
     }
     jwt("jwt") {
         realm = AppConfig.jwtAuthNoTokenRedirectURL
@@ -83,9 +62,11 @@ fun io.ktor.server.auth.AuthenticationConfig.addJwtProvider() {
             }
         }
         challenge { _, _ ->
-            when (AppConfig.jwtAuthNoTokenStatusCode) {
-                307 -> call.respondRedirect(AppConfig.jwtAuthNoTokenRedirectURL)
-                else -> call.respond(HttpStatusCode.Unauthorized, mapOf("error" to "Not authorized"))
+            // API clients need 401 JSON. Redirect only when a login URL is configured.
+            if (AppConfig.jwtAuthNoTokenStatusCode == 307 && AppConfig.jwtAuthNoTokenRedirectURL.isNotBlank()) {
+                call.respondRedirect(AppConfig.jwtAuthNoTokenRedirectURL)
+            } else {
+                call.respond(HttpStatusCode.Unauthorized, mapOf("error" to "Not authorized"))
             }
         }
     }
@@ -137,8 +118,39 @@ fun io.ktor.server.auth.AuthenticationConfig.addHeaderProvider() {
     if (!AppConfig.headerAuthEnabled) return
     bearer("header") {
         realm = "Flagent"
-        authenticate { credential -> UserIdPrincipal(credential.token) }
+        authenticate { credential ->
+            val decoded = JwtUtils.verifyOrNull(credential.token) ?: return@authenticate null
+            val claim = decoded.getClaim(AppConfig.jwtAuthUserClaim)?.asString()
+                ?: decoded.subject
+            if (claim.isNullOrBlank()) null else UserIdPrincipal(claim)
+        }
     }
+}
+
+/**
+ * Require configured management auth providers (JWT / Basic / Header) when any is enabled.
+ * Evaluation and health routes must stay outside this wrapper.
+ */
+fun Route.withManagementAuth(build: Route.() -> Unit) {
+    val providers = buildList {
+        if (AppConfig.jwtAuthEnabled) add("jwt")
+        if (AppConfig.basicAuthEnabled) add("basic")
+        if (AppConfig.headerAuthEnabled) add("header")
+    }
+    // Route unit tests install routing without the Authentication plugin.
+    if (providers.isEmpty() || !hasAuthenticationPlugin()) {
+        build()
+    } else {
+        authenticate(*providers.toTypedArray()) {
+            build()
+        }
+    }
+}
+
+private fun Route.hasAuthenticationPlugin(): Boolean {
+    val root = generateSequence(this) { it.parent }.firstOrNull { it.parent == null } ?: this
+    val application = (root as? RoutingRoot)?.application ?: return false
+    return application.pluginOrNull(Authentication) != null
 }
 
 /**

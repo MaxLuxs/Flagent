@@ -138,11 +138,12 @@ class EvalCache(
             val tagCacheNew = mutableMapOf<String, MutableMap<Int, Flag>>()
             
             flags.forEach { flag ->
-                if (!flag.enabled) return@forEach
+                // Keep disabled flags in id/key caches so evaluation can report "not enabled".
                 idCacheNew[flag.id.toString()] = flag
                 if (flag.key.isNotEmpty()) {
                     keyCacheNew[flag.key] = flag
                 }
+                if (!flag.enabled) return@forEach
                 flag.tags.forEach { tag ->
                     tagCacheNew.getOrPut(tag.value) { mutableMapOf() }[flag.id] = flag
                 }

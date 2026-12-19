@@ -1,5 +1,6 @@
 package flagent.service
 
+import flagent.cache.impl.EvalCache
 import flagent.cache.impl.toEvalCacheExport
 import flagent.domain.entity.FlagSnapshot
 import flagent.domain.repository.IFlagRepository
@@ -11,7 +12,8 @@ import kotlinx.serialization.json.Json
  */
 class FlagSnapshotService(
     private val flagSnapshotRepository: IFlagSnapshotRepository,
-    private val flagRepository: IFlagRepository
+    private val flagRepository: IFlagRepository,
+    private val evalCache: EvalCache? = null
 ) {
     private val json = Json { ignoreUnknownKeys = true }
 
@@ -67,5 +69,6 @@ class FlagSnapshotService(
                 snapshotId = snapshot.id
             )
         )
+        evalCache?.refresh()
     }
 }

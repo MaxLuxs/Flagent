@@ -7,6 +7,7 @@ import flagent.api.model.PutSegmentRequest
 import flagent.route.mapper.ResponseMappers.mapSegmentToResponse
 import flagent.service.SegmentService
 import flagent.service.command.CreateSegmentCommand
+import flagent.middleware.withManagementAuth
 import flagent.service.command.PutSegmentCommand
 import flagent.util.getSubject
 import io.ktor.http.HttpStatusCode
@@ -23,6 +24,7 @@ import io.ktor.server.routing.route
  * Segment CRUD API endpoints
  */
 fun Routing.configureSegmentRoutes(segmentService: SegmentService) {
+    withManagementAuth {
     route(ApiConstants.API_BASE_PATH) {
         route("/flags/{flagId}/segments") {
             get {
@@ -131,5 +133,6 @@ fun Routing.configureSegmentRoutes(segmentService: SegmentService) {
                 }
             }
         }
+    }
     }
 }

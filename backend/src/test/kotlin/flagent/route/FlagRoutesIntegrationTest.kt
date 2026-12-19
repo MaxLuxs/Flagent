@@ -120,6 +120,13 @@ class FlagRoutesIntegrationTest {
         assertEquals(HttpStatusCode.OK, response.status)
         val flag = response.bodyJsonObject()
         val flagId = flag.intOrNull("id") ?: error("Missing id")
+        val createdSegments = flag["segments"] as? kotlinx.serialization.json.JsonArray
+        val createdVariants = flag["variants"] as? kotlinx.serialization.json.JsonArray
+        assertNotNull(createdSegments)
+        assertNotNull(createdVariants)
+        assertEquals(1, createdSegments.size)
+        assertTrue(createdVariants.any { (it as? JsonObject)?.stringOrNull("key") == "on" })
+        assertTrue((flag.intOrNull("snapshotID") ?: 0) > 0)
         val segmentsResponse = client.get("/api/v1/flags/$flagId/segments")
         assertEquals(HttpStatusCode.OK, segmentsResponse.status)
         val segments = segmentsResponse.bodyJsonArray()

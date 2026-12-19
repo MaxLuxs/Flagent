@@ -51,12 +51,28 @@ private suspend fun ApplicationTestBuilder.createAuthenticatedClient(): HttpClie
     } catch (_: Exception) {
         null
     }
-    return if (apiKey != null) {
-        createClient {
-            install(DefaultRequest) { header("X-API-Key", apiKey) }
-            install(ContentNegotiation) { json(Json { ignoreUnknownKeys = true }) }
+    val bearerToken = try {
+        val email = System.getenv("FLAGENT_ADMIN_EMAIL")
+        val password = System.getenv("FLAGENT_ADMIN_PASSWORD")
+        if (email.isNullOrBlank() || password.isNullOrBlank()) null
+        else {
+            val login = baseClient.post("/auth/login") {
+                contentType(ContentType.Application.Json)
+                setBody("""{"email":"$email","password":"$password"}""")
+            }
+            if (login.status != HttpStatusCode.Created && login.status != HttpStatusCode.OK) null
+            else Json.parseToJsonElement(login.bodyAsText()).jsonObject["token"]?.jsonPrimitive?.content
         }
-    } else baseClient
+    } catch (_: Exception) {
+        null
+    }
+    return createClient {
+        install(DefaultRequest) {
+            if (apiKey != null) header("X-API-Key", apiKey)
+            if (bearerToken != null) header("Authorization", "Bearer $bearerToken")
+        }
+        install(ContentNegotiation) { json(Json { ignoreUnknownKeys = true }) }
+    }
 }
 
 /**

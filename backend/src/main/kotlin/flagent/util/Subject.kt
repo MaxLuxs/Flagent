@@ -1,6 +1,5 @@
 package flagent.util
 
-import com.auth0.jwt.JWT
 import flagent.config.AppConfig
 import io.ktor.server.application.ApplicationCall
 import io.ktor.server.auth.jwt.JWTPrincipal
@@ -51,18 +50,10 @@ private fun ApplicationCall.getSubjectFromJWT(): String? {
 private fun ApplicationCall.getSubjectFromCookie(): String? {
     val cookie = request.cookies[AppConfig.cookieAuthUserField] ?: return null
 
-    // If JWT claim is configured, parse JWT from cookie value
+    // If JWT claim is configured, verify JWT from cookie value
     if (AppConfig.cookieAuthUserFieldJWTClaim.isNotEmpty()) {
-        // Skip verification - cookie already passed auth middleware
-        // This assumes that the cookie we get already passed the auth middleware
-        try {
-            val decodedJWT = JWT.decode(cookie)
-            val claim = decodedJWT.getClaim(AppConfig.cookieAuthUserFieldJWTClaim)?.asString()
-            return claim
-        } catch (e: Exception) {
-            // Skip verification - cookie already passed auth middleware
-            return null
-        }
+        val decodedJWT = JwtUtils.verifyOrNull(cookie) ?: return null
+        return decodedJWT.getClaim(AppConfig.cookieAuthUserFieldJWTClaim)?.asString()
     }
 
     // Otherwise, return cookie value directly

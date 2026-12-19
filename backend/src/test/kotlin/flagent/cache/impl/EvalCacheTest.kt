@@ -228,6 +228,31 @@ class EvalCacheTest {
     }
     
     @Test
+    fun `getByFlagKeyOrID returns disabled flag`() = runBlocking {
+        val flag = Flag(
+            id = 1,
+            key = "disabled_flag",
+            description = "Disabled flag",
+            enabled = false
+        )
+
+        val repository = mockk<IFlagRepository> {
+            coEvery { findAll(preload = true) } returns listOf(flag)
+        }
+
+        val cache = EvalCache(repository)
+        cache.start()
+        cache.refresh()
+
+        val result = cache.getByFlagKeyOrID(1)
+        assertNotNull(result)
+        assertEquals(flag, result)
+        assertEquals(flag, cache.getByFlagKeyOrID("disabled_flag"))
+
+        cache.stop()
+    }
+
+    @Test
     fun `getByTags excludes disabled flags`() = runBlocking {
         val flag1 = Flag(
             id = 1,

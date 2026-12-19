@@ -100,8 +100,8 @@ object Database {
         }
 
         val jdbcUrl = when (dbDriver) {
-            "postgres" -> AppConfig.dbConnectionStr
-            "mysql" -> AppConfig.dbConnectionStr
+            "postgres" -> toJdbcUrl(AppConfig.dbConnectionStr, "postgresql")
+            "mysql" -> toJdbcUrl(AppConfig.dbConnectionStr, "mysql")
             "sqlite3" -> {
                 if (AppConfig.dbConnectionStr == ":memory:") {
                     "jdbc:sqlite::memory:"
@@ -288,6 +288,15 @@ object Database {
                 exec("DROP SCHEMA IF EXISTS $schemaName CASCADE")
             }
         }
+    }
+
+    private fun toJdbcUrl(connectionStr: String, driver: String): String {
+        if (connectionStr.startsWith("jdbc:")) return connectionStr
+        val raw = when {
+            connectionStr.startsWith("postgres://") -> "postgresql://" + connectionStr.removePrefix("postgres://")
+            else -> connectionStr
+        }
+        return if (raw.startsWith("$driver://")) "jdbc:$raw" else connectionStr
     }
 
     /**

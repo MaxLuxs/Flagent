@@ -1,6 +1,7 @@
 package flagent.route
 
 import flagent.api.constants.ApiConstants
+import flagent.middleware.withManagementAuth
 import flagent.service.ImportService
 import flagent.util.getSubject
 import io.ktor.http.HttpStatusCode
@@ -21,6 +22,7 @@ data class ImportRequest(
 )
 
 fun Routing.configureImportRoutes(importService: ImportService) {
+    withManagementAuth {
     route(ApiConstants.API_BASE_PATH) {
         post("/import") {
             try {
@@ -44,5 +46,6 @@ fun Routing.configureImportRoutes(importService: ImportService) {
                 )
             }
         }
+    }
     }
 }

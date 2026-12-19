@@ -58,6 +58,7 @@ import io.ktor.server.plugins.cors.routing.CORS
 import io.ktor.server.plugins.defaultheaders.DefaultHeaders
 import io.ktor.server.plugins.openapi.openAPI
 import io.ktor.server.plugins.swagger.swaggerUI
+import io.ktor.server.response.respond
 import io.ktor.server.response.respondText
 import io.ktor.server.routing.Routing
 import io.ktor.server.routing.delete
@@ -286,6 +287,27 @@ fun Application.module() {
                     flagService = if (AppConfig.evalOnlyMode) null else services.flagService
                 )
             }
+
+            // Unknown API paths must return JSON 404, not the SPA index.html fallback.
+            val unknownApi: io.ktor.server.routing.Route.() -> Unit = {
+                get {
+                    call.respond(HttpStatusCode.NotFound, mapOf("error" to "Not found"))
+                }
+                post {
+                    call.respond(HttpStatusCode.NotFound, mapOf("error" to "Not found"))
+                }
+                put {
+                    call.respond(HttpStatusCode.NotFound, mapOf("error" to "Not found"))
+                }
+                delete {
+                    call.respond(HttpStatusCode.NotFound, mapOf("error" to "Not found"))
+                }
+                patch {
+                    call.respond(HttpStatusCode.NotFound, mapOf("error" to "Not found"))
+                }
+            }
+            route("/api/{path...}", unknownApi)
+            route("/api", unknownApi)
 
         }
 

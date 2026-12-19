@@ -6,6 +6,7 @@ import flagent.api.model.PutConstraintRequest
 import flagent.route.mapper.ResponseMappers.mapConstraintToResponse
 import flagent.service.ConstraintService
 import flagent.service.command.CreateConstraintCommand
+import flagent.middleware.withManagementAuth
 import flagent.service.command.PutConstraintCommand
 import flagent.util.getSubject
 import io.ktor.http.HttpStatusCode
@@ -22,6 +23,7 @@ import io.ktor.server.routing.route
  * Constraint CRUD API endpoints
  */
 fun Routing.configureConstraintRoutes(constraintService: ConstraintService) {
+    withManagementAuth {
     route(ApiConstants.API_BASE_PATH) {
         route("/flags/{flagId}/segments/{segmentId}/constraints") {
 
@@ -131,5 +133,6 @@ fun Routing.configureConstraintRoutes(constraintService: ConstraintService) {
                 }
             }
         }
+    }
     }
 }

@@ -9,6 +9,7 @@ import flagent.api.model.SetFlagEnabledRequest
 import flagent.route.mapper.ResponseMappers.mapFlagToResponse
 import flagent.service.FlagService
 import flagent.service.command.CreateFlagCommand
+import flagent.middleware.withManagementAuth
 import flagent.service.command.PutFlagCommand
 import flagent.util.getSubject
 import io.ktor.http.HttpStatusCode
@@ -28,6 +29,7 @@ private val log = KotlinLogging.logger {}
  * Flag CRUD API endpoints
  */
 fun Routing.configureFlagRoutes(flagService: FlagService) {
+    withManagementAuth {
     route(ApiConstants.API_BASE_PATH) {
         route("/flags") {
             get {
@@ -237,6 +239,7 @@ fun Routing.configureFlagRoutes(flagService: FlagService) {
                 }
             }
         }
+    }
     }
 }
 
