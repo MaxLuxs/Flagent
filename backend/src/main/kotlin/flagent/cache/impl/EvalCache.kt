@@ -58,7 +58,14 @@ class EvalCache(
                 }
             }
             while (isActive) {
-                delay(AppConfig.evalCacheRefreshInterval)
+                try {
+                    delay(AppConfig.evalCacheRefreshInterval)
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    logger.error(e) { "Failed to wait for evaluation cache refresh interval" }
+                    break
+                }
                 try {
                     withTimeout(AppConfig.evalCacheRefreshTimeout) {
                         reloadCache()

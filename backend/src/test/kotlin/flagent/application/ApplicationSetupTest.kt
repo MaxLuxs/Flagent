@@ -70,9 +70,13 @@ class ApplicationSetupTest {
         every { AppConfig.evalCacheRefreshInterval } returns kotlin.time.Duration.parse("60s")
 
         val cacheAndSync = createCacheAndSync(FlagRepository())
-
-        assertNotNull(cacheAndSync.evalCache)
-        assertNull(cacheAndSync.firebaseRcSyncService)
+        try {
+            assertNotNull(cacheAndSync.evalCache)
+            assertNull(cacheAndSync.firebaseRcSyncService)
+        } finally {
+            cacheAndSync.evalCache.stop()
+            cacheAndSync.firebaseRcSyncService?.stop()
+        }
     }
 
     @Test
@@ -86,9 +90,13 @@ class ApplicationSetupTest {
         every { AppConfig.evalCacheRefreshInterval } returns kotlin.time.Duration.parse("60s")
 
         val cacheAndSync = createCacheAndSync(FlagRepository())
-
-        assertNotNull(cacheAndSync.evalCache)
-        assertNull(cacheAndSync.firebaseRcSyncService)
+        try {
+            assertNotNull(cacheAndSync.evalCache)
+            assertNull(cacheAndSync.firebaseRcSyncService)
+        } finally {
+            cacheAndSync.evalCache.stop()
+            cacheAndSync.firebaseRcSyncService?.stop()
+        }
     }
 
     @Test
@@ -103,13 +111,20 @@ class ApplicationSetupTest {
             evaluationEventRepository = mockk(relaxed = true),
             analyticsEventRepository = mockk(relaxed = true)
         )
-
-        assertNotNull(rec.dataRecordingService)
-        assertNull(rec.firebaseAnalyticsReporter)
-        assertNull(rec.evaluationEventRecorder)
-        assertNull(rec.coreMetricsService)
-        assertNull(rec.evaluationEventsCleanupJob)
-        assertNull(rec.analyticsEventsCleanupJob)
+        try {
+            assertNotNull(rec.dataRecordingService)
+            assertNull(rec.firebaseAnalyticsReporter)
+            assertNull(rec.evaluationEventRecorder)
+            assertNull(rec.coreMetricsService)
+            assertNull(rec.evaluationEventsCleanupJob)
+            assertNull(rec.analyticsEventsCleanupJob)
+        } finally {
+            rec.dataRecordingService?.stop()
+            rec.firebaseAnalyticsReporter?.close()
+            rec.evaluationEventRecorder?.stop()
+            rec.evaluationEventsCleanupJob?.stop()
+            rec.analyticsEventsCleanupJob?.stop()
+        }
     }
 
     @Test
@@ -124,13 +139,20 @@ class ApplicationSetupTest {
         val analyticsEventsRepo = mockk<AnalyticsEventRepository>(relaxed = true)
 
         val rec = createRecordingAndMetrics(evaluationEventsRepo, analyticsEventsRepo)
-
-        assertNotNull(rec.dataRecordingService)
-        assertNotNull(rec.firebaseAnalyticsReporter)
-        assertNotNull(rec.evaluationEventRecorder)
-        assertNotNull(rec.coreMetricsService)
-        assertNotNull(rec.evaluationEventsCleanupJob)
-        assertNotNull(rec.analyticsEventsCleanupJob)
+        try {
+            assertNotNull(rec.dataRecordingService)
+            assertNotNull(rec.firebaseAnalyticsReporter)
+            assertNotNull(rec.evaluationEventRecorder)
+            assertNotNull(rec.coreMetricsService)
+            assertNotNull(rec.evaluationEventsCleanupJob)
+            assertNotNull(rec.analyticsEventsCleanupJob)
+        } finally {
+            rec.dataRecordingService?.stop()
+            rec.firebaseAnalyticsReporter?.close()
+            rec.evaluationEventRecorder?.stop()
+            rec.evaluationEventsCleanupJob?.stop()
+            rec.analyticsEventsCleanupJob?.stop()
+        }
     }
 
     @Test
@@ -166,24 +188,27 @@ class ApplicationSetupTest {
         val eventBus = RealtimeEventBus()
 
         val services = createServices(repos, cacheAndSync, recording, eventBus)
-
-        assertNotNull(services.evaluationService)
-        assertNotNull(services.flagService)
-        assertNotNull(services.segmentService)
-        assertNotNull(services.constraintService)
-        assertNotNull(services.distributionService)
-        assertNotNull(services.variantService)
-        assertNotNull(services.tagService)
-        assertNotNull(services.flagSnapshotService)
-        assertNotNull(services.flagEntityTypeService)
-        assertNotNull(services.webhookService)
-        assertNotNull(services.userService)
-        assertNotNull(services.exportService)
-        assertNotNull(services.importService)
-        assertNotNull(services.analyticsEventsService)
-        assertNotNull(services.crashReportService)
-        // coreMetricsService is optional but should be wired from RecordingAndMetrics
-        assertEquals(recording.coreMetricsService, services.coreMetricsService)
+        try {
+            assertNotNull(services.evaluationService)
+            assertNotNull(services.flagService)
+            assertNotNull(services.segmentService)
+            assertNotNull(services.constraintService)
+            assertNotNull(services.distributionService)
+            assertNotNull(services.variantService)
+            assertNotNull(services.tagService)
+            assertNotNull(services.flagSnapshotService)
+            assertNotNull(services.flagEntityTypeService)
+            assertNotNull(services.webhookService)
+            assertNotNull(services.userService)
+            assertNotNull(services.exportService)
+            assertNotNull(services.importService)
+            assertNotNull(services.analyticsEventsService)
+            assertNotNull(services.crashReportService)
+            // coreMetricsService is optional but should be wired from RecordingAndMetrics
+            assertEquals(recording.coreMetricsService, services.coreMetricsService)
+        } finally {
+            services.webhookService.stop()
+        }
     }
 }
 
