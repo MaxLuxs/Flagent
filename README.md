@@ -41,7 +41,6 @@
     <a href="#-key-features">Features</a> •
     <a href="#-sdks">SDKs</a> •
     <a href="#-use-cases">Use Cases</a> •
-    <a href="docs/guides/enterprise.md">Enterprise</a> •
     <a href="docs/guides/roadmap.md">Roadmap</a> •
     <a href="docs/blog/index.html">Blog</a>
   </p>

@@ -22,15 +22,11 @@ Flagent — open-source платформа для feature flags и экспер�
 
 ### Чем Flagent отличается от LaunchDarkly (и других)?
 
-Flagent — **Kotlin-native**, **self-hosted** и **open source** (Apache 2.0). В отличие от LaunchDarkly, вы запускаете Flagent у себя и владеете данными. Возможности: feature flags, A/B эксперименты, постепенные раскаты, kill switches, таргетинг, client-side evaluation (Kotlin Enhanced, Go Enhanced), опциональная аналитика крашей по флагам. В Enterprise: SSO, RBAC, Smart Rollout, Anomaly Detection, on-premise. См. [Enterprise](enterprise.md).
+Flagent — **Kotlin-native**, **self-hosted** и **open source** (Apache 2.0). В отличие от LaunchDarkly, вы запускаете Flagent у себя и владеете данными. Возможности: feature flags, A/B эксперименты, постепенные раскаты, kill switches, таргетинг, client-side evaluation (Kotlin Enhanced, Go Enhanced), опциональная аналитика крашей по флагам.
 
 ### Нужен ли свой сервер?
 
 Да — вы запускаете Flagent сами (Docker, Kubernetes или из исходников). Нужен сервер (или кластер) и БД (PostgreSQL, MySQL или SQLite). Нет поминутной оплаты; полный контроль и хранение данных у себя.
-
-### Что входит в Enterprise?
-
-В Enterprise входят: **SSO** (SAML, OAuth/OIDC), **RBAC** (кастомные роли и права), **мультитенантность** и on-premise, **Smart Rollout** (автоматический постепенный раскат и откат), **Anomaly Detection** (алерты и опциональный откат), аналитика **крашей по флагам** и интеграция с Anomaly, **выделенная поддержка**, SLA и кастомная разработка. См. [Enterprise](enterprise.md).
 
 ### Как быстро начать?
 

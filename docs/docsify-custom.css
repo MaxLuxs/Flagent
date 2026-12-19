@@ -180,12 +180,22 @@ body.docs-page .footer {
 /* ---- Markdown content ---- */
 body.docs-page .markdown-section {
   max-width: 720px;
+  width: 100%;
   margin: 0 !important;
   padding: 0 !important;
   line-height: 1.65;
   word-wrap: break-word;
   overflow-wrap: break-word;
   box-sizing: border-box;
+}
+
+body.docs-page .table-wrap {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 1em 0;
 }
 
 body.docs-page .markdown-section h1 {
@@ -268,9 +278,9 @@ body.docs-page .markdown-section pre code {
 body.docs-page .markdown-section table {
   width: 100%;
   max-width: 100%;
-  margin: 1em 0;
+  margin: 0;
   border-collapse: collapse;
-  table-layout: fixed;
+  table-layout: auto;
 }
 
 body.docs-page .markdown-section th,
@@ -278,6 +288,15 @@ body.docs-page .markdown-section td {
   border: 1px solid #cfc6b4;
   padding: 0.5rem 0.75rem;
   text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  vertical-align: top;
+}
+
+body.docs-page .markdown-section td a,
+body.docs-page .markdown-section th a {
+  white-space: normal;
   overflow-wrap: anywhere;
   word-break: break-word;
 }
@@ -320,9 +339,10 @@ body.docs-page .markdown-section .anchor {
   body.docs-page .sidebar-toggle {
     display: block !important;
     position: fixed !important;
-    bottom: 1rem;
-    right: 1rem;
+    top: 7px;
+    right: 64px;
     left: auto;
+    bottom: auto;
     z-index: 101;
     width: 44px;
     height: 44px;
@@ -331,7 +351,7 @@ body.docs-page .markdown-section .anchor {
     border: 1px solid #cfc6b4 !important;
     border-radius: 0;
     cursor: pointer;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    box-shadow: none;
   }
 
   body.docs-page.close .sidebar {
@@ -340,7 +360,11 @@ body.docs-page .markdown-section .anchor {
 
   body.docs-page .content {
     margin-left: 0 !important;
-    padding: 1rem 1rem 5rem !important;
+    padding: 1rem !important;
+  }
+
+  body.docs-page .markdown-section {
+    max-width: 100%;
   }
 
   body.docs-page .footer {

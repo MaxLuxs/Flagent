@@ -31,15 +31,11 @@ Yes! Flagent is open-source and licensed under Apache 2.0. You can use it for fr
 
 ### How does Flagent differ from LaunchDarkly (and others)?
 
-Flagent is **Kotlin-native**, **self-hosted**, and **open source** (Apache 2.0). Unlike LaunchDarkly, you run Flagent on your infrastructure and own your data. Feature set: feature flags, A/B experiments, gradual rollouts, kill switches, targeting, client-side evaluation (Kotlin Enhanced, Go Enhanced), optional crash-by-flag analytics. Enterprise adds SSO, RBAC, Smart Rollout, Anomaly Detection, on-premise. See [Enterprise](enterprise.md).
+Flagent is **Kotlin-native**, **self-hosted**, and **open source** (Apache 2.0). Unlike LaunchDarkly, you run Flagent on your infrastructure and own your data. Feature set: feature flags, A/B experiments, gradual rollouts, kill switches, targeting, client-side evaluation (Kotlin Enhanced, Go Enhanced), optional crash-by-flag analytics.
 
 ### Do I need my own server?
 
 Yes — you run Flagent yourself (Docker, Kubernetes, or from source). You need a server (or cluster) and a database (PostgreSQL, MySQL, or SQLite). No usage-based billing; full control and data residency.
-
-### What's included in Enterprise?
-
-Enterprise adds: **SSO** (SAML, OAuth/OIDC), **RBAC** (custom roles and permissions), **multi-tenancy** and on-premise deployment, **Smart Rollout** (automated gradual rollout and rollback), **Anomaly Detection** (alerts and optional rollback), **crash-by-flag** analytics and integration with Anomaly, **dedicated support**, SLA, and custom development. See [Enterprise](enterprise.md).
 
 ## Installation & Deployment
 

@@ -7,13 +7,9 @@
 
 * **Guides**
   * [Why Flagent](guides/why-flagent.md)
-  * [Admin and Tenants](guides/admin-and-tenants.md)
-  * [Demo Data (Full Tenant)](guides/demo-data.md)
-  * [Security: Tenant API Keys](guides/security-tenant-api-keys.md)
   * [Versioning](guides/versioning.md)
   * [Compatibility](guides/compatibility.md)
   * [FAQ](guides/faq.md)
-  * [Enterprise](guides/enterprise.md)
   * [Use Cases](guides/use-cases.md)
   * [GitOps](guides/gitops.md)
   * [CLI Reference](guides/cli-reference.md)

@@ -109,7 +109,7 @@
             '/roadmap': '/guides/roadmap.md',
             '/roadmap.md': '/guides/roadmap.md'
           };
-          [['configuration','guides/configuration.ru'],['deployment','guides/deployment.ru'],['getting-started','guides/getting-started.ru'],['versioning','guides/versioning.ru'],['faq','guides/faq.ru'],['mcp','guides/mcp.ru'],['use-cases','guides/use-cases.ru'],['gitops','guides/gitops.ru'],['preview-environments','guides/preview-environments.ru'],['trunk-based-development','guides/trunk-based-development.ru'],['build-time-verification','guides/build-time-verification.ru'],['vscode-extension','guides/vscode-extension.ru'],['publishing','guides/publishing.ru'],['admin-and-tenants','guides/admin-and-tenants.ru'],['endpoints','api/endpoints.ru'],['evaluation-spec','architecture/evaluation-spec.ru'],['frontend','architecture/frontend.ru'],['backend','architecture/backend.ru'],['offline-first-sdk','features/offline-first-sdk.ru'],['real-time-updates','features/real-time-updates.ru'],['performance-optimizations','features/performance-optimizations.ru'],['benchmarks','performance/benchmarks.ru'],['tuning-guide','performance/tuning-guide.ru']].forEach(function(p) {
+          [['configuration','guides/configuration.ru'],['deployment','guides/deployment.ru'],['getting-started','guides/getting-started.ru'],['versioning','guides/versioning.ru'],['faq','guides/faq.ru'],['mcp','guides/mcp.ru'],['use-cases','guides/use-cases.ru'],['gitops','guides/gitops.ru'],['preview-environments','guides/preview-environments.ru'],['trunk-based-development','guides/trunk-based-development.ru'],['build-time-verification','guides/build-time-verification.ru'],['vscode-extension','guides/vscode-extension.ru'],['publishing','guides/publishing.ru'],['endpoints','api/endpoints.ru'],['evaluation-spec','architecture/evaluation-spec.ru'],['frontend','architecture/frontend.ru'],['backend','architecture/backend.ru'],['offline-first-sdk','features/offline-first-sdk.ru'],['real-time-updates','features/real-time-updates.ru'],['performance-optimizations','features/performance-optimizations.ru'],['benchmarks','performance/benchmarks.ru'],['tuning-guide','performance/tuning-guide.ru']].forEach(function(p) {
             a['/' + p[0] + '.ru'] = '/' + p[1];
           });
           a['/roadmap.ru'] = '/guides/roadmap.md';
@@ -133,6 +133,13 @@
         plugins: [
           function (hook) {
             hook.doneEach(function () {
+              document.querySelectorAll('.markdown-section table').forEach(function (table) {
+                if (table.parentElement && table.parentElement.classList.contains('table-wrap')) return;
+                var wrap = document.createElement('div');
+                wrap.className = 'table-wrap';
+                table.parentNode.insertBefore(wrap, table);
+                wrap.appendChild(table);
+              });
               var hash = location.hash || '';
               var match = hash.match(/[?&]id=([^&]+)/);
               if (match) {

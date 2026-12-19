@@ -11,7 +11,6 @@ Feature flags, A/B testing, dynamic configuration. Documentation index.
 | **See all SDKs** | [SDKs Overview](sdk.html) |
 | **Try the API** | [API Reference](api-docs.html) |
 | **Use the Admin UI** | [Frontend UI Guide](guides/frontend-ui.md) |
-| **Try the UI with demo data** | [Demo Data](guides/demo-data.md) |
 | **Read step-by-step** | [Getting Started](guides/getting-started.md) |
 | **Tutorial: gradual rollout (Ktor)** | [Gradual Rollout New Payment (30 min)](tutorials/gradual-rollout-ktor-payment.md) |
 | **Performance** | [Benchmarks](performance/benchmarks.md) — evaluation API baselines and how to reproduce |
@@ -43,7 +42,6 @@ Feature flags, A/B testing, dynamic configuration. Documentation index.
 | Compatibility | [Guide](guides/compatibility.md) |
 | FAQ | [Guide](guides/faq.md) |
 | MCP (AI Assistants) | [Guide](guides/mcp.md) |
-| Enterprise | [Guide](guides/enterprise.md) |
 | Use Cases | [Guide](guides/use-cases.md) |
 | GitOps | [Guide](guides/gitops.md) |
 | Preview Environments | [Guide](guides/preview-environments.md) |

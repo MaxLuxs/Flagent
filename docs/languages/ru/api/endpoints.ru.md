@@ -11,7 +11,7 @@
 - **`X-API-Key`** — API ключ тенанта (рекомендуется для server-to-server и SDK). Заголовок: `X-API-Key: <tenant-api-key>`.
 - **`Authorization: Bearer <JWT>`** — если в JWT есть claim тенанта (SSO).
 
-Без валидного контекста тенанта запросы к `/api/v1/flags`, `/api/v1/evaluation` и т.д. возвращают 401. В OSS без принудительного тенанта заголовки опциональны. См. [Admin and Tenants](../guides/admin-and-tenants.md) и [Security: Tenant API Keys](../guides/security-tenant-api-keys.md).
+Без валидного контекста тенанта запросы к `/api/v1/flags`, `/api/v1/evaluation` и т.д. возвращают 401. В OSS без принудительного тенанта заголовки опциональны.
 
 ## Документация API
 
