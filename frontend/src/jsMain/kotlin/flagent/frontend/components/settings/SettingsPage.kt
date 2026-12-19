@@ -514,6 +514,12 @@ private fun GeneralSettings(themeMode: flagent.frontend.state.ThemeMode) {
                 )
                 FeatureBadge(themeMode, "Real-time Updates", AppConfig.Features.enableRealtime)
 
+                FeatureBadge(themeMode, "SSO", AppConfig.Features.enableSso)
+                FeatureBadge(themeMode, "Slack", AppConfig.Features.enableSlack)
+                FeatureBadge(themeMode, "Advanced Analytics", AppConfig.Features.enableAdvancedAnalytics)
+                FeatureBadge(themeMode, "Audit Logs", AppConfig.Features.enableAuditLogs)
+                FeatureBadge(themeMode, "RBAC", AppConfig.Features.enableRbac)
+                FeatureBadge(themeMode, "Projects", AppConfig.Features.enableProjects)
                 if (AppConfig.isEnterprise) {
                     FeatureBadge(
                         themeMode,
@@ -523,38 +529,8 @@ private fun GeneralSettings(themeMode: flagent.frontend.state.ThemeMode) {
                     )
                     FeatureBadge(
                         themeMode,
-                        "SSO",
-                        AppConfig.Features.enableSso,
-                        isEnterprise = true
-                    )
-                    FeatureBadge(
-                        themeMode,
                         "Billing",
                         AppConfig.Features.enableBilling,
-                        isEnterprise = true
-                    )
-                    FeatureBadge(
-                        themeMode,
-                        "Slack",
-                        AppConfig.Features.enableSlack,
-                        isEnterprise = true
-                    )
-                    FeatureBadge(
-                        themeMode,
-                        "Advanced Analytics",
-                        AppConfig.Features.enableAdvancedAnalytics,
-                        isEnterprise = true
-                    )
-                    FeatureBadge(
-                        themeMode,
-                        "Audit Logs",
-                        AppConfig.Features.enableAuditLogs,
-                        isEnterprise = true
-                    )
-                    FeatureBadge(
-                        themeMode,
-                        "RBAC",
-                        AppConfig.Features.enableRbac,
                         isEnterprise = true
                     )
                 }

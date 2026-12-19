@@ -1,0 +1,91 @@
+package flagent.product
+
+import flagent.application.module
+import flagent.config.AppConfig
+import flagent.test.PostgresTestcontainerExtension
+import io.ktor.client.request.get
+import io.ktor.client.request.post
+import io.ktor.client.statement.bodyAsText
+import io.ktor.http.HttpStatusCode
+import io.ktor.server.testing.testApplication
+import io.mockk.every
+import io.mockk.mockkObject
+import org.junit.jupiter.api.extension.ExtendWith
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertNotEquals
+import kotlin.test.assertTrue
+
+@ExtendWith(PostgresTestcontainerExtension::class)
+class ProductRoutesRegistrationTest {
+
+    private fun mockAppConfig() {
+        mockkObject(AppConfig)
+        every { AppConfig.host } returns "0.0.0.0"
+        every { AppConfig.port } returns 0
+        every { AppConfig.workerPoolSize } returns 1
+        every { AppConfig.corsEnabled } returns false
+        every { AppConfig.evalOnlyMode } returns false
+        every { AppConfig.jwtAuthEnabled } returns false
+        every { AppConfig.webPrefix } returns ""
+        every { AppConfig.mcpEnabled } returns false
+        every { AppConfig.dbDriver } returns "sqlite3"
+        every { AppConfig.firebaseRcSyncEnabled } returns false
+        every { AppConfig.firebaseRcProjectId } returns ""
+        every { AppConfig.firebaseAnalyticsEnabled } returns false
+        every { AppConfig.firebaseAnalyticsApiSecret } returns ""
+        every { AppConfig.firebaseAnalyticsMeasurementId } returns ""
+        every { AppConfig.recorderType } returns "noop"
+    }
+
+    @Test
+    fun `self-hosted product routes register without enterprise jar`() = testApplication {
+        mockAppConfig()
+        application { module() }
+
+        val roles = client.get("/api/v1/roles")
+        assertEquals(HttpStatusCode.OK, roles.status, roles.bodyAsText())
+        assertTrue(roles.bodyAsText().contains("ADMIN") || roles.bodyAsText().contains("roles"))
+
+        val slack = client.get("/api/v1/slack/status")
+        assertEquals(HttpStatusCode.OK, slack.status, slack.bodyAsText())
+
+        val environments = client.get("/api/v1/environments")
+        assertEquals(HttpStatusCode.OK, environments.status, environments.bodyAsText())
+        assertTrue(environments.bodyAsText().contains("default"))
+
+        val projects = client.get("/api/v1/projects")
+        assertEquals(HttpStatusCode.OK, projects.status, projects.bodyAsText())
+
+        val audit = client.get("/api/v1/audit-logs")
+        assertEquals(HttpStatusCode.OK, audit.status, audit.bodyAsText())
+
+        val sso = client.get("/tenants/me/sso/providers")
+        assertEquals(HttpStatusCode.OK, sso.status, sso.bodyAsText())
+
+        val users = client.get("/tenants/me/users")
+        assertEquals(HttpStatusCode.OK, users.status, users.bodyAsText())
+
+        val changeRequests = client.get("/api/v1/change-requests")
+        assertNotEquals(HttpStatusCode.NotFound, changeRequests.status, changeRequests.bodyAsText())
+
+        val overview = client.get("/api/v1/metrics/overview?start=0&end=1")
+        assertEquals(HttpStatusCode.OK, overview.status, overview.bodyAsText())
+
+        val rollout = client.get("/flags/1/smart-rollout/configs")
+        assertNotEquals(HttpStatusCode.NotFound, rollout.status, rollout.bodyAsText())
+
+        val anomaly = client.get("/api/v1/flags/1/anomaly/alerts")
+        assertNotEquals(HttpStatusCode.NotFound, anomaly.status, anomaly.bodyAsText())
+    }
+
+    @Test
+    fun `saml login is disabled in the public build`() = testApplication {
+        mockAppConfig()
+        application { module() }
+
+        val saml = client.post("/sso/saml/callback")
+        assertEquals(HttpStatusCode.NotImplemented, saml.status, saml.bodyAsText())
+        assertTrue(saml.bodyAsText().contains("SAML"))
+    }
+}

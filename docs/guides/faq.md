@@ -31,7 +31,7 @@ Yes! Flagent is open-source and licensed under Apache 2.0. You can use it for fr
 
 ### How does Flagent differ from LaunchDarkly (and others)?
 
-Flagent is **Kotlin-native**, **self-hosted first**, and **open source** (Apache 2.0). Unlike LaunchDarkly (SaaS, commercial), you run Flagent on your infrastructure and own your data. Feature set: feature flags, A/B experiments, gradual rollouts, kill switches, targeting, client-side evaluation (Kotlin Enhanced, Go Enhanced), optional crash-by-flag analytics. Enterprise adds SSO, RBAC, Smart Rollout, Anomaly Detection, on-premise. See [Pricing and editions](pricing-and-editions.md) for a full comparison.
+Flagent is **Kotlin-native**, **self-hosted first**, and **open source** (Apache 2.0). Unlike LaunchDarkly (SaaS, commercial), you run Flagent on your infrastructure and own your data. Feature set: feature flags, A/B experiments, gradual rollouts, kill switches, targeting, client-side evaluation (Kotlin Enhanced, Go Enhanced), crash-by-flag analytics, Smart Rollout, Anomaly Detection, OAuth/OIDC SSO, and RBAC. Enterprise / private module keeps multi-tenancy, billing, and cloud signup. See [Pricing and editions](pricing-and-editions.md) for a full comparison.
 
 ### Do I need my own server?
 
@@ -39,7 +39,7 @@ Flagent is **Kotlin-native**, **self-hosted first**, and **open source** (Apache
 
 ### What's included in Enterprise?
 
-Enterprise adds: **SSO** (SAML, OAuth/OIDC), **RBAC** (custom roles and permissions), **multi-tenancy** and on-premise deployment, **Smart Rollout** (automated gradual rollout and rollback), **Anomaly Detection** (alerts and optional rollback), **crash-by-flag** analytics and integration with Anomaly, **dedicated support**, SLA, and custom development. Contact: max.developer.luxs@gmail.com. Full comparison: [Pricing and editions](pricing-and-editions.md).
+Enterprise / the private module adds: **multi-tenancy**, **Stripe billing**, **cloud signup**, **license issuance**, **dedicated support**, SLA, and custom development. Smart Rollout, Anomaly Detection, RBAC, audit log, and OAuth/OIDC SSO are in the public self-hosted build. SAML is not enabled in the public build. Contact: max.developer.luxs@gmail.com. Full comparison: [Pricing and editions](pricing-and-editions.md).
 
 ## Installation & Deployment
 
@@ -202,7 +202,7 @@ See [Configuration](configuration.md#authentication-configuration) for details.
 
 ### Can I use OAuth or SAML?
 
-Yes, in the **Enterprise** build (internal module): SAML and OAuth/OIDC providers are supported, tenant-scoped. Users log in via your IdP (e.g. Okta, Auth0, Azure AD); the server issues a JWT with `tenant_id`. Without Enterprise, use JWT tokens or API keys (X-API-Key).
+Yes. The public self-hosted build supports OAuth and OIDC for one instance. Users log in via your IdP (e.g. Okta, Auth0, Azure AD); the server issues a JWT. SAML is not enabled in the public build. You can also use admin login, JWT tokens, or API keys.
 
 ### Is my data secure?
 
@@ -291,9 +291,9 @@ Yes! Create a feature request on [GitHub](https://github.com/MaxLuxs/Flagent/iss
 
 ### What's available and what's planned?
 
-**Available now:** YAML/JSON import (POST /import) and export from Settings; CLI script (`scripts/flagent-cli.sh`) and GitHub webhook for PR-based flag creation; Python, Go, Java SDKs; Enterprise (internal module): multi-tenancy, SSO (SAML, OIDC), RBAC, Smart Rollout, Anomaly Detection.
+**Available now:** YAML/JSON import (POST /import) and export from Settings; CLI script (`scripts/flagent-cli.sh`) and GitHub webhook for PR-based flag creation; Python, Go, Java SDKs; self-hosted Smart Rollout, Anomaly Detection, OAuth/OIDC SSO, RBAC, audit log. Private module: multi-tenancy, billing, cloud signup.
 
-**Planned:** CLI as a released binary, more webhooks/integrations, advanced analytics, .NET SDK, multi-region, audit logs. LDAP not implemented.
+**Planned:** CLI as a released binary, more webhooks/integrations, .NET SDK, multi-region. LDAP not implemented. SAML is not enabled in the public build.
 
 See [Roadmap](roadmap.md) for full details.
 

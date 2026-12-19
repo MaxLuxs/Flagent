@@ -58,6 +58,8 @@ fun App() {
             is Route.Alerts -> if (!AppConfig.Features.enableAnomalyDetection) Router.navigateTo(Route.Home)
             is Route.Crash -> if (!AppConfig.Features.enableCrashAnalytics) Router.navigateTo(Route.Home)
             is Route.Tenants -> if (!AppConfig.Features.enableMultiTenancy && !BackendOnboardingState.allowTenantsAndLogin) Router.navigateTo(Route.Home)
+            is Route.Projects, is Route.ProjectDetail, is Route.ApplicationDetail -> if (!AppConfig.Features.enableProjects) Router.navigateTo(Route.Home)
+            is Route.SignupVerify, is Route.SignupGoogleVerify -> if (!AppConfig.isSaaS) Router.navigateTo(Route.Home)
             else -> {}
         }
     }
@@ -145,10 +147,10 @@ fun App() {
                 )
             }
             is Route.SignupVerify -> {
-                SignupVerifyPage(authViewModel = authViewModel)
+                if (AppConfig.isSaaS) SignupVerifyPage(authViewModel = authViewModel)
             }
             is Route.SignupGoogleVerify -> {
-                GoogleSignupVerifyPage(authViewModel = authViewModel)
+                if (AppConfig.isSaaS) GoogleSignupVerifyPage(authViewModel = authViewModel)
             }
             is Route.SsoCallback -> {
                 SsoCallbackPage(authViewModel = authViewModel)

@@ -22,7 +22,7 @@ Flagent — open-source платформа для feature flags и экспер�
 
 ### Чем Flagent отличается от LaunchDarkly (и других)?
 
-Flagent — **Kotlin-native**, в первую очередь **self-hosted** и **open source** (Apache 2.0). В отличие от LaunchDarkly (SaaS, коммерческий), вы запускаете Flagent у себя и владеете данными. Возможности: feature flags, A/B эксперименты, постепенные раскаты, kill switches, таргетинг, client-side evaluation (Kotlin Enhanced, Go Enhanced), опциональная аналитика крашей по флагам. В Enterprise: SSO, RBAC, Smart Rollout, Anomaly Detection, on-premise. Подробнее: [Тарифы и издания](pricing-and-editions.md).
+Flagent — **Kotlin-native**, в первую очередь **self-hosted** и **open source** (Apache 2.0). В отличие от LaunchDarkly (SaaS, коммерческий), вы запускаете Flagent у себя и владеете данными. Возможности: feature flags, A/B эксперименты, постепенные раскаты, kill switches, таргетинг, client-side evaluation (Kotlin Enhanced, Go Enhanced), аналитика крашей по флагам, Smart Rollout, Anomaly Detection, OAuth/OIDC SSO и RBAC. В приватном модуле остаются мультитенантность, биллинг и облачный signup. Подробнее: [Тарифы и издания](pricing-and-editions.md).
 
 ### Нужен ли свой сервер?
 
@@ -30,7 +30,7 @@ Flagent — **Kotlin-native**, в первую очередь **self-hosted** и
 
 ### Что входит в Enterprise?
 
-В Enterprise входят: **SSO** (SAML, OAuth/OIDC), **RBAC** (кастомные роли и права), **мультитенантность** и on-premise, **Smart Rollout** (автоматический постепенный раскат и откат), **Anomaly Detection** (алерты и опциональный откат), аналитика **крашей по флагам** и интеграция с Anomaly, **выделенная поддержка**, SLA и кастомная разработка. Контакт: max.developer.luxs@gmail.com. Полное сравнение: [Тарифы и издания](pricing-and-editions.md).
+В Enterprise / приватном модуле остаются: **мультитенантность**, **Stripe-биллинг**, **облачный signup**, **выдача лицензий**, **выделенная поддержка**, SLA и кастомная разработка. Smart Rollout, Anomaly Detection, RBAC, audit log и OAuth/OIDC SSO есть в публичной self-hosted сборке. SAML в публичной сборке не включён. Контакт: max.developer.luxs@gmail.com. Полное сравнение: [Тарифы и издания](pricing-and-editions.md).
 
 ### Как быстро начать?
 
@@ -91,7 +91,7 @@ PostgreSQL (рекомендуется для production), MySQL, SQLite (тол
 
 ## Безопасность
 
-Поддерживаются: JWT, Basic Auth, API key в заголовке, cookie. В Enterprise: SAML, OAuth/OIDC. Данные: шифрование БД (SSL/TLS), self-hosted, без отправки во внешние сервисы. Подробнее: [Configuration](configuration.md#authentication-configuration).
+Поддерживаются: JWT, Basic Auth, API key в заголовке, cookie, OAuth/OIDC SSO. SAML в публичной сборке не включён. Данные: шифрование БД (SSL/TLS), self-hosted, без отправки во внешние сервисы. Подробнее: [Configuration](configuration.md#authentication-configuration).
 
 ## Конфигурация
 
@@ -109,7 +109,7 @@ Fork → ветка → изменения → pull request. См. [Contributing
 
 ## Roadmap
 
-**Уже есть:** импорт/экспорт YAML/JSON, CLI и GitHub webhook, Python/Go/Java SDK, Enterprise (multi-tenancy, SSO, RBAC, Smart Rollout, Anomaly Detection). **В планах:** бинарный CLI, вебхуки, расширенная аналитика, .NET SDK, multi-region, audit logs. См. [Roadmap](roadmap.md).
+**Уже есть:** импорт/экспорт YAML/JSON, CLI и GitHub webhook, Python/Go/Java SDK, Smart Rollout, Anomaly Detection, OAuth/OIDC SSO, RBAC, audit log. В приватном модуле: multi-tenancy, billing, cloud signup. **В планах:** бинарный CLI, вебхуки, .NET SDK, multi-region. SAML в публичной сборке не включён. См. [Roadmap](roadmap.md).
 
 ## Поддержка
 

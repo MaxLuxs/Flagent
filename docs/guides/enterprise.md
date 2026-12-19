@@ -1,26 +1,22 @@
 # Enterprise
 
-Flagent Enterprise is the commercial edition for teams that need multi-tenancy, advanced security, automated rollouts, and dedicated support. It builds on the same open-source core: feature flags, A/B experiments, analytics, and crash ingestion.
+Flagent Enterprise is the commercial offering for teams that need multi-tenancy, billing, dedicated support, and custom work. Product features that used to live only in the private module — Smart Rollout, anomaly detection, client metrics, OAuth/OIDC SSO, RBAC, audit log, Slack alerts, projects, environments, and change requests — are part of the public self-hosted build.
 
-## What is Flagent Enterprise?
+## What stays in Enterprise / private
 
-- **Multi-tenant deployment** — On-premise or your cloud; isolated tenants with separate API keys and data.
-- **SSO** — SAML and OIDC so users sign in with your identity provider.
-- **RBAC** — Custom roles and permissions beyond the built-in admin/viewer model.
-- **Audit log** — Who changed what and when; retention and filtering for compliance.
-- **Smart Rollout** — Automated gradual rollouts with metrics-based steps and optional auto-rollback.
-- **Anomaly Detection** — Alerts on degradation; optional automatic rollback when thresholds are breached.
-- **Crash-by-flag analytics** — See crash rates per flag and variant; integration with Anomaly and Smart Rollout.
-- **Slack notifications** — Configurable alerts (e.g. flag changes, anomalies) into your Slack workspace.
+- **Multi-tenant deployment** — Isolated tenants with separate API keys and admin APIs.
+- **Stripe billing, plans, and usage metering**
+- **Public cloud signup**
+- **License issuance**
 - **Dedicated support** — Direct channel (email/chat) and SLA options.
+- **Custom development and on-premise multi-tenant operations**
 
-All of the above are part of the Enterprise build (see [Pricing and editions](pricing-and-editions.md) for the comparison table). No additional features are required to describe Enterprise; this page is the single place for the full capability list.
+SAML is not enabled in the public build. The previous SAML path parsed assertions with a regex and treated signature checks as the presence of a Signature element. Use OAuth or OIDC.
 
 ## For whom
 
-- **Platform and infrastructure teams** that run feature flags and experiments for multiple products or teams.
-- **Regulated industries** that need SSO, RBAC, audit trails, and on-premise or air-gapped deployment.
-- **Organizations** that want safe rollouts (Smart Rollout, Anomaly) and crash-by-flag visibility without building it in-house.
+- **Platform teams** that run isolated tenants for multiple customers.
+- **Organizations** that want a support contract, SLA, or custom development on top of the open-source self-hosted product.
 
 ## How to get it
 

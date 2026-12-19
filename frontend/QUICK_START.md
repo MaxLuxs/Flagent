@@ -49,7 +49,7 @@ window.ENV_DEBUG_MODE = "true";
 // Edition: "open_source" (default) or "enterprise"
 window.ENV_EDITION = "open_source";
 
-// Feature flags (Enterprise-only features require ENV_EDITION=enterprise)
+// Feature flags. Multi-tenancy and billing require ENV_EDITION=enterprise
 window.ENV_FEATURE_METRICS = "true";
 window.ENV_FEATURE_REALTIME = "true";
 

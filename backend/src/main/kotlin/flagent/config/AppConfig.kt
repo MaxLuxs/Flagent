@@ -334,7 +334,8 @@ object AppConfig {
     val adminPasswordHash: String = System.getenv("FLAGENT_ADMIN_PASSWORD_HASH") ?: ""
     val adminApiKey: String = System.getenv("FLAGENT_ADMIN_API_KEY") ?: ""
 
-    // Enterprise (multi-tenancy, Stripe, SSO, Slack) is configured in flagent-enterprise via EnterpriseConfig
+    // Slack/SSO env vars are also read by flagent.product when the private JAR is absent.
+    // Multi-tenancy, Stripe, signup, and license issuance stay in flagent-enterprise.
 
     private fun parseDuration(s: String): Duration {
         return when {

@@ -133,7 +133,7 @@ fun Navbar(authViewModel: AuthViewModel? = null, tenantViewModel: TenantViewMode
                 NavLink(LocalizedStrings.experimentsNav, "science", Route.Experiments.PATH)
                 NavLink(LocalizedStrings.segments, "segment", Route.Segments.PATH)
                 NavLink(LocalizedStrings.analyticsNav, "analytics", Route.Analytics.PATH)
-                if (AppConfig.Features.enableMultiTenancy) {
+                if (AppConfig.Features.enableProjects) {
                     NavLink("Projects", "folder", Route.Projects.PATH)
                 }
                 if (AppConfig.Features.enableCrashAnalytics) {

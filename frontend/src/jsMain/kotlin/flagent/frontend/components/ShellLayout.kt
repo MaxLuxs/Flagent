@@ -488,6 +488,9 @@ private fun Sidebar(anomalyViewModel: AnomalyViewModel?) {
         if (AppConfig.Features.enableCrashAnalytics) {
             SidebarLink(themeMode, LocalizedStrings.crashNav, "bug_report", Route.Crash.PATH, route is Route.Crash)
         }
+        if (AppConfig.Features.enableProjects) {
+            SidebarLink(themeMode, "Projects", "folder", Route.Projects.PATH, route is Route.Projects || route is Route.ProjectDetail || route is Route.ApplicationDetail)
+        }
         if (AppConfig.Features.enableAnomalyDetection && anomalyViewModel != null) {
             Div({ style { position(Position.Relative) } }) {
                 SidebarLink(themeMode, LocalizedStrings.alertsNav, "notifications", Route.Alerts.PATH, route is Route.Alerts)
