@@ -2,15 +2,6 @@
 
 Feature flags, A/B testing, dynamic configuration. Documentation index.
 
-**View locally:** Docs use [Docsify](https://docsify.js.org/) and load content over the network. Opening `docs.html` via `file://` will show 404. Run a local server from the **`docs/`** folder (not the project root), then open `http://localhost:PORT/docs.html`. If **Home** shows the wrong page, hard refresh (Ctrl+Shift+R / Cmd+Shift+R).
-
-```bash
-cd docs && python3 -m http.server 8080
-# open http://localhost:8080/docs.html
-```
-
----
-
 ## Start Here
 
 | I want to… | Go to |
@@ -127,4 +118,11 @@ docs/
 ├── performance/        # Benchmarks, tuning
 ├── tutorials/         # Step-by-step tutorials
 └── gh_pages/          # Landing (index.html) for GitHub Pages
+```
+
+**View locally:** Docs use [Docsify](https://docsify.js.org/) and load content over the network. Opening `docs.html` via `file://` will show 404. Run a local server from the **`docs/`** folder (not the project root), then open `http://localhost:PORT/docs.html`. If **Home** shows the wrong page, hard refresh (Ctrl+Shift+R / Cmd+Shift+R).
+
+```bash
+cd docs && python3 -m http.server 8080
+# open http://localhost:8080/docs.html
 ```

@@ -3,15 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Flagent - Open Source Feature Flag Platform. Kotlin-native, type-safe feature flags, A/B testing, dynamic configuration. Self-host in 5 minutes.">
-    <title>Flagent - Open Source Feature Flag Platform</title>
+    <meta name="description" content="Flagent is an open-source, Kotlin-native feature flag service. Self-host the API and web UI.">
+    <title>Flagent — self-hosted feature flags</title>
     <link rel="stylesheet" href="../styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
-    <!-- Navigation -->
     <nav class="navbar">
         <div class="container">
             <div class="nav-content">
@@ -35,198 +34,131 @@
                         <button class="lang-btn active" data-lang="en">EN</button>
                         <button class="lang-btn" data-lang="ru">RU</button>
                     </div>
-                    <a href="https://github.com/MaxLuxs/Flagent" class="nav-github" target="_blank" rel="noopener">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-                        </svg>
-                        GitHub
-                    </a>
+                    <a href="https://github.com/MaxLuxs/Flagent" class="nav-github" target="_blank" rel="noopener">GitHub</a>
                 </div>
             </div>
         </div>
     </nav>
 
-    <!-- Hero Section -->
     <section class="hero">
         <div class="container">
             <div class="hero-content">
-                <p class="hero-badge">Open Source · Kotlin-Native</p>
-                <h1 class="hero-title">
-                    <span class="gradient-text">Flagent</span>
-                </h1>
-                <p class="hero-tagline">Open Source Feature Flag Platform</p>
+                <p class="hero-badge">Open source · Apache 2.0 · Kotlin/Ktor</p>
+                <h1 class="hero-title">Flagent</h1>
+                <p class="hero-tagline">Self-hosted feature flags, rollouts, and A/B tests.</p>
                 <p class="hero-subtitle">
-                    Kotlin-native, type-safe feature flags, A/B testing, dynamic configuration. Self-host in 5 minutes.
+                    Run the API and web UI on your own machine. Evaluate flags from Kotlin, JavaScript, Swift, Python, Go, and other SDKs.
+                    The project is in active development. Flagent Cloud is planned and not launched.
                 </p>
                 <div class="hero-buttons">
-                    <a href="../quickstart.html" class="btn-primary-large">Quick Start →</a>
-                    <a href="../docs.html" class="btn-secondary-large">View Docs</a>
-                    <a href="https://github.com/MaxLuxs/Flagent" target="_blank" rel="noopener" class="btn-secondary-large btn-github">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-                        Star on GitHub
-                    </a>
+                    <a href="../quickstart.html" class="btn-primary-large">Quick Start</a>
+                    <a href="../docs.html" class="btn-secondary-large">Docs</a>
+                    <a href="https://github.com/MaxLuxs/Flagent" target="_blank" rel="noopener" class="btn-secondary-large">Source</a>
                 </div>
                 <div class="hero-stats">
-                    <div class="stat-item">
-                        <span class="stat-number">100%</span>
-                        <span class="stat-label">Open Source</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-number">Kotlin</span>
-                        <span class="stat-label">Native</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-number">Apache 2.0</span>
-                        <span class="stat-label">License</span>
-                    </div>
+                    <div class="stat-item"><span class="stat-number">:18000</span><span class="stat-label">Default HTTP port</span></div>
+                    <div class="stat-item"><span class="stat-number">SQLite</span><span class="stat-label">Postgres and MySQL too</span></div>
+                    <div class="stat-item"><span class="stat-number">0.1.x</span><span class="stat-label">Current docs line</span></div>
                 </div>
             </div>
-            <div class="hero-visual">
-                <div class="hero-visual-inner">
-                    <div class="mac-window">
-                        <div class="mac-window-titlebar">
-                            <div class="mac-traffic-lights">
-                                <span class="mac-dot mac-dot-red"></span>
-                                <span class="mac-dot mac-dot-yellow"></span>
-                                <span class="mac-dot mac-dot-green"></span>
-                            </div>
-                            <span class="mac-window-title">Flagent — Feature Flags</span>
-                        </div>
-                        <div class="mac-window-content">
-                            <img src="../assets/screenshots/screenshot-flags-list.png" alt="Flagent Feature Flags — list and filters" class="hero-illustration hero-screenshot" />
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <figure class="hero-visual">
+                <img src="../assets/screenshots/screenshot-flags-list.png" alt="Flagent flags list in the web UI" class="hero-screenshot">
+                <figcaption class="hero-caption">Web UI — flags list</figcaption>
+            </figure>
         </div>
     </section>
 
-    <!-- Project status -->
     <section class="content-section" id="project-status">
         <div class="container">
             <div class="section-header">
                 <h2 class="section-title">Project status</h2>
-                <p class="section-subtitle">Flagent is in <strong>active development</strong> — we ship updates and improvements regularly. <strong>Flagent Cloud (SaaS)</strong> is planned but not yet launched; no launch date is set. We are looking for <strong>sponsors</strong>, <strong>community support</strong>, and <strong>funding</strong> to accelerate development.</p>
+                <p class="section-subtitle">Flagent is in active development. Self-hosted builds are available now. Flagent Cloud (SaaS) is planned, with no launch date. Sponsors and issue reports are welcome.</p>
             </div>
-            <div class="hero-buttons" style="justify-content: center; flex-wrap: wrap; gap: 0.75rem;">
-                <a href="https://github.com/sponsors/MaxLuxs" target="_blank" rel="noopener" class="btn-primary-large">Sponsor on GitHub</a>
-                <a href="https://github.com/MaxLuxs/Flagent/issues" target="_blank" rel="noopener" class="btn-secondary-large">GitHub Issues</a>
+            <div class="hero-buttons">
+                <a href="https://github.com/sponsors/MaxLuxs" target="_blank" rel="noopener" class="btn-primary-large">Sponsor</a>
+                <a href="https://github.com/MaxLuxs/Flagent/issues" target="_blank" rel="noopener" class="btn-secondary-large">Issues</a>
                 <a href="../docs.html#/guides/roadmap.md" class="btn-secondary-large">Roadmap</a>
             </div>
         </div>
     </section>
 
-    <!-- What's in the repo -->
     <section class="content-section bg-alt">
         <div class="container">
             <div class="section-header">
-                <h2 class="section-title">What's in the Repo</h2>
-                <p class="section-subtitle">Everything you need to run Flagent self-hosted — backend, UI, SDKs, and integrations.</p>
+                <h2 class="section-title">What ships in the repo</h2>
+                <p class="section-subtitle">One repository for the server, UI, SDKs, and samples.</p>
             </div>
             <div class="why-grid">
                 <div class="why-card">
-                    <div class="why-icon" aria-hidden="true"></div>
                     <h3>Backend</h3>
-                    <p>Ktor backend with Clean Architecture. PostgreSQL, MySQL, SQLite. Kafka, Kinesis, PubSub recorders.</p>
+                    <p>Ktor service. SQLite, PostgreSQL, or MySQL. Optional Kafka, Kinesis, and Pub/Sub recorders.</p>
                 </div>
                 <div class="why-card">
-                    <div class="why-icon" aria-hidden="true"></div>
-                    <h3>Frontend</h3>
-                    <p>Compose for Web admin UI. Dashboard, flags editor, experiments, analytics, debug console.</p>
+                    <h3>Web UI</h3>
+                    <p>Compose for Web admin: flags, experiments, segments, analytics, debug console.</p>
                 </div>
                 <div class="why-card">
-                    <div class="why-icon" aria-hidden="true"></div>
                     <h3>SDKs</h3>
-                    <p>Kotlin, JavaScript/TS, Swift, Python, Go. Base + Enhanced (offline eval, SSE) + Debug UI. Kotlin includes an OpenFeature-style KMP client when you want a vendor-agnostic API surface.</p>
+                    <p>Kotlin, JavaScript/TS, Swift, Dart/Flutter, Python, Go, Java. Enhanced builds add offline evaluation and SSE where noted.</p>
                 </div>
                 <div class="why-card">
-                    <div class="why-icon" aria-hidden="true"></div>
                     <h3>ktor-flagent</h3>
-                    <p>First-class Ktor plugin for server-side evaluation. Middleware, caching, health checks.</p>
+                    <p>Ktor plugin for server-side evaluation, cache, and health checks.</p>
                 </div>
                 <div class="why-card">
-                    <div class="why-icon" aria-hidden="true"></div>
-                    <h3>Samples & Guides</h3>
-                    <p>Kotlin, Ktor, Spring Boot, Android, Swift, JavaScript samples. Deployment, configuration docs.</p>
+                    <h3>Samples</h3>
+                    <p>Kotlin, Ktor, Spring Boot, Android, Swift, JavaScript.</p>
+                </div>
+                <div class="why-card">
+                    <h3>Auth options</h3>
+                    <p>Admin login, JWT, Basic, header, and cookie auth are configurable. Check Configuration before exposing a server.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Quick Start -->
     <section class="content-section">
         <div class="container">
             <div class="section-header">
                 <h2 class="section-title">Quick Start</h2>
-                <p class="section-subtitle">Get Flagent running in under 5 minutes. No database setup required for Docker.</p>
+                <p class="section-subtitle">Docker image, UI on the same port. See Quick Start and Configuration for database and admin environment variables.</p>
             </div>
             <div class="quickstart-inline">
                 <div class="cta-code quickstart-code-block">
                     <pre><code>docker run -p 18000:18000 ghcr.io/maxluxs/flagent</code></pre>
                 </div>
-                <p class="quickstart-note">Open <a href="http://localhost:18000" target="_blank" rel="noopener">http://localhost:18000</a> — UI included. Default credentials: <code>admin@local</code> / <code>admin</code></p>
-                <p class="quickstart-note quickstart-note-last">For dev with hot reload: <code>./gradlew run</code> (backend 18000 + frontend 8080)</p>
-                <div class="hero-buttons hero-buttons-center">
-                    <a href="../quickstart.html" class="btn-primary-large">Full Quick Start →</a>
-                    <a href="../docs.html#/guides/getting-started.md" class="btn-secondary-large">Getting Started Guide</a>
+                <p class="quickstart-note">Open <a href="http://localhost:18000">http://localhost:18000</a>. Local admin defaults are documented in Quick Start: <code>admin@local</code> / <code>admin</code>.</p>
+                <p class="quickstart-note quickstart-note-last">From source: <code>./gradlew run</code> (backend 18000, frontend 8080).</p>
+                <div class="hero-buttons">
+                    <a href="../quickstart.html" class="btn-primary-large">Full Quick Start</a>
+                    <a href="../docs.html#/guides/getting-started.md" class="btn-secondary-large">Getting Started</a>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Documentation & Guides -->
     <section class="content-section bg-alt">
         <div class="container">
             <div class="section-header">
-                <h2 class="section-title">Documentation & Guides</h2>
-                <p class="section-subtitle">Guides for setup, configuration, deployment, and contributing.</p>
+                <h2 class="section-title">Docs</h2>
             </div>
             <div class="features-grid features-grid-docs">
-                <a href="../docs.html#/guides/getting-started.md" class="feature-card link-card">
-                    <div class="feature-icon" aria-hidden="true"></div>
-                    <h3 class="feature-title">Getting Started</h3>
-                    <p class="feature-description">Setup and first run</p>
-                </a>
-                <a href="../docs.html#/guides/configuration.md" class="feature-card link-card">
-                    <div class="feature-icon" aria-hidden="true"></div>
-                    <h3 class="feature-title">Configuration</h3>
-                    <p class="feature-description">Env vars, DB, auth</p>
-                </a>
-                <a href="../docs.html#/guides/deployment.md" class="feature-card link-card">
-                    <div class="feature-icon" aria-hidden="true"></div>
-                    <h3 class="feature-title">Deployment</h3>
-                    <p class="feature-description">Docker, Compose, K8s</p>
-                </a>
-                <a href="../docs.html#/guides/contributing.md" class="feature-card link-card">
-                    <div class="feature-icon" aria-hidden="true"></div>
-                    <h3 class="feature-title">Contributing</h3>
-                    <p class="feature-description">How to contribute</p>
-                </a>
-                <a href="../docs.html#/guides/roadmap.md" class="feature-card link-card">
-                    <div class="feature-icon" aria-hidden="true"></div>
-                    <h3 class="feature-title">Roadmap</h3>
-                    <p class="feature-description">Done and planned</p>
-                </a>
-                <a href="../api-docs.html" class="feature-card link-card">
-                    <div class="feature-icon" aria-hidden="true"></div>
-                    <h3 class="feature-title">API Reference</h3>
-                    <p class="feature-description">Swagger UI</p>
-                </a>
-                <a href="api/openapi.yaml" class="feature-card link-card">
-                    <div class="feature-icon" aria-hidden="true"></div>
-                    <h3 class="feature-title">OpenAPI Spec</h3>
-                    <p class="feature-description">YAML spec</p>
-                </a>
+                <a href="../docs.html#/guides/getting-started.md" class="feature-card link-card"><h3 class="feature-title">Getting Started</h3><p class="feature-description">Setup and first run</p></a>
+                <a href="../docs.html#/guides/configuration.md" class="feature-card link-card"><h3 class="feature-title">Configuration</h3><p class="feature-description">Env vars, database, auth</p></a>
+                <a href="../docs.html#/guides/deployment.md" class="feature-card link-card"><h3 class="feature-title">Deployment</h3><p class="feature-description">Docker, Compose, Kubernetes</p></a>
+                <a href="../docs.html#/guides/contributing.md" class="feature-card link-card"><h3 class="feature-title">Contributing</h3><p class="feature-description">How to contribute</p></a>
+                <a href="../docs.html#/guides/roadmap.md" class="feature-card link-card"><h3 class="feature-title">Roadmap</h3><p class="feature-description">Done and planned</p></a>
+                <a href="../api-docs.html" class="feature-card link-card"><h3 class="feature-title">API Reference</h3><p class="feature-description">Swagger UI</p></a>
+                <a href="../api/openapi.yaml" class="feature-card link-card"><h3 class="feature-title">OpenAPI Spec</h3><p class="feature-description">YAML</p></a>
             </div>
         </div>
     </section>
 
-    <!-- SDKs -->
     <section class="content-section">
         <div class="container">
             <div class="section-header">
                 <h2 class="section-title">Client SDKs</h2>
-                <p class="section-subtitle">Official SDKs for Kotlin, JavaScript/TypeScript, Swift, Python, Go. Base, Enhanced (offline eval, real-time), and Debug UI.</p>
+                <p class="section-subtitle">Base SDKs, plus Enhanced builds with offline evaluation and real-time updates where available.</p>
             </div>
             <div class="sdks-teaser">
                 <div class="sdk-teaser-item"><span class="sdk-badge">Kotlin</span> <span class="sdk-badge enhanced">Enhanced</span></div>
@@ -237,79 +169,33 @@
                 <div class="sdk-teaser-item"><span class="sdk-badge">Go</span> <span class="sdk-badge enhanced">Enhanced</span></div>
                 <div class="sdk-teaser-item"><span class="sdk-badge">Java</span></div>
             </div>
-            <p class="section-cta">
-                <a href="../sdk.html" class="btn-primary">View All SDKs →</a>
-            </p>
+            <p class="section-cta"><a href="../sdk.html" class="btn-primary">All SDKs</a></p>
         </div>
     </section>
 
-    <!-- Pricing teaser -->
-    <section class="content-section" id="pricing">
+    <section class="content-section bg-alt" id="pricing">
         <div class="container">
             <div class="section-header">
                 <h2 class="section-title">Pricing</h2>
-                <p class="section-subtitle">Open Source is free. Flagent Cloud (SaaS) and Enterprise — contact us for a consultation.</p>
+                <p class="section-subtitle">Open Source is free. Enterprise and Flagent Cloud: contact for a consultation. Cloud is not launched.</p>
             </div>
-            <div class="cta-box">
-                <a href="pricing.html" class="btn-primary-large">View pricing & plans →</a>
-            </div>
+            <a href="pricing.html" class="btn-primary-large">Pricing</a>
         </div>
     </section>
 
-    <!-- Flagent Cloud (SaaS) Coming Soon -->
-    <section class="content-section bg-alt">
-        <div class="container">
-            <div class="section-header">
-                <span class="sdk-badge enhanced" style="margin-bottom: 0.5rem;">Planned — not yet available</span>
-                <h2 class="section-title">Flagent Cloud</h2>
-                <p class="section-subtitle">Managed Flagent in the cloud — no setup, no maintenance. Fully managed feature flags, analytics, and A/B testing as a service.</p>
-            </div>
-            <div class="cta-box cloud-teaser-box">
-                <p class="cloud-teaser-text"><strong>Flagent Cloud (SaaS) is not launched yet.</strong> Launch is planned only; we have no set date. Self-hosted Flagent is available today — use Quick Start above.</p>
-                <p class="cloud-teaser-text cloud-teaser-text-last">Want to be notified when SaaS is available? Star the repo or watch <a href="https://github.com/MaxLuxs/Flagent/issues" target="_blank" rel="noopener">GitHub Issues</a> for updates.</p>
-                <a href="https://github.com/MaxLuxs/Flagent" target="_blank" rel="noopener" class="btn-secondary-large btn-github">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-                    Star on GitHub
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- CTA Section -->
-    <section class="cta-section">
-        <div class="container">
-            <div class="cta-box">
-                <h2 class="cta-title">Get started in 5 minutes</h2>
-                <p class="cta-subtitle">Run Flagent with Docker. No database setup required. Start experimenting with feature flags today.</p>
-                <div class="cta-buttons">
-                    <a href="../quickstart.html" class="btn-primary-large">Quick Start →</a>
-                    <a href="https://github.com/MaxLuxs/Flagent" target="_blank" rel="noopener" class="btn-secondary-large">Star on GitHub</a>
-                </div>
-                <div class="cta-code">
-                    <pre><code>docker run -p 18000:18000 ghcr.io/maxluxs/flagent</code></pre>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
     <footer class="footer">
         <div class="container">
             <div class="footer-content">
                 <div class="footer-section">
                     <h4 class="footer-title">Flagent</h4>
-                    <p class="footer-description">
-                        Open source feature flagging, A/B testing, and dynamic configuration. Kotlin/Ktor, Apache 2.0.
-                    </p>
+                    <p class="footer-description">Open source feature flags, A/B testing, and dynamic configuration. Kotlin/Ktor, Apache 2.0.</p>
                 </div>
                 <div class="footer-section">
                     <h4 class="footer-title">Documentation</h4>
                     <ul class="footer-links">
                         <li><a href="../docs.html">Docs</a></li>
-                        <li><a href="index.html">Home</a></li>
                         <li><a href="../quickstart.html">Quick Start</a></li>
                         <li><a href="../sdk.html">SDKs</a></li>
-                        <li><a href="../docs.html#/guides/deployment.md">Deployment</a></li>
                         <li><a href="pricing.html">Pricing</a></li>
                         <li><a href="../blog/index.html">Blog</a></li>
                     </ul>
@@ -317,22 +203,18 @@
                 <div class="footer-section">
                     <h4 class="footer-title">Resources</h4>
                     <ul class="footer-links">
-                        <li><a href="https://github.com/MaxLuxs/Flagent" target="_blank" rel="noopener">GitHub</a></li>
-                        <li><a href="https://github.com/sponsors/MaxLuxs" target="_blank" rel="noopener">Sponsor</a></li>
-                        <li><a href="index.html#project-status">Project status</a></li>
-                        <li><a href="https://github.com/MaxLuxs/Flagent/issues" target="_blank" rel="noopener">Issues</a></li>
+                        <li><a href="https://github.com/MaxLuxs/Flagent">GitHub</a></li>
+                        <li><a href="https://github.com/sponsors/MaxLuxs">Sponsor</a></li>
+                        <li><a href="#project-status">Project status</a></li>
                         <li><a href="../api/openapi.yaml">OpenAPI Spec</a></li>
-                        <li><a href="../docs.html#/guides/contributing.md">Contributing</a></li>
-                        <li><a href="https://github.com/MaxLuxs/Flagent/blob/main/LICENSE" target="_blank" rel="noopener">License</a></li>
                     </ul>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2026 Flagent. Open source under Apache 2.0</p>
+                <p>© 2026 Flagent. Apache 2.0</p>
             </div>
         </div>
     </footer>
-
     <script src="../script.js"></script>
 </body>
 </html>
