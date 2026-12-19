@@ -42,7 +42,8 @@ jobs:
                 deploy/guides/demo-data.md \
                 deploy/guides/security-tenant-api-keys.md \
                 deploy/guides/enterprise.md \
-                deploy/languages/ru/guides/admin-and-tenants.ru.md
+                deploy/languages/ru/guides/admin-and-tenants.ru.md \
+                deploy/architecture/analytics.md
       
       - name: Setup Pages
         uses: actions/configure-pages@v4

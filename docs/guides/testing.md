@@ -78,7 +78,7 @@ npx playwright test
 - **One browser:** `npx playwright test --project=chromium`
 - **List tests:** `npx playwright test --list`
 
-Auth setup runs first (login + tenant), then tests use saved storage state.
+Auth setup runs first (admin login), then tests use saved storage state.
 
 ## CI (GitHub Actions)
 

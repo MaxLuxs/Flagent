@@ -337,21 +337,51 @@ body.docs-page .markdown-section .anchor {
   }
 
   body.docs-page .sidebar-toggle {
-    display: block !important;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
     position: fixed !important;
-    top: 7px;
+    top: 8px;
     right: 64px;
     left: auto;
     bottom: auto;
     z-index: 101;
-    width: 44px;
-    height: 44px;
-    padding: 0;
+    width: auto;
+    min-width: 58px;
+    height: 42px;
+    padding: 0 8px;
     background: #faf7f0 !important;
     border: 1px solid #cfc6b4 !important;
     border-radius: 0;
     cursor: pointer;
     box-shadow: none;
+    color: #1c1915;
+    font: 600 0.75rem "IBM Plex Sans", "Segoe UI", sans-serif;
+    letter-spacing: 0.02em;
+  }
+
+  body.docs-page .sidebar-toggle-button {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    width: 14px;
+    height: 12px;
+  }
+
+  body.docs-page .sidebar-toggle-button span {
+    display: block;
+    height: 2px;
+    background: #1c1915;
+  }
+
+  body.docs-page .sidebar-toggle-button span:nth-child(1) { width: 14px; }
+  body.docs-page .sidebar-toggle-button span:nth-child(2) { width: 10px; }
+  body.docs-page .sidebar-toggle-button span:nth-child(3) { width: 14px; }
+
+  body.docs-page .sidebar-toggle::after {
+    content: "Docs";
   }
 
   body.docs-page.close .sidebar {

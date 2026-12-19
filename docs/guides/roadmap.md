@@ -22,7 +22,6 @@
 | **Import/export** | YAML/JSON import (POST /import) and export from Settings (OSS). |
 | **Webhooks** | **Outgoing:** configurable URLs for flag events (created/updated/deleted/enabled/disabled); any endpoint (e.g. Slack, Datadog) via Settings → Webhooks. **Incoming:** GitHub webhook — auto-create flag from PR branch name ([GitOps](gitops.md#github-webhook)). |
 | **MCP** | Model Context Protocol for AI assistants ([MCP guide](mcp.md)). |
-| **Enterprise** *(internal module)* | Multi-tenancy (tenants, API keys, X-Tenant-ID), SSO (SAML + OAuth/OIDC), RBAC, Smart Rollout, Anomaly Detection (rules/metrics-based), crash-by-flag, Slack notifications. |
 
 **In progress:** Documentation improvements.
 
@@ -44,9 +43,9 @@
 
 ---
 
-### Phase 3: Enterprise operations (Q3–Q4 2026)
+### Phase 3: Operations (Q3–Q4 2026)
 
-**Goal:** Enterprise operations for self-hosted installs.
+**Goal:** Operations for self-hosted installs.
 
 - **Audit logs** — Who changed what, when; compliance-friendly.
 - **Compliance** — Policies and docs for regulated use.
@@ -63,7 +62,7 @@
 - **Terraform / Pulumi** — IaC for flags and environments.
 - **Kubernetes Operator** — Deploy and manage Flagent in K8s.
 - **SOC 2** — Certification and trust center.
-- **Enterprise SLA** — Guarantees and support tiers.
+- **SLA** — Guarantees and support tiers.
 
 ---
 

@@ -188,17 +188,17 @@ Yes! Flagent uses in-memory caching with configurable TTL and refresh intervals.
 
 ### How do I secure Flagent?
 
-Flagent supports multiple authentication methods:
+The open-source build is self-hosted. UI login uses admin email and password. API auth options:
 - JWT tokens
 - Basic authentication
-- Header-based API keys
+- Header-based authentication
 - Cookie-based authentication
 
-See [Configuration](configuration.md#authentication-configuration) for details.
+See [Configuration](configuration.md#authentication-configuration) and [Admin Auth](configuration.md#admin-auth-required-for-ui-login) for details.
 
 ### Can I use OAuth or SAML?
 
-Yes, in the **Enterprise** build (internal module): SAML and OAuth/OIDC providers are supported, tenant-scoped. Users log in via your IdP (e.g. Okta, Auth0, Azure AD); the server issues a JWT with `tenant_id`. Without Enterprise, use JWT tokens or API keys (X-API-Key).
+The open-source build does not include OAuth or SAML. Use admin email/password for the UI, and JWT, Basic, header, or cookie auth for the API.
 
 ### Is my data secure?
 
@@ -287,7 +287,7 @@ Yes! Create a feature request on [GitHub](https://github.com/MaxLuxs/Flagent/iss
 
 ### What's available and what's planned?
 
-**Available now:** YAML/JSON import (POST /import) and export from Settings; CLI script (`scripts/flagent-cli.sh`) and GitHub webhook for PR-based flag creation; Python, Go, Java SDKs; Enterprise (internal module): multi-tenancy, SSO (SAML, OIDC), RBAC, Smart Rollout, Anomaly Detection.
+**Available now in the open-source build:** feature flags, A/B experiments, gradual rollouts, targeting, admin UI, evaluation counts, crash report list, YAML/JSON import (POST /import) and export from Settings, CLI script (`scripts/flagent-cli.sh`), GitHub webhook, outgoing webhooks, MCP, and SDKs for Kotlin, JavaScript/TypeScript, Swift, Python, Go, and Java. Self-hosted auth: admin email/password, JWT, Basic, header, and cookie.
 
 **Planned:** CLI as a released binary, more webhooks/integrations, advanced analytics, .NET SDK, multi-region, audit logs. LDAP not implemented.
 

@@ -87,7 +87,7 @@ PostgreSQL (рекомендуется для production), MySQL, SQLite (тол
 
 ## Безопасность
 
-Поддерживаются: JWT, Basic Auth, API key в заголовке, cookie. В Enterprise: SAML, OAuth/OIDC. Данные: шифрование БД (SSL/TLS), self-hosted, без отправки во внешние сервисы. Подробнее: [Configuration](configuration.md#authentication-configuration).
+Open-source сборка ставится у себя. Вход в UI — email и пароль админа. Для API: JWT, Basic Auth, заголовок, cookie. OAuth и SAML в open-source сборке нет. Данные: шифрование БД (SSL/TLS), self-hosted, без отправки во внешние сервисы. Подробнее: [Configuration](configuration.md#authentication-configuration).
 
 ## Конфигурация
 
@@ -105,7 +105,7 @@ Fork → ветка → изменения → pull request. См. [Contributing
 
 ## Roadmap
 
-**Уже есть:** импорт/экспорт YAML/JSON, CLI и GitHub webhook, Python/Go/Java SDK, Enterprise (multi-tenancy, SSO, RBAC, Smart Rollout, Anomaly Detection). **В планах:** бинарный CLI, вебхуки, расширенная аналитика, .NET SDK, multi-region, audit logs. См. [Roadmap](roadmap.md).
+**Уже есть в open-source сборке:** feature flags, A/B эксперименты, постепенные раскаты, таргетинг, admin UI, счётчики evaluation, список крашей, импорт/экспорт YAML/JSON, CLI, GitHub webhook, исходящие вебхуки, MCP и SDK для Kotlin, JavaScript/TypeScript, Swift, Python, Go и Java. Аутентификация: email/пароль админа, JWT, Basic, заголовок, cookie. **В планах:** бинарный CLI, расширенная аналитика, .NET SDK, multi-region, audit logs. См. [Roadmap](roadmap.md).
 
 ## Поддержка
 

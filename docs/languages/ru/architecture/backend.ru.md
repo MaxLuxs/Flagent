@@ -9,7 +9,7 @@ Backend построен на Ktor с использованием Kotlin Corout
 
 ```
 flagent/backend/
-├── application/       # Application.kt - точка входа, EnterpriseConfigurator
+├── application/       # Application.kt - точка входа
 ├── config/            # Конфигурация из environment
 ├── domain/            # Domain Layer
 │   ├── entity/        # Data classes (Flag, Segment, Constraint, etc.)

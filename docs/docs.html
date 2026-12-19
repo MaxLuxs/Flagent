@@ -133,6 +133,10 @@
         plugins: [
           function (hook) {
             hook.doneEach(function () {
+              var sidebarToggle = document.querySelector('.sidebar-toggle');
+              if (sidebarToggle) {
+                sidebarToggle.setAttribute('aria-label', 'Open documentation menu');
+              }
               document.querySelectorAll('.markdown-section table').forEach(function (table) {
                 if (table.parentElement && table.parentElement.classList.contains('table-wrap')) return;
                 var wrap = document.createElement('div');

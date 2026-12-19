@@ -4,14 +4,9 @@
 
 Все endpoint используют базовый путь `/api/v1`.
 
-## Тенант и аутентификация
+## Аутентификация
 
-При включённой мультитенантности (enterprise или `FLAGENT_ADMIN_API_KEY`) endpoint флагов и evaluation **привязаны к тенанту**. Тенант определяется по:
-
-- **`X-API-Key`** — API ключ тенанта (рекомендуется для server-to-server и SDK). Заголовок: `X-API-Key: <tenant-api-key>`.
-- **`Authorization: Bearer <JWT>`** — если в JWT есть claim тенанта (SSO).
-
-Без валидного контекста тенанта запросы к `/api/v1/flags`, `/api/v1/evaluation` и т.д. возвращают 401. В OSS без принудительного тенанта заголовки опциональны.
+Open-source сборка ставится у себя. Вход в UI — email и пароль админа (`FLAGENT_ADMIN_EMAIL`, `FLAGENT_ADMIN_PASSWORD`, `FLAGENT_JWT_AUTH_SECRET`). API можно закрыть JWT, Basic, заголовком или cookie. См. [Configuration](../guides/configuration.md#authentication-configuration).
 
 ## Документация API
 

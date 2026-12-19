@@ -81,12 +81,12 @@
                         <li><strong>Feature flags</strong> — Create flags in the UI or via API; enable/disable, segment by rules (region, tier, etc.), and gradual rollout by percentage.</li>
                         <li><strong>A/B experiments</strong> — Variants, distributions, and deterministic bucketing (MurmurHash3). Same user always gets the same variant.</li>
                         <li><strong>Evaluation counts and analytics</strong> — Ingest evaluation events and optional custom events; see counts per flag and over time in the UI.</li>
-                        <li><strong>Crash ingestion</strong> — Send crash reports from SDKs; list them in the UI and (in Enterprise) tie crashes to flags for safer rollouts.</li>
+                        <li><strong>Crash ingestion</strong> — Send crash reports from SDKs and list them in the UI.</li>
                         <li><strong>Webhooks and GitOps</strong> — Notify external systems on flag changes; export/import YAML/JSON; CLI for <code>flags list</code>, <code>flags create</code>, <code>eval</code>, and sync in CI.</li>
                     </ul>
 
                     <h2>From pilot to platform</h2>
-                    <p>A typical path: one team adopts Flagent for a single Ktor service and a few flags (e.g. new payment flow). Once the rollout and kill-switch workflow prove useful, other teams plug in the same Flagent instance: they create their own flags and segments, and evaluation is consistent across services. You then add staging/production instances (or separate DBs per env), use the CLI and GitOps for CI, and treat Flagent as shared platform infrastructure. Ownership stays clear: platform/SRE runs the service; product teams own their flag keys and rollout decisions. Flagent’s API keys and (in Enterprise) audit log support that split.</p>
+                    <p>A typical path: one team adopts Flagent for a single Ktor service and a few flags (e.g. new payment flow). Once the rollout and kill-switch workflow prove useful, other teams plug in the same Flagent instance: they create their own flags and segments, and evaluation is consistent across services. You then add staging/production instances (or separate DBs per env), use the CLI and GitOps for CI, and treat Flagent as shared platform infrastructure. Ownership stays clear: platform/SRE runs the service; product teams own their flag keys and rollout decisions.</p>
 
                     <h2>5-minute setup: Docker</h2>
                     <p>Run Flagent with Docker. You must pass admin credentials and a JWT secret or the UI login won’t work. For local dev, the below is enough; for production, use strong secrets and a real DB (see Production below).</p>
@@ -112,7 +112,7 @@ docker compose up -d</code></pre>
 
                     <h2>Ktor integration in 3 steps</h2>
                     <h3>Step 1: Add the plugin and configure</h3>
-                    <p>In your Ktor <code>Application.module()</code>, install the Flagent plugin and set the base URL (and optional API key for multi-tenant):</p>
+                    <p>In your Ktor <code>Application.module()</code>, install the Flagent plugin and set the base URL:</p>
                     <pre><code>installFlagent {
     flagentBaseUrl = "http://localhost:18000"
     enableEvaluation = true

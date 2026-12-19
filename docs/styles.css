@@ -410,6 +410,15 @@ code { font-family: var(--mono); font-size: 0.9em; }
     }
     .nav-links.is-open, .navbar.nav-open .nav-links { display: flex; }
     .nav-content { position: static; }
+    .navbar.nav-open .lang-switcher,
+    .navbar.nav-open .nav-github {
+        display: inline-flex;
+    }
+    .navbar.nav-open .nav-github svg {
+        display: block;
+        width: 20px;
+        height: 20px;
+    }
 }
 
 @media (max-width: 860px) {

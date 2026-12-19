@@ -2,7 +2,7 @@
 
 Guide to tuning Flagent performance based on load testing results.
 
-**Note:** Metrics, anomaly, and smart rollout indices/tables apply when using the corresponding features (Core metrics or Enterprise). Evaluation and flag CRUD are always relevant for OSS.
+**Note:** Metrics indices/tables apply when metrics are enabled. Evaluation and flag CRUD are always relevant.
 
 ## Database Optimization
 
@@ -509,7 +509,7 @@ When scaling up:
 3. Enable Redis caching for multi-instance deployments
 4. Consider database partitioning for large tables
 5. Add CDN for static assets
-6. Implement rate limiting per tenant
+6. Implement rate limiting per client
 
 ---
 

@@ -277,31 +277,31 @@ processPayment()
 - No code deployment required
 - User-friendly error messages
 
-## Multi-Tenant Configuration
+## Per-customer Configuration
 
-Different configuration for different tenants or customers.
+Different configuration for different customers of your own product.
 
-### Example: Tenant-Specific Features
+### Example: Customer-specific features
 
 ```kotlin
-val tenantFeatures = client.evaluate(
-    "tenant_features",
+val customerFeatures = client.evaluate(
+    "customer_features",
     entityContext = mapOf(
-        "tenant_id" to tenantId,
-        "plan" to tenantPlan
+        "customer_id" to customerId,
+        "plan" to customerPlan
     )
 )?.variantAttachment
 
-val maxUsers = tenantFeatures?.get("max_users")?.toIntOrNull() ?: 10
-val storageGB = tenantFeatures?.get("storage_gb")?.toIntOrNull() ?: 100
-val enabledFeatures = tenantFeatures?.get("features")?.split(",") ?: emptyList()
+val maxUsers = customerFeatures?.get("max_users")?.toIntOrNull() ?: 10
+val storageGB = customerFeatures?.get("storage_gb")?.toIntOrNull() ?: 100
+val enabledFeatures = customerFeatures?.get("features")?.split(",") ?: emptyList()
 ```
 
 **Benefits:**
-- Customize features per tenant
+- Customize features per customer
 - Different plans and configurations
 - Easy plan upgrades/downgrades
-- Tenant isolation
+- Customer isolation
 
 ## Real-World Examples
 

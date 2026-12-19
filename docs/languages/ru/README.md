@@ -1,6 +1,6 @@
 # Flagent
 
-**Ship Features Safely. Experiment Confidently.** — первый Kotlin-native сервис feature flags: type-safe, coroutine-first флаги и эксперименты; опционально Smart Rollout и обнаружение аномалий (Enterprise).
+**Ship Features Safely. Experiment Confidently.** — первый Kotlin-native сервис feature flags: type-safe, coroutine-first флаги и эксперименты.
 
 <p align="center">
     <a href="https://github.com/MaxLuxs/Flagent/actions/workflows/ci.yml?query=branch%3Amain+" target="_blank">
@@ -20,7 +20,7 @@
     </a>
 </p>
 
-**Flagent** — современная production-ready платформа для feature flags и экспериментов на **Kotlin/Ktor**. Первое Kotlin-native решение в экосистеме feature flags: type-safety, coroutines, чистая архитектура. Сборка Enterprise добавляет мультитенантность, SSO, RBAC, Smart Rollout и обнаружение аномалий.
+**Flagent** — современная production-ready платформа для feature flags и экспериментов на **Kotlin/Ktor**. Первое Kotlin-native решение в экосистеме feature flags: type-safety, coroutines, чистая архитектура. Self-hosted, Apache 2.0.
 
 **Проблема → Решение:** Командам нужно безопасно выкатывать фичи, проводить A/B тесты и откатываться без редеплоя. Flagent даёт feature flags, эксперименты, постепенные раскаты, kill switches и опциональную аналитику крашей по флагам в одной self-hosted платформе — с Kotlin-native SDK и единым UI.
 
@@ -35,15 +35,9 @@
 - **Ktor Ecosystem** - Бесшовная интеграция с Ktor приложениями
 - **Clean Architecture** - DDD принципы и тестируемый дизайн
 
-### Smart Rollout и Anomaly (Enterprise)
-- **Smart Rollout** — настраиваемые автоматические постепенные раскаты (на метриках; Enterprise).
-- **Anomaly Detection** — алерты и опциональный откат при деградации (Enterprise).
-- **В планах:** predictive targeting, A/B insights, ML-автоматизация.
-
-### Enterprise-Ready
+### Production-ready
 - **Расширенное тестовое покрытие** — 200+ тестовых файлов
 - **Высокая производительность** — низкая задержка evaluation, нагрузочное тестирование (см. [docs/performance/benchmarks.md](docs/performance/benchmarks.md))
-- **Multi-Tenancy** — изолированные окружения для команд (Enterprise)
 - **Real-Time обновления** — SSE в Kotlin Enhanced, Go Enhanced
 
 ## 🚀 Быстрый старт
@@ -85,12 +79,8 @@ open http://localhost:18000
 - ✅ **Admin UI** - Современная панель управления на Compose for Web
 - ✅ **Debug Console** - Тестирование и отладка evaluation в реальном времени
 
-### Импорт/экспорт и Enterprise (модуль internal)
-- ✅ **Импорт/экспорт** — флаги в YAML/JSON: POST /import и экспорт из настроек (OSS). Git sync и отдельный CLI-бинарник пока нет.
-- ✅ **Multi-Tenancy** — тенанты, API-ключ на тенанта, X-Tenant-ID, переключатель тенанта в UI (Enterprise).
-- ✅ **SSO** — провайдеры SAML и OAuth/OIDC, вход по тенанту и JWT (Enterprise). Совместимо с любым IdP (Okta, Auth0, Azure AD и т.д.).
-- ✅ **RBAC** — кастомные роли и права, проверка на API (Enterprise).
-- ✅ **Smart Rollout и Anomaly** — конфиг автоматического раската и алерты по аномалиям с опцией отката (Enterprise). Без ML-модели; на правилах и метриках.
+### Импорт/экспорт
+- ✅ **Импорт/экспорт** — флаги в YAML/JSON: POST /import и экспорт из настроек. Git sync и отдельный CLI-бинарник пока нет.
 
 ## 📖 Документация
 
@@ -248,7 +238,7 @@ Flagent полностью локализован для СНГ рынка:
 
 ## 📊 Roadmap
 
-[Полный roadmap](docs/guides/roadmap.md) — Фаза 1 (Q1 2026) сделана (ядро, SDK, импорт/экспорт, Enterprise); фазы 2–4 в планах (CLI, вебхуки, .NET, Edge, audit, AI, Terraform/K8s, SOC 2).
+[Полный roadmap](docs/guides/roadmap.md) — Фаза 1 (Q1 2026) сделана (ядро, SDK, импорт/экспорт); фазы 2–4 в планах (CLI, вебхуки, .NET, Edge, audit, AI, Terraform/K8s, SOC 2).
 
 ## 📄 Лицензия
 

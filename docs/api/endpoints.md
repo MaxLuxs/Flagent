@@ -4,14 +4,9 @@
 
 All API endpoints use the base path `/api/v1`.
 
-## Tenant Context and Authentication
+## Authentication
 
-When multi-tenancy is enabled (e.g. with the enterprise module or `FLAGENT_ADMIN_API_KEY`), flag and evaluation endpoints are **tenant-scoped**. The server determines the tenant from:
-
-- **`X-API-Key`** — tenant API key (recommended for server-to-server and SDKs). Send in the request header: `X-API-Key: <tenant-api-key>`.
-- **`Authorization: Bearer <JWT>`** — when the JWT contains a tenant claim (e.g. SSO users).
-
-Without a valid tenant context, requests to `/api/v1/flags`, `/api/v1/evaluation`, etc. return 401. In OSS mode without tenant enforcement, these headers are optional.
+The open-source build is self-hosted. UI login uses admin email and password (`FLAGENT_ADMIN_EMAIL`, `FLAGENT_ADMIN_PASSWORD`, `FLAGENT_JWT_AUTH_SECRET`). API routes can also be protected with JWT, Basic, header, or cookie auth. See [Configuration](../guides/configuration.md#authentication-configuration).
 
 ## API Documentation
 
