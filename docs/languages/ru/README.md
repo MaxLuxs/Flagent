@@ -85,7 +85,7 @@ open http://localhost:18000
 - ✅ **Admin UI** - Современная панель управления на Compose for Web
 - ✅ **Debug Console** - Тестирование и отладка evaluation в реальном времени
 
-### Импорт/экспорт и Enterprise (модуль internal)
+### Импорт/экспорт и self-hosted функции
 - ✅ **Импорт/экспорт** — флаги в YAML/JSON: POST /import и экспорт из настроек (OSS). Git sync и отдельный CLI-бинарник пока нет.
 - ✅ **Smart Rollout и Anomaly** — конфиг автоматического раската и алерты по аномалиям с опцией отката. Без ML-модели; на правилах и метриках.
 - ✅ **SSO** — провайдеры OAuth/OIDC и JWT для одного self-hosted инстанса. SAML в публичной сборке не включён.
@@ -249,7 +249,7 @@ Flagent полностью локализован для СНГ рынка:
 
 ## 📊 Roadmap
 
-[Полный roadmap](docs/guides/roadmap.md) — Фаза 1 (Q1 2026) сделана (ядро, SDK, импорт/экспорт, Enterprise); фазы 2–4 в планах (CLI, вебхуки, .NET, Edge, audit, SaaS, AI, Terraform/K8s, SOC 2).
+[Полный roadmap](docs/guides/roadmap.md) — Фаза 1 (Q1 2026) сделана (ядро, SDK, импорт/экспорт, self-hosted product); фазы 2–4 в планах (CLI, вебхуки, .NET, Edge, SaaS, AI, Terraform/K8s, SOC 2).
 
 ## 📄 Лицензия
 
