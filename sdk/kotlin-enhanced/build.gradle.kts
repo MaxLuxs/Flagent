@@ -19,12 +19,16 @@ repositories {
 
 kotlin {
     jvm()
-    jvmToolchain(21)
+    jvmToolchain(25)
     androidLibrary {
         namespace = "com.flagent.enhanced"
-        compileSdk = 35
+        compileSdk {
+            version = release(37) {
+                minorApiLevel = 2
+            }
+        }
         compilerOptions {
-            jvmTarget.set(JvmTarget.JVM_21)
+            jvmTarget.set(JvmTarget.JVM_25)
         }
     }
     iosArm64()
@@ -92,7 +96,7 @@ tasks.withType<KotlinCompile>().configureEach {
     compilerOptions {
         freeCompilerArgs.add("-opt-in=kotlin.RequiresOptIn")
         if (name.contains("Jvm", ignoreCase = true)) {
-            jvmTarget.set(JvmTarget.JVM_21)
+            jvmTarget.set(JvmTarget.JVM_25)
         }
     }
 }

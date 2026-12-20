@@ -10,15 +10,15 @@ class _$SetFlagEnabledRequest extends SetFlagEnabledRequest {
   @override
   final bool enabled;
 
-  factory _$SetFlagEnabledRequest(
-          [void Function(SetFlagEnabledRequestBuilder)? updates]) =>
-      (SetFlagEnabledRequestBuilder()..update(updates))._build();
+  factory _$SetFlagEnabledRequest([
+    void Function(SetFlagEnabledRequestBuilder)? updates,
+  ]) => (SetFlagEnabledRequestBuilder()..update(updates))._build();
 
   _$SetFlagEnabledRequest._({required this.enabled}) : super._();
   @override
   SetFlagEnabledRequest rebuild(
-          void Function(SetFlagEnabledRequestBuilder) updates) =>
-      (toBuilder()..update(updates)).build();
+    void Function(SetFlagEnabledRequestBuilder) updates,
+  ) => (toBuilder()..update(updates)).build();
 
   @override
   SetFlagEnabledRequestBuilder toBuilder() =>
@@ -40,9 +40,9 @@ class _$SetFlagEnabledRequest extends SetFlagEnabledRequest {
 
   @override
   String toString() {
-    return (newBuiltValueToStringHelper(r'SetFlagEnabledRequest')
-          ..add('enabled', enabled))
-        .toString();
+    return (newBuiltValueToStringHelper(
+      r'SetFlagEnabledRequest',
+    )..add('enabled', enabled)).toString();
   }
 }
 
@@ -81,10 +81,14 @@ class SetFlagEnabledRequestBuilder
   SetFlagEnabledRequest build() => _build();
 
   _$SetFlagEnabledRequest _build() {
-    final _$result = _$v ??
+    final _$result =
+        _$v ??
         _$SetFlagEnabledRequest._(
           enabled: BuiltValueNullFieldError.checkNotNull(
-              enabled, r'SetFlagEnabledRequest', 'enabled'),
+            enabled,
+            r'SetFlagEnabledRequest',
+            'enabled',
+          ),
         );
     replace(_$result);
     return _$result;

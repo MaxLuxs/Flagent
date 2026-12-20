@@ -14,17 +14,19 @@ class _$DistributionRequest extends DistributionRequest {
   @override
   final int percent;
 
-  factory _$DistributionRequest(
-          [void Function(DistributionRequestBuilder)? updates]) =>
-      (DistributionRequestBuilder()..update(updates))._build();
+  factory _$DistributionRequest([
+    void Function(DistributionRequestBuilder)? updates,
+  ]) => (DistributionRequestBuilder()..update(updates))._build();
 
-  _$DistributionRequest._(
-      {required this.variantID, this.variantKey, required this.percent})
-      : super._();
+  _$DistributionRequest._({
+    required this.variantID,
+    this.variantKey,
+    required this.percent,
+  }) : super._();
   @override
   DistributionRequest rebuild(
-          void Function(DistributionRequestBuilder) updates) =>
-      (toBuilder()..update(updates)).build();
+    void Function(DistributionRequestBuilder) updates,
+  ) => (toBuilder()..update(updates)).build();
 
   @override
   DistributionRequestBuilder toBuilder() =>
@@ -104,13 +106,20 @@ class DistributionRequestBuilder
   DistributionRequest build() => _build();
 
   _$DistributionRequest _build() {
-    final _$result = _$v ??
+    final _$result =
+        _$v ??
         _$DistributionRequest._(
           variantID: BuiltValueNullFieldError.checkNotNull(
-              variantID, r'DistributionRequest', 'variantID'),
+            variantID,
+            r'DistributionRequest',
+            'variantID',
+          ),
           variantKey: variantKey,
           percent: BuiltValueNullFieldError.checkNotNull(
-              percent, r'DistributionRequest', 'percent'),
+            percent,
+            r'DistributionRequest',
+            'percent',
+          ),
         );
     replace(_$result);
     return _$result;

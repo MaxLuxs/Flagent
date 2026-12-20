@@ -12,17 +12,18 @@ class _$CreateSegmentRequest extends CreateSegmentRequest {
   @override
   final int rolloutPercent;
 
-  factory _$CreateSegmentRequest(
-          [void Function(CreateSegmentRequestBuilder)? updates]) =>
-      (CreateSegmentRequestBuilder()..update(updates))._build();
+  factory _$CreateSegmentRequest([
+    void Function(CreateSegmentRequestBuilder)? updates,
+  ]) => (CreateSegmentRequestBuilder()..update(updates))._build();
 
-  _$CreateSegmentRequest._(
-      {required this.description, required this.rolloutPercent})
-      : super._();
+  _$CreateSegmentRequest._({
+    required this.description,
+    required this.rolloutPercent,
+  }) : super._();
   @override
   CreateSegmentRequest rebuild(
-          void Function(CreateSegmentRequestBuilder) updates) =>
-      (toBuilder()..update(updates)).build();
+    void Function(CreateSegmentRequestBuilder) updates,
+  ) => (toBuilder()..update(updates)).build();
 
   @override
   CreateSegmentRequestBuilder toBuilder() =>
@@ -95,12 +96,19 @@ class CreateSegmentRequestBuilder
   CreateSegmentRequest build() => _build();
 
   _$CreateSegmentRequest _build() {
-    final _$result = _$v ??
+    final _$result =
+        _$v ??
         _$CreateSegmentRequest._(
           description: BuiltValueNullFieldError.checkNotNull(
-              description, r'CreateSegmentRequest', 'description'),
+            description,
+            r'CreateSegmentRequest',
+            'description',
+          ),
           rolloutPercent: BuiltValueNullFieldError.checkNotNull(
-              rolloutPercent, r'CreateSegmentRequest', 'rolloutPercent'),
+            rolloutPercent,
+            r'CreateSegmentRequest',
+            'rolloutPercent',
+          ),
         );
     replace(_$result);
     return _$result;

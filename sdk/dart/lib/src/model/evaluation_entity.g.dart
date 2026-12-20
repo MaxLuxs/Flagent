@@ -14,12 +14,12 @@ class _$EvaluationEntity extends EvaluationEntity {
   @override
   final BuiltMap<String, JsonObject?>? entityContext;
 
-  factory _$EvaluationEntity(
-          [void Function(EvaluationEntityBuilder)? updates]) =>
-      (EvaluationEntityBuilder()..update(updates))._build();
+  factory _$EvaluationEntity([
+    void Function(EvaluationEntityBuilder)? updates,
+  ]) => (EvaluationEntityBuilder()..update(updates))._build();
 
   _$EvaluationEntity._({this.entityID, this.entityType, this.entityContext})
-      : super._();
+    : super._();
   @override
   EvaluationEntity rebuild(void Function(EvaluationEntityBuilder) updates) =>
       (toBuilder()..update(updates)).build();
@@ -106,7 +106,8 @@ class EvaluationEntityBuilder
   _$EvaluationEntity _build() {
     _$EvaluationEntity _$result;
     try {
-      _$result = _$v ??
+      _$result =
+          _$v ??
           _$EvaluationEntity._(
             entityID: entityID,
             entityType: entityType,
@@ -119,7 +120,10 @@ class EvaluationEntityBuilder
         _entityContext?.build();
       } catch (e) {
         throw BuiltValueNestedFieldError(
-            r'EvaluationEntity', _$failedField, e.toString());
+          r'EvaluationEntity',
+          _$failedField,
+          e.toString(),
+        );
       }
       rethrow;
     }

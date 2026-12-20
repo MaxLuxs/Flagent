@@ -16,7 +16,7 @@ let package = Package(
     ],
     dependencies: [
         .package(path: "../swift"),
-        .package(url: "https://github.com/Flight-School/AnyCodable", .upToNextMajor(from: "0.6.1")),
+        .package(url: "https://github.com/Flight-School/AnyCodable", .upToNextMajor(from: "0.6.7")),
     ],
     targets: [
         .target(

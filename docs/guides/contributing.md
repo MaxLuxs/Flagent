@@ -17,8 +17,8 @@ There are many ways to contribute to Flagent:
 
 ### Prerequisites
 
-- **JDK 21+** for backend development
-- **Gradle 8.13** (wrapper) for building
+- **JDK 25+** for backend development
+- **Gradle 9.9.4** (wrapper) for building
 - **Docker** for running services
 - **Git** for version control
 

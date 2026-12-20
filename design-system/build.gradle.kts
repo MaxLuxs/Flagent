@@ -40,7 +40,7 @@ tasks.named("compileKotlin") {
 }
 
 kotlin {
-    jvmToolchain(21)
+    jvmToolchain(25)
 }
 
 sourceSets {
@@ -52,7 +52,7 @@ sourceSets {
 repositories {
     mavenCentral()
     google()
-    maven("https://maven.pkg.jetbrains.space/public/p/compose/dev")
+    maven("https://packages.jetbrains.team/maven/p/cmp/dev")
 }
 
 dependencies {

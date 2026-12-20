@@ -12,15 +12,15 @@ class _$CreateVariantRequest extends CreateVariantRequest {
   @override
   final BuiltMap<String, JsonObject?>? attachment;
 
-  factory _$CreateVariantRequest(
-          [void Function(CreateVariantRequestBuilder)? updates]) =>
-      (CreateVariantRequestBuilder()..update(updates))._build();
+  factory _$CreateVariantRequest([
+    void Function(CreateVariantRequestBuilder)? updates,
+  ]) => (CreateVariantRequestBuilder()..update(updates))._build();
 
   _$CreateVariantRequest._({required this.key, this.attachment}) : super._();
   @override
   CreateVariantRequest rebuild(
-          void Function(CreateVariantRequestBuilder) updates) =>
-      (toBuilder()..update(updates)).build();
+    void Function(CreateVariantRequestBuilder) updates,
+  ) => (toBuilder()..update(updates)).build();
 
   @override
   CreateVariantRequestBuilder toBuilder() =>
@@ -96,10 +96,14 @@ class CreateVariantRequestBuilder
   _$CreateVariantRequest _build() {
     _$CreateVariantRequest _$result;
     try {
-      _$result = _$v ??
+      _$result =
+          _$v ??
           _$CreateVariantRequest._(
             key: BuiltValueNullFieldError.checkNotNull(
-                key, r'CreateVariantRequest', 'key'),
+              key,
+              r'CreateVariantRequest',
+              'key',
+            ),
             attachment: _attachment?.build(),
           );
     } catch (_) {
@@ -109,7 +113,10 @@ class CreateVariantRequestBuilder
         _attachment?.build();
       } catch (e) {
         throw BuiltValueNestedFieldError(
-            r'CreateVariantRequest', _$failedField, e.toString());
+          r'CreateVariantRequest',
+          _$failedField,
+          e.toString(),
+        );
       }
       rethrow;
     }

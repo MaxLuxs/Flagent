@@ -21,13 +21,13 @@ class _$Distribution extends Distribution {
   factory _$Distribution([void Function(DistributionBuilder)? updates]) =>
       (DistributionBuilder()..update(updates))._build();
 
-  _$Distribution._(
-      {required this.id,
-      required this.segmentID,
-      required this.variantID,
-      this.variantKey,
-      required this.percent})
-      : super._();
+  _$Distribution._({
+    required this.id,
+    required this.segmentID,
+    required this.variantID,
+    this.variantKey,
+    required this.percent,
+  }) : super._();
   @override
   Distribution rebuild(void Function(DistributionBuilder) updates) =>
       (toBuilder()..update(updates)).build();
@@ -125,16 +125,26 @@ class DistributionBuilder
   Distribution build() => _build();
 
   _$Distribution _build() {
-    final _$result = _$v ??
+    final _$result =
+        _$v ??
         _$Distribution._(
           id: BuiltValueNullFieldError.checkNotNull(id, r'Distribution', 'id'),
           segmentID: BuiltValueNullFieldError.checkNotNull(
-              segmentID, r'Distribution', 'segmentID'),
+            segmentID,
+            r'Distribution',
+            'segmentID',
+          ),
           variantID: BuiltValueNullFieldError.checkNotNull(
-              variantID, r'Distribution', 'variantID'),
+            variantID,
+            r'Distribution',
+            'variantID',
+          ),
           variantKey: variantKey,
           percent: BuiltValueNullFieldError.checkNotNull(
-              percent, r'Distribution', 'percent'),
+            percent,
+            r'Distribution',
+            'percent',
+          ),
         );
     replace(_$result);
     return _$result;

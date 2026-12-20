@@ -4,7 +4,7 @@ This guide covers deploying Flagent in various environments, from local developm
 
 ## Requirements
 
-- **JDK 21+** for running the application
+- **JDK 25+** for running the application
 - **Database**: PostgreSQL (recommended), MySQL, or SQLite (development only)
 - **Docker** (optional, for containerized deployment)
 - **Kubernetes** (optional, for Kubernetes deployment)

@@ -10,15 +10,15 @@ class _$PutDistributionsRequest extends PutDistributionsRequest {
   @override
   final BuiltList<DistributionRequest> distributions;
 
-  factory _$PutDistributionsRequest(
-          [void Function(PutDistributionsRequestBuilder)? updates]) =>
-      (PutDistributionsRequestBuilder()..update(updates))._build();
+  factory _$PutDistributionsRequest([
+    void Function(PutDistributionsRequestBuilder)? updates,
+  ]) => (PutDistributionsRequestBuilder()..update(updates))._build();
 
   _$PutDistributionsRequest._({required this.distributions}) : super._();
   @override
   PutDistributionsRequest rebuild(
-          void Function(PutDistributionsRequestBuilder) updates) =>
-      (toBuilder()..update(updates)).build();
+    void Function(PutDistributionsRequestBuilder) updates,
+  ) => (toBuilder()..update(updates)).build();
 
   @override
   PutDistributionsRequestBuilder toBuilder() =>
@@ -41,9 +41,9 @@ class _$PutDistributionsRequest extends PutDistributionsRequest {
 
   @override
   String toString() {
-    return (newBuiltValueToStringHelper(r'PutDistributionsRequest')
-          ..add('distributions', distributions))
-        .toString();
+    return (newBuiltValueToStringHelper(
+      r'PutDistributionsRequest',
+    )..add('distributions', distributions)).toString();
   }
 }
 
@@ -87,10 +87,9 @@ class PutDistributionsRequestBuilder
   _$PutDistributionsRequest _build() {
     _$PutDistributionsRequest _$result;
     try {
-      _$result = _$v ??
-          _$PutDistributionsRequest._(
-            distributions: distributions.build(),
-          );
+      _$result =
+          _$v ??
+          _$PutDistributionsRequest._(distributions: distributions.build());
     } catch (_) {
       late String _$failedField;
       try {
@@ -98,7 +97,10 @@ class PutDistributionsRequestBuilder
         distributions.build();
       } catch (e) {
         throw BuiltValueNestedFieldError(
-            r'PutDistributionsRequest', _$failedField, e.toString());
+          r'PutDistributionsRequest',
+          _$failedField,
+          e.toString(),
+        );
       }
       rethrow;
     }

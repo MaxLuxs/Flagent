@@ -18,12 +18,16 @@ repositories {
 
 kotlin {
     jvm()
-    jvmToolchain(21)
+    jvmToolchain(25)
     androidLibrary {
         namespace = "com.flagent.openfeature"
-        compileSdk = libs.versions.android.compile.sdk.get().toInt()
+        compileSdk {
+            version = release(37) {
+                minorApiLevel = 2
+            }
+        }
         compilerOptions {
-            jvmTarget.set(JvmTarget.JVM_21)
+            jvmTarget.set(JvmTarget.JVM_25)
         }
     }
     iosArm64()
@@ -33,7 +37,7 @@ kotlin {
     }
     linuxX64()
     mingwX64()
-    macosX64()
+    macosArm64()
 
     sourceSets {
         val commonMain by getting {
@@ -55,7 +59,7 @@ tasks.withType<KotlinCompile>().configureEach {
     compilerOptions {
         freeCompilerArgs.add("-opt-in=kotlin.RequiresOptIn")
         if (name.contains("Jvm", ignoreCase = true)) {
-            jvmTarget.set(JvmTarget.JVM_21)
+            jvmTarget.set(JvmTarget.JVM_25)
         }
     }
 }

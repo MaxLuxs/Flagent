@@ -37,21 +37,21 @@ class _$Flag extends Flag {
   factory _$Flag([void Function(FlagBuilder)? updates]) =>
       (FlagBuilder()..update(updates))._build();
 
-  _$Flag._(
-      {required this.id,
-      required this.key,
-      required this.description,
-      required this.enabled,
-      this.snapshotID,
-      required this.dataRecordsEnabled,
-      this.entityType,
-      this.notes,
-      this.createdBy,
-      this.updatedBy,
-      this.segments,
-      this.variants,
-      this.tags})
-      : super._();
+  _$Flag._({
+    required this.id,
+    required this.key,
+    required this.description,
+    required this.enabled,
+    this.snapshotID,
+    required this.dataRecordsEnabled,
+    this.entityType,
+    this.notes,
+    this.createdBy,
+    this.updatedBy,
+    this.segments,
+    this.variants,
+    this.tags,
+  }) : super._();
   @override
   Flag rebuild(void Function(FlagBuilder) updates) =>
       (toBuilder()..update(updates)).build();
@@ -217,17 +217,27 @@ class FlagBuilder implements Builder<Flag, FlagBuilder> {
   _$Flag _build() {
     _$Flag _$result;
     try {
-      _$result = _$v ??
+      _$result =
+          _$v ??
           _$Flag._(
             id: BuiltValueNullFieldError.checkNotNull(id, r'Flag', 'id'),
             key: BuiltValueNullFieldError.checkNotNull(key, r'Flag', 'key'),
             description: BuiltValueNullFieldError.checkNotNull(
-                description, r'Flag', 'description'),
+              description,
+              r'Flag',
+              'description',
+            ),
             enabled: BuiltValueNullFieldError.checkNotNull(
-                enabled, r'Flag', 'enabled'),
+              enabled,
+              r'Flag',
+              'enabled',
+            ),
             snapshotID: snapshotID,
             dataRecordsEnabled: BuiltValueNullFieldError.checkNotNull(
-                dataRecordsEnabled, r'Flag', 'dataRecordsEnabled'),
+              dataRecordsEnabled,
+              r'Flag',
+              'dataRecordsEnabled',
+            ),
             entityType: entityType,
             notes: notes,
             createdBy: createdBy,

@@ -37,8 +37,9 @@ class _$Health extends Health {
 
   @override
   String toString() {
-    return (newBuiltValueToStringHelper(r'Health')..add('status', status))
-        .toString();
+    return (newBuiltValueToStringHelper(
+      r'Health',
+    )..add('status', status)).toString();
   }
 }
 
@@ -76,10 +77,7 @@ class HealthBuilder implements Builder<Health, HealthBuilder> {
   Health build() => _build();
 
   _$Health _build() {
-    final _$result = _$v ??
-        _$Health._(
-          status: status,
-        );
+    final _$result = _$v ?? _$Health._(status: status);
     replace(_$result);
     return _$result;
   }

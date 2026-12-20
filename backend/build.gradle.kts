@@ -14,7 +14,15 @@ plugins {
 configurations.all {
     resolutionStrategy {
         force("org.apache.commons:commons-lang3:${libs.versions.commons.lang3.get()}") // CVE-2025-48924
-        force("org.mozilla:rhino:1.7.14.1") // CVE-2025-66453 (toFixed DoS); from swagger-parser -> json-schema-core
+        force("org.mozilla:rhino:1.9.3") // swagger-parser -> json-schema-core
+        force("com.github.jknack:handlebars:4.6.1") // CVE-2026-55760, swagger-codegen transitive
+        force("io.netty:netty-buffer:${libs.versions.netty.get()}")
+        eachDependency {
+            if (requested.group == "io.netty") {
+                useVersion(libs.versions.netty.get())
+                because("Netty CVEs through 4.2.22.Final")
+            }
+        }
     }
 }
 
@@ -35,7 +43,7 @@ dependencyCheck {
 
 java {
     toolchain {
-        languageVersion.set(JavaLanguageVersion.of(21))
+        languageVersion.set(JavaLanguageVersion.of(25))
     }
 }
 
@@ -122,14 +130,14 @@ dependencies {
 
 tasks.withType<KotlinCompile> {
     compilerOptions {
-        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_21)
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_25)
         freeCompilerArgs.add("-opt-in=kotlin.RequiresOptIn")
     }
 }
 
 tasks.withType<JavaCompile> {
-    sourceCompatibility = "21"
-    targetCompatibility = "21"
+    sourceCompatibility = "25"
+    targetCompatibility = "25"
 }
 
 application {

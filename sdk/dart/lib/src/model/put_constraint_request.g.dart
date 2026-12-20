@@ -14,17 +14,19 @@ class _$PutConstraintRequest extends PutConstraintRequest {
   @override
   final String value;
 
-  factory _$PutConstraintRequest(
-          [void Function(PutConstraintRequestBuilder)? updates]) =>
-      (PutConstraintRequestBuilder()..update(updates))._build();
+  factory _$PutConstraintRequest([
+    void Function(PutConstraintRequestBuilder)? updates,
+  ]) => (PutConstraintRequestBuilder()..update(updates))._build();
 
-  _$PutConstraintRequest._(
-      {required this.property, required this.operator_, required this.value})
-      : super._();
+  _$PutConstraintRequest._({
+    required this.property,
+    required this.operator_,
+    required this.value,
+  }) : super._();
   @override
   PutConstraintRequest rebuild(
-          void Function(PutConstraintRequestBuilder) updates) =>
-      (toBuilder()..update(updates)).build();
+    void Function(PutConstraintRequestBuilder) updates,
+  ) => (toBuilder()..update(updates)).build();
 
   @override
   PutConstraintRequestBuilder toBuilder() =>
@@ -104,14 +106,24 @@ class PutConstraintRequestBuilder
   PutConstraintRequest build() => _build();
 
   _$PutConstraintRequest _build() {
-    final _$result = _$v ??
+    final _$result =
+        _$v ??
         _$PutConstraintRequest._(
           property: BuiltValueNullFieldError.checkNotNull(
-              property, r'PutConstraintRequest', 'property'),
+            property,
+            r'PutConstraintRequest',
+            'property',
+          ),
           operator_: BuiltValueNullFieldError.checkNotNull(
-              operator_, r'PutConstraintRequest', 'operator_'),
+            operator_,
+            r'PutConstraintRequest',
+            'operator_',
+          ),
           value: BuiltValueNullFieldError.checkNotNull(
-              value, r'PutConstraintRequest', 'value'),
+            value,
+            r'PutConstraintRequest',
+            'value',
+          ),
         );
     replace(_$result);
     return _$result;

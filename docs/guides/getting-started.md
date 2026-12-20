@@ -637,7 +637,7 @@ The server needs admin credentials and a JWT secret to issue login tokens. Set t
 
 ### UnsupportedClassVersionError
 
-Java 21 is required. Set `JAVA_HOME` to JDK 21 or use Gradle's toolchain.
+Java 25 is required. Set `JAVA_HOME` to JDK 25 or use Gradle's toolchain.
 
 ### No UI at localhost:18000
 

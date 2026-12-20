@@ -65,7 +65,7 @@ class FlagentManager {
     if (_cache != null) {
       _cleanupTimer = Timer.periodic(
         Duration(milliseconds: config.cacheTtlMs),
-        (_) => _cache!.evictExpired(),
+        (_) => _cache.evictExpired(),
       );
     }
   }
@@ -116,7 +116,7 @@ class FlagentManager {
     );
 
     if (_cache != null) {
-      final cached = await _cache!.get(cacheKey);
+      final cached = await _cache.get(cacheKey);
       if (cached != null) return cached;
     }
 
@@ -141,7 +141,7 @@ class FlagentManager {
 
     final result = response.data!;
     if (_cache != null) {
-      await _cache!.put(cacheKey, result);
+      await _cache.put(cacheKey, result);
     }
     return result;
   }

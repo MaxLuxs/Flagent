@@ -175,7 +175,7 @@ git clone https://github.com/MaxLuxs/Flagent.git flagent && cd flagent
 ./gradlew run
 ```
 - Backend: http://localhost:18000 (API, health, Swagger at /docs)
-- **Java 21 required.** If you see `UnsupportedClassVersionError`, set `JAVA_HOME` to JDK 21 (e.g. `~/.gradle/jdks/eclipse_adoptium-21-*/jdk-*/Contents/Home` when Gradle auto-provisions it)
+- **Java 25 required.** If you see `UnsupportedClassVersionError`, set `JAVA_HOME` to JDK 25 (e.g. `~/.gradle/jdks/eclipse_adoptium-25-*/jdk-*/Contents/Home` when Gradle auto-provisions it)
 - Frontend: http://localhost:8080 (Compose dev server; uses `ENV_API_BASE_URL` → 18000)
 - Requires `org.gradle.parallel=true` (default in `gradle.properties`). Ctrl+C stops both.
 
@@ -285,8 +285,8 @@ flagent/
 **Version:** single source is root file `VERSION`. Gradle reads it; run `./scripts/sync-version.sh` to propagate to npm/pip/Go/Swift/Helm/Java. See [docs/guides/versioning.md](docs/guides/versioning.md).
 
 ### Requirements
-- JDK 21+
-- Gradle 8.13 (wrapper)
+- JDK 25+
+- Gradle 9.9.4 (wrapper)
 
 ### Build
 ```bash
@@ -315,7 +315,7 @@ export PORT=18000
 
 ## 📚 SDKs
 
-Official SDKs available for multiple platforms. The Kotlin SDK is **full Kotlin Multiplatform (KMP)**: `kotlin-client`, `kotlin-enhanced`, `kotlin-debug-ui`, and `flagent-koin` support JVM, Android, iOS, JS, and Native (linuxX64, mingwX64, macosX64).
+Official SDKs available for multiple platforms. The Kotlin SDK is **full Kotlin Multiplatform (KMP)**: `kotlin-client`, `kotlin-enhanced`, `kotlin-debug-ui`, and `flagent-koin` support JVM, Android, iOS, JS, and Native (linuxX64, mingwX64, macosArm64).
 
 | Language | Package | CI | Status | Features |
 |----------|---------|:--:|--------|----------|

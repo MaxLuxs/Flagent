@@ -86,7 +86,8 @@ class TagBuilder implements Builder<Tag, TagBuilder> {
   Tag build() => _build();
 
   _$Tag _build() {
-    final _$result = _$v ??
+    final _$result =
+        _$v ??
         _$Tag._(
           id: BuiltValueNullFieldError.checkNotNull(id, r'Tag', 'id'),
           value: BuiltValueNullFieldError.checkNotNull(value, r'Tag', 'value'),

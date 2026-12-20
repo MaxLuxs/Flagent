@@ -1,7 +1,7 @@
 plugins {
     java
-    id("org.springframework.boot") version "3.2.0"
-    id("io.spring.dependency-management") version "1.1.4"
+    id("org.springframework.boot") version "4.2.1"
+    id("io.spring.dependency-management") version "1.1.7"
 }
 
 group = "com.flagent.sample"
@@ -9,7 +9,7 @@ group = "com.flagent.sample"
 
 java {
     toolchain {
-        languageVersion.set(org.gradle.jvm.toolchain.JavaLanguageVersion.of(21))
+        languageVersion.set(org.gradle.jvm.toolchain.JavaLanguageVersion.of(25))
     }
 }
 
@@ -27,6 +27,6 @@ dependencies {
 }
 
 tasks.withType<JavaCompile>().configureEach {
-    sourceCompatibility = "21"
-    targetCompatibility = "21"
+    sourceCompatibility = "25"
+    targetCompatibility = "25"
 }

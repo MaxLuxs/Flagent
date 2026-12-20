@@ -7,14 +7,14 @@ part of 'evaluation_batch_request.dart';
 // **************************************************************************
 
 const EvaluationBatchRequestFlagTagsOperatorEnum
-    _$evaluationBatchRequestFlagTagsOperatorEnum_ANY =
+_$evaluationBatchRequestFlagTagsOperatorEnum_ANY =
     const EvaluationBatchRequestFlagTagsOperatorEnum._('ANY');
 const EvaluationBatchRequestFlagTagsOperatorEnum
-    _$evaluationBatchRequestFlagTagsOperatorEnum_ALL =
+_$evaluationBatchRequestFlagTagsOperatorEnum_ALL =
     const EvaluationBatchRequestFlagTagsOperatorEnum._('ALL');
 
 EvaluationBatchRequestFlagTagsOperatorEnum
-    _$evaluationBatchRequestFlagTagsOperatorEnumValueOf(String name) {
+_$evaluationBatchRequestFlagTagsOperatorEnumValueOf(String name) {
   switch (name) {
     case 'ANY':
       return _$evaluationBatchRequestFlagTagsOperatorEnum_ANY;
@@ -26,14 +26,16 @@ EvaluationBatchRequestFlagTagsOperatorEnum
 }
 
 final BuiltSet<EvaluationBatchRequestFlagTagsOperatorEnum>
-    _$evaluationBatchRequestFlagTagsOperatorEnumValues = BuiltSet<
-        EvaluationBatchRequestFlagTagsOperatorEnum>(const <EvaluationBatchRequestFlagTagsOperatorEnum>[
-  _$evaluationBatchRequestFlagTagsOperatorEnum_ANY,
-  _$evaluationBatchRequestFlagTagsOperatorEnum_ALL,
-]);
+_$evaluationBatchRequestFlagTagsOperatorEnumValues =
+    BuiltSet<EvaluationBatchRequestFlagTagsOperatorEnum>(
+      const <EvaluationBatchRequestFlagTagsOperatorEnum>[
+        _$evaluationBatchRequestFlagTagsOperatorEnum_ANY,
+        _$evaluationBatchRequestFlagTagsOperatorEnum_ALL,
+      ],
+    );
 
 Serializer<EvaluationBatchRequestFlagTagsOperatorEnum>
-    _$evaluationBatchRequestFlagTagsOperatorEnumSerializer =
+_$evaluationBatchRequestFlagTagsOperatorEnumSerializer =
     _$EvaluationBatchRequestFlagTagsOperatorEnumSerializer();
 
 class _$EvaluationBatchRequestFlagTagsOperatorEnumSerializer
@@ -49,23 +51,26 @@ class _$EvaluationBatchRequestFlagTagsOperatorEnumSerializer
 
   @override
   final Iterable<Type> types = const <Type>[
-    EvaluationBatchRequestFlagTagsOperatorEnum
+    EvaluationBatchRequestFlagTagsOperatorEnum,
   ];
   @override
   final String wireName = 'EvaluationBatchRequestFlagTagsOperatorEnum';
 
   @override
-  Object serialize(Serializers serializers,
-          EvaluationBatchRequestFlagTagsOperatorEnum object,
-          {FullType specifiedType = FullType.unspecified}) =>
-      _toWire[object.name] ?? object.name;
+  Object serialize(
+    Serializers serializers,
+    EvaluationBatchRequestFlagTagsOperatorEnum object, {
+    FullType specifiedType = FullType.unspecified,
+  }) => _toWire[object.name] ?? object.name;
 
   @override
   EvaluationBatchRequestFlagTagsOperatorEnum deserialize(
-          Serializers serializers, Object serialized,
-          {FullType specifiedType = FullType.unspecified}) =>
-      EvaluationBatchRequestFlagTagsOperatorEnum.valueOf(
-          _fromWire[serialized] ?? (serialized is String ? serialized : ''));
+    Serializers serializers,
+    Object serialized, {
+    FullType specifiedType = FullType.unspecified,
+  }) => EvaluationBatchRequestFlagTagsOperatorEnum.valueOf(
+    _fromWire[serialized] ?? (serialized is String ? serialized : ''),
+  );
 }
 
 class _$EvaluationBatchRequest extends EvaluationBatchRequest {
@@ -82,22 +87,22 @@ class _$EvaluationBatchRequest extends EvaluationBatchRequest {
   @override
   final EvaluationBatchRequestFlagTagsOperatorEnum? flagTagsOperator;
 
-  factory _$EvaluationBatchRequest(
-          [void Function(EvaluationBatchRequestBuilder)? updates]) =>
-      (EvaluationBatchRequestBuilder()..update(updates))._build();
+  factory _$EvaluationBatchRequest([
+    void Function(EvaluationBatchRequestBuilder)? updates,
+  ]) => (EvaluationBatchRequestBuilder()..update(updates))._build();
 
-  _$EvaluationBatchRequest._(
-      {required this.entities,
-      this.enableDebug,
-      this.flagIDs,
-      this.flagKeys,
-      this.flagTags,
-      this.flagTagsOperator})
-      : super._();
+  _$EvaluationBatchRequest._({
+    required this.entities,
+    this.enableDebug,
+    this.flagIDs,
+    this.flagKeys,
+    this.flagTags,
+    this.flagTagsOperator,
+  }) : super._();
   @override
   EvaluationBatchRequest rebuild(
-          void Function(EvaluationBatchRequestBuilder) updates) =>
-      (toBuilder()..update(updates)).build();
+    void Function(EvaluationBatchRequestBuilder) updates,
+  ) => (toBuilder()..update(updates)).build();
 
   @override
   EvaluationBatchRequestBuilder toBuilder() =>
@@ -173,8 +178,8 @@ class EvaluationBatchRequestBuilder
   EvaluationBatchRequestFlagTagsOperatorEnum? get flagTagsOperator =>
       _$this._flagTagsOperator;
   set flagTagsOperator(
-          EvaluationBatchRequestFlagTagsOperatorEnum? flagTagsOperator) =>
-      _$this._flagTagsOperator = flagTagsOperator;
+    EvaluationBatchRequestFlagTagsOperatorEnum? flagTagsOperator,
+  ) => _$this._flagTagsOperator = flagTagsOperator;
 
   EvaluationBatchRequestBuilder() {
     EvaluationBatchRequest._defaults(this);
@@ -210,7 +215,8 @@ class EvaluationBatchRequestBuilder
   _$EvaluationBatchRequest _build() {
     _$EvaluationBatchRequest _$result;
     try {
-      _$result = _$v ??
+      _$result =
+          _$v ??
           _$EvaluationBatchRequest._(
             entities: entities.build(),
             enableDebug: enableDebug,
@@ -233,7 +239,10 @@ class EvaluationBatchRequestBuilder
         _flagTags?.build();
       } catch (e) {
         throw BuiltValueNestedFieldError(
-            r'EvaluationBatchRequest', _$failedField, e.toString());
+          r'EvaluationBatchRequest',
+          _$failedField,
+          e.toString(),
+        );
       }
       rethrow;
     }

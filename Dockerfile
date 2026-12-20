@@ -1,7 +1,7 @@
 ######################################
 # Build stage (Debian-based: Gradle's Node.js binary requires glibc, Alpine uses musl)
 ######################################
-FROM eclipse-temurin:21-jdk-jammy AS build
+FROM eclipse-temurin:25-jdk-noble AS build
 
 WORKDIR /app
 
@@ -45,13 +45,13 @@ RUN ./gradlew :frontend:jsBrowserDevelopmentWebpack --no-daemon
 ######################################
 # Writable /data for SQLite. Distroless nonroot runs as uid 65532.
 ######################################
-FROM debian:12-slim AS data-dir
+FROM debian:13-slim AS data-dir
 RUN mkdir -p /data && chown 65532:65532 /data && chmod 775 /data
 
 ######################################
 # Runtime stage (distroless: no shell, wget, tar, libssh, pam, gnupg — reduces Trivy CVEs)
 ######################################
-FROM gcr.io/distroless/java21-debian12:nonroot
+FROM gcr.io/distroless/java25-debian13:nonroot
 
 WORKDIR /app
 

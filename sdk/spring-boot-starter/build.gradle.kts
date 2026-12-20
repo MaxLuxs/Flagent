@@ -8,7 +8,7 @@ group = "com.flagent"
 
 java {
     toolchain {
-        languageVersion.set(JavaLanguageVersion.of(21))
+        languageVersion.set(JavaLanguageVersion.of(25))
     }
     withSourcesJar()
 }
@@ -17,20 +17,21 @@ repositories {
     mavenCentral()
 }
 
-val springBootVersion = "3.2.0"
+val springBootVersion = "4.2.1"
 
 dependencies {
     implementation(project(":java-client"))
-    implementation("com.fasterxml.jackson.core:jackson-annotations:2.21")
+    implementation("com.fasterxml.jackson.core:jackson-annotations:2.23")
+    implementation("com.github.ben-manes.caffeine:caffeine:3.3.1")
     implementation("org.springframework.boot:spring-boot-starter:${springBootVersion}")
     implementation("org.springframework.boot:spring-boot-autoconfigure:${springBootVersion}")
-    implementation("com.github.ben-manes.caffeine:caffeine:3.1.8")
     compileOnly("org.springframework.boot:spring-boot-starter-actuator:${springBootVersion}")
+    compileOnly("org.springframework.boot:spring-boot-health:${springBootVersion}")
 }
 
 tasks.withType<JavaCompile>().configureEach {
-    sourceCompatibility = "21"
-    targetCompatibility = "21"
+    sourceCompatibility = "25"
+    targetCompatibility = "25"
 }
 
 publishing {

@@ -12,13 +12,14 @@ class _$PutSegmentRequest extends PutSegmentRequest {
   @override
   final int rolloutPercent;
 
-  factory _$PutSegmentRequest(
-          [void Function(PutSegmentRequestBuilder)? updates]) =>
-      (PutSegmentRequestBuilder()..update(updates))._build();
+  factory _$PutSegmentRequest([
+    void Function(PutSegmentRequestBuilder)? updates,
+  ]) => (PutSegmentRequestBuilder()..update(updates))._build();
 
-  _$PutSegmentRequest._(
-      {required this.description, required this.rolloutPercent})
-      : super._();
+  _$PutSegmentRequest._({
+    required this.description,
+    required this.rolloutPercent,
+  }) : super._();
   @override
   PutSegmentRequest rebuild(void Function(PutSegmentRequestBuilder) updates) =>
       (toBuilder()..update(updates)).build();
@@ -94,12 +95,19 @@ class PutSegmentRequestBuilder
   PutSegmentRequest build() => _build();
 
   _$PutSegmentRequest _build() {
-    final _$result = _$v ??
+    final _$result =
+        _$v ??
         _$PutSegmentRequest._(
           description: BuiltValueNullFieldError.checkNotNull(
-              description, r'PutSegmentRequest', 'description'),
+            description,
+            r'PutSegmentRequest',
+            'description',
+          ),
           rolloutPercent: BuiltValueNullFieldError.checkNotNull(
-              rolloutPercent, r'PutSegmentRequest', 'rolloutPercent'),
+            rolloutPercent,
+            r'PutSegmentRequest',
+            'rolloutPercent',
+          ),
         );
     replace(_$result);
     return _$result;

@@ -6,15 +6,15 @@ How to run all tests (unit, integration, E2E) in the Flagent project.
 
 | Test suite | Command | Requirements |
 |------------|--------|--------------|
-| **Backend unit** | `./gradlew :backend:test` | JDK 21, no DB (SQLite in-memory) |
+| **Backend unit** | `./gradlew :backend:test` | JDK 25, no DB (SQLite in-memory) |
 | **Backend integration** | `./gradlew :backend:test -PincludeIntegrationTests --tests "*IntegrationTest"` | Postgres (see below) |
 | **Backend E2E** | `./gradlew :backend:test -PincludeE2E --tests "flagent.test.e2e.E2ETest"` | Docker (Testcontainers) |
-| **Shared (KMP)** | `./gradlew :shared:jvmTest` | JDK 21 |
+| **Shared (KMP)** | `./gradlew :shared:jvmTest` | JDK 25 |
 | **Frontend unit** | `./gradlew :frontend:jsTest` | Node.js |
-| **Ktor plugin** | `./gradlew :ktor-flagent:test` | JDK 21 |
-| **SDK Kotlin** | `./gradlew :kotlin-client:test` | JDK 21 |
-| **SDK Java** | `./gradlew :java-client:test` | JDK 21 |
-| **Koin** | `./gradlew :flagent-koin:test` | JDK 21 |
+| **Ktor plugin** | `./gradlew :ktor-flagent:test` | JDK 25 |
+| **SDK Kotlin** | `./gradlew :kotlin-client:test` | JDK 25 |
+| **SDK Java** | `./gradlew :java-client:test` | JDK 25 |
+| **Koin** | `./gradlew :flagent-koin:test` | JDK 25 |
 | **Playwright E2E** | `cd frontend/e2e && npx playwright test` | Backend + frontend running |
 
 ## Run everything that works locally (no Docker/Postgres)

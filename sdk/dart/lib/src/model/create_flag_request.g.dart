@@ -14,12 +14,12 @@ class _$CreateFlagRequest extends CreateFlagRequest {
   @override
   final String? template;
 
-  factory _$CreateFlagRequest(
-          [void Function(CreateFlagRequestBuilder)? updates]) =>
-      (CreateFlagRequestBuilder()..update(updates))._build();
+  factory _$CreateFlagRequest([
+    void Function(CreateFlagRequestBuilder)? updates,
+  ]) => (CreateFlagRequestBuilder()..update(updates))._build();
 
   _$CreateFlagRequest._({required this.description, this.key, this.template})
-      : super._();
+    : super._();
   @override
   CreateFlagRequest rebuild(void Function(CreateFlagRequestBuilder) updates) =>
       (toBuilder()..update(updates)).build();
@@ -102,10 +102,14 @@ class CreateFlagRequestBuilder
   CreateFlagRequest build() => _build();
 
   _$CreateFlagRequest _build() {
-    final _$result = _$v ??
+    final _$result =
+        _$v ??
         _$CreateFlagRequest._(
           description: BuiltValueNullFieldError.checkNotNull(
-              description, r'CreateFlagRequest', 'description'),
+            description,
+            r'CreateFlagRequest',
+            'description',
+          ),
           key: key,
           template: template,
         );

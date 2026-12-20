@@ -10,9 +10,9 @@ class _$CreateTagRequest extends CreateTagRequest {
   @override
   final String value;
 
-  factory _$CreateTagRequest(
-          [void Function(CreateTagRequestBuilder)? updates]) =>
-      (CreateTagRequestBuilder()..update(updates))._build();
+  factory _$CreateTagRequest([
+    void Function(CreateTagRequestBuilder)? updates,
+  ]) => (CreateTagRequestBuilder()..update(updates))._build();
 
   _$CreateTagRequest._({required this.value}) : super._();
   @override
@@ -39,9 +39,9 @@ class _$CreateTagRequest extends CreateTagRequest {
 
   @override
   String toString() {
-    return (newBuiltValueToStringHelper(r'CreateTagRequest')
-          ..add('value', value))
-        .toString();
+    return (newBuiltValueToStringHelper(
+      r'CreateTagRequest',
+    )..add('value', value)).toString();
   }
 }
 
@@ -80,10 +80,14 @@ class CreateTagRequestBuilder
   CreateTagRequest build() => _build();
 
   _$CreateTagRequest _build() {
-    final _$result = _$v ??
+    final _$result =
+        _$v ??
         _$CreateTagRequest._(
           value: BuiltValueNullFieldError.checkNotNull(
-              value, r'CreateTagRequest', 'value'),
+            value,
+            r'CreateTagRequest',
+            'value',
+          ),
         );
     replace(_$result);
     return _$result;

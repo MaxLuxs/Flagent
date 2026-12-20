@@ -19,12 +19,12 @@ class _$Variant extends Variant {
   factory _$Variant([void Function(VariantBuilder)? updates]) =>
       (VariantBuilder()..update(updates))._build();
 
-  _$Variant._(
-      {required this.id,
-      required this.flagID,
-      required this.key,
-      this.attachment})
-      : super._();
+  _$Variant._({
+    required this.id,
+    required this.flagID,
+    required this.key,
+    this.attachment,
+  }) : super._();
   @override
   Variant rebuild(void Function(VariantBuilder) updates) =>
       (toBuilder()..update(updates)).build();
@@ -117,11 +117,15 @@ class VariantBuilder implements Builder<Variant, VariantBuilder> {
   _$Variant _build() {
     _$Variant _$result;
     try {
-      _$result = _$v ??
+      _$result =
+          _$v ??
           _$Variant._(
             id: BuiltValueNullFieldError.checkNotNull(id, r'Variant', 'id'),
             flagID: BuiltValueNullFieldError.checkNotNull(
-                flagID, r'Variant', 'flagID'),
+              flagID,
+              r'Variant',
+              'flagID',
+            ),
             key: BuiltValueNullFieldError.checkNotNull(key, r'Variant', 'key'),
             attachment: _attachment?.build(),
           );
@@ -132,7 +136,10 @@ class VariantBuilder implements Builder<Variant, VariantBuilder> {
         _attachment?.build();
       } catch (e) {
         throw BuiltValueNestedFieldError(
-            r'Variant', _$failedField, e.toString());
+          r'Variant',
+          _$failedField,
+          e.toString(),
+        );
       }
       rethrow;
     }

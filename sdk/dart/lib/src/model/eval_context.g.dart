@@ -12,7 +12,8 @@ const EvalContextFlagTagsOperatorEnum _$evalContextFlagTagsOperatorEnum_ALL =
     const EvalContextFlagTagsOperatorEnum._('ALL');
 
 EvalContextFlagTagsOperatorEnum _$evalContextFlagTagsOperatorEnumValueOf(
-    String name) {
+  String name,
+) {
   switch (name) {
     case 'ANY':
       return _$evalContextFlagTagsOperatorEnum_ANY;
@@ -24,14 +25,16 @@ EvalContextFlagTagsOperatorEnum _$evalContextFlagTagsOperatorEnumValueOf(
 }
 
 final BuiltSet<EvalContextFlagTagsOperatorEnum>
-    _$evalContextFlagTagsOperatorEnumValues = BuiltSet<
-        EvalContextFlagTagsOperatorEnum>(const <EvalContextFlagTagsOperatorEnum>[
-  _$evalContextFlagTagsOperatorEnum_ANY,
-  _$evalContextFlagTagsOperatorEnum_ALL,
-]);
+_$evalContextFlagTagsOperatorEnumValues =
+    BuiltSet<EvalContextFlagTagsOperatorEnum>(
+      const <EvalContextFlagTagsOperatorEnum>[
+        _$evalContextFlagTagsOperatorEnum_ANY,
+        _$evalContextFlagTagsOperatorEnum_ALL,
+      ],
+    );
 
 Serializer<EvalContextFlagTagsOperatorEnum>
-    _$evalContextFlagTagsOperatorEnumSerializer =
+_$evalContextFlagTagsOperatorEnumSerializer =
     _$EvalContextFlagTagsOperatorEnumSerializer();
 
 class _$EvalContextFlagTagsOperatorEnumSerializer
@@ -52,16 +55,19 @@ class _$EvalContextFlagTagsOperatorEnumSerializer
 
   @override
   Object serialize(
-          Serializers serializers, EvalContextFlagTagsOperatorEnum object,
-          {FullType specifiedType = FullType.unspecified}) =>
-      _toWire[object.name] ?? object.name;
+    Serializers serializers,
+    EvalContextFlagTagsOperatorEnum object, {
+    FullType specifiedType = FullType.unspecified,
+  }) => _toWire[object.name] ?? object.name;
 
   @override
   EvalContextFlagTagsOperatorEnum deserialize(
-          Serializers serializers, Object serialized,
-          {FullType specifiedType = FullType.unspecified}) =>
-      EvalContextFlagTagsOperatorEnum.valueOf(
-          _fromWire[serialized] ?? (serialized is String ? serialized : ''));
+    Serializers serializers,
+    Object serialized, {
+    FullType specifiedType = FullType.unspecified,
+  }) => EvalContextFlagTagsOperatorEnum.valueOf(
+    _fromWire[serialized] ?? (serialized is String ? serialized : ''),
+  );
 }
 
 class _$EvalContext extends EvalContext {
@@ -85,16 +91,16 @@ class _$EvalContext extends EvalContext {
   factory _$EvalContext([void Function(EvalContextBuilder)? updates]) =>
       (EvalContextBuilder()..update(updates))._build();
 
-  _$EvalContext._(
-      {this.entityID,
-      this.entityType,
-      this.entityContext,
-      this.enableDebug,
-      this.flagID,
-      this.flagKey,
-      this.flagTags,
-      this.flagTagsOperator})
-      : super._();
+  _$EvalContext._({
+    this.entityID,
+    this.entityType,
+    this.entityContext,
+    this.enableDebug,
+    this.flagID,
+    this.flagKey,
+    this.flagTags,
+    this.flagTagsOperator,
+  }) : super._();
   @override
   EvalContext rebuild(void Function(EvalContextBuilder) updates) =>
       (toBuilder()..update(updates)).build();
@@ -222,7 +228,8 @@ class EvalContextBuilder implements Builder<EvalContext, EvalContextBuilder> {
   _$EvalContext _build() {
     _$EvalContext _$result;
     try {
-      _$result = _$v ??
+      _$result =
+          _$v ??
           _$EvalContext._(
             entityID: entityID,
             entityType: entityType,
@@ -243,7 +250,10 @@ class EvalContextBuilder implements Builder<EvalContext, EvalContextBuilder> {
         _flagTags?.build();
       } catch (e) {
         throw BuiltValueNestedFieldError(
-            r'EvalContext', _$failedField, e.toString());
+          r'EvalContext',
+          _$failedField,
+          e.toString(),
+        );
       }
       rethrow;
     }

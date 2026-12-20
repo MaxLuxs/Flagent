@@ -14,17 +14,19 @@ class _$CreateConstraintRequest extends CreateConstraintRequest {
   @override
   final String value;
 
-  factory _$CreateConstraintRequest(
-          [void Function(CreateConstraintRequestBuilder)? updates]) =>
-      (CreateConstraintRequestBuilder()..update(updates))._build();
+  factory _$CreateConstraintRequest([
+    void Function(CreateConstraintRequestBuilder)? updates,
+  ]) => (CreateConstraintRequestBuilder()..update(updates))._build();
 
-  _$CreateConstraintRequest._(
-      {required this.property, required this.operator_, required this.value})
-      : super._();
+  _$CreateConstraintRequest._({
+    required this.property,
+    required this.operator_,
+    required this.value,
+  }) : super._();
   @override
   CreateConstraintRequest rebuild(
-          void Function(CreateConstraintRequestBuilder) updates) =>
-      (toBuilder()..update(updates)).build();
+    void Function(CreateConstraintRequestBuilder) updates,
+  ) => (toBuilder()..update(updates)).build();
 
   @override
   CreateConstraintRequestBuilder toBuilder() =>
@@ -105,14 +107,24 @@ class CreateConstraintRequestBuilder
   CreateConstraintRequest build() => _build();
 
   _$CreateConstraintRequest _build() {
-    final _$result = _$v ??
+    final _$result =
+        _$v ??
         _$CreateConstraintRequest._(
           property: BuiltValueNullFieldError.checkNotNull(
-              property, r'CreateConstraintRequest', 'property'),
+            property,
+            r'CreateConstraintRequest',
+            'property',
+          ),
           operator_: BuiltValueNullFieldError.checkNotNull(
-              operator_, r'CreateConstraintRequest', 'operator_'),
+            operator_,
+            r'CreateConstraintRequest',
+            'operator_',
+          ),
           value: BuiltValueNullFieldError.checkNotNull(
-              value, r'CreateConstraintRequest', 'value'),
+            value,
+            r'CreateConstraintRequest',
+            'value',
+          ),
         );
     replace(_$result);
     return _$result;
