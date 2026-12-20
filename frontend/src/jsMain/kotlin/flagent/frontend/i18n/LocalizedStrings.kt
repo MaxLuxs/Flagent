@@ -1561,8 +1561,8 @@ object LocalizedStrings {
         else -> "SSO service is temporarily unavailable (502/503). Try again later."
     }
     val settingsIntroHint: String get() = when (currentLocale) {
-        "ru" -> "Общие настройки, тенанты, SSO, Slack и биллинг (Enterprise)."
-        else -> "General settings, tenants, SSO, Slack and billing (Enterprise)."
+        "ru" -> "Общие настройки, SSO, Slack, роли и журнал аудита."
+        else -> "General settings, SSO, Slack, roles, and audit."
     }
     val flagsListKeyHint: String get() = when (currentLocale) {
         "ru" -> "Подсказка: ключ флага используется в коде для evaluation."
@@ -2291,8 +2291,8 @@ object LocalizedStrings {
         else -> "Available Roles"
     }
     val rolesTenantUsersHint: String get() = when (currentLocale) {
-        "ru" -> "На этой вкладке управляются роли tenant‑пользователей (владельцы и участники конкретного тенанта). Первый пользователь создаётся при создании тенанта (email владельца в форме), остальные обычно приходят из SSO или Enterprise‑приглашений."
-        else -> "This screen manages roles for tenant users (owners and members of a specific tenant). The first user is created when you create a tenant (owner email in the form); other users usually come from SSO or Enterprise invite flows."
+        "ru" -> "На этой вкладке назначаются роли пользователей инстанса. Пользователи появляются из админки или после входа по OAuth/OIDC."
+        else -> "This screen assigns roles for instance users. Users come from admin management or OAuth/OIDC login."
     }
     val builtIn: String get() = when (currentLocale) {
         "ru" -> "Встроенная"

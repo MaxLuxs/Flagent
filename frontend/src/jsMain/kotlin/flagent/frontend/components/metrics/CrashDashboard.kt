@@ -24,7 +24,7 @@ import org.jetbrains.compose.web.css.*
 import org.jetbrains.compose.web.dom.*
 
 /**
- * Crash Analytics dashboard (Enterprise only).
+ * Crash Analytics dashboard.
  * Lists crash reports with stack traces and flags with links to per-flag CRASH_RATE metrics.
  */
 @Composable

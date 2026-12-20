@@ -22,7 +22,7 @@ Flagent — open-source платформа для feature flags и экспер�
 
 ### Чем Flagent отличается от LaunchDarkly (и других)?
 
-Flagent — **Kotlin-native**, **self-hosted** и **open source** (Apache 2.0). В отличие от LaunchDarkly, вы запускаете Flagent у себя и владеете данными. Возможности: feature flags, A/B эксперименты, постепенные раскаты, kill switches, таргетинг, client-side evaluation (Kotlin Enhanced, Go Enhanced), опциональная аналитика крашей по флагам.
+Flagent — **Kotlin-native**, **self-hosted** и **open source** (Apache 2.0). В отличие от LaunchDarkly, вы запускаете Flagent у себя и владеете данными. Возможности: feature flags, A/B эксперименты, постепенные раскаты, kill switches, таргетинг, client-side evaluation (Kotlin Enhanced, Go Enhanced), аналитика крашей по флагам, Smart Rollout, Anomaly Detection, OAuth/OIDC SSO и RBAC. В приватном модуле остаются мультитенантность, биллинг и облачный signup.
 
 ### Нужен ли свой сервер?
 
@@ -87,7 +87,7 @@ PostgreSQL (рекомендуется для production), MySQL, SQLite (тол
 
 ## Безопасность
 
-Open-source сборка ставится у себя. Вход в UI — email и пароль админа. Для API: JWT, Basic Auth, заголовок, cookie. OAuth и SAML в open-source сборке нет. Данные: шифрование БД (SSL/TLS), self-hosted, без отправки во внешние сервисы. Подробнее: [Configuration](configuration.md#authentication-configuration).
+Open-source сборка ставится у себя. Вход в UI — email и пароль админа или OAuth/OIDC SSO. Для API: JWT, Basic Auth, заголовок, cookie, OAuth/OIDC SSO. SAML в публичной сборке не включён. Данные: шифрование БД (SSL/TLS), self-hosted, без отправки во внешние сервисы. Подробнее: [Configuration](configuration.md#authentication-configuration).
 
 ## Конфигурация
 
@@ -105,7 +105,7 @@ Fork → ветка → изменения → pull request. См. [Contributing
 
 ## Roadmap
 
-**Уже есть в open-source сборке:** feature flags, A/B эксперименты, постепенные раскаты, таргетинг, admin UI, счётчики evaluation, список крашей, импорт/экспорт YAML/JSON, CLI, GitHub webhook, исходящие вебхуки, MCP и SDK для Kotlin, JavaScript/TypeScript, Swift, Python, Go и Java. Аутентификация: email/пароль админа, JWT, Basic, заголовок, cookie. **В планах:** бинарный CLI, расширенная аналитика, .NET SDK, multi-region, audit logs. См. [Roadmap](roadmap.md).
+**Уже есть в open-source сборке:** feature flags, A/B эксперименты, постепенные раскаты, таргетинг, admin UI, счётчики evaluation, список крашей, импорт/экспорт YAML/JSON, CLI, GitHub webhook, исходящие вебхуки, MCP и SDK для Kotlin, JavaScript/TypeScript, Swift, Python, Go и Java. Self-hosted: Smart Rollout, Anomaly Detection, OAuth/OIDC SSO, RBAC, audit log. Аутентификация: email/пароль админа, JWT, Basic, заголовок, cookie, OAuth/OIDC. В приватном модуле: multi-tenancy, billing, cloud signup. **В планах:** бинарный CLI, расширенная аналитика, .NET SDK, multi-region. SAML в публичной сборке не включён. См. [Roadmap](roadmap.md).
 
 ## Поддержка
 

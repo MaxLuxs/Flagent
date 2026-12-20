@@ -2,7 +2,7 @@
 
 Guide to tuning Flagent performance based on load testing results.
 
-**Note:** Metrics indices/tables apply when metrics are enabled. Evaluation and flag CRUD are always relevant.
+**Note:** Metrics, anomaly, and smart rollout indices/tables apply when using the corresponding public self-hosted features or core metrics. Evaluation and flag CRUD are always relevant.
 
 ## Database Optimization
 

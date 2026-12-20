@@ -1,6 +1,6 @@
 # Flagent
 
-**Ship Features Safely. Experiment Confidently.** — первый Kotlin-native сервис feature flags: type-safe, coroutine-first флаги и эксперименты.
+**Ship Features Safely. Experiment Confidently.** — первый Kotlin-native сервис feature flags: type-safe, coroutine-first флаги и эксперименты; Smart Rollout и обнаружение аномалий входят в self-hosted сборку.
 
 <p align="center">
     <a href="https://github.com/MaxLuxs/Flagent/actions/workflows/ci.yml?query=branch%3Amain+" target="_blank">
@@ -20,7 +20,7 @@
     </a>
 </p>
 
-**Flagent** — современная production-ready платформа для feature flags и экспериментов на **Kotlin/Ktor**. Первое Kotlin-native решение в экосистеме feature flags: type-safety, coroutines, чистая архитектура. Self-hosted, Apache 2.0.
+**Flagent** — современная production-ready платформа для feature flags и экспериментов на **Kotlin/Ktor**. Первое Kotlin-native решение в экосистеме feature flags: type-safety, coroutines, чистая архитектура. Публичная self-hosted сборка включает Smart Rollout, обнаружение аномалий, клиентские метрики, OAuth/OIDC SSO, RBAC, audit log, Slack, проекты, окружения и change requests. Мультитенантность, Stripe и облачный signup остаются в приватном модуле.
 
 **Проблема → Решение:** Командам нужно безопасно выкатывать фичи, проводить A/B тесты и откатываться без редеплоя. Flagent даёт feature flags, эксперименты, постепенные раскаты, kill switches и опциональную аналитику крашей по флагам в одной self-hosted платформе — с Kotlin-native SDK и единым UI.
 
@@ -34,6 +34,11 @@
 - **Coroutine-First** - Неблокирующий I/O и структурированная конкурентность
 - **Ktor Ecosystem** - Бесшовная интеграция с Ktor приложениями
 - **Clean Architecture** - DDD принципы и тестируемый дизайн
+
+### Smart Rollout и Anomaly
+- **Smart Rollout** — настраиваемые автоматические постепенные раскаты (на метриках).
+- **Anomaly Detection** — алерты и опциональный откат при деградации.
+- **В планах:** predictive targeting, A/B insights, ML-автоматизация.
 
 ### Production-ready
 - **Расширенное тестовое покрытие** — 200+ тестовых файлов
@@ -79,8 +84,13 @@ open http://localhost:18000
 - ✅ **Admin UI** - Современная панель управления на Compose for Web
 - ✅ **Debug Console** - Тестирование и отладка evaluation в реальном времени
 
-### Импорт/экспорт
+### Импорт/экспорт и self-hosted функции
 - ✅ **Импорт/экспорт** — флаги в YAML/JSON: POST /import и экспорт из настроек. Git sync и отдельный CLI-бинарник пока нет.
+- ✅ **Smart Rollout и Anomaly** — конфиг автоматического раската и алерты по аномалиям с опцией отката. Без ML-модели; на правилах и метриках.
+- ✅ **SSO** — провайдеры OAuth/OIDC и JWT для одного self-hosted инстанса. SAML в публичной сборке не включён.
+- ✅ **RBAC** — кастомные роли и права, проверка на API.
+- ✅ **Audit log, Slack, проекты, окружения, change requests** — доступны на одном self-hosted инстансе.
+- ✅ **Multi-Tenancy** — тенанты, API-ключ на тенанта, X-Tenant-ID, переключатель тенанта в UI (приватный модуль).
 
 ## 📖 Документация
 
@@ -238,7 +248,7 @@ Flagent полностью локализован для СНГ рынка:
 
 ## 📊 Roadmap
 
-[Полный roadmap](docs/guides/roadmap.md) — Фаза 1 (Q1 2026) сделана (ядро, SDK, импорт/экспорт); фазы 2–4 в планах (CLI, вебхуки, .NET, Edge, audit, AI, Terraform/K8s, SOC 2).
+[Полный roadmap](docs/guides/roadmap.md) — Фаза 1 (Q1 2026) сделана (ядро, SDK, импорт/экспорт, self-hosted product); фазы 2–4 в планах (CLI, вебхуки, .NET, Edge, AI, Terraform/K8s, SOC 2).
 
 ## 📄 Лицензия
 

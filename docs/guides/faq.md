@@ -31,7 +31,7 @@ Yes! Flagent is open-source and licensed under Apache 2.0. You can use it for fr
 
 ### How does Flagent differ from LaunchDarkly (and others)?
 
-Flagent is **Kotlin-native**, **self-hosted**, and **open source** (Apache 2.0). Unlike LaunchDarkly, you run Flagent on your infrastructure and own your data. Feature set: feature flags, A/B experiments, gradual rollouts, kill switches, targeting, client-side evaluation (Kotlin Enhanced, Go Enhanced), optional crash-by-flag analytics.
+Flagent is **Kotlin-native**, **self-hosted**, and **open source** (Apache 2.0). Unlike LaunchDarkly, you run Flagent on your infrastructure and own your data. Feature set: feature flags, A/B experiments, gradual rollouts, kill switches, targeting, client-side evaluation (Kotlin Enhanced, Go Enhanced), crash-by-flag analytics, Smart Rollout, Anomaly Detection, OAuth/OIDC SSO, and RBAC. Multi-tenancy, billing, and cloud signup stay in the private module.
 
 ### Do I need my own server?
 
@@ -188,17 +188,18 @@ Yes! Flagent uses in-memory caching with configurable TTL and refresh intervals.
 
 ### How do I secure Flagent?
 
-The open-source build is self-hosted. UI login uses admin email and password. API auth options:
+The open-source build is self-hosted. UI login uses admin email and password, or OAuth/OIDC SSO. API auth options:
 - JWT tokens
 - Basic authentication
 - Header-based authentication
 - Cookie-based authentication
+- OAuth/OIDC SSO
 
 See [Configuration](configuration.md#authentication-configuration) and [Admin Auth](configuration.md#admin-auth-required-for-ui-login) for details.
 
 ### Can I use OAuth or SAML?
 
-The open-source build does not include OAuth or SAML. Use admin email/password for the UI, and JWT, Basic, header, or cookie auth for the API.
+Yes. The public self-hosted build supports OAuth and OIDC for one instance. Users log in via your IdP (e.g. Okta, Auth0, Azure AD); the server issues a JWT. SAML is not enabled in the public build. You can also use admin login, JWT tokens, or API keys.
 
 ### Is my data secure?
 
@@ -287,9 +288,9 @@ Yes! Create a feature request on [GitHub](https://github.com/MaxLuxs/Flagent/iss
 
 ### What's available and what's planned?
 
-**Available now in the open-source build:** feature flags, A/B experiments, gradual rollouts, targeting, admin UI, evaluation counts, crash report list, YAML/JSON import (POST /import) and export from Settings, CLI script (`scripts/flagent-cli.sh`), GitHub webhook, outgoing webhooks, MCP, and SDKs for Kotlin, JavaScript/TypeScript, Swift, Python, Go, and Java. Self-hosted auth: admin email/password, JWT, Basic, header, and cookie.
+**Available now in the open-source build:** feature flags, A/B experiments, gradual rollouts, targeting, admin UI, evaluation counts, crash report list, YAML/JSON import (POST /import) and export from Settings, CLI script (`scripts/flagent-cli.sh`), GitHub webhook, outgoing webhooks, MCP, and SDKs for Kotlin, JavaScript/TypeScript, Swift, Python, Go, and Java. Self-hosted product: Smart Rollout, Anomaly Detection, OAuth/OIDC SSO, RBAC, audit log. Auth: admin email/password, JWT, Basic, header, cookie, and OAuth/OIDC. Private module: multi-tenancy, billing, cloud signup.
 
-**Planned:** CLI as a released binary, more webhooks/integrations, advanced analytics, .NET SDK, multi-region, audit logs. LDAP not implemented.
+**Planned:** CLI as a released binary, more webhooks/integrations, .NET SDK, multi-region. LDAP not implemented. SAML is not enabled in the public build.
 
 See [Roadmap](roadmap.md) for full details.
 
