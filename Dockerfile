@@ -56,7 +56,8 @@ FROM gcr.io/distroless/java25-debian13:nonroot
 WORKDIR /app
 
 # Single fat JAR + static assets (no OS packages → no wget/tar/libssh/curl/gnupg CVEs)
-COPY --from=build /app/backend/build/libs/backend-*.jar ./backend.jar
+# Classic docker COPY rejects a glob when dest is a file; libs has backend-<ver>.jar and backend-all.jar.
+COPY --from=build /app/backend/build/libs/backend-all.jar ./backend.jar
 COPY --from=build /app/frontend/build/kotlin-webpack/js/developmentExecutable ./static
 COPY --from=data-dir --chown=65532:65532 /data /data
 VOLUME /data
