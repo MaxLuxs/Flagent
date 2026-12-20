@@ -22,7 +22,7 @@ fun PageHeader(
             display(DisplayStyle.Flex)
             justifyContent(JustifyContent.SpaceBetween)
             alignItems(AlignItems.FlexStart)
-            marginBottom(20.px)
+            marginBottom(10.px)
             flexWrap(FlexWrap.Wrap)
             gap(12.px)
         }
@@ -35,7 +35,7 @@ fun PageHeader(
         }) {
             H1({
                 style {
-                    fontSize(24.px)
+                    fontSize(20.px)
                     fontWeight("bold")
                     color(FlagentTheme.text(themeMode))
                     margin(0.px)

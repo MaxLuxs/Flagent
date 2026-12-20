@@ -51,8 +51,8 @@ fun Breadcrumbs() {
     
     Div({
         style {
-            marginBottom(20.px)
-            padding(10.px, 0.px)
+            marginBottom(8.px)
+            padding(4.px, 0.px)
         }
     }) {
         Div({
@@ -90,10 +90,10 @@ fun Breadcrumbs() {
                     }
                 }
                 else -> {
-                    A(href = "#", attrs = {
+                    A(href = Route.Dashboard.PATH, attrs = {
                         onClick { 
                             it.preventDefault()
-                            Router.navigateTo(Route.FlagsList) 
+                            Router.navigateTo(Route.Dashboard) 
                         }
                         style {
                             textDecoration("none")

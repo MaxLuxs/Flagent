@@ -88,8 +88,8 @@ fun FlagEditor(flagId: Int?) {
                 display(DisplayStyle.Flex)
                 alignItems(AlignItems.Center)
                 gap(6.px)
-                marginBottom(12.px)
-                padding(8.px, 12.px)
+                marginBottom(8.px)
+                padding(6.px, 10.px)
                 backgroundColor(FlagentTheme.cardBg(themeMode))
                 color(FlagentTheme.text(themeMode))
                 border {
@@ -132,8 +132,8 @@ fun FlagEditor(flagId: Int?) {
             }) {
                 Div({
                     style {
-                        padding(20.px)
-                        marginBottom(16.px)
+                        padding(12.px)
+                        marginBottom(8.px)
                         backgroundColor(FlagentTheme.cardBg(themeMode))
                         border {
                             width(1.px)
@@ -150,7 +150,7 @@ fun FlagEditor(flagId: Int?) {
                             justifyContent(JustifyContent.SpaceBetween)
                             alignItems(AlignItems.FlexStart)
                             flexWrap(FlexWrap.Wrap)
-                            gap(16.px)
+                            gap(10.px)
                         }
                     }) {
                         Div({
@@ -232,14 +232,14 @@ fun FlagEditor(flagId: Int?) {
                         gap(8.px)
                         flexWrap(FlexWrap.Wrap)
                         property("border-bottom", "2px solid ${FlagentTheme.inputBorder(themeMode)}")
-                        marginBottom(16.px)
+                        marginBottom(8.px)
                         paddingBottom(0.px)
                     }
                 }) {
                     Button({
                         onClick { Router.navigateTo(Route.FlagDetail(flagId), addToHistory = false) }
                         style {
-                            padding(12.px, 24.px)
+                            padding(8.px, 12.px)
                             property("background-color", "transparent")
                             color(if (activeTab == "Config") FlagentTheme.Primary else FlagentTheme.textLight(themeMode))
                             border {
@@ -277,7 +277,7 @@ fun FlagEditor(flagId: Int?) {
                     Button({
                         onClick { Router.navigateTo(Route.FlagHistory(flagId), addToHistory = false) }
                         style {
-                            padding(12.px, 24.px)
+                            padding(8.px, 12.px)
                             property("background-color", "transparent")
                             color(if (activeTab == "History") FlagentTheme.Primary else FlagentTheme.textLight(themeMode))
                             border {
@@ -358,7 +358,7 @@ private fun FlagEditorTabButton(themeMode: flagent.frontend.state.ThemeMode, lab
     Button({
         onClick { onClick() }
         style {
-            padding(12.px, 24.px)
+            padding(8.px, 12.px)
             property("background-color", "transparent")
             color(if (isActive) FlagentTheme.Primary else FlagentTheme.textLight(themeMode))
             border { width(0.px); style(LineStyle.None) }
@@ -397,8 +397,8 @@ private fun CreateFlagForm() {
     
     Div({
         style {
-            maxWidth(600.px)
-            padding(20.px)
+            width(100.percent)
+            padding(12.px)
             backgroundColor(FlagentTheme.cardBg(themeMode))
             border {
                 width(1.px)
@@ -534,21 +534,23 @@ private fun CreateFlagForm() {
                         }
                     }
                 }
-                if (saving.value || description.value.isBlank()) {
+                val createDisabled = saving.value || description.value.isBlank()
+                if (createDisabled) {
                     attr("disabled", "true")
                 }
                 style {
                     padding(10.px, 16.px)
-                    backgroundColor(if (saving.value || description.value.isBlank()) FlagentTheme.NeutralLighter else FlagentTheme.Primary)
-                    color(Color.white)
+                    backgroundColor(if (createDisabled) FlagentTheme.inputBg(themeMode) else FlagentTheme.Primary)
+                    color(if (createDisabled) FlagentTheme.textLight(themeMode) else Color.white)
                     border {
-                        width(0.px)
-                        style(LineStyle.None)
+                        width(1.px)
+                        style(LineStyle.Solid)
+                        color(if (createDisabled) FlagentTheme.cardBorder(themeMode) else FlagentTheme.Primary)
                     }
                     borderRadius(6.px)
                     fontWeight("600")
                     fontSize(14.px)
-                    cursor(if (saving.value || description.value.isBlank()) "not-allowed" else "pointer")
+                    cursor(if (createDisabled) "not-allowed" else "pointer")
                 }
             }) {
                 Text(if (saving.value) LocalizedStrings.creating else LocalizedStrings.createFlag)
@@ -607,7 +609,7 @@ private fun FlagConfigTab(
         style {
             display(DisplayStyle.Flex)
             flexDirection(FlexDirection.Column)
-            gap(20.px)
+            gap(10.px)
         }
     }) {
         // Flag Settings Card
@@ -737,7 +739,7 @@ private fun FlagSettingsCard(
     
     Div({
         style {
-            padding(20.px)
+            padding(12.px)
             border {
                 width(1.px)
                 style(LineStyle.Solid)
@@ -1363,7 +1365,7 @@ private fun VariantsSection(
     
     Div({
         style {
-            padding(20.px)
+            padding(12.px)
             border {
                 width(1.px)
                 style(LineStyle.Solid)
@@ -1422,7 +1424,7 @@ private fun VariantsSection(
         if (variants.isEmpty()) {
             Div({
                 style {
-                    padding(20.px)
+                    padding(12.px)
                     backgroundColor(FlagentTheme.inputBg(themeMode))
                     borderRadius(5.px)
                     textAlign("center")
@@ -1442,7 +1444,7 @@ private fun VariantsSection(
         Div({
             style {
                 marginTop(25.px)
-                padding(20.px)
+                padding(12.px)
                 backgroundColor(FlagentTheme.inputBg(themeMode))
                 borderRadius(8.px)
                 border {
@@ -1489,38 +1491,40 @@ private fun VariantsSection(
                         (it.target as HTMLElement).style.borderColor = FlagentTheme.inputBorder(themeMode).toString()
                     }
                 }
+                val variantDisabled = creating.value || newVariantKey.value.isBlank()
                 Button({
                     onClick { createVariant() }
-                    if (creating.value || newVariantKey.value.isBlank()) {
+                    if (variantDisabled) {
                         attr("disabled", "true")
                     }
                     style {
                         padding(12.px, 20.px)
-                        backgroundColor(if (creating.value || newVariantKey.value.isBlank()) FlagentTheme.NeutralLighter else FlagentTheme.Success)
-                        color(Color.white)
+                        backgroundColor(if (variantDisabled) FlagentTheme.inputBg(themeMode) else FlagentTheme.Success)
+                        color(if (variantDisabled) FlagentTheme.textLight(themeMode) else Color.white)
                         border {
-                            width(0.px)
-                            style(LineStyle.None)
+                            width(1.px)
+                            style(LineStyle.Solid)
+                            color(if (variantDisabled) FlagentTheme.cardBorder(themeMode) else FlagentTheme.Success)
                         }
                         borderRadius(6.px)
-                        cursor(if (creating.value || newVariantKey.value.isBlank()) "not-allowed" else "pointer")
+                        cursor(if (variantDisabled) "not-allowed" else "pointer")
                         fontWeight("600")
                         fontSize(14.px)
                         display(DisplayStyle.Flex)
                         alignItems(AlignItems.Center)
                         gap(8.px)
                         property("transition", "all 0.2s")
-                        property("box-shadow", if (creating.value || newVariantKey.value.isBlank()) "none" else "0 2px 4px ${FlagentTheme.Shadow}")
+                        property("box-shadow", if (variantDisabled) "none" else "0 2px 4px ${FlagentTheme.Shadow}")
                     }
                     onMouseEnter {
-                        if (!creating.value && newVariantKey.value.isNotBlank()) {
+                        if (!variantDisabled) {
                             val element = it.target as HTMLElement
                             element.style.transform = "translateY(-1px)"
                             element.style.setProperty("box-shadow", "0 4px 6px ${FlagentTheme.ShadowHover}")
                         }
                     }
                     onMouseLeave {
-                        if (!creating.value && newVariantKey.value.isNotBlank()) {
+                        if (!variantDisabled) {
                             val element = it.target as HTMLElement
                             element.style.transform = "translateY(0)"
                             element.style.setProperty("box-shadow", "0 2px 4px ${FlagentTheme.Shadow}")
@@ -1530,7 +1534,7 @@ private fun VariantsSection(
                     Icon(
                         name = if (creating.value) "hourglass_empty" else "add_circle",
                         size = 18.px,
-                        color = FlagentTheme.Background
+                        color = if (variantDisabled) FlagentTheme.textLight(themeMode) else Color.white
                     )
                     Text(if (creating.value) LocalizedStrings.creating else LocalizedStrings.createVariant)
                 }
@@ -1641,7 +1645,7 @@ private fun VariantCard(
     
     Div({
         style {
-            padding(20.px)
+            padding(12.px)
             border {
                 width(1.px)
                 style(LineStyle.Solid)
@@ -1920,7 +1924,7 @@ private fun SegmentsSection(
     
     Div({
         style {
-            padding(20.px)
+            padding(12.px)
             border {
                 width(1.px)
                 style(LineStyle.Solid)
@@ -2037,7 +2041,7 @@ private fun SegmentsSection(
         if (reorderedSegments.isEmpty()) {
             Div({
                 style {
-                    padding(20.px)
+                    padding(12.px)
                     backgroundColor(FlagentTheme.inputBg(themeMode))
                     borderRadius(5.px)
                     textAlign("center")
@@ -2701,21 +2705,23 @@ private fun ConstraintsSection(
                     borderRadius(3.px)
                 }
             }
+            val constraintDisabled = creating.value || newConstraintProperty.value.isBlank() || newConstraintValue.value.isBlank()
             Button({
                 onClick { createConstraint() }
-                if (creating.value || newConstraintProperty.value.isBlank() || newConstraintValue.value.isBlank()) {
+                if (constraintDisabled) {
                     attr("disabled", "true")
                 }
                 style {
                     padding(5.px, 10.px)
-                    backgroundColor(if (creating.value || newConstraintProperty.value.isBlank() || newConstraintValue.value.isBlank()) FlagentTheme.NeutralLighter else FlagentTheme.Primary)
-                    color(Color.white)
+                    backgroundColor(if (constraintDisabled) FlagentTheme.inputBg(themeMode) else FlagentTheme.Primary)
+                    color(if (constraintDisabled) FlagentTheme.textLight(themeMode) else Color.white)
                     border {
-                        width(0.px)
-                        style(LineStyle.None)
+                        width(1.px)
+                        style(LineStyle.Solid)
+                        color(if (constraintDisabled) FlagentTheme.cardBorder(themeMode) else FlagentTheme.Primary)
                     }
                     borderRadius(3.px)
-                    cursor(if (creating.value || newConstraintProperty.value.isBlank() || newConstraintValue.value.isBlank()) "not-allowed" else "pointer")
+                    cursor(if (constraintDisabled) "not-allowed" else "pointer")
                     fontSize(12.px)
                 }
             }) {
@@ -3059,7 +3065,7 @@ private fun DistributionCard(distribution: flagent.api.model.DistributionRespons
     
     Div({
         style {
-            padding(20.px)
+            padding(12.px)
             border {
                 width(1.px)
                 style(LineStyle.Solid)
@@ -3305,7 +3311,7 @@ private fun FlagDeleteCard(flagId: Int) {
     
     Div({
         style {
-            padding(20.px)
+            padding(12.px)
             border {
                 width(1.px)
                 style(LineStyle.Solid)

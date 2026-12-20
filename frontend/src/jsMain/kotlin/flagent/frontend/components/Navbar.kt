@@ -90,12 +90,7 @@ fun Navbar(authViewModel: AuthViewModel? = null, tenantViewModel: TenantViewMode
                         (it.target as org.w3c.dom.HTMLElement).style.opacity = "1.0"
                     }
                 }) {
-                    Icon(
-                        name = "flag",
-                        size = 28.px,
-                        color = FlagentTheme.Background,
-                        animated = true
-                    )
+                    FlagentMark(36)
                     H3({
                         style {
                             margin(0.px)

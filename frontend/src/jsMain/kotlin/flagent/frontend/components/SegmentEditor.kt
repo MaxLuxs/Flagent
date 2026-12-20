@@ -74,7 +74,7 @@ fun SegmentEditor(flagId: Int, segmentId: Int? = null) {
 
     Div({
         style {
-            padding(20.px)
+            padding(12.px)
             border {
                 width(1.px)
                 style(LineStyle.Solid)

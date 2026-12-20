@@ -1,6 +1,7 @@
 package flagent.frontend.components.landing
 
 import androidx.compose.runtime.*
+import flagent.frontend.components.FlagentMark
 import flagent.frontend.components.Icon
 import flagent.frontend.config.AppConfig
 import flagent.frontend.navigation.Route
@@ -95,22 +96,7 @@ fun LandingNavbar() {
                     menuOpen.value = false
                 }
             }) {
-                Div(attrs = {
-                    style {
-                        width(36.px)
-                        height(36.px)
-                        borderRadius(10.px)
-                        property(
-                            "background",
-                            "linear-gradient(135deg, ${FlagentTheme.Primary} 0%, ${FlagentTheme.Secondary} 100%)"
-                        )
-                        display(DisplayStyle.Flex)
-                        alignItems(AlignItems.Center)
-                        justifyContent(JustifyContent.Center)
-                    }
-                }) {
-                    Icon("flag", size = 20.px, color = Color.white)
-                }
+                FlagentMark(44)
                 Text("Flagent")
             }
             if (isMobile.value) {

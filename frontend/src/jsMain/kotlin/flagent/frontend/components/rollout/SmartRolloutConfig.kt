@@ -28,7 +28,7 @@ fun SmartRolloutConfig(flagId: Int) {
         style {
             backgroundColor(FlagentTheme.cardBg(themeMode))
             borderRadius(8.px)
-            padding(24.px)
+            padding(12.px)
             property("box-shadow", "0 1px 3px ${FlagentTheme.Shadow}")
         }
     }) {
@@ -38,7 +38,7 @@ fun SmartRolloutConfig(flagId: Int) {
                 display(DisplayStyle.Flex)
                 justifyContent(JustifyContent.SpaceBetween)
                 alignItems(AlignItems.Center)
-                marginBottom(24.px)
+                marginBottom(12.px)
             }
         }) {
             H2({

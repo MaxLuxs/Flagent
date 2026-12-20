@@ -147,7 +147,7 @@ fun ShellLayout(
                     style {
                         flex(1)
                         overflow("auto")
-                        padding(20.px)
+                        padding(12.px)
                         property("box-sizing", "border-box")
                         if (!useHeroBackground) {
                             backgroundColor(FlagentTheme.contentBg(themeMode))
@@ -244,20 +244,7 @@ private fun TopNavbar(
                 onMouseEnter { (it.target as org.w3c.dom.HTMLElement).style.opacity = "0.9" }
                 onMouseLeave { (it.target as org.w3c.dom.HTMLElement).style.opacity = "1" }
             }) {
-                Div(attrs = {
-                    style {
-                        width(38.px)
-                        height(38.px)
-                        borderRadius(12.px)
-                        property("background", "linear-gradient(135deg, ${FlagentTheme.Primary} 0%, ${FlagentTheme.Secondary} 100%)")
-                        display(DisplayStyle.Flex)
-                        alignItems(AlignItems.Center)
-                        justifyContent(JustifyContent.Center)
-                        property("box-shadow", "0 4px 12px rgba(14, 165, 233, 0.3)")
-                    }
-                }) {
-                    Icon(name = "flag", size = 20.px, color = Color.white, animated = true)
-                }
+                FlagentMark(40)
                 Span(attrs = { style { fontWeight("600"); fontSize(18.px) } }) { Text("Flagent") }
                 Span(attrs = {
                     classes("app-nav-version")

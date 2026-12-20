@@ -2,7 +2,7 @@
   <p><strong>English</strong></p>
   <h1>Flagent</h1>
   <p>
-    <img src="docs/assets/flagent.png" alt="Flagent logo" width="160">
+    <img src="docs/assets/flagent-icon.svg" alt="Flagent logo" width="160">
   </p>
   <p><strong>Ship Features Safely. Experiment Confidently.</strong></p>
     <p>The first Kotlin-native feature flag platform: type-safe, coroutine-first flags and experimentation, with Smart Rollout and anomaly detection in the self-hosted build.</p>
