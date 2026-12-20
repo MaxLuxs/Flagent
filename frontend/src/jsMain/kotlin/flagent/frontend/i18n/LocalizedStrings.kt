@@ -674,6 +674,31 @@ object LocalizedStrings {
         "ru" -> "Включить этот флаг"
         else -> "Enable this flag"
     }
+
+    val flagEnabledSwitch: String get() = when (currentLocale) {
+        "ru" -> "Флаг включён"
+        else -> "Flag enabled"
+    }
+
+    val flagDisabledHint: String get() = when (currentLocale) {
+        "ru" -> "Флаг выключен. Включите его переключателем выше, затем оцените в Debug Console."
+        else -> "This flag is off. Turn it on with the switch above, then evaluate it in the Debug Console."
+    }
+
+    val dataRecordsHint: String get() = when (currentLocale) {
+        "ru" -> "Сохранять записи evaluation для аналитики"
+        else -> "Save evaluation records for analytics"
+    }
+
+    val evaluateBatch: String get() = when (currentLocale) {
+        "ru" -> "Оценить пакет"
+        else -> "Evaluate batch"
+    }
+
+    val variantResult: String get() = when (currentLocale) {
+        "ru" -> "Вариант"
+        else -> "Variant"
+    }
     
     val addSegment: String get() = when (currentLocale) {
         "ru" -> "Добавить сегмент"

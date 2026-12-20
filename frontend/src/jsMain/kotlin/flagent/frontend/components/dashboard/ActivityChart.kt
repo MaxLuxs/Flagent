@@ -5,6 +5,7 @@ import flagent.frontend.api.TimeSeriesEntryResponse
 import flagent.frontend.state.ThemeMode
 import flagent.frontend.theme.FlagentTheme
 import flagent.frontend.util.currentTimeMillis
+import flagent.frontend.util.resolveCssColor
 import kotlinx.browser.document
 import org.jetbrains.compose.web.css.*
 import org.jetbrains.compose.web.dom.*
@@ -74,8 +75,8 @@ private fun createActivityChart(
     val gridColor = if (isDark) "rgba(255,255,255,0.1)" else "rgba(0,0,0,0.08)"
     val tickColor = if (isDark) "rgba(255,255,255,0.7)" else "rgba(0,0,0,0.6)"
     val titleColor = if (isDark) "rgba(255,255,255,0.9)" else "rgba(0,0,0,0.85)"
-    val borderColor = FlagentTheme.Primary.toString()
-    val fillColor = FlagentTheme.PrimaryGlow.toString()
+    val borderColor = resolveCssColor(FlagentTheme.Primary.toString())
+    val fillColor = resolveCssColor(FlagentTheme.PrimaryGlow.toString())
 
     val config = js("""({
         type: 'line',

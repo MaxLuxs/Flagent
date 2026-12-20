@@ -6,7 +6,10 @@ import flagent.frontend.i18n.LocalizedStrings
 import flagent.frontend.state.ThemeMode
 import flagent.frontend.theme.FlagentTheme
 import flagent.frontend.util.currentTimeMillis
+import flagent.frontend.util.distinctFlagChartLabels
+import flagent.frontend.util.resolveCssColor
 import kotlinx.browser.document
+import kotlinx.browser.window
 import org.jetbrains.compose.web.css.*
 import org.jetbrains.compose.web.dom.*
 import org.w3c.dom.HTMLCanvasElement
@@ -20,18 +23,19 @@ fun TopFlagsBarChart(
     topFlags: List<TopFlagEntryResponse>,
     title: String,
     themeMode: ThemeMode,
-    maxBars: Int = 8
+    maxBars: Int = 8,
+    descriptionsByFlagId: Map<Int, String> = emptyMap(),
 ) {
     val canvasId = remember { "top-flags-bar-${currentTimeMillis()}" }
     var chartInstance by remember { mutableStateOf<dynamic>(null) }
     val limited = topFlags.take(maxBars)
 
-    LaunchedEffect(limited, themeMode) {
+    LaunchedEffect(limited, themeMode, descriptionsByFlagId) {
         val canvas = document.getElementById(canvasId) as? HTMLCanvasElement
         if (canvas != null) destroyChartOnCanvas(canvas)
         chartInstance = null
         if (canvas != null && limited.isNotEmpty()) {
-            chartInstance = createBarChart(canvas, limited, title, themeMode)
+            chartInstance = createBarChart(canvas, limited, title, themeMode, descriptionsByFlagId)
         }
     }
 
@@ -67,18 +71,23 @@ private fun createBarChart(
     canvas: HTMLCanvasElement,
     topFlags: List<TopFlagEntryResponse>,
     title: String,
-    themeMode: ThemeMode
+    themeMode: ThemeMode,
+    descriptionsByFlagId: Map<Int, String>,
 ): dynamic {
-    val labels = topFlags.map { entry ->
-        val key = entry.flagKey.ifBlank { LocalizedStrings.flagNumber(entry.flagId) }
-        if (key.length > 20) key.take(17) + "…" else key
-    }.toTypedArray()
+    val fullKeys = topFlags.map { entry ->
+        entry.flagKey.ifBlank { LocalizedStrings.flagNumber(entry.flagId) }
+    }
+    val labels = distinctFlagChartLabels(
+        keys = fullKeys,
+        descriptions = topFlags.map { descriptionsByFlagId[it.flagId].orEmpty() },
+        maxLen = if (window.innerWidth <= 768) 16 else 26,
+    ).toTypedArray()
     val data = topFlags.map { it.evaluationCount.toInt() }.toTypedArray()
     val Chart = js("window.Chart")
-    val gridColor = FlagentTheme.cardBorder(themeMode).toString()
-    val tickColor = FlagentTheme.text(themeMode).toString()
-    val titleColor = FlagentTheme.text(themeMode).toString()
-    val barColor = FlagentTheme.Primary.toString()
+    val gridColor = resolveCssColor(FlagentTheme.cardBorder(themeMode).toString())
+    val tickColor = resolveCssColor(FlagentTheme.text(themeMode).toString())
+    val titleColor = resolveCssColor(FlagentTheme.text(themeMode).toString())
+    val barColor = resolveCssColor(FlagentTheme.Primary.toString())
 
     val config = js("""({
         type: 'bar',
@@ -89,15 +98,17 @@ private fun createBarChart(
             maintainAspectRatio: false,
             plugins: {
                 title: { display: true, text: '', font: { size: 16, weight: 'bold' }, color: '' },
-                legend: { display: false }
+                legend: { display: false },
+                tooltip: { callbacks: { title: function(items) { return items[0].chart.data.fullKeys[items[0].dataIndex]; } } }
             },
             scales: {
                 x: { beginAtZero: true, grid: { color: '' }, ticks: { color: '' } },
-                y: { grid: { color: '' }, ticks: { color: '', maxTicksLimit: 12 } }
+                y: { grid: { color: '' }, ticks: { color: '', autoSkip: false, font: { size: 11 } } }
             }
         }
     })""")
     config.data.labels = labels
+    config.data.fullKeys = fullKeys.toTypedArray()
     config.data.datasets[0].data = data
     config.data.datasets[0].backgroundColor = barColor
     config.data.datasets[0].borderColor = barColor

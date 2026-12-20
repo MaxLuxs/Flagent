@@ -5,6 +5,8 @@ import flagent.frontend.state.LocalThemeMode
 import flagent.frontend.theme.FlagentTheme
 import org.jetbrains.compose.web.css.*
 import org.jetbrains.compose.web.dom.Div
+import org.jetbrains.compose.web.dom.Span
+import org.jetbrains.compose.web.dom.Text
 
 enum class ToggleSize {
     Small,
@@ -12,7 +14,7 @@ enum class ToggleSize {
 }
 
 /**
- * iOS/Android-style toggle: pill track (gray when off, green when on) + sliding white knob with animation.
+ * Standard on/off switch. Optional visible label sits next to the control.
  */
 @Composable
 fun ToggleSwitch(
@@ -20,73 +22,114 @@ fun ToggleSwitch(
     onCheckedChange: (Boolean) -> Unit,
     enabled: Boolean = true,
     size: ToggleSize = ToggleSize.Medium,
+    label: String? = null,
+    ariaLabel: String? = null,
 ) {
     val themeMode = LocalThemeMode.current
+    val accessibleName = ariaLabel ?: label
 
     val trackWidth = when (size) {
-        ToggleSize.Small -> 40.px
-        ToggleSize.Medium -> 48.px
+        ToggleSize.Small -> 36.px
+        ToggleSize.Medium -> 44.px
     }
     val trackHeight = when (size) {
-        ToggleSize.Small -> 24.px
-        ToggleSize.Medium -> 28.px
+        ToggleSize.Small -> 20.px
+        ToggleSize.Medium -> 24.px
     }
     val knobSize = when (size) {
-        ToggleSize.Small -> 18.px
-        ToggleSize.Medium -> 22.px
+        ToggleSize.Small -> 16.px
+        ToggleSize.Medium -> 20.px
     }
-    val paddingPx = 3
+    val paddingPx = 2
     val translateX = when (size) {
-        ToggleSize.Small -> 40 - 18 - paddingPx * 2  // trackWidth - knobSize - padding*2
-        ToggleSize.Medium -> 48 - 22 - paddingPx * 2
+        ToggleSize.Small -> 36 - 16 - paddingPx * 2
+        ToggleSize.Medium -> 44 - 20 - paddingPx * 2
     }
 
     Div({
-        attr("role", "switch")
-        attr("aria-checked", checked.toString())
-        if (!enabled) {
-            attr("aria-disabled", "true")
-        }
+        classes("flagent-switch-row")
         style {
             display(DisplayStyle.Flex)
             alignItems(AlignItems.Center)
-            width(trackWidth)
-            height(trackHeight)
-            padding(paddingPx.px)
-            borderRadius(999.px)
-            backgroundColor(
-                if (checked) FlagentTheme.Success
-                else FlagentTheme.NeutralLighter
-            )
-            border(
-                1.px,
-                LineStyle.Solid,
-                if (checked) FlagentTheme.Success else FlagentTheme.inputBorder(themeMode)
-            )
-            cursor(if (enabled) "pointer" else "not-allowed")
-            property("transition", "background-color 0.22s ease, border-color 0.22s ease")
-            property("overflow", "hidden")
-        }
-        if (enabled) {
-            onClick {
-                onCheckedChange(!checked)
-            }
+            gap(8.px)
+            property("flex-shrink", "0")
         }
     }) {
         Div({
-            style {
-                width(knobSize)
-                height(knobSize)
-                borderRadius(999.px)
-                backgroundColor(Color.white)
-                property(
-                    "transform",
-                    if (checked) "translateX(${translateX}px)" else "translateX(0px)"
-                )
-                property("transition", "transform 0.22s cubic-bezier(0.4, 0, 0.2, 1)")
-                property("box-shadow", FlagentTheme.ShadowCard)
-                property("flex-shrink", "0")
+            classes("flagent-switch")
+            attr("role", "switch")
+            attr("aria-checked", checked.toString())
+            if (accessibleName != null) {
+                attr("aria-label", accessibleName)
             }
-        })
+            attr("tabindex", if (enabled) "0" else "-1")
+            if (!enabled) {
+                attr("aria-disabled", "true")
+            }
+            style {
+                display(DisplayStyle.Flex)
+                alignItems(AlignItems.Center)
+                width(trackWidth)
+                height(trackHeight)
+                padding(paddingPx.px)
+                borderRadius(999.px)
+                backgroundColor(
+                    if (checked) FlagentTheme.Primary
+                    else FlagentTheme.Neutral
+                )
+                border(
+                    1.px,
+                    LineStyle.Solid,
+                    if (checked) FlagentTheme.Primary else FlagentTheme.inputBorder(themeMode)
+                )
+                cursor(if (enabled) "pointer" else "not-allowed")
+                property("transition", "background-color 0.15s ease, border-color 0.15s ease")
+                property("flex-shrink", "0")
+                property("box-sizing", "border-box")
+            }
+            if (enabled) {
+                onClick {
+                    it.stopPropagation()
+                    onCheckedChange(!checked)
+                }
+                onKeyDown { event ->
+                    if (event.key == " " || event.key == "Enter") {
+                        event.preventDefault()
+                        onCheckedChange(!checked)
+                    }
+                }
+            }
+        }) {
+            Div({
+                style {
+                    width(knobSize)
+                    height(knobSize)
+                    borderRadius(999.px)
+                    backgroundColor(Color.white)
+                    property(
+                        "transform",
+                        if (checked) "translateX(${translateX}px)" else "translateX(0px)"
+                    )
+                    property("transition", "transform 0.15s ease")
+                    property("flex-shrink", "0")
+                }
+            })
+        }
+        if (label != null) {
+            Span({
+                style {
+                    fontSize(13.px)
+                    fontWeight("500")
+                    color(FlagentTheme.text(themeMode))
+                    property("user-select", "none")
+                    cursor(if (enabled) "pointer" else "default")
+                }
+                if (enabled) {
+                    onClick { onCheckedChange(!checked) }
+                }
+            }) {
+                Text(label)
+            }
+        }
     }
 }

@@ -154,6 +154,7 @@ private fun FlagTableRow(
         }
     }) {
         Td({
+            attr("class", "flag-col-select")
             style { padding(14.px, 12.px); textAlign("center"); width(40.px) }
             onClick { it.stopPropagation() }
         }) {
@@ -167,12 +168,26 @@ private fun FlagTableRow(
                 style { cursor("pointer") }
             }
         }
-        Td({ style { padding(14.px, 12.px); textAlign("left"); maxWidth(180.px); property("overflow", "hidden"); property("text-overflow", "ellipsis") } }) {
+        Td({
+            attr("class", "flag-col-key")
+            attr("title", flag.key.ifBlank { "flag_${flag.id}" })
+            style {
+                padding(14.px, 12.px)
+                textAlign("left")
+                maxWidth(320.px)
+                property("overflow", "hidden")
+                property("text-overflow", "ellipsis")
+                property("white-space", "nowrap")
+            }
+        }) {
             Div({ style { fontWeight("600"); fontSize(15.px); color(FlagentTheme.Primary) } }) {
-                Text(flag.key.ifBlank { "flag_${flag.id}" })
+                Text(flag.key.ifBlank { "flag_${flag.id}" }.replace("_", "_\u200B"))
             }
         }
-        Td({ style { padding(14.px, 12.px); textAlign("left"); maxWidth(280.px) } }) {
+        Td({
+            attr("class", "flag-col-secondary")
+            style { padding(14.px, 12.px); textAlign("left"); maxWidth(280.px) }
+        }) {
             if (flag.description.isNotBlank()) {
                 Div({ style { fontSize(13.px); color(FlagentTheme.textLight(themeMode)); marginBottom(6.px); property("display", "-webkit-box"); property("-webkit-line-clamp", "2"); property("-webkit-box-orient", "vertical"); overflow("hidden") } }) {
                     Text(flag.description)
@@ -194,7 +209,10 @@ private fun FlagTableRow(
                 }
             }
         }
-        Td({ style { padding(14.px, 12.px) } }) {
+        Td({
+            attr("class", "flag-col-secondary")
+            style { padding(14.px, 12.px) }
+        }) {
             if (flag.tags.isEmpty()) {
                 Span({ style { color(FlagentTheme.textLight(themeMode)); fontSize(12.px); fontStyle("italic") } }) {
                     Text(LocalizedStrings.noTags)
@@ -221,41 +239,32 @@ private fun FlagTableRow(
                 }
             }
         }
-        Td({ style { padding(14.px, 12.px); color(FlagentTheme.textLight(themeMode)); fontSize(13.px) } }) {
+        Td({
+            attr("class", "flag-col-secondary")
+            style { padding(14.px, 12.px); color(FlagentTheme.textLight(themeMode)); fontSize(13.px) }
+        }) {
             Text(flag.updatedBy ?: "—")
         }
-        Td({ style { padding(14.px, 12.px); color(FlagentTheme.textLight(themeMode)); fontSize(13.px) } }) {
+        Td({
+            attr("class", "flag-col-secondary")
+            style { padding(14.px, 12.px); color(FlagentTheme.textLight(themeMode)); fontSize(13.px) }
+        }) {
             Text(flag.updatedAt?.split(".")?.get(0) ?: "—")
         }
         Td({
-            style { padding(14.px, 12.px); textAlign("center"); width(100.px) }
+            attr("class", "flag-col-status")
+            style { padding(14.px, 12.px); textAlign("left"); width(140.px) }
             onClick { it.stopPropagation() }
         }) {
-            Div({
-                style {
-                    display(DisplayStyle.Flex)
-                    alignItems(AlignItems.Center)
-                    justifyContent(JustifyContent.Center)
-                    gap(6.px)
-                    padding(6.px, 12.px)
-                    borderRadius(16.px)
-                    backgroundColor(if (flag.enabled) FlagentTheme.Success else FlagentTheme.NeutralLighter)
-                    color(if (flag.enabled) Color.white else FlagentTheme.textLight(themeMode))
-                    cursor("pointer")
-                    fontWeight("600")
-                    fontSize(12.px)
-                    property("box-shadow", "0 1px 3px ${FlagentTheme.Shadow}")
-                }
-            }) {
-                ToggleSwitch(
-                    checked = flag.enabled,
-                    onCheckedChange = { checked ->
-                        onToggleEnabled(flag.id, checked)
-                    },
-                    size = ToggleSize.Small
-                )
-                Text(if (flag.enabled) "ON" else "OFF")
-            }
+            ToggleSwitch(
+                checked = flag.enabled,
+                onCheckedChange = { checked ->
+                    onToggleEnabled(flag.id, checked)
+                },
+                size = ToggleSize.Small,
+                label = if (flag.enabled) LocalizedStrings.enabled else LocalizedStrings.disabled,
+                ariaLabel = "${flag.key}: ${LocalizedStrings.flagEnabledSwitch}"
+            )
         }
     }
 }
@@ -825,6 +834,8 @@ fun FlagsList() {
                     display(DisplayStyle.Flex)
                     gap(10.px)
                     marginBottom(10.px)
+                    flexWrap(FlexWrap.Wrap)
+                    alignItems(AlignItems.Center)
                 }
             }) {
                 Input(InputType.Text) {
@@ -833,6 +844,7 @@ fun FlagsList() {
                     onInput { event -> newFlagDescription.value = event.value }
                     style {
                         flex(1)
+                        property("min-width", "180px")
                         padding(12.px, 16.px)
                         border {
                             width(1.px)
@@ -956,6 +968,7 @@ fun FlagsList() {
         Div({
             style {
                 display(DisplayStyle.Flex)
+                flexWrap(FlexWrap.Wrap)
                 gap(12.px)
                 marginBottom(16.px)
                 alignItems(AlignItems.Center)
@@ -981,6 +994,7 @@ fun FlagsList() {
                 onInput { event -> searchQuery.value = event.value }
                 style {
                     flex(1)
+                    minWidth(160.px)
                     padding(12.px, 16.px)
                     border {
                         width(1.px)
@@ -1624,6 +1638,7 @@ fun FlagsList() {
                                 }
                             }) {
                                 Th({
+                                    attr("class", "flag-col-select")
                                     style {
                                         padding(10.px, 12.px)
                                         width(40.px)
@@ -1645,6 +1660,7 @@ fun FlagsList() {
                                     }
                                 }
                                 Th({
+                                    attr("class", "flag-col-key")
                                     onClick { sortFlags("key") }
                                     style {
                                         padding(10.px, 12.px)
@@ -1686,6 +1702,7 @@ fun FlagsList() {
                                     }
                                 }
                                 Th({
+                                    attr("class", "flag-col-secondary")
                                     onClick { sortFlags("description") }
                                     style {
                                         padding(10.px, 12.px)
@@ -1727,6 +1744,7 @@ fun FlagsList() {
                                     }
                                 }
                                 Th({
+                                    attr("class", "flag-col-secondary")
                                     style {
                                         padding(10.px, 12.px)
                                         fontWeight("600")
@@ -1751,6 +1769,7 @@ fun FlagsList() {
                                     }
                                 }
                                 Th({
+                                    attr("class", "flag-col-secondary")
                                     onClick { sortFlags("updatedBy") }
                                     style {
                                         padding(10.px, 12.px)
@@ -1797,6 +1816,7 @@ fun FlagsList() {
                                     }
                                 }
                                 Th({
+                                    attr("class", "flag-col-secondary")
                                     onClick { sortFlags("updatedAt") }
                                     style {
                                         padding(10.px, 12.px)
@@ -1843,6 +1863,7 @@ fun FlagsList() {
                                     }
                                 }
                                 Th({
+                                    attr("class", "flag-col-status")
                                     style {
                                         padding(10.px, 12.px)
                                         textAlign("center")

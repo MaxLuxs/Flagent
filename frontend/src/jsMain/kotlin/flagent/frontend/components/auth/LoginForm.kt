@@ -187,6 +187,7 @@ fun LoginForm(
 
             // Login card — two-column layout so content fits without scrolling
             Div({
+                classes("login-card")
                 style {
                     position(Position.Relative)
                     property("z-index", "1")
@@ -216,9 +217,10 @@ fun LoginForm(
             }) {
                 // Left column: form
                 Div({
+                    classes("login-form-col")
                     style {
                         flex(1)
-                        property("min-width", "260px")
+                        property("min-width", "240px")
                     }
                 }) {
                     // Top: Back to site (first element in card)
@@ -545,6 +547,7 @@ fun LoginForm(
 
                 // Right column: links and SSO (horizontal grouping)
                 Div({
+                    classes("login-side-col")
                     style {
                         display(DisplayStyle.Flex)
                         flexDirection(FlexDirection.Column)
@@ -554,6 +557,7 @@ fun LoginForm(
                 }) {
                     // Links section: support, GitHub, documentation (compact)
                     Div({
+                        classes("login-side-links")
                         style {
                             paddingTop(4.px)
                             property("border-left", "1px solid rgba(255,255,255,0.08)")

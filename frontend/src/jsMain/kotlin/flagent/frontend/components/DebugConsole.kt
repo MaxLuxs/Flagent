@@ -40,15 +40,14 @@ fun DebugConsole(initialFlagKey: String? = null) {
     
         Div({
             style {
-                padding(25.px)
+                padding(20.px)
                 border {
                     width(1.px)
                     style(LineStyle.Solid)
                     color(FlagentTheme.cardBorder(themeMode))
                 }
-            borderRadius(10.px)
+            borderRadius(8.px)
             backgroundColor(FlagentTheme.cardBg(themeMode))
-            property("box-shadow", FlagentTheme.ShadowCard)
         }
     }) {
         Div({
@@ -57,21 +56,21 @@ fun DebugConsole(initialFlagKey: String? = null) {
                 alignItems(AlignItems.Center)
                 gap(12.px)
                 marginBottom(25.px)
-                paddingBottom(20.px)
-                property("border-bottom", "2px solid ${FlagentTheme.Secondary}")
+                paddingBottom(12.px)
+                property("border-bottom", "1px solid ${FlagentTheme.cardBorder(themeMode)}")
             }
         }) {
             Icon(
                 name = "bug_report",
-                size = 32.px,
-                color = FlagentTheme.Secondary
+                size = 22.px,
+                color = FlagentTheme.Primary
             )
             H2({
                 style {
                     margin(0.px)
                     color(FlagentTheme.text(themeMode))
-                    fontSize(24.px)
-                    fontWeight("700")
+                    fontSize(18.px)
+                    fontWeight("600")
                 }
             }) {
                 Text(LocalizedStrings.debugConsole)
@@ -194,6 +193,8 @@ private fun SingleEvaluationSection(initialFlagKey: String?) {
 }""") }
     val enableDebug = remember { mutableStateOf(true) }
     val result = remember { mutableStateOf<String?>(null) }
+    val variantKey = remember { mutableStateOf<String?>(null) }
+    val debugMessage = remember { mutableStateOf<String?>(null) }
     val loading = remember { mutableStateOf(false) }
     val error = remember { mutableStateOf<String?>(null) }
     
@@ -241,6 +242,8 @@ private fun SingleEvaluationSection(initialFlagKey: String?) {
                         loading.value = true
                         error.value = null
                         result.value = null
+                        variantKey.value = null
+                        debugMessage.value = null
                         
                         CoroutineScope(Dispatchers.Main).launch {
                             try {
@@ -265,6 +268,8 @@ private fun SingleEvaluationSection(initialFlagKey: String?) {
                                     enableDebug = enableDebug.value
                                 )
                                 val evalResult = ApiClient.evaluate(evalRequest)
+                                variantKey.value = evalResult.variantKey
+                                debugMessage.value = evalResult.evalDebugLog?.msg
                                 result.value = formatJson(Json.encodeToString(EvaluationResponse.serializer(), evalResult))
                             } catch (e: Exception) {
                                 error.value = e.message ?: "Failed to evaluate flag"
@@ -314,7 +319,7 @@ private fun SingleEvaluationSection(initialFlagKey: String?) {
                         size = 18.px,
                         color = FlagentTheme.Background
                     )
-                    Text("POST /api/v1/evaluation")
+                    Text(if (loading.value) LocalizedStrings.loading else LocalizedStrings.evaluate)
                 }
             }
             
@@ -332,7 +337,7 @@ private fun SingleEvaluationSection(initialFlagKey: String?) {
                         onInput { event -> flagKey.value = event.value }
                         style {
                             width(100.percent)
-                            padding(5.px)
+                            padding(10.px, 12.px)
                             backgroundColor(FlagentTheme.inputBg(themeMode))
                             color(FlagentTheme.text(themeMode))
                             border {
@@ -340,7 +345,8 @@ private fun SingleEvaluationSection(initialFlagKey: String?) {
                                 style(LineStyle.Solid)
                                 color(FlagentTheme.inputBorder(themeMode))
                             }
-                            borderRadius(3.px)
+                            borderRadius(6.px)
+                            fontSize(14.px)
                         }
                     }
                 }
@@ -351,7 +357,7 @@ private fun SingleEvaluationSection(initialFlagKey: String?) {
                         onInput { event -> entityID.value = event.value }
                         style {
                             width(100.percent)
-                            padding(5.px)
+                            padding(10.px, 12.px)
                             backgroundColor(FlagentTheme.inputBg(themeMode))
                             color(FlagentTheme.text(themeMode))
                             border {
@@ -359,7 +365,8 @@ private fun SingleEvaluationSection(initialFlagKey: String?) {
                                 style(LineStyle.Solid)
                                 color(FlagentTheme.inputBorder(themeMode))
                             }
-                            borderRadius(3.px)
+                            borderRadius(6.px)
+                            fontSize(14.px)
                         }
                     }
                 }
@@ -370,7 +377,7 @@ private fun SingleEvaluationSection(initialFlagKey: String?) {
                         onInput { event -> entityType.value = event.value }
                         style {
                             width(100.percent)
-                            padding(5.px)
+                            padding(10.px, 12.px)
                             backgroundColor(FlagentTheme.inputBg(themeMode))
                             color(FlagentTheme.text(themeMode))
                             border {
@@ -378,7 +385,8 @@ private fun SingleEvaluationSection(initialFlagKey: String?) {
                                 style(LineStyle.Solid)
                                 color(FlagentTheme.inputBorder(themeMode))
                             }
-                            borderRadius(3.px)
+                            borderRadius(6.px)
+                            fontSize(14.px)
                         }
                     }
                 }
@@ -467,6 +475,40 @@ private fun SingleEvaluationSection(initialFlagKey: String?) {
                     Text("${LocalizedStrings.error}: ${error.value}")
                 }
             } else if (result.value != null) {
+                Div({
+                    style {
+                        padding(12.px, 14.px)
+                        marginBottom(10.px)
+                        backgroundColor(FlagentTheme.successBg(themeMode))
+                        border {
+                            width(1.px)
+                            style(LineStyle.Solid)
+                            color(FlagentTheme.cardBorder(themeMode))
+                        }
+                        borderRadius(6.px)
+                    }
+                }) {
+                    Div({
+                        style {
+                            fontSize(14.px)
+                            fontWeight("600")
+                            color(FlagentTheme.text(themeMode))
+                        }
+                    }) {
+                        Text("${LocalizedStrings.result}: ${variantKey.value ?: "—"}")
+                    }
+                    if (!debugMessage.value.isNullOrBlank()) {
+                        Div({
+                            style {
+                                marginTop(6.px)
+                                fontSize(13.px)
+                                color(FlagentTheme.textLight(themeMode))
+                            }
+                        }) {
+                            Text(debugMessage.value!!)
+                        }
+                    }
+                }
                 Pre({
                     style {
                         padding(15.px)
@@ -653,7 +695,7 @@ private fun BatchEvaluationSection(initialFlagKey: String?) {
                         fontSize(12.px)
                     }
                 }) {
-                    Text("POST /api/v1/evaluation/batch")
+                    Text(if (loading.value) LocalizedStrings.loading else LocalizedStrings.evaluateBatch)
                 }
             }
             
@@ -694,7 +736,7 @@ private fun BatchEvaluationSection(initialFlagKey: String?) {
                         onInput { event -> flagIDs.value = event.value }
                         style {
                             width(100.percent)
-                            padding(5.px)
+                            padding(10.px, 12.px)
                             backgroundColor(FlagentTheme.inputBg(themeMode))
                             color(FlagentTheme.text(themeMode))
                             border {
@@ -702,7 +744,8 @@ private fun BatchEvaluationSection(initialFlagKey: String?) {
                                 style(LineStyle.Solid)
                                 color(FlagentTheme.inputBorder(themeMode))
                             }
-                            borderRadius(3.px)
+                            borderRadius(6.px)
+                            fontSize(14.px)
                         }
                     }
                 }
@@ -714,7 +757,7 @@ private fun BatchEvaluationSection(initialFlagKey: String?) {
                         onInput { event -> flagKeys.value = event.value }
                         style {
                             width(100.percent)
-                            padding(5.px)
+                            padding(10.px, 12.px)
                             backgroundColor(FlagentTheme.inputBg(themeMode))
                             color(FlagentTheme.text(themeMode))
                             border {
@@ -722,7 +765,8 @@ private fun BatchEvaluationSection(initialFlagKey: String?) {
                                 style(LineStyle.Solid)
                                 color(FlagentTheme.inputBorder(themeMode))
                             }
-                            borderRadius(3.px)
+                            borderRadius(6.px)
+                            fontSize(14.px)
                         }
                     }
                 }
