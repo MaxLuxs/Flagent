@@ -21,7 +21,11 @@ kotlin {
     jvmToolchain(25)
     androidLibrary {
         namespace = "com.flagent.openfeature"
-        compileSdk = libs.versions.android.compile.sdk.get().toInt()
+        compileSdk {
+            version = release(37) {
+                minorApiLevel = 2
+            }
+        }
         compilerOptions {
             jvmTarget.set(JvmTarget.JVM_25)
         }

@@ -10,15 +10,15 @@ class _$EvaluationBatchResponse extends EvaluationBatchResponse {
   @override
   final BuiltList<EvalResult> evaluationResults;
 
-  factory _$EvaluationBatchResponse(
-          [void Function(EvaluationBatchResponseBuilder)? updates]) =>
-      (EvaluationBatchResponseBuilder()..update(updates))._build();
+  factory _$EvaluationBatchResponse([
+    void Function(EvaluationBatchResponseBuilder)? updates,
+  ]) => (EvaluationBatchResponseBuilder()..update(updates))._build();
 
   _$EvaluationBatchResponse._({required this.evaluationResults}) : super._();
   @override
   EvaluationBatchResponse rebuild(
-          void Function(EvaluationBatchResponseBuilder) updates) =>
-      (toBuilder()..update(updates)).build();
+    void Function(EvaluationBatchResponseBuilder) updates,
+  ) => (toBuilder()..update(updates)).build();
 
   @override
   EvaluationBatchResponseBuilder toBuilder() =>
@@ -41,9 +41,9 @@ class _$EvaluationBatchResponse extends EvaluationBatchResponse {
 
   @override
   String toString() {
-    return (newBuiltValueToStringHelper(r'EvaluationBatchResponse')
-          ..add('evaluationResults', evaluationResults))
-        .toString();
+    return (newBuiltValueToStringHelper(
+      r'EvaluationBatchResponse',
+    )..add('evaluationResults', evaluationResults)).toString();
   }
 }
 
@@ -87,7 +87,8 @@ class EvaluationBatchResponseBuilder
   _$EvaluationBatchResponse _build() {
     _$EvaluationBatchResponse _$result;
     try {
-      _$result = _$v ??
+      _$result =
+          _$v ??
           _$EvaluationBatchResponse._(
             evaluationResults: evaluationResults.build(),
           );
@@ -98,7 +99,10 @@ class EvaluationBatchResponseBuilder
         evaluationResults.build();
       } catch (e) {
         throw BuiltValueNestedFieldError(
-            r'EvaluationBatchResponse', _$failedField, e.toString());
+          r'EvaluationBatchResponse',
+          _$failedField,
+          e.toString(),
+        );
       }
       rethrow;
     }

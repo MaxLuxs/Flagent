@@ -89,11 +89,7 @@ class SegmentDebugLogBuilder
   SegmentDebugLog build() => _build();
 
   _$SegmentDebugLog _build() {
-    final _$result = _$v ??
-        _$SegmentDebugLog._(
-          segmentID: segmentID,
-          msg: msg,
-        );
+    final _$result = _$v ?? _$SegmentDebugLog._(segmentID: segmentID, msg: msg);
     replace(_$result);
     return _$result;
   }

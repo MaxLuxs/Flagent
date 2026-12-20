@@ -3,6 +3,7 @@
     "declaration": true,
     "target": "ES5",
     "module": "commonjs",
+    "ignoreDeprecations": "6.0",
     "noImplicitAny": true,
     "outDir": "dist",
     "rootDir": ".",
@@ -12,6 +13,10 @@
     ],
     "typeRoots": [
       "node_modules/@types"
+    ],
+    "types": [
+      "node",
+      "jest"
     ]
   },
   "exclude": [

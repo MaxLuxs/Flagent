@@ -25,15 +25,15 @@ class _$Segment extends Segment {
   factory _$Segment([void Function(SegmentBuilder)? updates]) =>
       (SegmentBuilder()..update(updates))._build();
 
-  _$Segment._(
-      {required this.id,
-      required this.flagID,
-      required this.description,
-      required this.rank,
-      required this.rolloutPercent,
-      this.constraints,
-      this.distributions})
-      : super._();
+  _$Segment._({
+    required this.id,
+    required this.flagID,
+    required this.description,
+    required this.rank,
+    required this.rolloutPercent,
+    this.constraints,
+    this.distributions,
+  }) : super._();
   @override
   Segment rebuild(void Function(SegmentBuilder) updates) =>
       (toBuilder()..update(updates)).build();
@@ -153,17 +153,30 @@ class SegmentBuilder implements Builder<Segment, SegmentBuilder> {
   _$Segment _build() {
     _$Segment _$result;
     try {
-      _$result = _$v ??
+      _$result =
+          _$v ??
           _$Segment._(
             id: BuiltValueNullFieldError.checkNotNull(id, r'Segment', 'id'),
             flagID: BuiltValueNullFieldError.checkNotNull(
-                flagID, r'Segment', 'flagID'),
+              flagID,
+              r'Segment',
+              'flagID',
+            ),
             description: BuiltValueNullFieldError.checkNotNull(
-                description, r'Segment', 'description'),
-            rank:
-                BuiltValueNullFieldError.checkNotNull(rank, r'Segment', 'rank'),
+              description,
+              r'Segment',
+              'description',
+            ),
+            rank: BuiltValueNullFieldError.checkNotNull(
+              rank,
+              r'Segment',
+              'rank',
+            ),
             rolloutPercent: BuiltValueNullFieldError.checkNotNull(
-                rolloutPercent, r'Segment', 'rolloutPercent'),
+              rolloutPercent,
+              r'Segment',
+              'rolloutPercent',
+            ),
             constraints: _constraints?.build(),
             distributions: _distributions?.build(),
           );
@@ -176,7 +189,10 @@ class SegmentBuilder implements Builder<Segment, SegmentBuilder> {
         _distributions?.build();
       } catch (e) {
         throw BuiltValueNestedFieldError(
-            r'Segment', _$failedField, e.toString());
+          r'Segment',
+          _$failedField,
+          e.toString(),
+        );
       }
       rethrow;
     }

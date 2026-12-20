@@ -10,15 +10,15 @@ class _$PutSegmentReorderRequest extends PutSegmentReorderRequest {
   @override
   final BuiltList<int> segmentIDs;
 
-  factory _$PutSegmentReorderRequest(
-          [void Function(PutSegmentReorderRequestBuilder)? updates]) =>
-      (PutSegmentReorderRequestBuilder()..update(updates))._build();
+  factory _$PutSegmentReorderRequest([
+    void Function(PutSegmentReorderRequestBuilder)? updates,
+  ]) => (PutSegmentReorderRequestBuilder()..update(updates))._build();
 
   _$PutSegmentReorderRequest._({required this.segmentIDs}) : super._();
   @override
   PutSegmentReorderRequest rebuild(
-          void Function(PutSegmentReorderRequestBuilder) updates) =>
-      (toBuilder()..update(updates)).build();
+    void Function(PutSegmentReorderRequestBuilder) updates,
+  ) => (toBuilder()..update(updates)).build();
 
   @override
   PutSegmentReorderRequestBuilder toBuilder() =>
@@ -40,9 +40,9 @@ class _$PutSegmentReorderRequest extends PutSegmentReorderRequest {
 
   @override
   String toString() {
-    return (newBuiltValueToStringHelper(r'PutSegmentReorderRequest')
-          ..add('segmentIDs', segmentIDs))
-        .toString();
+    return (newBuiltValueToStringHelper(
+      r'PutSegmentReorderRequest',
+    )..add('segmentIDs', segmentIDs)).toString();
   }
 }
 
@@ -85,10 +85,8 @@ class PutSegmentReorderRequestBuilder
   _$PutSegmentReorderRequest _build() {
     _$PutSegmentReorderRequest _$result;
     try {
-      _$result = _$v ??
-          _$PutSegmentReorderRequest._(
-            segmentIDs: segmentIDs.build(),
-          );
+      _$result =
+          _$v ?? _$PutSegmentReorderRequest._(segmentIDs: segmentIDs.build());
     } catch (_) {
       late String _$failedField;
       try {
@@ -96,7 +94,10 @@ class PutSegmentReorderRequestBuilder
         segmentIDs.build();
       } catch (e) {
         throw BuiltValueNestedFieldError(
-            r'PutSegmentReorderRequest', _$failedField, e.toString());
+          r'PutSegmentReorderRequest',
+          _$failedField,
+          e.toString(),
+        );
       }
       rethrow;
     }

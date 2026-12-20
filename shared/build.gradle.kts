@@ -9,7 +9,11 @@ kotlin {
     jvm()
     androidLibrary {
         namespace = "com.flagent.shared"
-        compileSdk = libs.versions.android.compile.sdk.get().toInt()
+        compileSdk {
+            version = release(37) {
+                minorApiLevel = 2
+            }
+        }
     }
     js(IR) {
         browser()

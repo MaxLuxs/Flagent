@@ -19,7 +19,7 @@
     "test:all-scenarios": "./scripts/run-e2e-with-backend.sh oss && ./scripts/run-e2e-with-backend.sh tenant && ./scripts/run-e2e-with-backend.sh auth"
   },
   "devDependencies": {
-    "@playwright/test": "^1.49.0",
-    "typescript": "^5.7.0"
+    "@playwright/test": "^1.66.1",
+    "typescript": "^7.1.2"
   }
 }

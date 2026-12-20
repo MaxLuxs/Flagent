@@ -98,12 +98,9 @@ class InfoBuilder implements Builder<Info, InfoBuilder> {
   Info build() => _build();
 
   _$Info _build() {
-    final _$result = _$v ??
-        _$Info._(
-          version: version,
-          buildTime: buildTime,
-          gitCommit: gitCommit,
-        );
+    final _$result =
+        _$v ??
+        _$Info._(version: version, buildTime: buildTime, gitCommit: gitCommit);
     replace(_$result);
     return _$result;
   }

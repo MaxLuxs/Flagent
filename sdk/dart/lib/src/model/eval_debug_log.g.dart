@@ -93,7 +93,8 @@ class EvalDebugLogBuilder
   _$EvalDebugLog _build() {
     _$EvalDebugLog _$result;
     try {
-      _$result = _$v ??
+      _$result =
+          _$v ??
           _$EvalDebugLog._(
             msg: msg,
             segmentDebugLogs: _segmentDebugLogs?.build(),
@@ -105,7 +106,10 @@ class EvalDebugLogBuilder
         _segmentDebugLogs?.build();
       } catch (e) {
         throw BuiltValueNestedFieldError(
-            r'EvalDebugLog', _$failedField, e.toString());
+          r'EvalDebugLog',
+          _$failedField,
+          e.toString(),
+        );
       }
       rethrow;
     }

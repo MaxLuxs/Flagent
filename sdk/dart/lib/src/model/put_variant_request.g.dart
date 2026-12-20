@@ -12,9 +12,9 @@ class _$PutVariantRequest extends PutVariantRequest {
   @override
   final BuiltMap<String, JsonObject?>? attachment;
 
-  factory _$PutVariantRequest(
-          [void Function(PutVariantRequestBuilder)? updates]) =>
-      (PutVariantRequestBuilder()..update(updates))._build();
+  factory _$PutVariantRequest([
+    void Function(PutVariantRequestBuilder)? updates,
+  ]) => (PutVariantRequestBuilder()..update(updates))._build();
 
   _$PutVariantRequest._({required this.key, this.attachment}) : super._();
   @override
@@ -95,10 +95,14 @@ class PutVariantRequestBuilder
   _$PutVariantRequest _build() {
     _$PutVariantRequest _$result;
     try {
-      _$result = _$v ??
+      _$result =
+          _$v ??
           _$PutVariantRequest._(
             key: BuiltValueNullFieldError.checkNotNull(
-                key, r'PutVariantRequest', 'key'),
+              key,
+              r'PutVariantRequest',
+              'key',
+            ),
             attachment: _attachment?.build(),
           );
     } catch (_) {
@@ -108,7 +112,10 @@ class PutVariantRequestBuilder
         _attachment?.build();
       } catch (e) {
         throw BuiltValueNestedFieldError(
-            r'PutVariantRequest', _$failedField, e.toString());
+          r'PutVariantRequest',
+          _$failedField,
+          e.toString(),
+        );
       }
       rethrow;
     }

@@ -19,12 +19,12 @@ class _$FlagSnapshot extends FlagSnapshot {
   factory _$FlagSnapshot([void Function(FlagSnapshotBuilder)? updates]) =>
       (FlagSnapshotBuilder()..update(updates))._build();
 
-  _$FlagSnapshot._(
-      {required this.id,
-      this.updatedBy,
-      required this.flag,
-      required this.updatedAt})
-      : super._();
+  _$FlagSnapshot._({
+    required this.id,
+    this.updatedBy,
+    required this.flag,
+    required this.updatedAt,
+  }) : super._();
   @override
   FlagSnapshot rebuild(void Function(FlagSnapshotBuilder) updates) =>
       (toBuilder()..update(updates)).build();
@@ -116,14 +116,21 @@ class FlagSnapshotBuilder
   _$FlagSnapshot _build() {
     _$FlagSnapshot _$result;
     try {
-      _$result = _$v ??
+      _$result =
+          _$v ??
           _$FlagSnapshot._(
             id: BuiltValueNullFieldError.checkNotNull(
-                id, r'FlagSnapshot', 'id'),
+              id,
+              r'FlagSnapshot',
+              'id',
+            ),
             updatedBy: updatedBy,
             flag: flag.build(),
             updatedAt: BuiltValueNullFieldError.checkNotNull(
-                updatedAt, r'FlagSnapshot', 'updatedAt'),
+              updatedAt,
+              r'FlagSnapshot',
+              'updatedAt',
+            ),
           );
     } catch (_) {
       late String _$failedField;
@@ -132,7 +139,10 @@ class FlagSnapshotBuilder
         flag.build();
       } catch (e) {
         throw BuiltValueNestedFieldError(
-            r'FlagSnapshot', _$failedField, e.toString());
+          r'FlagSnapshot',
+          _$failedField,
+          e.toString(),
+        );
       }
       rethrow;
     }

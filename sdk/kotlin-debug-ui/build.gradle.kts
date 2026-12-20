@@ -23,7 +23,11 @@ kotlin {
     jvmToolchain(25)
     androidLibrary {
         namespace = "com.flagent.debug.ui"
-        compileSdk = 37
+        compileSdk {
+            version = release(37) {
+                minorApiLevel = 2
+            }
+        }
         compilerOptions {
             jvmTarget.set(JvmTarget.JVM_25)
         }

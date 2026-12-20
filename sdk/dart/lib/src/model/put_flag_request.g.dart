@@ -21,13 +21,13 @@ class _$PutFlagRequest extends PutFlagRequest {
   factory _$PutFlagRequest([void Function(PutFlagRequestBuilder)? updates]) =>
       (PutFlagRequestBuilder()..update(updates))._build();
 
-  _$PutFlagRequest._(
-      {this.description,
-      this.key,
-      this.dataRecordsEnabled,
-      this.entityType,
-      this.notes})
-      : super._();
+  _$PutFlagRequest._({
+    this.description,
+    this.key,
+    this.dataRecordsEnabled,
+    this.entityType,
+    this.notes,
+  }) : super._();
   @override
   PutFlagRequest rebuild(void Function(PutFlagRequestBuilder) updates) =>
       (toBuilder()..update(updates)).build();
@@ -126,7 +126,8 @@ class PutFlagRequestBuilder
   PutFlagRequest build() => _build();
 
   _$PutFlagRequest _build() {
-    final _$result = _$v ??
+    final _$result =
+        _$v ??
         _$PutFlagRequest._(
           description: description,
           key: key,

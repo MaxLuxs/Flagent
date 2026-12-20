@@ -3,7 +3,7 @@ description: Flagent Flutter sample with UI — evaluation, batch, debug screen.
 version: 0.1.6
 
 environment:
-  sdk: '>=3.0.0 <4.0.0'
+  sdk: '>=3.11.0 <4.0.0'
 
 dependencies:
   flutter:

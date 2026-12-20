@@ -48,6 +48,12 @@ jobs:
       
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
+
+      - name: Install Android SDK Platform 37.2
+        run: |
+          SDKMANAGER="${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKMANAGER" ]; then SDKMANAGER="$(command -v sdkmanager)"; fi
+          yes | "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "platforms;android-37.2"
       
       - name: Build with Gradle
         run: ./gradlew build --no-daemon -x test
@@ -262,6 +268,11 @@ jobs:
             ${{ runner.os }}-gradle-
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
+      - name: Install Android SDK Platform 37.2
+        run: |
+          SDKMANAGER="${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKMANAGER" ]; then SDKMANAGER="$(command -v sdkmanager)"; fi
+          yes | "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "platforms;android-37.2"
       - name: Build android-sample app
         run: ./gradlew :android-sample:app:assembleDebug --no-daemon
 

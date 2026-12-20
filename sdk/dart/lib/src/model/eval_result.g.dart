@@ -33,19 +33,19 @@ class _$EvalResult extends EvalResult {
   factory _$EvalResult([void Function(EvalResultBuilder)? updates]) =>
       (EvalResultBuilder()..update(updates))._build();
 
-  _$EvalResult._(
-      {this.flagID,
-      this.flagKey,
-      this.flagSnapshotID,
-      this.flagTags,
-      this.segmentID,
-      this.variantID,
-      this.variantKey,
-      this.variantAttachment,
-      this.evalContext,
-      this.timestamp,
-      this.evalDebugLog})
-      : super._();
+  _$EvalResult._({
+    this.flagID,
+    this.flagKey,
+    this.flagSnapshotID,
+    this.flagTags,
+    this.segmentID,
+    this.variantID,
+    this.variantKey,
+    this.variantAttachment,
+    this.evalContext,
+    this.timestamp,
+    this.evalDebugLog,
+  }) : super._();
   @override
   EvalResult rebuild(void Function(EvalResultBuilder) updates) =>
       (toBuilder()..update(updates)).build();
@@ -200,7 +200,8 @@ class EvalResultBuilder implements Builder<EvalResult, EvalResultBuilder> {
   _$EvalResult _build() {
     _$EvalResult _$result;
     try {
-      _$result = _$v ??
+      _$result =
+          _$v ??
           _$EvalResult._(
             flagID: flagID,
             flagKey: flagKey,
@@ -229,7 +230,10 @@ class EvalResultBuilder implements Builder<EvalResult, EvalResultBuilder> {
         _evalDebugLog?.build();
       } catch (e) {
         throw BuiltValueNestedFieldError(
-            r'EvalResult', _$failedField, e.toString());
+          r'EvalResult',
+          _$failedField,
+          e.toString(),
+        );
       }
       rethrow;
     }

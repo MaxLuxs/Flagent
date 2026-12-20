@@ -64,19 +64,19 @@ ConstraintOperator_Enum _$constraintOperatorEnumValueOf(String name) {
 
 final BuiltSet<ConstraintOperator_Enum> _$constraintOperatorEnumValues =
     BuiltSet<ConstraintOperator_Enum>(const <ConstraintOperator_Enum>[
-  _$constraintOperatorEnum_EQ,
-  _$constraintOperatorEnum_NEQ,
-  _$constraintOperatorEnum_LT,
-  _$constraintOperatorEnum_LTE,
-  _$constraintOperatorEnum_GT,
-  _$constraintOperatorEnum_GTE,
-  _$constraintOperatorEnum_EREG,
-  _$constraintOperatorEnum_NEREG,
-  _$constraintOperatorEnum_IN,
-  _$constraintOperatorEnum_NOTIN,
-  _$constraintOperatorEnum_CONTAINS,
-  _$constraintOperatorEnum_NOTCONTAINS,
-]);
+      _$constraintOperatorEnum_EQ,
+      _$constraintOperatorEnum_NEQ,
+      _$constraintOperatorEnum_LT,
+      _$constraintOperatorEnum_LTE,
+      _$constraintOperatorEnum_GT,
+      _$constraintOperatorEnum_GTE,
+      _$constraintOperatorEnum_EREG,
+      _$constraintOperatorEnum_NEREG,
+      _$constraintOperatorEnum_IN,
+      _$constraintOperatorEnum_NOTIN,
+      _$constraintOperatorEnum_CONTAINS,
+      _$constraintOperatorEnum_NOTCONTAINS,
+    ]);
 
 Serializer<ConstraintOperator_Enum> _$constraintOperatorEnumSerializer =
     _$ConstraintOperator_EnumSerializer();
@@ -118,16 +118,20 @@ class _$ConstraintOperator_EnumSerializer
   final String wireName = 'ConstraintOperator_Enum';
 
   @override
-  Object serialize(Serializers serializers, ConstraintOperator_Enum object,
-          {FullType specifiedType = FullType.unspecified}) =>
-      _toWire[object.name] ?? object.name;
+  Object serialize(
+    Serializers serializers,
+    ConstraintOperator_Enum object, {
+    FullType specifiedType = FullType.unspecified,
+  }) => _toWire[object.name] ?? object.name;
 
   @override
   ConstraintOperator_Enum deserialize(
-          Serializers serializers, Object serialized,
-          {FullType specifiedType = FullType.unspecified}) =>
-      ConstraintOperator_Enum.valueOf(
-          _fromWire[serialized] ?? (serialized is String ? serialized : ''));
+    Serializers serializers,
+    Object serialized, {
+    FullType specifiedType = FullType.unspecified,
+  }) => ConstraintOperator_Enum.valueOf(
+    _fromWire[serialized] ?? (serialized is String ? serialized : ''),
+  );
 }
 
 class _$Constraint extends Constraint {
@@ -145,13 +149,13 @@ class _$Constraint extends Constraint {
   factory _$Constraint([void Function(ConstraintBuilder)? updates]) =>
       (ConstraintBuilder()..update(updates))._build();
 
-  _$Constraint._(
-      {required this.id,
-      required this.segmentID,
-      required this.property,
-      required this.operator_,
-      required this.value})
-      : super._();
+  _$Constraint._({
+    required this.id,
+    required this.segmentID,
+    required this.property,
+    required this.operator_,
+    required this.value,
+  }) : super._();
   @override
   Constraint rebuild(void Function(ConstraintBuilder) updates) =>
       (toBuilder()..update(updates)).build();
@@ -249,17 +253,30 @@ class ConstraintBuilder implements Builder<Constraint, ConstraintBuilder> {
   Constraint build() => _build();
 
   _$Constraint _build() {
-    final _$result = _$v ??
+    final _$result =
+        _$v ??
         _$Constraint._(
           id: BuiltValueNullFieldError.checkNotNull(id, r'Constraint', 'id'),
           segmentID: BuiltValueNullFieldError.checkNotNull(
-              segmentID, r'Constraint', 'segmentID'),
+            segmentID,
+            r'Constraint',
+            'segmentID',
+          ),
           property: BuiltValueNullFieldError.checkNotNull(
-              property, r'Constraint', 'property'),
+            property,
+            r'Constraint',
+            'property',
+          ),
           operator_: BuiltValueNullFieldError.checkNotNull(
-              operator_, r'Constraint', 'operator_'),
+            operator_,
+            r'Constraint',
+            'operator_',
+          ),
           value: BuiltValueNullFieldError.checkNotNull(
-              value, r'Constraint', 'value'),
+            value,
+            r'Constraint',
+            'value',
+          ),
         );
     replace(_$result);
     return _$result;
