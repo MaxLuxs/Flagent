@@ -380,7 +380,8 @@ fun Dashboard(tenantViewModel: TenantViewModel? = null) {
                                         overview.topFlags,
                                         LocalizedStrings.topFlagsByEvaluations,
                                         themeMode,
-                                        maxBars = 8
+                                        maxBars = 8,
+                                        descriptionsByFlagId = flags.associate { it.id to it.description },
                                     )
                                 }
                             }

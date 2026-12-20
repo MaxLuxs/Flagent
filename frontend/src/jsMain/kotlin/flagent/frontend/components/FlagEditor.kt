@@ -81,6 +81,31 @@ fun FlagEditor(flagId: Int?) {
             padding(0.px)
         }
     }) {
+        Button({
+            attr("aria-label", LocalizedStrings.backToFlags)
+            onClick { Router.navigateTo(Route.FlagsList) }
+            style {
+                display(DisplayStyle.Flex)
+                alignItems(AlignItems.Center)
+                gap(6.px)
+                marginBottom(12.px)
+                padding(8.px, 12.px)
+                backgroundColor(FlagentTheme.cardBg(themeMode))
+                color(FlagentTheme.text(themeMode))
+                border {
+                    width(1.px)
+                    style(LineStyle.Solid)
+                    color(FlagentTheme.cardBorder(themeMode))
+                }
+                borderRadius(6.px)
+                cursor("pointer")
+                fontSize(14.px)
+                fontWeight("600")
+            }
+        }) {
+            Text("←")
+            Text(LocalizedStrings.backToFlags)
+        }
         if (loading.value) {
             Spinner()
         } else if (error.value != null) {

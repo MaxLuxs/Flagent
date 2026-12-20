@@ -495,7 +495,7 @@ private fun SingleEvaluationSection(initialFlagKey: String?) {
                             color(FlagentTheme.text(themeMode))
                         }
                     }) {
-                        Text("${LocalizedStrings.variantResult}: ${variantKey.value ?: "—"}")
+                        Text("${LocalizedStrings.result}: ${variantKey.value ?: "—"}")
                     }
                     if (!debugMessage.value.isNullOrBlank()) {
                         Div({
