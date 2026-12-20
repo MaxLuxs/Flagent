@@ -149,10 +149,11 @@ See [docker-compose.yml](docker-compose.yml) for PostgreSQL setup.
   - PostgreSQL: `jdbc:postgresql://localhost:5432/flagent`
   - MySQL: `jdbc:mysql://localhost:3306/flagent`
 
-**Admin Authentication (default: `admin@local` / `admin`):**
-- `FLAGENT_ADMIN_EMAIL` - Admin email (default: `admin@local`)
-- `FLAGENT_ADMIN_PASSWORD` - Admin password (default: `admin`)
-- `FLAGENT_JWT_AUTH_SECRET` - JWT secret for tokens (min 32 chars, required for production)
+**Admin Authentication:**
+`./gradlew :backend:run` does not set these. Export them before starting the backend (login fails otherwise). Docker image and Compose set the local values below.
+- `FLAGENT_ADMIN_EMAIL` - Admin email (use `admin@local` for local run)
+- `FLAGENT_ADMIN_PASSWORD` - Admin password (use `admin` for local run)
+- `FLAGENT_JWT_AUTH_SECRET` - JWT secret for tokens (min 32 chars, required for login)
 
 **Server:**
 - `PORT` - Server port (default: `18000`)
@@ -181,19 +182,25 @@ git clone https://github.com/MaxLuxs/Flagent.git flagent && cd flagent
 **3. Or run separately:**
 ```bash
 # Terminal 1 – backend
+export FLAGENT_ADMIN_EMAIL=admin@local
+export FLAGENT_ADMIN_PASSWORD=admin
+export FLAGENT_JWT_AUTH_SECRET=dev-secret-at-least-32-characters-long
 ./gradlew :backend:run
 
 # Terminal 2 – frontend
 ./gradlew :frontend:jsBrowserDevelopmentRun
 ```
-Then open http://localhost:8080. Frontend defaults to edition `open_source` and `ENV_API_BASE_URL=http://localhost:18000` in `frontend/src/jsMain/resources/index.html`.
+Then open http://localhost:8080. Frontend defaults to edition `open_source` and `ENV_API_BASE_URL=http://localhost:18000` in `frontend/src/jsMain/resources/index.html`. Login with `admin@local` / `admin`.
 
 **4. Production-like (single process):** build frontend so backend can serve static files, then run backend from repo root:
 ```bash
 ./gradlew :frontend:jsBrowserDevelopmentWebpack
+export FLAGENT_ADMIN_EMAIL=admin@local
+export FLAGENT_ADMIN_PASSWORD=admin
+export FLAGENT_JWT_AUTH_SECRET=dev-secret-at-least-32-characters-long
 ./gradlew :backend:run
 ```
-Backend serves the UI from `frontend/build/dist/js/developmentExecutable` when present; open http://localhost:18000.
+Backend serves the UI from `frontend/build/kotlin-webpack/js/developmentExecutable` when present; open http://localhost:18000.
 
 **Docker:** The image includes UI. Single `docker run` gives you full Flagent at http://localhost:18000.
 

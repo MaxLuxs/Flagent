@@ -241,9 +241,14 @@ tasks.jacocoTestReport {
     )
 }
 
-// Configure shadowJar to use zip64 for large archives
+// Fat JAR must keep Flyway's CoreResourceTypeProvider. Shadow 9 defaults to
+// DuplicatesStrategy.EXCLUDE, which drops later META-INF/services entries before merge.
 tasks.named<ShadowJar>("shadowJar") {
     isZip64 = true
+    mergeServiceFiles()
+    filesMatching("META-INF/services/**") {
+        duplicatesStrategy = DuplicatesStrategy.INCLUDE
+    }
 }
 
 // Configure OpenAPI compiler extension for runtime metadata generation

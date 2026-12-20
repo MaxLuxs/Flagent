@@ -150,6 +150,13 @@
             text-decoration: none;
         }
         
+        .app-nav-toggle {
+            display: none;
+        }
+        .app-sidebar-backdrop {
+            display: none;
+        }
+
         /* Responsive design */
         @media (max-width: 768px) {
             body {
@@ -211,6 +218,34 @@
             /* App shell content area */
             .app-content-area {
                 padding: 16px !important;
+            }
+            .app-sidebar {
+                display: none !important;
+            }
+            .app-sidebar.app-sidebar-open {
+                display: block !important;
+                position: fixed !important;
+                top: 66px;
+                left: 0;
+                bottom: 0;
+                z-index: 40;
+                width: 220px !important;
+                box-shadow: 4px 0 16px rgba(0,0,0,0.35);
+            }
+            .app-sidebar-backdrop {
+                display: block;
+                position: fixed;
+                inset: 0;
+                background: rgba(0,0,0,0.4);
+                z-index: 30;
+            }
+            button.app-nav-toggle {
+                display: flex !important;
+                width: auto !important;
+            }
+            .app-navbar-links {
+                flex-wrap: wrap;
+                justify-content: flex-end;
             }
         }
         
