@@ -113,9 +113,12 @@ class SubjectTest {
         every { AppConfig.cookieAuthEnabled } returns true
         every { AppConfig.cookieAuthUserField } returns "CF_Authorization"
         every { AppConfig.cookieAuthUserFieldJWTClaim } returns "email"
+        every { AppConfig.jwtAuthSecret } returns "test-secret"
+        every { AppConfig.jwtAuthSigningMethod } returns "HS256"
         
-        // Create a JWT token with email claim
-        val cookieValue = "eyJhbGciOiJIUzI1NiIsImtpZCI6IjEyMzQ1In0.eyJzdWIiOiIxMjM0NTY3ODkwIiwiZW1haWwiOiJhYmNAZXhhbXBsZS5jb20iLCJpYXQiOjE1MTYyMzkwMjJ9.tzRXenFic8Eqg2awzO0eiX6Rozy_mmsJVzLJfUUfREI"
+        val cookieValue = JWT.create()
+            .withClaim("email", "abc@example.com")
+            .sign(Algorithm.HMAC256("test-secret"))
         
         application {
             install(ContentNegotiation) {
@@ -256,9 +259,12 @@ class SubjectTest {
         every { AppConfig.cookieAuthEnabled } returns true
         every { AppConfig.cookieAuthUserField } returns "CF_Authorization"
         every { AppConfig.cookieAuthUserFieldJWTClaim } returns "email"
+        every { AppConfig.jwtAuthSecret } returns "test-secret"
+        every { AppConfig.jwtAuthSigningMethod } returns "HS256"
         
-        // JWT token without email claim
-        val cookieValue = "eyJhbGciOiJIUzI1NiIsImtpZCI6IjEyMzQ1In0.eyJzdWIiOiIxMjM0NTY3ODkwIiwiaWF0IjoxNTE2MjM5MDIyfQ.C_YsEkcHa7aSVQILzJAayFgJk-sj1cmNWIWUm7m7vy4"
+        val cookieValue = JWT.create()
+            .withSubject("1234567890")
+            .sign(Algorithm.HMAC256("test-secret"))
         
         application {
             install(ContentNegotiation) {
@@ -385,6 +391,8 @@ class SubjectTest {
         every { AppConfig.cookieAuthEnabled } returns true
         every { AppConfig.cookieAuthUserField } returns "CF_Authorization"
         every { AppConfig.cookieAuthUserFieldJWTClaim } returns "email"
+        every { AppConfig.jwtAuthSecret } returns "test-secret"
+        every { AppConfig.jwtAuthSigningMethod } returns "HS256"
         
         application {
             install(ContentNegotiation) {

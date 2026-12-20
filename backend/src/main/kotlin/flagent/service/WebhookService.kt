@@ -18,8 +18,11 @@ import io.ktor.serialization.kotlinx.json.json
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.job
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import mu.KotlinLogging
@@ -68,12 +71,27 @@ class WebhookService(
     }
 
     /**
+     * Cancel in-flight webhook work. Call before closing the database.
+     */
+    fun stop() {
+        runBlocking {
+            scope.cancel()
+            scope.coroutineContext.job.join()
+        }
+        httpClient.close()
+    }
+
+    /**
      * Dispatch webhook event synchronously (used in tests and internal flows).
      */
     suspend fun dispatchSync(event: String, payload: WebhookPayload) {
-        val webhooks = webhookRepository.findByEvent(event, tenantId)
-        webhooks.forEach { webhook ->
-            dispatchToWebhook(webhook, event, payload)
+        try {
+            val webhooks = webhookRepository.findByEvent(event, tenantId)
+            webhooks.forEach { webhook ->
+                dispatchToWebhook(webhook, event, payload)
+            }
+        } catch (e: Exception) {
+            logger.warn(e) { "Webhook dispatch failed for event=$event" }
         }
     }
 
@@ -82,12 +100,16 @@ class WebhookService(
      */
     fun dispatchFlagCreated(flagId: Int) {
         scope.launch {
-            val flag = flagRepository?.findById(flagId) ?: return@launch
-            val data = mapFlagToResponse(flag)
-            dispatch(
-                WebhookEvents.FLAG_CREATED,
-                WebhookPayload(event = WebhookEvents.FLAG_CREATED, flagData = data)
-            )
+            try {
+                val flag = flagRepository?.findById(flagId) ?: return@launch
+                val data = mapFlagToResponse(flag)
+                dispatch(
+                    WebhookEvents.FLAG_CREATED,
+                    WebhookPayload(event = WebhookEvents.FLAG_CREATED, flagData = data)
+                )
+            } catch (e: Exception) {
+                logger.warn(e) { "Failed to dispatch flag.created for flagId=$flagId" }
+            }
         }
     }
 
@@ -96,12 +118,16 @@ class WebhookService(
      */
     fun dispatchFlagUpdated(flagId: Int) {
         scope.launch {
-            val flag = flagRepository?.findById(flagId) ?: return@launch
-            val data = mapFlagToResponse(flag)
-            dispatch(
-                WebhookEvents.FLAG_UPDATED,
-                WebhookPayload(event = WebhookEvents.FLAG_UPDATED, flagData = data)
-            )
+            try {
+                val flag = flagRepository?.findById(flagId) ?: return@launch
+                val data = mapFlagToResponse(flag)
+                dispatch(
+                    WebhookEvents.FLAG_UPDATED,
+                    WebhookPayload(event = WebhookEvents.FLAG_UPDATED, flagData = data)
+                )
+            } catch (e: Exception) {
+                logger.warn(e) { "Failed to dispatch flag.updated for flagId=$flagId" }
+            }
         }
     }
 
@@ -121,10 +147,14 @@ class WebhookService(
      */
     fun dispatchFlagToggled(flagId: Int, enabled: Boolean) {
         scope.launch {
-            val flag = flagRepository?.findById(flagId) ?: return@launch
-            val data = mapFlagToResponse(flag)
-            val event = if (enabled) WebhookEvents.FLAG_ENABLED else WebhookEvents.FLAG_DISABLED
-            dispatch(event, WebhookPayload(event = event, flagData = data))
+            try {
+                val flag = flagRepository?.findById(flagId) ?: return@launch
+                val data = mapFlagToResponse(flag)
+                val event = if (enabled) WebhookEvents.FLAG_ENABLED else WebhookEvents.FLAG_DISABLED
+                dispatch(event, WebhookPayload(event = event, flagData = data))
+            } catch (e: Exception) {
+                logger.warn(e) { "Failed to dispatch flag toggle for flagId=$flagId" }
+            }
         }
     }
 

@@ -142,6 +142,7 @@ class FlagServiceTest {
         
         coEvery { flagRepository.create(any()) } returns createdFlag
         coEvery { flagSnapshotService.saveFlagSnapshot(any(), any()) } just Runs
+        coEvery { flagRepository.findById(1) } returns createdFlag
         
         val result = flagService.createFlag(command)
         
@@ -157,6 +158,7 @@ class FlagServiceTest {
         
         coEvery { flagRepository.create(any()) } returns createdFlag
         coEvery { flagSnapshotService.saveFlagSnapshot(any(), any()) } just Runs
+        coEvery { flagRepository.findById(1) } returns createdFlag
         
         val result = flagService.createFlag(command)
         
@@ -362,10 +364,18 @@ class FlagServiceTest {
         coEvery { variantService.createVariant(any(), any()) } returns variant
         coEvery { distributionService.updateDistributions(any(), any()) } just Runs
         coEvery { flagSnapshotService.saveFlagSnapshot(any(), any()) } just Runs
+        coEvery { flagRepository.findById(1) } returns createdFlag.copy(
+            segments = listOf(segment),
+            variants = listOf(variant),
+            snapshotId = 10
+        )
         
         val result = flagService.createFlag(command, updatedBy = "test-user")
         
         assertEquals("my-flag", result.key)
+        assertEquals(1, result.segments.size)
+        assertEquals(1, result.variants.size)
+        assertEquals(10, result.snapshotId)
         coVerify { flagRepository.create(any()) }
         coVerify { segmentService.createSegment(any(), "test-user") }
         coVerify { variantService.createVariant(any(), "test-user") }
@@ -392,6 +402,7 @@ class FlagServiceTest {
         
         coEvery { flagRepository.create(any()) } returns createdFlag
         coEvery { flagSnapshotService.saveFlagSnapshot(any(), any()) } just Runs
+        coEvery { flagRepository.findById(1) } returns createdFlag
         
         val result = flagService.createFlag(command, updatedBy = "test-user")
         

@@ -131,6 +131,7 @@ fun AnalyticsPage() {
                 }
             }
             "events" -> {
+                isLoading = false
                 isLoadingEvents = true
                 try {
                     val platform = eventsFilterPlatform.takeIf { it.isNotBlank() }
@@ -165,6 +166,9 @@ fun AnalyticsPage() {
                     analyticsOverviewPrevious = null
                 }
                 isLoadingEvents = false
+            }
+            else -> {
+                isLoading = false
             }
         }
     }

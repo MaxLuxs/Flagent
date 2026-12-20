@@ -3,6 +3,7 @@ package flagent.route
 import flagent.api.constants.ApiConstants
 import flagent.cache.impl.EvalCache
 import flagent.cache.impl.EvalCacheJSON
+import flagent.middleware.withManagementAuth
 import flagent.service.ExportService
 import io.ktor.http.ContentType
 import io.ktor.http.HttpHeaders
@@ -20,6 +21,7 @@ import kotlinx.serialization.json.Json
  * Export API endpoints
  */
 fun Routing.configureExportRoutes(evalCache: EvalCache, exportService: ExportService) {
+    withManagementAuth {
     route(ApiConstants.API_BASE_PATH) {
         route("/export") {
             // GET /api/v1/export/gitops - export GitOps format (YAML/JSON) for import round-trip
@@ -91,5 +93,6 @@ fun Routing.configureExportRoutes(evalCache: EvalCache, exportService: ExportSer
                 }
             }
         }
+    }
     }
 }

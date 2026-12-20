@@ -49,19 +49,25 @@ fun kotlinx.serialization.json.JsonObject.booleanOrNull(key: String): Boolean? =
  */
 class AuthenticatedTestClient(
     private val client: HttpClient,
-    private val apiKey: String?
+    private val apiKey: String?,
+    private val bearerToken: String? = null
 ) {
+    private fun io.ktor.client.request.HttpRequestBuilder.applyAuth() {
+        if (apiKey != null) header("X-API-Key", apiKey)
+        if (bearerToken != null) header(HttpHeaders.Authorization, "Bearer $bearerToken")
+    }
+
     suspend fun get(url: String, block: io.ktor.client.request.HttpRequestBuilder.() -> Unit = {}) =
-        client.get(url) { if (apiKey != null) header("X-API-Key", apiKey); block() }
+        client.get(url) { applyAuth(); block() }
 
     suspend fun post(url: String, block: io.ktor.client.request.HttpRequestBuilder.() -> Unit = {}) =
-        client.post(url) { if (apiKey != null) header("X-API-Key", apiKey); block() }
+        client.post(url) { applyAuth(); block() }
 
     suspend fun put(url: String, block: io.ktor.client.request.HttpRequestBuilder.() -> Unit = {}) =
-        client.put(url) { if (apiKey != null) header("X-API-Key", apiKey); block() }
+        client.put(url) { applyAuth(); block() }
 
     suspend fun delete(url: String, block: io.ktor.client.request.HttpRequestBuilder.() -> Unit = {}) =
-        client.delete(url) { if (apiKey != null) header("X-API-Key", apiKey); block() }
+        client.delete(url) { applyAuth(); block() }
 
     /** No-op: test engine manages lifecycle; do not close the underlying client. */
     fun close() {}
@@ -95,5 +101,29 @@ suspend fun ApplicationTestBuilder.createAuthenticatedClient(): AuthenticatedTes
     } catch (_: Exception) {
         null
     }
-    return AuthenticatedTestClient(client, apiKey)
+    val bearerToken = try {
+        val email = System.getenv("FLAGENT_ADMIN_EMAIL")
+        val password = System.getenv("FLAGENT_ADMIN_PASSWORD")
+        if (email.isNullOrBlank() || password.isNullOrBlank()) {
+            null
+        } else {
+            val login = client.post("/auth/login") {
+                contentType(ContentType.Application.Json)
+                setBody(
+                    buildJsonObject {
+                        put("email", email)
+                        put("password", password)
+                    }.toString()
+                )
+            }
+            if (login.status != HttpStatusCode.Created && login.status != HttpStatusCode.OK) {
+                null
+            } else {
+                Json.parseToJsonElement(login.bodyAsText()).jsonObject["token"]?.jsonPrimitive?.content
+            }
+        }
+    } catch (_: Exception) {
+        null
+    }
+    return AuthenticatedTestClient(client, apiKey, bearerToken)
 }

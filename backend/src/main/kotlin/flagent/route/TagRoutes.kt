@@ -4,6 +4,7 @@ import flagent.api.constants.ApiConstants
 import flagent.api.model.CreateTagRequest
 import flagent.route.mapper.ResponseMappers.mapTagToResponse
 import flagent.service.TagService
+import flagent.middleware.withManagementAuth
 import flagent.service.command.CreateTagCommand
 import flagent.util.getSubject
 import io.ktor.http.HttpStatusCode
@@ -19,6 +20,7 @@ import io.ktor.server.routing.route
  * Tag CRUD API endpoints
  */
 fun Routing.configureTagRoutes(tagService: TagService) {
+    withManagementAuth {
     route(ApiConstants.API_BASE_PATH) {
         // GET /api/v1/tags - find all tags
         route("/tags") {
@@ -108,5 +110,6 @@ fun Routing.configureTagRoutes(tagService: TagService) {
                 }
             }
         }
+    }
     }
 }

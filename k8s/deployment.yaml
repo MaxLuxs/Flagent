@@ -25,12 +25,10 @@ spec:
           name: http
           protocol: TCP
         env:
-        - name: FLAGENT_HOST
+        - name: HOST
           value: "0.0.0.0"
-        - name: FLAGENT_PORT
+        - name: PORT
           value: "18000"
-        - name: FLAGENT_DB_DRIVER
-          value: "postgres"
         - name: FLAGENT_DB_HOST
           valueFrom:
             secretKeyRef:
@@ -53,7 +51,11 @@ spec:
             secretKeyRef:
               name: flagent-secrets
               key: db-password
-        - name: FLAGENT_EVAL_CACHE_REFRESH_INTERVAL
+        - name: FLAGENT_DB_DBDRIVER
+          value: "postgres"
+        - name: FLAGENT_DB_DBCONNECTIONSTR
+          value: "jdbc:postgresql://$(FLAGENT_DB_HOST):$(FLAGENT_DB_PORT)/$(FLAGENT_DB_DATABASE)?user=$(FLAGENT_DB_USER)&password=$(FLAGENT_DB_PASSWORD)&sslmode=disable"
+        - name: FLAGENT_EVALCACHE_REFRESHINTERVAL
           value: "60000"
         resources:
           requests:

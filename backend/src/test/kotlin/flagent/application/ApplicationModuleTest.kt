@@ -9,6 +9,7 @@ import io.ktor.http.HttpStatusCode
 import io.ktor.server.testing.testApplication
 import io.mockk.every
 import io.mockk.mockkObject
+import io.mockk.unmockkObject
 import org.junit.jupiter.api.extension.ExtendWith
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -46,10 +47,14 @@ class ApplicationModuleTest {
             module()
         }
 
-        val response = client.get("/api/v1/health")
-        assertEquals(HttpStatusCode.OK, response.status)
-        val body = response.bodyAsText()
-        assertTrue(body.contains("OK"), "Health response should contain OK, got: $body")
+        try {
+            val response = client.get("/api/v1/health")
+            assertEquals(HttpStatusCode.OK, response.status)
+            val body = response.bodyAsText()
+            assertTrue(body.contains("OK"), "Health response should contain OK, got: $body")
+        } finally {
+            unmockkObject(AppConfig)
+        }
     }
 
     @Test
@@ -76,13 +81,25 @@ class ApplicationModuleTest {
             module()
         }
 
-        val response = client.get("/api/unknown/path")
-        val body = response.bodyAsText()
-        assertTrue(
-            response.status.value in 400..499,
-            "Expected 4xx for unknown API path, got: ${response.status}"
-        )
-        assertTrue(body.isNotBlank(), "Error body for unknown API path should not be empty")
+        try {
+            val response = client.get("/api/unknown/path")
+            val body = response.bodyAsText()
+            assertTrue(
+                response.status.value in 400..499,
+                "Expected 4xx for unknown API path, got: ${response.status}"
+            )
+            assertTrue(body.isNotBlank(), "Error body for unknown API path should not be empty")
+            assertTrue(
+                body.trimStart().startsWith("{"),
+                "Unknown API path should return JSON, got: $body"
+            )
+            assertTrue(
+                response.headers["Content-Type"]?.contains("json") == true || body.contains("Not found") || body.contains("error"),
+                "Unknown API path should not return SPA HTML, got: $body"
+            )
+        } finally {
+            unmockkObject(AppConfig)
+        }
     }
 }
 

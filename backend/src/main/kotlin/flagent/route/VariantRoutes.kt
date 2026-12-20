@@ -6,6 +6,7 @@ import flagent.api.model.PutVariantRequest
 import flagent.route.mapper.ResponseMappers.mapVariantToResponse
 import flagent.service.VariantService
 import flagent.service.command.CreateVariantCommand
+import flagent.middleware.withManagementAuth
 import flagent.service.command.PutVariantCommand
 import flagent.util.getSubject
 import io.ktor.http.HttpStatusCode
@@ -22,6 +23,7 @@ import io.ktor.server.routing.route
  * Variant CRUD API endpoints
  */
 fun Routing.configureVariantRoutes(variantService: VariantService) {
+    withManagementAuth {
     route(ApiConstants.API_BASE_PATH) {
         route("/flags/{flagId}/variants") {
             get {
@@ -120,5 +122,6 @@ fun Routing.configureVariantRoutes(variantService: VariantService) {
                 }
             }
         }
+    }
     }
 }

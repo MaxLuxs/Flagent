@@ -5,6 +5,7 @@ import flagent.api.model.PutDistributionsRequest
 import flagent.route.mapper.ResponseMappers.mapDistributionToResponse
 import flagent.service.DistributionService
 import flagent.service.command.DistributionItemCommand
+import flagent.middleware.withManagementAuth
 import flagent.service.command.PutDistributionsCommand
 import flagent.util.getSubject
 import io.ktor.http.HttpStatusCode
@@ -19,6 +20,7 @@ import io.ktor.server.routing.route
  * Distribution CRUD API endpoints
  */
 fun Routing.configureDistributionRoutes(distributionService: DistributionService) {
+    withManagementAuth {
     route(ApiConstants.API_BASE_PATH) {
         route("/flags/{flagId}/segments/{segmentId}/distributions") {
             get {
@@ -63,5 +65,6 @@ fun Routing.configureDistributionRoutes(distributionService: DistributionService
                 }
             }
         }
+    }
     }
 }

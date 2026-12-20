@@ -3,6 +3,7 @@ package flagent.route
 import flagent.api.constants.ApiConstants
 import flagent.api.model.FlagResponse
 import flagent.api.model.FlagSnapshotResponse
+import flagent.middleware.withManagementAuth
 import flagent.service.FlagSnapshotService
 import io.ktor.http.HttpStatusCode
 import io.ktor.server.response.respond
@@ -15,6 +16,7 @@ import kotlinx.serialization.json.Json
  * Flag snapshot CRUD API endpoints
  */
 fun Routing.configureFlagSnapshotRoutes(flagSnapshotService: FlagSnapshotService) {
+    withManagementAuth {
     route(ApiConstants.API_BASE_PATH) {
         route("/flags/{flagId}/snapshots") {
             get {
@@ -40,6 +42,7 @@ fun Routing.configureFlagSnapshotRoutes(flagSnapshotService: FlagSnapshotService
                 }
             }
         }
+    }
     }
 }
 

@@ -212,6 +212,12 @@ tasks.test {
         junitXml.required.set(false)
         html.required.set(false)
     }
+    testLogging {
+        events("failed")
+        exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+        showCauses = true
+        showExceptions = true
+    }
 }
 
 tasks.jacocoTestReport {

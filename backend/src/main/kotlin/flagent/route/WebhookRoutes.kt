@@ -3,6 +3,7 @@ package flagent.route
 import flagent.api.constants.ApiConstants
 import flagent.domain.entity.Webhook
 import flagent.domain.entity.WebhookEvents
+import flagent.middleware.withManagementAuth
 import flagent.service.WebhookService
 import io.ktor.http.HttpStatusCode
 import io.ktor.server.request.receive
@@ -58,6 +59,7 @@ private fun Webhook.toResponse(): WebhookResponse = WebhookResponse(
 )
 
 fun Routing.configureWebhookRoutes(webhookService: WebhookService) {
+    withManagementAuth {
     route(ApiConstants.API_BASE_PATH) {
         route("/webhooks") {
             get {
@@ -135,5 +137,6 @@ fun Routing.configureWebhookRoutes(webhookService: WebhookService) {
                 }
             }
         }
+    }
     }
 }
