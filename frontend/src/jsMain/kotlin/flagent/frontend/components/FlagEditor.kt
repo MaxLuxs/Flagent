@@ -119,6 +119,7 @@ fun FlagEditor(flagId: Int?) {
                     }
                 }) {
                     Div({
+                        classes("flag-detail-heading")
                         style {
                             display(DisplayStyle.Flex)
                             justifyContent(JustifyContent.SpaceBetween)
@@ -128,23 +129,24 @@ fun FlagEditor(flagId: Int?) {
                         }
                     }) {
                         Div({
+                            classes("flag-detail-title")
                             style {
                                 flex(1)
                                 property("min-width", "0")
                             }
                         }) {
                             H1({
+                                classes("flag-detail-key")
                                 style {
                                     margin(0.px)
                                     fontSize(22.px)
                                     fontWeight("600")
                                     color(FlagentTheme.text(themeMode))
-                                    property("overflow", "hidden")
-                                    property("text-overflow", "ellipsis")
-                                    property("word-break", "break-all")
+                                    property("overflow-wrap", "anywhere")
+                                    property("word-break", "normal")
                                 }
                             }) {
-                                Text(f.key.ifBlank { "flag_${f.id}" })
+                                Text(f.key.ifBlank { "flag_${f.id}" }.replace("_", "_\u200B"))
                             }
                             if (f.description.isNotBlank()) {
                                 P({

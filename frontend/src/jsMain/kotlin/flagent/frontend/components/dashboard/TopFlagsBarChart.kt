@@ -6,6 +6,7 @@ import flagent.frontend.i18n.LocalizedStrings
 import flagent.frontend.state.ThemeMode
 import flagent.frontend.theme.FlagentTheme
 import flagent.frontend.util.currentTimeMillis
+import flagent.frontend.util.resolveCssColor
 import kotlinx.browser.document
 import org.jetbrains.compose.web.css.*
 import org.jetbrains.compose.web.dom.*
@@ -75,10 +76,10 @@ private fun createBarChart(
     }.toTypedArray()
     val data = topFlags.map { it.evaluationCount.toInt() }.toTypedArray()
     val Chart = js("window.Chart")
-    val gridColor = FlagentTheme.cardBorder(themeMode).toString()
-    val tickColor = FlagentTheme.text(themeMode).toString()
-    val titleColor = FlagentTheme.text(themeMode).toString()
-    val barColor = FlagentTheme.Primary.toString()
+    val gridColor = resolveCssColor(FlagentTheme.cardBorder(themeMode).toString())
+    val tickColor = resolveCssColor(FlagentTheme.text(themeMode).toString())
+    val titleColor = resolveCssColor(FlagentTheme.text(themeMode).toString())
+    val barColor = resolveCssColor(FlagentTheme.Primary.toString())
 
     val config = js("""({
         type: 'bar',

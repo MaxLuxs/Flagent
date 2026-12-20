@@ -154,6 +154,7 @@ private fun FlagTableRow(
         }
     }) {
         Td({
+            attr("class", "flag-col-select")
             style { padding(14.px, 12.px); textAlign("center"); width(40.px) }
             onClick { it.stopPropagation() }
         }) {
@@ -168,6 +169,7 @@ private fun FlagTableRow(
             }
         }
         Td({
+            attr("class", "flag-col-key")
             attr("title", flag.key.ifBlank { "flag_${flag.id}" })
             style {
                 padding(14.px, 12.px)
@@ -179,10 +181,13 @@ private fun FlagTableRow(
             }
         }) {
             Div({ style { fontWeight("600"); fontSize(15.px); color(FlagentTheme.Primary) } }) {
-                Text(flag.key.ifBlank { "flag_${flag.id}" })
+                Text(flag.key.ifBlank { "flag_${flag.id}" }.replace("_", "_\u200B"))
             }
         }
-        Td({ style { padding(14.px, 12.px); textAlign("left"); maxWidth(280.px) } }) {
+        Td({
+            attr("class", "flag-col-secondary")
+            style { padding(14.px, 12.px); textAlign("left"); maxWidth(280.px) }
+        }) {
             if (flag.description.isNotBlank()) {
                 Div({ style { fontSize(13.px); color(FlagentTheme.textLight(themeMode)); marginBottom(6.px); property("display", "-webkit-box"); property("-webkit-line-clamp", "2"); property("-webkit-box-orient", "vertical"); overflow("hidden") } }) {
                     Text(flag.description)
@@ -204,7 +209,10 @@ private fun FlagTableRow(
                 }
             }
         }
-        Td({ style { padding(14.px, 12.px) } }) {
+        Td({
+            attr("class", "flag-col-secondary")
+            style { padding(14.px, 12.px) }
+        }) {
             if (flag.tags.isEmpty()) {
                 Span({ style { color(FlagentTheme.textLight(themeMode)); fontSize(12.px); fontStyle("italic") } }) {
                     Text(LocalizedStrings.noTags)
@@ -231,13 +239,20 @@ private fun FlagTableRow(
                 }
             }
         }
-        Td({ style { padding(14.px, 12.px); color(FlagentTheme.textLight(themeMode)); fontSize(13.px) } }) {
+        Td({
+            attr("class", "flag-col-secondary")
+            style { padding(14.px, 12.px); color(FlagentTheme.textLight(themeMode)); fontSize(13.px) }
+        }) {
             Text(flag.updatedBy ?: "—")
         }
-        Td({ style { padding(14.px, 12.px); color(FlagentTheme.textLight(themeMode)); fontSize(13.px) } }) {
+        Td({
+            attr("class", "flag-col-secondary")
+            style { padding(14.px, 12.px); color(FlagentTheme.textLight(themeMode)); fontSize(13.px) }
+        }) {
             Text(flag.updatedAt?.split(".")?.get(0) ?: "—")
         }
         Td({
+            attr("class", "flag-col-status")
             style { padding(14.px, 12.px); textAlign("left"); width(140.px) }
             onClick { it.stopPropagation() }
         }) {
@@ -1623,6 +1638,7 @@ fun FlagsList() {
                                 }
                             }) {
                                 Th({
+                                    attr("class", "flag-col-select")
                                     style {
                                         padding(10.px, 12.px)
                                         width(40.px)
@@ -1644,6 +1660,7 @@ fun FlagsList() {
                                     }
                                 }
                                 Th({
+                                    attr("class", "flag-col-key")
                                     onClick { sortFlags("key") }
                                     style {
                                         padding(10.px, 12.px)
@@ -1685,6 +1702,7 @@ fun FlagsList() {
                                     }
                                 }
                                 Th({
+                                    attr("class", "flag-col-secondary")
                                     onClick { sortFlags("description") }
                                     style {
                                         padding(10.px, 12.px)
@@ -1726,6 +1744,7 @@ fun FlagsList() {
                                     }
                                 }
                                 Th({
+                                    attr("class", "flag-col-secondary")
                                     style {
                                         padding(10.px, 12.px)
                                         fontWeight("600")
@@ -1750,6 +1769,7 @@ fun FlagsList() {
                                     }
                                 }
                                 Th({
+                                    attr("class", "flag-col-secondary")
                                     onClick { sortFlags("updatedBy") }
                                     style {
                                         padding(10.px, 12.px)
@@ -1796,6 +1816,7 @@ fun FlagsList() {
                                     }
                                 }
                                 Th({
+                                    attr("class", "flag-col-secondary")
                                     onClick { sortFlags("updatedAt") }
                                     style {
                                         padding(10.px, 12.px)
@@ -1842,6 +1863,7 @@ fun FlagsList() {
                                     }
                                 }
                                 Th({
+                                    attr("class", "flag-col-status")
                                     style {
                                         padding(10.px, 12.px)
                                         textAlign("center")
