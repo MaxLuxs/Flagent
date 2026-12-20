@@ -43,20 +43,24 @@ RUN ./gradlew :backend:installDist :backend:shadowJar --no-daemon --stacktrace
 RUN ./gradlew :frontend:jsBrowserDevelopmentWebpack --no-daemon
 
 ######################################
-# Writable /data for SQLite. Distroless nonroot runs as uid 65532.
+# Writable dirs for SQLite and Swagger. Distroless nonroot runs as uid 65532.
+# Classic builder WORKDIR leaves /app owned by root, so nonroot cannot create /app/docs.
 ######################################
 FROM debian:13-slim AS data-dir
-RUN mkdir -p /data && chown 65532:65532 /data && chmod 775 /data
+RUN mkdir -p /data /app && chown 65532:65532 /data /app && chmod 775 /data /app
 
 ######################################
 # Runtime stage (distroless: no shell, wget, tar, libssh, pam, gnupg — reduces Trivy CVEs)
 ######################################
 FROM gcr.io/distroless/java25-debian13:nonroot
 
+# Copy before WORKDIR: classic docker creates dest /app with this ownership.
+COPY --from=data-dir --chown=65532:65532 /app /app
 WORKDIR /app
 
 # Single fat JAR + static assets (no OS packages → no wget/tar/libssh/curl/gnupg CVEs)
-COPY --from=build /app/backend/build/libs/backend-*.jar ./backend.jar
+# Classic docker COPY rejects a glob when dest is a file; libs has backend-<ver>.jar and backend-all.jar.
+COPY --from=build /app/backend/build/libs/backend-all.jar ./backend.jar
 COPY --from=build /app/frontend/build/kotlin-webpack/js/developmentExecutable ./static
 COPY --from=data-dir --chown=65532:65532 /data /data
 VOLUME /data
