@@ -22,9 +22,9 @@
 
 **Flagent** — современная production-ready платформа для feature flags и экспериментов на **Kotlin/Ktor**. Первое Kotlin-native решение в экосистеме feature flags: type-safety, coroutines, чистая архитектура. Публичная self-hosted сборка включает Smart Rollout, обнаружение аномалий, клиентские метрики, OAuth/OIDC SSO, RBAC, audit log, Slack, проекты, окружения и change requests. Мультитенантность, Stripe и облачный signup остаются в приватном модуле.
 
-**Проблема → Решение:** Командам нужно безопасно выкатывать фичи, проводить A/B тесты и откатываться без редеплоя. Flagent даёт feature flags, эксперименты, постепенные раскаты, kill switches и опциональную аналитику крашей по флагам в одной self-hosted или (в планах) облачной платформе — с Kotlin-native SDK и единым UI.
+**Проблема → Решение:** Командам нужно безопасно выкатывать фичи, проводить A/B тесты и откатываться без редеплоя. Flagent даёт feature flags, эксперименты, постепенные раскаты, kill switches и опциональную аналитику крашей по флагам в одной self-hosted платформе — с Kotlin-native SDK и единым UI.
 
-**Полный лендинг (обзор продукта, тарифы, CTA):** При запуске Flagent с включённым маркетинговым лендингом (`ENV_SHOW_LANDING=true`) откройте корень приложения (например `http://localhost:18000`). См. также [Документация](https://maxluxs.github.io/Flagent/languages/ru/guides/getting-started.ru.md) и [Тарифы и издания](../guides/pricing-and-editions.md).
+**Документация:** [Getting Started](guides/getting-started.ru.md) · [Configuration](guides/configuration.ru.md).
 
 ## 🎯 Почему Flagent?
 
@@ -40,10 +40,9 @@
 - **Anomaly Detection** — алерты и опциональный откат при деградации.
 - **В планах:** predictive targeting, A/B insights, ML-автоматизация.
 
-### Enterprise-Ready
+### Production-ready
 - **Расширенное тестовое покрытие** — 200+ тестовых файлов
 - **Высокая производительность** — низкая задержка evaluation, нагрузочное тестирование (см. [docs/performance/benchmarks.md](docs/performance/benchmarks.md))
-- **Multi-Tenancy** — изолированные окружения для команд (Enterprise)
 - **Real-Time обновления** — SSE в Kotlin Enhanced, Go Enhanced
 
 ## 🚀 Быстрый старт
@@ -66,8 +65,8 @@ open http://localhost:18000
 | Дашборд | Список флагов | Debug Console |
 |---------|----------------|---------------|
 | ![Дашборд](docs/assets/screenshots/screenshot-dashboard.png) | ![Список флагов](docs/assets/screenshots/screenshot-flags-list.png) | ![Debug Console](docs/assets/screenshots/screenshot-debug-console.png) |
-| **Эксперименты (A/B)** | **Создание флага** | **Тарифы** |
-| ![Эксперименты](docs/assets/screenshots/screenshot-experiments.png) | ![Создание флага](docs/assets/screenshots/screenshot-create-flag.png) | ![Тарифы](docs/assets/screenshots/screenshot-pricing.png) |
+| **Эксперименты (A/B)** | **Создание флага** | **Список флагов** |
+| ![Эксперименты](docs/assets/screenshots/screenshot-experiments.png) | ![Создание флага](docs/assets/screenshots/screenshot-create-flag.png) | ![Список флагов](docs/assets/screenshots/screenshot-flags-list.png) |
 
 ## ✨ Ключевые возможности
 
@@ -86,7 +85,7 @@ open http://localhost:18000
 - ✅ **Debug Console** - Тестирование и отладка evaluation в реальном времени
 
 ### Импорт/экспорт и self-hosted функции
-- ✅ **Импорт/экспорт** — флаги в YAML/JSON: POST /import и экспорт из настроек (OSS). Git sync и отдельный CLI-бинарник пока нет.
+- ✅ **Импорт/экспорт** — флаги в YAML/JSON: POST /import и экспорт из настроек. Git sync и отдельный CLI-бинарник пока нет.
 - ✅ **Smart Rollout и Anomaly** — конфиг автоматического раската и алерты по аномалиям с опцией отката. Без ML-модели; на правилах и метриках.
 - ✅ **SSO** — провайдеры OAuth/OIDC и JWT для одного self-hosted инстанса. SAML в публичной сборке не включён.
 - ✅ **RBAC** — кастомные роли и права, проверка на API.
@@ -249,7 +248,7 @@ Flagent полностью локализован для СНГ рынка:
 
 ## 📊 Roadmap
 
-[Полный roadmap](docs/guides/roadmap.md) — Фаза 1 (Q1 2026) сделана (ядро, SDK, импорт/экспорт, self-hosted product); фазы 2–4 в планах (CLI, вебхуки, .NET, Edge, SaaS, AI, Terraform/K8s, SOC 2).
+[Полный roadmap](docs/guides/roadmap.md) — Фаза 1 (Q1 2026) сделана (ядро, SDK, импорт/экспорт, self-hosted product); фазы 2–4 в планах (CLI, вебхуки, .NET, Edge, AI, Terraform/K8s, SOC 2).
 
 ## 📄 Лицензия
 

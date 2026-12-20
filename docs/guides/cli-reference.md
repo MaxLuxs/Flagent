@@ -9,7 +9,7 @@ The Flagent CLI is a bash script that uses `curl` and `jq`. Run it from the repo
 | Option | Description |
 |--------|-------------|
 | `--url <base>` | Flagent base URL (e.g. `http://localhost:18000` or `https://flagent.example.com`). Required for all commands. |
-| `--api-key <key>` | Optional. Tenant API key (sent as `X-API-Key`). Omit in OSS mode without tenants. |
+| `--api-key <key>` | Optional. Sent as `X-API-Key` when the server requires an API key. |
 
 ---
 

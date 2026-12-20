@@ -8,10 +8,10 @@
     <link rel="alternate" href="https://maxluxs.github.io/Flagent/blog/2026-02-15-intro-en.html" hreflang="en" />
     <link rel="alternate" href="https://maxluxs.github.io/Flagent/languages/ru/blog/2026-02-15-intro-ru.html" hreflang="ru" />
     <link rel="alternate" href="https://maxluxs.github.io/Flagent/blog/2026-02-15-intro-en.html" hreflang="x-default" />
-    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="../../../styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
         .article-page { padding: var(--spacing-2xl) 0; max-width: 720px; margin: 0 auto; }
         .article-header { margin-bottom: var(--spacing-xl); }
@@ -39,6 +39,11 @@
                 <div class="logo">
                     <a href="../../../gh_pages/index.html" style="text-decoration: none;"><span class="logo-text">Flagent</span></a>
                 </div>
+                <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false">
+                    <span class="nav-toggle-bar"></span>
+                    <span class="nav-toggle-bar"></span>
+                    <span class="nav-toggle-bar"></span>
+                </button>
                 <div class="nav-links">
                     <a href="../../../gh_pages/index.html">Home</a>
                     <a href="../quickstart.html">Quick Start</a>
@@ -97,7 +102,7 @@
   -e FLAGENT_JWT_AUTH_SECRET=любой-секрет-не-короче-32-символов \
   -v flagent-data:/data \
   ghcr.io/maxluxs/flagent</code></pre>
-                    <p>Дальше открываешь <code>http://localhost:18000</code>, логинишься (<code>admin@local</code> / <code>admin</code>), создаёшь флаг, в настройках тенанта берёшь API-ключ. В приложении ставишь SDK и делаешь проверку:</p>
+                    <p>Дальше открываешь <code>http://localhost:18000</code>, логинишься (<code>admin@local</code> / <code>admin</code>) и создаёшь флаг. В приложении ставишь SDK и делаешь проверку:</p>
                     <pre><code>if (client.isEnabled("my-feature")) {
     // новое поведение
 } else {
@@ -146,6 +151,6 @@
             </div>
         </div>
     </footer>
-    <script src="../script.js"></script>
+    <script src="../../../script.js"></script>
 </body>
 </html>

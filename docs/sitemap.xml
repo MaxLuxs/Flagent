@@ -25,12 +25,6 @@
   </url>
 
   <url>
-    <loc>https://maxluxs.github.io/Flagent/pricing.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <url>
     <loc>https://maxluxs.github.io/Flagent/api-docs.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -46,12 +40,6 @@
     <loc>https://maxluxs.github.io/Flagent/gh_pages/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
-  </url>
-
-  <url>
-    <loc>https://maxluxs.github.io/Flagent/gh_pages/pricing.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.4</priority>
   </url>
 
   <url>

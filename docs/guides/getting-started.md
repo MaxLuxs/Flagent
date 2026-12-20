@@ -630,7 +630,7 @@ See [Real-Time Updates Guide](https://github.com/MaxLuxs/Flagent/blob/main/sdk/k
 
 The server needs admin credentials and a JWT secret to issue login tokens. Set these **before** first run:
 
-1. **Required env vars:** `FLAGENT_ADMIN_EMAIL`, `FLAGENT_ADMIN_PASSWORD`, `FLAGENT_JWT_AUTH_SECRET` (min 32 chars). See [Configuration](configuration.md#admin-auth-enterprise).
+1. **Required env vars:** `FLAGENT_ADMIN_EMAIL`, `FLAGENT_ADMIN_PASSWORD`, `FLAGENT_JWT_AUTH_SECRET` (min 32 chars). See [Configuration](configuration.md#admin-auth-required-for-ui-login).
 2. **Docker:** Pass them with `-e` (see Quick Start above). Without them the image’s built-in defaults may not be enough depending on build.
 3. **From source:** Always export the three variables; otherwise login will fail.
 4. **Login uses email** — use the value of `FLAGENT_ADMIN_EMAIL` (e.g. `admin@local`), not a username.

@@ -2,15 +2,6 @@
 
 Feature flags, A/B testing, dynamic configuration. Documentation index.
 
-**View locally:** Docs use [Docsify](https://docsify.js.org/) and load content over the network. Opening `docs.html` via `file://` will show 404. Run a local server from the **`docs/`** folder (not the project root), then open `http://localhost:PORT/docs.html`. If **Home** shows the wrong page, hard refresh (Ctrl+Shift+R / Cmd+Shift+R).
-
-```bash
-cd docs && python3 -m http.server 8080
-# open http://localhost:8080/docs.html
-```
-
----
-
 ## Start Here
 
 | I want to… | Go to |
@@ -20,7 +11,6 @@ cd docs && python3 -m http.server 8080
 | **See all SDKs** | [SDKs Overview](sdk.html) |
 | **Try the API** | [API Reference](api-docs.html) |
 | **Use the Admin UI** | [Frontend UI Guide](guides/frontend-ui.md) |
-| **Try the UI with demo data** | [Demo Data](guides/demo-data.md) |
 | **Read step-by-step** | [Getting Started](guides/getting-started.md) |
 | **Tutorial: gradual rollout (Ktor)** | [Gradual Rollout New Payment (30 min)](tutorials/gradual-rollout-ktor-payment.md) |
 | **Performance** | [Benchmarks](performance/benchmarks.md) — evaluation API baselines and how to reproduce |
@@ -37,10 +27,6 @@ cd docs && python3 -m http.server 8080
 
 ---
 
-## Flagent Cloud — Coming Soon
-
-Managed Flagent in the cloud — no setup, no maintenance. Fully managed feature flags and A/B testing as a service. [Join the waitlist](https://github.com/MaxLuxs/Flagent/issues/new?template=cloud_waitlist.md) to get notified when it's available. [Home](index.html)
-
 **Blog:** [Blog index](blog/index.html) — product updates and guides (e.g. [Feature flags the Kotlin way](blog/2026-03-feature-flags-kotlin-way.html), [Self-hosted Flagent + Ktor](blog/2026-03-self-hosted-flagent-ktor.html)).
 
 ---
@@ -56,7 +42,6 @@ Managed Flagent in the cloud — no setup, no maintenance. Fully managed feature
 | Compatibility | [Guide](guides/compatibility.md) |
 | FAQ | [Guide](guides/faq.md) |
 | MCP (AI Assistants) | [Guide](guides/mcp.md) |
-| Enterprise | [Guide](guides/enterprise.md) |
 | Use Cases | [Guide](guides/use-cases.md) |
 | GitOps | [Guide](guides/gitops.md) |
 | Preview Environments | [Guide](guides/preview-environments.md) |
@@ -127,4 +112,11 @@ docs/
 ├── performance/        # Benchmarks, tuning
 ├── tutorials/         # Step-by-step tutorials
 └── gh_pages/          # Landing (index.html) for GitHub Pages
+```
+
+**View locally:** Docs use [Docsify](https://docsify.js.org/) and load content over the network. Opening `docs.html` via `file://` will show 404. Run a local server from the **`docs/`** folder (not the project root), then open `http://localhost:PORT/docs.html`. If **Home** shows the wrong page, hard refresh (Ctrl+Shift+R / Cmd+Shift+R).
+
+```bash
+cd docs && python3 -m http.server 8080
+# open http://localhost:8080/docs.html
 ```

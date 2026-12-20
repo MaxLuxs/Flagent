@@ -277,31 +277,31 @@ processPayment()
 - ✅ Не требуется развертывание кода
 - ✅ Понятные сообщения об ошибках для пользователей
 
-## Multi-Tenant конфигурация
+## Конфигурация по клиентам
 
-Разная конфигурация для разных арендаторов или клиентов.
+Разная конфигурация для разных клиентов вашего продукта.
 
-### Пример: Функции для конкретных арендаторов
+### Пример: функции для конкретных клиентов
 
 ```kotlin
-val tenantFeatures = client.evaluate(
-    "tenant_features",
+val customerFeatures = client.evaluate(
+    "customer_features",
     entityContext = mapOf(
-        "tenant_id" to tenantId,
-        "plan" to tenantPlan
+        "customer_id" to customerId,
+        "plan" to customerPlan
     )
 )?.variantAttachment
 
-val maxUsers = tenantFeatures?.get("max_users")?.toIntOrNull() ?: 10
-val storageGB = tenantFeatures?.get("storage_gb")?.toIntOrNull() ?: 100
-val enabledFeatures = tenantFeatures?.get("features")?.split(",") ?: emptyList()
+val maxUsers = customerFeatures?.get("max_users")?.toIntOrNull() ?: 10
+val storageGB = customerFeatures?.get("storage_gb")?.toIntOrNull() ?: 100
+val enabledFeatures = customerFeatures?.get("features")?.split(",") ?: emptyList()
 ```
 
 **Преимущества:**
-- ✅ Кастомизировать функции для каждого арендатора
+- ✅ Кастомизировать функции для каждого клиента
 - ✅ Разные планы и конфигурации
 - ✅ Легкое обновление/понижение планов
-- ✅ Изоляция арендаторов
+- ✅ Изоляция клиентов
 
 ## Примеры из реального мира
 

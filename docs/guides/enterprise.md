@@ -24,4 +24,4 @@ Contact us for a demo or pilot:
 
 **max.developer.luxs@gmail.com**
 
-We can discuss your use case, deployment (on-premise or your cloud), and support level. Interested in a time-boxed pilot? See [Paid pilot](enterprise-pilot.md).
+We can discuss your use case, deployment (on-premise or your cloud), and support level.

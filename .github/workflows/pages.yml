@@ -38,6 +38,12 @@ jobs:
           sed -i 's|href="../|href="|g' deploy/index.html
           sed -i 's|src="../|src="|g' deploy/index.html
           rm -rf deploy/internal
+          rm -f deploy/guides/admin-and-tenants.md \
+                deploy/guides/demo-data.md \
+                deploy/guides/security-tenant-api-keys.md \
+                deploy/guides/enterprise.md \
+                deploy/languages/ru/guides/admin-and-tenants.ru.md \
+                deploy/architecture/analytics.md
       
       - name: Setup Pages
         uses: actions/configure-pages@v4

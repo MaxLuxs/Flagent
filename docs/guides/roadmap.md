@@ -14,7 +14,7 @@
 |------|------|
 | **Core** | Feature flags, A/B testing, evaluation engine (MurmurHash3), EvalCache, multi-environment, segments, variants, constraints, distributions. |
 | **Admin & tools** | Admin UI (Compose for Web), Debug Console (evaluation testing), Experiments UI (variant comparison, distribution charts). |
-| **Analytics & crash** | Evaluation counts, analytics events ingestion; crash report ingestion and list (OSS). See [pricing-and-editions](pricing-and-editions.md). |
+| **Analytics & crash** | Evaluation counts, analytics events ingestion; crash report ingestion and list (OSS). |
 | **Data** | Data recorders: Kafka, Kinesis, PubSub. |
 | **Backend** | PostgreSQL, MySQL, SQLite; Docker, Docker Compose; CI/CD; [Helm chart](../../helm/flagent/). |
 | **Benchmarks** | k6 load tests (evaluation, metrics, anomaly) in [infrastructure/load-tests](../../infrastructure/load-tests/); [load-test workflow](https://github.com/MaxLuxs/Flagent/blob/main/.github/workflows/load-test.yml) in CI (report + PR comment); [benchmarks doc](../performance/benchmarks.md) (targets, run instructions); [tuning guide](../performance/tuning-guide.md). |
@@ -45,12 +45,12 @@
 
 ---
 
-### Phase 3: Enterprise & SaaS (Q3–Q4 2026)
+### Phase 3: Operations (Q3–Q4 2026)
 
-**Goal:** Enterprise operations and SaaS launch.
+**Goal:** Operations for self-hosted installs.
 
 - **Compliance** — Policies and docs for regulated use.
-- **Flagent Cloud (SaaS)** — Managed offering; beta and launch. Audit log persistence is already in the public self-hosted build.
+- **Advanced analytics** — Usage, experiments, impact. Audit log persistence is already in the public self-hosted build.
 
 ---
 
@@ -63,7 +63,7 @@
 - **Terraform / Pulumi** — IaC for flags and environments.
 - **Kubernetes Operator** — Deploy and manage Flagent in K8s.
 - **SOC 2** — Certification and trust center.
-- **Enterprise SLA** — Guarantees and support tiers.
+- **SLA** — Guarantees and support tiers.
 
 ---
 

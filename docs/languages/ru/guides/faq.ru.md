@@ -22,15 +22,11 @@ Flagent — open-source платформа для feature flags и экспер�
 
 ### Чем Flagent отличается от LaunchDarkly (и других)?
 
-Flagent — **Kotlin-native**, в первую очередь **self-hosted** и **open source** (Apache 2.0). В отличие от LaunchDarkly (SaaS, коммерческий), вы запускаете Flagent у себя и владеете данными. Возможности: feature flags, A/B эксперименты, постепенные раскаты, kill switches, таргетинг, client-side evaluation (Kotlin Enhanced, Go Enhanced), аналитика крашей по флагам, Smart Rollout, Anomaly Detection, OAuth/OIDC SSO и RBAC. В приватном модуле остаются мультитенантность, биллинг и облачный signup. Подробнее: [Тарифы и издания](pricing-and-editions.md).
+Flagent — **Kotlin-native**, **self-hosted** и **open source** (Apache 2.0). В отличие от LaunchDarkly, вы запускаете Flagent у себя и владеете данными. Возможности: feature flags, A/B эксперименты, постепенные раскаты, kill switches, таргетинг, client-side evaluation (Kotlin Enhanced, Go Enhanced), аналитика крашей по флагам, Smart Rollout, Anomaly Detection, OAuth/OIDC SSO и RBAC. В приватном модуле остаются мультитенантность, биллинг и облачный signup.
 
 ### Нужен ли свой сервер?
 
-**Self-hosted (Open Source):** Да — вы запускаете Flagent сами (Docker, Kubernetes или из исходников). Нужен сервер (или кластер) и БД (PostgreSQL, MySQL или SQLite). Нет поминутной оплаты; полный контроль и хранение данных у себя. **Flagent Cloud (SaaS)** в планах, но пока недоступен; когда запустится, можно будет использовать Flagent без своего сервера. См. [Тарифы и издания](pricing-and-editions.md).
-
-### Что входит в Enterprise?
-
-В Enterprise / приватном модуле остаются: **мультитенантность**, **Stripe-биллинг**, **облачный signup**, **выдача лицензий**, **выделенная поддержка**, SLA и кастомная разработка. Smart Rollout, Anomaly Detection, RBAC, audit log и OAuth/OIDC SSO есть в публичной self-hosted сборке. SAML в публичной сборке не включён. Контакт: max.developer.luxs@gmail.com. Полное сравнение: [Тарифы и издания](pricing-and-editions.md).
+Да — вы запускаете Flagent сами (Docker, Kubernetes или из исходников). Нужен сервер (или кластер) и БД (PostgreSQL, MySQL или SQLite). Нет поминутной оплаты; полный контроль и хранение данных у себя.
 
 ### Как быстро начать?
 
@@ -91,7 +87,7 @@ PostgreSQL (рекомендуется для production), MySQL, SQLite (тол
 
 ## Безопасность
 
-Поддерживаются: JWT, Basic Auth, API key в заголовке, cookie, OAuth/OIDC SSO. SAML в публичной сборке не включён. Данные: шифрование БД (SSL/TLS), self-hosted, без отправки во внешние сервисы. Подробнее: [Configuration](configuration.md#authentication-configuration).
+Open-source сборка ставится у себя. Вход в UI — email и пароль админа или OAuth/OIDC SSO. Для API: JWT, Basic Auth, заголовок, cookie, OAuth/OIDC SSO. SAML в публичной сборке не включён. Данные: шифрование БД (SSL/TLS), self-hosted, без отправки во внешние сервисы. Подробнее: [Configuration](configuration.md#authentication-configuration).
 
 ## Конфигурация
 
@@ -109,7 +105,7 @@ Fork → ветка → изменения → pull request. См. [Contributing
 
 ## Roadmap
 
-**Уже есть:** импорт/экспорт YAML/JSON, CLI и GitHub webhook, Python/Go/Java SDK, Smart Rollout, Anomaly Detection, OAuth/OIDC SSO, RBAC, audit log. В приватном модуле: multi-tenancy, billing, cloud signup. **В планах:** бинарный CLI, вебхуки, .NET SDK, multi-region. SAML в публичной сборке не включён. См. [Roadmap](roadmap.md).
+**Уже есть в open-source сборке:** feature flags, A/B эксперименты, постепенные раскаты, таргетинг, admin UI, счётчики evaluation, список крашей, импорт/экспорт YAML/JSON, CLI, GitHub webhook, исходящие вебхуки, MCP и SDK для Kotlin, JavaScript/TypeScript, Swift, Python, Go и Java. Self-hosted: Smart Rollout, Anomaly Detection, OAuth/OIDC SSO, RBAC, audit log. Аутентификация: email/пароль админа, JWT, Basic, заголовок, cookie, OAuth/OIDC. В приватном модуле: multi-tenancy, billing, cloud signup. **В планах:** бинарный CLI, расширенная аналитика, .NET SDK, multi-region. SAML в публичной сборке не включён. См. [Roadmap](roadmap.md).
 
 ## Поддержка
 

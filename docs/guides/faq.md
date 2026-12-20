@@ -31,15 +31,11 @@ Yes! Flagent is open-source and licensed under Apache 2.0. You can use it for fr
 
 ### How does Flagent differ from LaunchDarkly (and others)?
 
-Flagent is **Kotlin-native**, **self-hosted first**, and **open source** (Apache 2.0). Unlike LaunchDarkly (SaaS, commercial), you run Flagent on your infrastructure and own your data. Feature set: feature flags, A/B experiments, gradual rollouts, kill switches, targeting, client-side evaluation (Kotlin Enhanced, Go Enhanced), crash-by-flag analytics, Smart Rollout, Anomaly Detection, OAuth/OIDC SSO, and RBAC. Enterprise / private module keeps multi-tenancy, billing, and cloud signup. See [Pricing and editions](pricing-and-editions.md) for a full comparison.
+Flagent is **Kotlin-native**, **self-hosted**, and **open source** (Apache 2.0). Unlike LaunchDarkly, you run Flagent on your infrastructure and own your data. Feature set: feature flags, A/B experiments, gradual rollouts, kill switches, targeting, client-side evaluation (Kotlin Enhanced, Go Enhanced), crash-by-flag analytics, Smart Rollout, Anomaly Detection, OAuth/OIDC SSO, and RBAC. Multi-tenancy, billing, and cloud signup stay in the private module.
 
 ### Do I need my own server?
 
-**Self-hosted (Open Source):** Yes — you run Flagent yourself (Docker, Kubernetes, or from source). You need a server (or cluster) and a database (PostgreSQL, MySQL, or SQLite). No usage-based billing; full control and data residency. **Flagent Cloud (SaaS)** is planned but not yet available; when it launches, you’ll be able to use Flagent without running your own server. See [Pricing and editions](pricing-and-editions.md).
-
-### What's included in Enterprise?
-
-Enterprise / the private module adds: **multi-tenancy**, **Stripe billing**, **cloud signup**, **license issuance**, **dedicated support**, SLA, and custom development. Smart Rollout, Anomaly Detection, RBAC, audit log, and OAuth/OIDC SSO are in the public self-hosted build. SAML is not enabled in the public build. Contact: max.developer.luxs@gmail.com. Full comparison: [Pricing and editions](pricing-and-editions.md).
+Yes — you run Flagent yourself (Docker, Kubernetes, or from source). You need a server (or cluster) and a database (PostgreSQL, MySQL, or SQLite). No usage-based billing; full control and data residency.
 
 ## Installation & Deployment
 
@@ -192,13 +188,14 @@ Yes! Flagent uses in-memory caching with configurable TTL and refresh intervals.
 
 ### How do I secure Flagent?
 
-Flagent supports multiple authentication methods:
+The open-source build is self-hosted. UI login uses admin email and password, or OAuth/OIDC SSO. API auth options:
 - JWT tokens
 - Basic authentication
-- Header-based API keys
+- Header-based authentication
 - Cookie-based authentication
+- OAuth/OIDC SSO
 
-See [Configuration](configuration.md#authentication-configuration) for details.
+See [Configuration](configuration.md#authentication-configuration) and [Admin Auth](configuration.md#admin-auth-required-for-ui-login) for details.
 
 ### Can I use OAuth or SAML?
 
@@ -291,7 +288,7 @@ Yes! Create a feature request on [GitHub](https://github.com/MaxLuxs/Flagent/iss
 
 ### What's available and what's planned?
 
-**Available now:** YAML/JSON import (POST /import) and export from Settings; CLI script (`scripts/flagent-cli.sh`) and GitHub webhook for PR-based flag creation; Python, Go, Java SDKs; self-hosted Smart Rollout, Anomaly Detection, OAuth/OIDC SSO, RBAC, audit log. Private module: multi-tenancy, billing, cloud signup.
+**Available now in the open-source build:** feature flags, A/B experiments, gradual rollouts, targeting, admin UI, evaluation counts, crash report list, YAML/JSON import (POST /import) and export from Settings, CLI script (`scripts/flagent-cli.sh`), GitHub webhook, outgoing webhooks, MCP, and SDKs for Kotlin, JavaScript/TypeScript, Swift, Python, Go, and Java. Self-hosted product: Smart Rollout, Anomaly Detection, OAuth/OIDC SSO, RBAC, audit log. Auth: admin email/password, JWT, Basic, header, cookie, and OAuth/OIDC. Private module: multi-tenancy, billing, cloud signup.
 
 **Planned:** CLI as a released binary, more webhooks/integrations, .NET SDK, multi-region. LDAP not implemented. SAML is not enabled in the public build.
 

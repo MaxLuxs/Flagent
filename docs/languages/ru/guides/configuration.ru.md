@@ -222,22 +222,9 @@ FLAGENT_COOKIE_AUTH_ENABLED=true
 FLAGENT_COOKIE_AUTH_USER_FIELD=CF_Authorization
 ```
 
-### Enterprise Dev Mode (только для локальной разработки)
+## Admin Auth (вход в UI)
 
-> **ПРЕДУПРЕЖДЕНИЕ БЕЗОПАСНОСТИ: Никогда не устанавливайте в production.** Отключает проверку X-API-Key и изоляцию мультитенантности.
-
-```bash
-# Включить режим разработки (требуется для dev-функций)
-FLAGENT_DEV_MODE=true
-
-# При FLAGENT_DEV_MODE=true: X-API-Key опционален, используется первый активный tenant
-# Обе переменные обязательны. Создайте tenant через POST /admin/tenants.
-FLAGENT_DEV_SKIP_TENANT_AUTH=true
-```
-
-## Admin Auth (Enterprise)
-
-При включении маршруты `/admin/*` (создание/список tenants) требуют JWT от `POST /auth/login` (email/пароль админа) или заголовок `X-Admin-Key`. **По умолчанию включено** для безопасности.
+Admin auth **включён по умолчанию**. Для входа в UI задайте email/пароль админа и JWT secret, иначе будет ошибка «Admin credentials not configured».
 
 ```bash
 # По умолчанию true. Установите false для открытого доступа (только dev).
@@ -248,7 +235,7 @@ FLAGENT_ADMIN_API_KEY=your-admin-api-key   # опционально
 FLAGENT_JWT_AUTH_SECRET=at-least-32-characters-secret
 ```
 
-**Шаги:** 1) Задать переменные. 2) Открыть UI → Вход (email/пароль) или использовать `X-Admin-Key`. 3) Tenants → Создать первого tenant → использовать выданный API key для `/api/v1/*`.
+**Шаги:** 1) Задать переменные. 2) Открыть UI → вход по email/паролю.
 
 ## Конфигурация записи данных
 

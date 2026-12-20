@@ -11,7 +11,7 @@
     <link rel="stylesheet" href="../styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
         .article-page { padding: var(--spacing-2xl) 0; max-width: 720px; margin: 0 auto; }
         .article-header { margin-bottom: var(--spacing-xl); }
@@ -39,6 +39,11 @@
                 <div class="logo">
                     <a href="../gh_pages/index.html" style="text-decoration: none;"><span class="logo-text">Flagent</span></a>
                 </div>
+                <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false">
+                    <span class="nav-toggle-bar"></span>
+                    <span class="nav-toggle-bar"></span>
+                    <span class="nav-toggle-bar"></span>
+                </button>
                 <div class="nav-links">
                     <a href="../gh_pages/index.html">Home</a>
                     <a href="../quickstart.html">Quick Start</a>
@@ -98,7 +103,7 @@
   -e FLAGENT_JWT_AUTH_SECRET=any-secret-at-least-32-chars \
   -v flagent-data:/data \
   ghcr.io/maxluxs/flagent</code></pre>
-                    <p>Then open <code>http://localhost:18000</code>, log in (<code>admin@local</code> / <code>admin</code>), create a flag, grab the API key from the tenant settings. In your app you add the SDK and check:</p>
+                    <p>Then open <code>http://localhost:18000</code>, log in (<code>admin@local</code> / <code>admin</code>), and create a flag. In your app you add the SDK and check:</p>
                     <pre><code>if (client.isEnabled("my-feature")) {
     // new behaviour
 } else {

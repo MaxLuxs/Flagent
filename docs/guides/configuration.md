@@ -240,19 +240,6 @@ FLAGENT_COOKIE_AUTH_USER_FIELD=CF_Authorization
 # FLAGENT_COOKIE_AUTH_USER_FIELD_JWT_CLAIM=email
 ```
 
-### Enterprise Dev Mode (Local Development Only)
-
-> **SECURITY WARNING: NEVER set these in production.** Bypasses X-API-Key auth and multi-tenant isolation.
-
-```bash
-# Enable dev mode (required for dev-only features)
-FLAGENT_DEV_MODE=true
-
-# When FLAGENT_DEV_MODE=true: make X-API-Key optional, use first active tenant as fallback
-# Both variables must be set. Create a tenant via POST /admin/tenants first.
-FLAGENT_DEV_SKIP_TENANT_AUTH=true
-```
-
 ## Admin Auth (required for UI login)
 
 Admin auth is **enabled by default**. To log in to the UI you **must** set admin credentials and a JWT secret; otherwise you get "Admin credentials not configured".
@@ -272,7 +259,7 @@ FLAGENT_JWT_AUTH_SECRET=at-least-32-characters-secret
 
 - **Login:** Use `FLAGENT_ADMIN_EMAIL` as the login field (email, not username).
 - **JWT secret:** Must be at least 32 characters; used to sign tokens after login.
-- **Flow:** Set vars → start server → open UI → log in with email/password. Then create a tenant and use its API key for `/api/v1/*` requests.
+- **Flow:** Set vars → start server → open UI → log in with email/password.
 
 ## Data Recording Configuration
 

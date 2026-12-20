@@ -8,7 +8,7 @@ The backend is built on Ktor with Kotlin Coroutines for async I/O. It follows Cl
 
 ```
 flagent/backend/
-├── application/       # Application.kt - entry point, EnterpriseConfigurator
+├── application/       # Application.kt - entry point
 ├── config/            # Configuration from environment
 ├── domain/            # Domain Layer
 │   ├── entity/        # Data classes (Flag, Segment, Constraint, etc.)
