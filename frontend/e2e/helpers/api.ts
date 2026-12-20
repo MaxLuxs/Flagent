@@ -31,8 +31,9 @@ export async function createTenant(
     if (ADMIN_API_KEY) {
       headers['X-Admin-Key'] = ADMIN_API_KEY;
     }
-    if (authToken) {
-      headers['Authorization'] = `Bearer ${authToken}`;
+    const token = authToken ?? (await login(request))?.token;
+    if (token) {
+      headers['Authorization'] = `Bearer ${token}`;
     }
     const response = await request.post(`${BACKEND_URL}/admin/tenants`, {
       headers,
@@ -88,6 +89,18 @@ export function getBackendUrl(): string {
   return BACKEND_URL;
 }
 
+/** Same Bearer header the UI sends from localStorage auth_token. */
+async function managementHeaders(
+  request: import('@playwright/test').APIRequestContext,
+  apiKey?: string
+): Promise<Record<string, string>> {
+  const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+  if (apiKey) headers['X-API-Key'] = apiKey;
+  const token = (await login(request))?.token;
+  if (token) headers['Authorization'] = `Bearer ${token}`;
+  return headers;
+}
+
 export interface CreateFlagResult {
   id: number;
   key: string;
@@ -111,8 +124,7 @@ export async function ensureFlagExists(
     apiKey = tenant.apiKey;
   }
 
-  const headers: Record<string, string> = { 'Content-Type': 'application/json' };
-  if (apiKey) headers['X-API-Key'] = apiKey;
+  const headers = await managementHeaders(request, apiKey);
 
   try {
     const key = `e2e_fixture_${Date.now()}`;
@@ -140,8 +152,7 @@ export async function ensureExperimentExists(
   const flagResult = await ensureFlagExists(request);
   if (!flagResult) return null;
 
-  const headers: Record<string, string> = { 'Content-Type': 'application/json' };
-  if (flagResult.apiKey) headers['X-API-Key'] = flagResult.apiKey;
+  const headers = await managementHeaders(request, flagResult.apiKey);
 
   try {
     // Enable flag
@@ -241,8 +252,7 @@ export async function enableFlagForEval(
   flagId: number,
   apiKey?: string
 ): Promise<boolean> {
-  const headers: Record<string, string> = { 'Content-Type': 'application/json' };
-  if (apiKey) headers['X-API-Key'] = apiKey;
+  const headers = await managementHeaders(request, apiKey);
   try {
     await request.put(`${BACKEND_URL}/api/v1/flags/${flagId}/enabled`, {
       headers,
@@ -293,8 +303,7 @@ export async function seedAnalyticsData(
   const tenant = await createTenant(request);
   const apiKey = tenant?.apiKey;
 
-  const headers: Record<string, string> = { 'Content-Type': 'application/json' };
-  if (apiKey) headers['X-API-Key'] = apiKey;
+  const headers = await managementHeaders(request, apiKey);
 
   const evalCounts = [50, 30, 20, 10, 5];
   const keys = ['analytics_flag_a', 'analytics_flag_b', 'analytics_flag_c', 'analytics_flag_d', 'analytics_flag_e'];

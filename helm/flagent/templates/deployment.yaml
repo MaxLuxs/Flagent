@@ -33,12 +33,10 @@ spec:
           containerPort: {{ .Values.config.port }}
           protocol: TCP
         env:
-        - name: FLAGENT_HOST
+        - name: HOST
           value: {{ .Values.config.host | quote }}
-        - name: FLAGENT_PORT
+        - name: PORT
           value: {{ .Values.config.port | quote }}
-        - name: FLAGENT_DB_DRIVER
-          value: {{ .Values.config.database.driver | quote }}
         - name: FLAGENT_DB_HOST
           value: {{ .Values.config.database.host | quote }}
         - name: FLAGENT_DB_PORT
@@ -55,7 +53,11 @@ spec:
             secretKeyRef:
               name: {{ include "flagent.fullname" . }}-secret
               key: db-password
-        - name: FLAGENT_EVAL_CACHE_REFRESH_INTERVAL
+        - name: FLAGENT_DB_DBDRIVER
+          value: {{ .Values.config.database.driver | quote }}
+        - name: FLAGENT_DB_DBCONNECTIONSTR
+          value: "jdbc:postgresql://$(FLAGENT_DB_HOST):$(FLAGENT_DB_PORT)/$(FLAGENT_DB_DATABASE)?user=$(FLAGENT_DB_USER)&password=$(FLAGENT_DB_PASSWORD)&sslmode=disable"
+        - name: FLAGENT_EVALCACHE_REFRESHINTERVAL
           value: {{ .Values.config.evalCache.refreshInterval | quote }}
         resources:
           {{- toYaml .Values.resources | nindent 12 }}

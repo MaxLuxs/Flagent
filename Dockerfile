@@ -43,6 +43,12 @@ RUN ./gradlew :backend:installDist :backend:shadowJar --no-daemon --stacktrace
 RUN ./gradlew :frontend:jsBrowserDevelopmentWebpack --no-daemon
 
 ######################################
+# Writable /data for SQLite. Distroless nonroot runs as uid 65532.
+######################################
+FROM debian:12-slim AS data-dir
+RUN mkdir -p /data && chown 65532:65532 /data && chmod 775 /data
+
+######################################
 # Runtime stage (distroless: no shell, wget, tar, libssh, pam, gnupg — reduces Trivy CVEs)
 ######################################
 FROM gcr.io/distroless/java21-debian12:nonroot
@@ -52,6 +58,8 @@ WORKDIR /app
 # Single fat JAR + static assets (no OS packages → no wget/tar/libssh/curl/gnupg CVEs)
 COPY --from=build /app/backend/build/libs/backend-*.jar ./backend.jar
 COPY --from=build /app/frontend/build/kotlin-webpack/js/developmentExecutable ./static
+COPY --from=data-dir --chown=65532:65532 /data /data
+VOLUME /data
 
 # Default environment variables
 ENV HOST=0.0.0.0

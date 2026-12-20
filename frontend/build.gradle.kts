@@ -70,6 +70,10 @@ tasks.named("jsBrowserProductionWebpack").configure {
             if (indexProd.exists()) {
                 indexProd.copyTo(file("$outDir/index.html"), overwrite = true)
             }
+            val tokensCss = file("$projectDir/src/jsMain/resources/flagent-tokens.css")
+            if (tokensCss.exists()) {
+                tokensCss.copyTo(file("$outDir/flagent-tokens.css"), overwrite = true)
+            }
         }
     }
 }
@@ -86,6 +90,10 @@ tasks.named("jsBrowserDevelopmentWebpack").configure {
             val indexProd = file("$projectDir/src/jsMain/resources/index.production.html")
             if (indexProd.exists()) {
                 indexProd.copyTo(file("$outDir/index.html"), overwrite = true)
+            }
+            val tokensCss = file("$projectDir/src/jsMain/resources/flagent-tokens.css")
+            if (tokensCss.exists()) {
+                tokensCss.copyTo(file("$outDir/flagent-tokens.css"), overwrite = true)
             }
         }
     }

@@ -1,5 +1,6 @@
 package flagent.service
 
+import flagent.cache.impl.EvalCache
 import flagent.domain.entity.Flag
 import flagent.domain.repository.IFlagRepository
 import flagent.route.RealtimeEventBus
@@ -22,7 +23,8 @@ class FlagService(
     private val distributionService: DistributionService? = null,
     private val flagEntityTypeService: FlagEntityTypeService? = null,
     private val eventBus: RealtimeEventBus? = null,
-    private val webhookService: WebhookService? = null
+    private val webhookService: WebhookService? = null,
+    private val evalCache: EvalCache? = null
 ) {
     /**
      * Create flag key - generates random key if not provided
@@ -150,8 +152,11 @@ class FlagService(
         flagSnapshotService?.saveFlagSnapshot(created.id, updatedBy)
         eventBus?.publishFlagCreated(created.id.toLong(), created.key)
         webhookService?.dispatchFlagCreated(created.id)
+        if (flagSnapshotService == null) {
+            evalCache?.refresh()
+        }
 
-        return created
+        return flagRepository.findById(created.id) ?: created
     }
 
     /**
@@ -243,6 +248,9 @@ class FlagService(
         flagSnapshotService?.saveFlagSnapshot(updated.id, updatedBy)
         eventBus?.publishFlagUpdated(updated.id.toLong(), updated.key)
         webhookService?.dispatchFlagUpdated(updated.id)
+        if (flagSnapshotService == null) {
+            evalCache?.refresh()
+        }
 
         return updated
     }
@@ -254,10 +262,15 @@ class FlagService(
             eventBus?.publishFlagDeleted(it.id.toLong(), it.key)
             webhookService?.dispatchFlagDeleted(it.id, it.key)
         }
+        evalCache?.refresh()
     }
 
     suspend fun restoreFlag(id: Int): Flag? {
-        return flagRepository.restore(id)
+        val restored = flagRepository.restore(id)
+        if (restored != null) {
+            evalCache?.refresh()
+        }
+        return restored
     }
 
     /** Returns flag by id including archived (soft-deleted). For audit before permanent delete. */
@@ -271,6 +284,7 @@ class FlagService(
             eventBus?.publishFlagDeleted(it.id.toLong(), it.key)
             webhookService?.dispatchFlagDeleted(it.id, it.key)
         }
+        evalCache?.refresh()
     }
 
     suspend fun setFlagEnabled(id: Int, enabled: Boolean, updatedBy: String? = null): Flag? {
@@ -281,6 +295,9 @@ class FlagService(
         flagSnapshotService?.saveFlagSnapshot(updated.id, updatedBy)
         eventBus?.publishFlagToggled(updated.id.toLong(), updated.key, enabled)
         webhookService?.dispatchFlagToggled(updated.id, enabled)
+        if (flagSnapshotService == null) {
+            evalCache?.refresh()
+        }
 
         return updated
     }
@@ -299,6 +316,9 @@ class FlagService(
             flagSnapshotService?.saveFlagSnapshot(flag.id, updatedBy)
             eventBus?.publishFlagToggled(flag.id.toLong(), flag.key, enabled)
             webhookService?.dispatchFlagToggled(flag.id, enabled)
+        }
+        if (flagSnapshotService == null) {
+            evalCache?.refresh()
         }
 
         return updatedFlags

@@ -287,7 +287,7 @@ private fun SignupVerifyPage(authViewModel: AuthViewModel) {
         } else if (error != null) {
             P(attrs = {
                 style {
-                    property("color", "#ef4444")
+                    color(FlagentTheme.Error)
                 }
             }) {
                 Text(error!!)
@@ -349,7 +349,7 @@ private fun SsoCallbackPage(authViewModel: AuthViewModel) {
         if (error != null) {
             H2 { Text("Sign-in problem") }
             P(attrs = {
-                style { property("color", "#ef4444") }
+                style { color(FlagentTheme.Error) }
             }) { Text(error!!) }
             Button(attrs = {
                 style { marginTop(16.px) }
@@ -415,7 +415,7 @@ private fun GoogleSignupVerifyPage(authViewModel: AuthViewModel) {
         } else if (error != null) {
             P(attrs = {
                 style {
-                    property("color", "#ef4444")
+                    color(FlagentTheme.Error)
                 }
             }) {
                 Text(error!!)

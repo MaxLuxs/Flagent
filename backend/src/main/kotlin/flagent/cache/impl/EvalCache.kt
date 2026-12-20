@@ -58,7 +58,14 @@ class EvalCache(
                 }
             }
             while (isActive) {
-                delay(AppConfig.evalCacheRefreshInterval)
+                try {
+                    delay(AppConfig.evalCacheRefreshInterval)
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    logger.error(e) { "Failed to wait for evaluation cache refresh interval" }
+                    break
+                }
                 try {
                     withTimeout(AppConfig.evalCacheRefreshTimeout) {
                         reloadCache()
@@ -138,11 +145,12 @@ class EvalCache(
             val tagCacheNew = mutableMapOf<String, MutableMap<Int, Flag>>()
             
             flags.forEach { flag ->
-                if (!flag.enabled) return@forEach
+                // Keep disabled flags in id/key caches so evaluation can report "not enabled".
                 idCacheNew[flag.id.toString()] = flag
                 if (flag.key.isNotEmpty()) {
                     keyCacheNew[flag.key] = flag
                 }
+                if (!flag.enabled) return@forEach
                 flag.tags.forEach { tag ->
                     tagCacheNew.getOrPut(tag.value) { mutableMapOf() }[flag.id] = flag
                 }
