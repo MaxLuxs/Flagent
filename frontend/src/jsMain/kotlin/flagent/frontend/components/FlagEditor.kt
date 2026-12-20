@@ -265,6 +265,72 @@ fun FlagEditor(flagId: Int?) {
                     }
                 }
 
+                if (!f.enabled) {
+                    Div({
+                        style {
+                            marginTop(16.px)
+                            padding(12.px, 16.px)
+                            display(DisplayStyle.Flex)
+                            alignItems(AlignItems.Center)
+                            justifyContent(JustifyContent.SpaceBetween)
+                            flexWrap(FlexWrap.Wrap)
+                            gap(12.px)
+                            backgroundColor(FlagentTheme.cardBg(themeMode))
+                            border {
+                                width(1.px)
+                                style(LineStyle.Solid)
+                                color(FlagentTheme.Error)
+                            }
+                            borderRadius(8.px)
+                        }
+                    }) {
+                        Div({
+                            style {
+                                display(DisplayStyle.Flex)
+                                flexDirection(FlexDirection.Column)
+                                gap(4.px)
+                                property("min-width", "0")
+                            }
+                        }) {
+                            Span({
+                                style {
+                                    fontSize(13.px)
+                                    color(FlagentTheme.textLight(themeMode))
+                                }
+                            }) {
+                                Text("${LocalizedStrings.flagKeyWithColon} ${f.key}")
+                            }
+                            Text("This flag is disabled. Enable it before evaluation.")
+                        }
+                        Button({
+                            onClick {
+                                CoroutineScope(Dispatchers.Main).launch {
+                                    try {
+                                        val updated = ApiClient.setFlagEnabled(flagId, true)
+                                        flag.value = updated
+                                    } catch (_: Exception) {
+                                    }
+                                }
+                            }
+                            style {
+                                padding(10.px, 16.px)
+                                backgroundColor(FlagentTheme.Success)
+                                color(Color.white)
+                                border {
+                                    width(0.px)
+                                    style(LineStyle.None)
+                                }
+                                borderRadius(6.px)
+                                cursor("pointer")
+                                fontWeight("600")
+                                fontSize(14.px)
+                            }
+                        }) {
+                            Text(LocalizedStrings.enableThisFlag)
+                        }
+                    }
+                }
+
                 // Tabs navigation
                 Div({
                     style {
@@ -506,7 +572,8 @@ private fun CreateFlagForm() {
                             val newFlag = ApiClient.createFlag(
                                 CreateFlagRequest(
                                     description = description.value,
-                                    key = key.value.takeIf { it.isNotEmpty() }
+                                    key = key.value.takeIf { it.isNotEmpty() },
+                                    template = "simple_boolean_flag"
                                 )
                             )
                             Router.navigateTo(Route.FlagDetail(newFlag.id))
@@ -548,7 +615,10 @@ private fun FlagConfigTab(
     flagId: Int
 ) {
     val themeMode = LocalThemeMode.current
-    val flagState = remember { mutableStateOf(flag) }
+    val flagState = remember(flag.id) { mutableStateOf(flag) }
+    LaunchedEffect(flag) {
+        flagState.value = flag
+    }
     val showMdEditor = remember { mutableStateOf(false) }
     val allTags = remember { mutableStateOf<List<flagent.api.model.TagResponse>>(emptyList()) }
     val tagInputVisible = remember { mutableStateOf(false) }
@@ -685,24 +755,6 @@ private fun FlagSettingsCard(
         }
     }
     
-    fun setEnabled(enabled: Boolean) {
-        CoroutineScope(Dispatchers.Main).launch {
-            try {
-                if (!enabled) {
-                    val (allFlags, _) = ApiClient.getFlags(limit = 1000)
-                    val dependents = allFlags.filter { it.id != flag.id && it.dependsOn?.contains(flag.key) == true }
-                    if (dependents.isNotEmpty() && !kotlinx.browser.window.confirm("${dependents.size} flag(s) depend on this one. Disable anyway?")) {
-                        return@launch
-                    }
-                }
-                ApiClient.setFlagEnabled(flagId, enabled)
-                onFlagUpdated()
-            } catch (e: Exception) {
-                error.value = e.message ?: LocalizedStrings.failedToUpdateFlag
-            }
-        }
-    }
-    
     fun addTag() {
         if (newTagValue.value.isBlank()) return
         
@@ -787,37 +839,23 @@ private fun FlagSettingsCard(
                 style {
                     display(DisplayStyle.Flex)
                     alignItems(AlignItems.Center)
-                    gap(12.px)
+                    gap(8.px)
                     padding(8.px, 16.px)
                     backgroundColor(if (flag.enabled) FlagentTheme.Success else FlagentTheme.Error)
                     borderRadius(20.px)
                     property("box-shadow", "0 2px 4px ${FlagentTheme.Shadow}")
+                    color(Color.white)
+                    fontWeight("600")
                 }
             }) {
-                Div({
+                Span({
                     style {
-                        display(DisplayStyle.Flex)
-                        alignItems(AlignItems.Center)
-                        gap(8.px)
-                        cursor("pointer")
-                        color(Color.white)
-                        fontWeight("600")
+                        fontSize(16.px)
                     }
                 }) {
-                    ToggleSwitch(
-                        checked = flag.enabled,
-                        onCheckedChange = { checked -> setEnabled(checked) },
-                        size = ToggleSize.Medium
-                    )
-                    Span({
-                        style {
-                            fontSize(16.px)
-                        }
-                    }) {
-                        Text(if (flag.enabled) "✓" else "✗")
-                    }
-                    Text(if (flag.enabled) "Enabled" else "Disabled")
+                    Text(if (flag.enabled) "✓" else "✗")
                 }
+                Text(if (flag.enabled) "Enabled" else "Disabled")
             }
         }
         

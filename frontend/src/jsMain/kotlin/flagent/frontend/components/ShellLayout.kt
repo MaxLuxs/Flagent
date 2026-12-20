@@ -4,6 +4,7 @@ import androidx.compose.runtime.*
 import flagent.frontend.api.ApiClient
 import flagent.frontend.components.tenants.TenantSwitcher
 import kotlinx.browser.document
+import kotlinx.browser.window
 import org.w3c.dom.events.Event
 import org.w3c.dom.events.KeyboardEvent
 import flagent.frontend.config.AppConfig
@@ -58,6 +59,17 @@ fun ShellLayout(
     }
 
     val commandBarOpen = remember { mutableStateOf(false) }
+    val isNarrow = remember { mutableStateOf(window.innerWidth <= 768) }
+    val sidebarOpen = remember { mutableStateOf(false) }
+    DisposableEffect(Unit) {
+        val onResize: (Event) -> Unit = {
+            val narrow = window.innerWidth <= 768
+            isNarrow.value = narrow
+            if (!narrow) sidebarOpen.value = false
+        }
+        window.addEventListener("resize", onResize)
+        onDispose { window.removeEventListener("resize", onResize) }
+    }
     DisposableEffect(Unit) {
         val handler: (KeyboardEvent) -> Unit = { event ->
             if ((event.key == "k" || event.key == "K") && (event.metaKey || event.ctrlKey)) {
@@ -95,7 +107,9 @@ fun ShellLayout(
                 authViewModel = authViewModel,
                 tenantViewModel = tenantViewModel,
                 anomalyViewModel = anomalyViewModel,
-                onOpenCommandBar = { commandBarOpen.value = true }
+                onOpenCommandBar = { commandBarOpen.value = true },
+                showNavToggle = isNarrow.value,
+                onToggleSidebar = { sidebarOpen.value = !sidebarOpen.value }
             )
         }
         Div({
@@ -103,15 +117,29 @@ fun ShellLayout(
                 display(DisplayStyle.Flex)
                 flex(1)
                 property("min-height", "0")
+                property("min-width", "0")
+                position(Position.Relative)
             }
         }) {
-            Sidebar(anomalyViewModel = anomalyViewModel)
+            if (isNarrow.value && sidebarOpen.value) {
+                Div({
+                    classes("app-sidebar-backdrop")
+                    onClick { sidebarOpen.value = false }
+                })
+            }
+            Sidebar(
+                anomalyViewModel = anomalyViewModel,
+                visible = !isNarrow.value || sidebarOpen.value,
+                onNavigate = { sidebarOpen.value = false }
+            )
             Div(attrs = {
                 style {
                     flex(1)
                     display(DisplayStyle.Flex)
                     flexDirection(FlexDirection.Column)
                     property("min-height", "0")
+                    property("min-width", "0")
+                    property("width", "100%")
                 }
             }) {
                 Div(attrs = {
@@ -148,7 +176,9 @@ private fun TopNavbar(
     authViewModel: AuthViewModel?,
     tenantViewModel: TenantViewModel?,
     anomalyViewModel: AnomalyViewModel?,
-    onOpenCommandBar: () -> Unit = {}
+    onOpenCommandBar: () -> Unit = {},
+    showNavToggle: Boolean = false,
+    onToggleSidebar: () -> Unit = {}
 ) {
     val scope = rememberCoroutineScope()
     val themeMode = LocalThemeMode.current
@@ -181,6 +211,25 @@ private fun TopNavbar(
                 gap(12.px)
             }
         }) {
+            if (showNavToggle) {
+                Button({
+                    classes("app-nav-toggle")
+                    onClick { onToggleSidebar() }
+                    attr("aria-label", "Menu")
+                    style {
+                        padding(8.px, 10.px)
+                        backgroundColor(Color.transparent)
+                        color(Color.white)
+                        border(0.px)
+                        borderRadius(8.px)
+                        cursor("pointer")
+                        display(DisplayStyle.Flex)
+                        alignItems(AlignItems.Center)
+                    }
+                }) {
+                    Icon("menu", size = 22.px, color = Color.white)
+                }
+            }
             A(href = Route.Home.PATH, attrs = {
                 style {
                     textDecoration("none")
@@ -221,6 +270,7 @@ private fun TopNavbar(
                 }) { Text(version.value) }
             }
             Div(attrs = {
+                classes("app-navbar-links")
                 style {
                     display(DisplayStyle.Flex)
                     alignItems(AlignItems.Center)
@@ -465,10 +515,16 @@ private fun NavbarLink(url: String, icon: String, label: String, external: Boole
 }
 
 @Composable
-private fun Sidebar(anomalyViewModel: AnomalyViewModel?) {
+private fun Sidebar(
+    anomalyViewModel: AnomalyViewModel?,
+    visible: Boolean,
+    onNavigate: () -> Unit
+) {
     val route = Router.currentRoute
     val themeMode = LocalThemeMode.current
     Div(attrs = {
+        classes("app-sidebar")
+        if (visible) classes("app-sidebar-open")
         style {
             width(220.px)
             flexShrink(0)
@@ -480,20 +536,20 @@ private fun Sidebar(anomalyViewModel: AnomalyViewModel?) {
             property("backdrop-filter", "blur(8px)")
         }
     }) {
-        SidebarLink(themeMode, LocalizedStrings.dashboardNav, "dashboard", Route.Dashboard.PATH, route is Route.Dashboard)
-        SidebarLink(themeMode, LocalizedStrings.flagsNav, "flag", Route.FlagsList.PATH, route is Route.FlagsList)
-        SidebarLink(themeMode, LocalizedStrings.experimentsNav, "science", Route.Experiments.PATH, route is Route.Experiments)
-        SidebarLink(themeMode, LocalizedStrings.segments, "segment", Route.Segments.PATH, route is Route.Segments)
-        SidebarLink(themeMode, LocalizedStrings.analyticsNav, "analytics", Route.Analytics.PATH, route is Route.Analytics)
+        SidebarLink(themeMode, LocalizedStrings.dashboardNav, "dashboard", Route.Dashboard.PATH, route is Route.Dashboard, onNavigate)
+        SidebarLink(themeMode, LocalizedStrings.flagsNav, "flag", Route.FlagsList.PATH, route is Route.FlagsList, onNavigate)
+        SidebarLink(themeMode, LocalizedStrings.experimentsNav, "science", Route.Experiments.PATH, route is Route.Experiments, onNavigate)
+        SidebarLink(themeMode, LocalizedStrings.segments, "segment", Route.Segments.PATH, route is Route.Segments, onNavigate)
+        SidebarLink(themeMode, LocalizedStrings.analyticsNav, "analytics", Route.Analytics.PATH, route is Route.Analytics, onNavigate)
         if (AppConfig.Features.enableCrashAnalytics) {
-            SidebarLink(themeMode, LocalizedStrings.crashNav, "bug_report", Route.Crash.PATH, route is Route.Crash)
+            SidebarLink(themeMode, LocalizedStrings.crashNav, "bug_report", Route.Crash.PATH, route is Route.Crash, onNavigate)
         }
         if (AppConfig.Features.enableProjects) {
-            SidebarLink(themeMode, "Projects", "folder", Route.Projects.PATH, route is Route.Projects || route is Route.ProjectDetail || route is Route.ApplicationDetail)
+            SidebarLink(themeMode, "Projects", "folder", Route.Projects.PATH, route is Route.Projects || route is Route.ProjectDetail || route is Route.ApplicationDetail, onNavigate)
         }
         if (AppConfig.Features.enableAnomalyDetection && anomalyViewModel != null) {
             Div({ style { position(Position.Relative) } }) {
-                SidebarLink(themeMode, LocalizedStrings.alertsNav, "notifications", Route.Alerts.PATH, route is Route.Alerts)
+                SidebarLink(themeMode, LocalizedStrings.alertsNav, "notifications", Route.Alerts.PATH, route is Route.Alerts, onNavigate)
                 if (anomalyViewModel.alerts.isNotEmpty()) {
                     Span({
                         style {
@@ -520,17 +576,24 @@ private fun Sidebar(anomalyViewModel: AnomalyViewModel?) {
                 paddingTop(8.px)
             }
         }) {
-            SidebarLink(themeMode, flagent.frontend.i18n.LocalizedStrings.debugConsole, "bug_report", "/debug", route is Route.DebugConsole)
+            SidebarLink(themeMode, flagent.frontend.i18n.LocalizedStrings.debugConsole, "bug_report", "/debug", route is Route.DebugConsole, onNavigate)
             if (AppConfig.Features.enableMultiTenancy) {
-                SidebarLink(themeMode, flagent.frontend.i18n.LocalizedStrings.tenantsNav, "business", Route.Tenants.PATH, route is Route.Tenants)
+                SidebarLink(themeMode, flagent.frontend.i18n.LocalizedStrings.tenantsNav, "business", Route.Tenants.PATH, route is Route.Tenants, onNavigate)
             }
-            SidebarLink(themeMode, flagent.frontend.i18n.LocalizedStrings.settingsNav, "settings", Route.Settings.PATH, route is Route.Settings)
+            SidebarLink(themeMode, flagent.frontend.i18n.LocalizedStrings.settingsNav, "settings", Route.Settings.PATH, route is Route.Settings, onNavigate)
         }
     }
 }
 
 @Composable
-private fun SidebarLink(themeMode: ThemeMode, label: String, icon: String, path: String, isActive: Boolean) {
+private fun SidebarLink(
+    themeMode: ThemeMode,
+    label: String,
+    icon: String,
+    path: String,
+    isActive: Boolean,
+    onNavigate: () -> Unit
+) {
     A(href = path, attrs = {
         style {
             display(DisplayStyle.Flex)
@@ -553,7 +616,11 @@ private fun SidebarLink(themeMode: ThemeMode, label: String, icon: String, path:
             val el = it.target as org.w3c.dom.HTMLElement
             if (!isActive) el.style.backgroundColor = "transparent"
         }
-        onClick { e -> e.preventDefault(); Router.navigateToPath(path) }
+        onClick { e ->
+            e.preventDefault()
+            Router.navigateToPath(path)
+            onNavigate()
+        }
     }) {
         Icon(icon, size = 20.px, color = if (isActive) FlagentTheme.PrimaryLight else FlagentTheme.textLight(themeMode))
         Text(label)

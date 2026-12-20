@@ -585,7 +585,7 @@ fun FlagsList() {
         }
     }
 
-    fun createFlag(template: String? = null) {
+    fun createFlag(template: String? = "simple_boolean_flag") {
         if (newFlagDescription.value.isBlank()) return
 
         CoroutineScope(Dispatchers.Main).launch {
