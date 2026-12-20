@@ -63,14 +63,16 @@ object AppConfig {
     val isOpenSource: Boolean get() = edition == Edition.OPEN_SOURCE
     
     object Features {
-        // All gated by isEnterprise in code (Metrics, Smart Rollout, Anomaly are Enterprise-only)
-        val enableMetrics: Boolean = isEnterprise && ...
-        val enableSmartRollout: Boolean = isEnterprise && ...
-        val enableAnomalyDetection: Boolean = isEnterprise && ...
+        val enableMetrics: Boolean = ...
+        val enableSmartRollout: Boolean = ...
+        val enableAnomalyDetection: Boolean = ...
+        val enableSso: Boolean = ...
+        val enableSlack: Boolean = ...
+        val enableRbac: Boolean = ...
+        val enableAuditLogs: Boolean = ...
+        // Multi-tenancy and billing stay Enterprise/SaaS only
         val enableMultiTenancy: Boolean = isEnterprise && ...
-        val enableSso: Boolean = isEnterprise && ...
         val enableBilling: Boolean = isEnterprise && ...
-        val enableSlack: Boolean = isEnterprise && ...
     }
 }
 ```
@@ -109,16 +111,17 @@ You can also override edition via URL: `?edition=open_source` or `?edition=enter
 - ✅ Segments, Constraints, Variants
 - ✅ Evaluation
 - ✅ Real-time Updates (SSE)
-- ❌ Metrics & Analytics (Enterprise only)
-- ❌ Smart Rollout (AI-powered) (Enterprise only)
-- ❌ Anomaly Detection (Enterprise only)
+- ✅ Metrics, client metric ingest, and experiment insights
+- ✅ Smart Rollout
+- ✅ Anomaly Detection
+- ✅ SSO (OAuth/OIDC). SAML is not enabled in the public build
+- ✅ Slack Integration
+- ✅ Audit Logs
+- ✅ RBAC
+- ✅ Projects, instance environments, change requests
 - ❌ Multi-Tenancy
-- ❌ SSO/SAML
 - ❌ Billing (Stripe)
-- ❌ Slack Integration
-- ❌ Advanced Analytics
-- ❌ Audit Logs
-- ❌ RBAC
+- ❌ Public cloud signup
 
 ### Authentication in Open Source (Enabled by Default)
 
@@ -153,12 +156,8 @@ window.ENV_EDITION = "enterprise";
 **Available features:**
 - ✅ All Open Source features
 - ✅ Multi-Tenancy
-- ✅ SSO/SAML (OAuth, OIDC)
 - ✅ Billing (Stripe)
-- ✅ Slack Integration
-- ✅ Advanced Analytics
-- ✅ Audit Logs
-- ✅ RBAC
+- SAML is not enabled in the public build; OAuth/OIDC SSO is available without the private module
 
 **API key (required):** Enterprise backend requires `X-API-Key` header for `/api/v1/*` routes. Configure via:
 1. **ENV_API_KEY** in index.html: `window.ENV_API_KEY = "your-api-key"`
@@ -349,19 +348,20 @@ Edition can be switched in the browser via `?edition=enterprise` or `?edition=op
 | Export | ✅ | ✅ |
 | Debug Console | ✅ | ✅ |
 | Real-time Updates (SSE) | ✅ | ✅ |
-| **Metrics & Analytics** | ❌ | ✅ |
-| **Smart Rollout (AI)** | ❌ | ✅ |
-| **Anomaly Detection** | ❌ | ✅ |
+| **Metrics & Analytics** | ✅ | ✅ |
+| **Smart Rollout** | ✅ | ✅ |
+| **Anomaly Detection** | ✅ | ✅ |
+| **SSO (OAuth/OIDC)** | ✅ | ✅ |
+| **SAML** | ❌ (not enabled) | ❌ (not enabled in public build) |
+| **Slack Integration** | ✅ | ✅ |
+| **Advanced Analytics** | ✅ | ✅ |
+| **Audit Logs** | ✅ | ✅ |
+| **RBAC** | ✅ | ✅ |
+| **Crash Analytics** | ✅ | ✅ |
+| **Webhooks** | ✅ | ✅ |
+| **GitOps (YAML/CLI)** | ✅ | ✅ |
 | **Multi-Tenancy** | ❌ | ✅ |
-| **SSO/SAML** | ❌ | ✅ |
 | **Billing (Stripe)** | ❌ | ✅ |
-| **Slack Integration** | ❌ | ✅ |
-| **Advanced Analytics** | ❌ | ✅ |
-| **Audit Logs** | ❌ | ✅ |
-| **RBAC** | ❌ | ✅ |
-| **Crash Analytics** | ❌ | ✅ |
-| **Webhooks** | ❌ | ✅ |
-| **GitOps (YAML/CLI)** | ❌ | ✅ |
 
 ---
 
@@ -406,7 +406,7 @@ FLAGENT_SLACK_WEBHOOK_URL=https://hooks.slack.com/...
 
 ### Q: Can I enable Enterprise features in the Open Source version?
 
-**A:** No. Enterprise features are disabled when `ENV_EDITION != "enterprise"`. This is controlled via `AppConfig.isEnterprise`.
+**A:** Smart Rollout, anomaly detection, OAuth/OIDC SSO, RBAC, audit log, Slack, projects, and environments are available in the open-source edition. Multi-tenancy, billing, and signup stay off unless `ENV_EDITION=enterprise` (and SaaS for signup).
 
 ### Q: How do I update the Enterprise submodule?
 
@@ -421,7 +421,7 @@ git commit -m "Update enterprise submodule"
 
 ### Q: What if the enterprise submodule is not initialized?
 
-**A:** The frontend continues to work in Open Source mode. Enterprise features are hidden; core features (flags, segments, evaluation, real-time) remain available.
+**A:** The public backend still registers self-hosted product routes (rollout, anomaly, metrics ingest, SSO, RBAC, audit, Slack, projects, environments, change requests). Tenant admin, billing, and signup need the private submodule.
 
 ### Q: Can I build a single Docker image for both editions?
 
@@ -445,7 +445,7 @@ This simplifies licensing and deployment.
 Flagent uses **compile-time and runtime feature flags** to separate Open Source and Enterprise editions:
 
 1. **Frontend** - Single codebase, conditional UI via `AppConfig.Features`
-2. **Backend** - Open Source in the public repo, Enterprise in a private submodule
+2. **Backend** - Self-hosted product features in the public repo; multi-tenancy, billing, and signup in a private submodule
 3. **Configuration** - Via `ENV_EDITION` and `FLAGENT_EDITION`
 4. **Deployment** - Separate Docker images per edition
 

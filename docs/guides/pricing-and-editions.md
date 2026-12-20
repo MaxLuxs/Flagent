@@ -10,8 +10,8 @@ Flagent is offered in three ways:
 
 Flagent is **feature flags + A/B experiments + analytics + crash analytics + integrations**:
 
-- **Analytics** — Events (first_open, session_start, custom), evaluation counts, and in Enterprise: per-flag/variant insights and advanced metrics.
-- **Crash analytics** — Ingestion and list of crash reports (all editions); in Enterprise: crash rate by flag and integration with Anomaly Detection and Smart Rollout.
+- **Analytics** — Events (first_open, session_start, custom), evaluation counts, per-flag/variant insights and client metrics.
+- **Crash analytics** — Ingestion and list of crash reports; crash rate by flag is used by Anomaly Detection and Smart Rollout.
 - **Integrations** — Webhooks, Realtime (SSE), MCP for AI assistants, Export/Import (YAML/JSON).
 
 **In all editions:** feature flags, A/B experiments, gradual rollouts, kill switches, targeting & segments, client-side evaluation, official SDKs (Kotlin, JS, Swift, Python, Go, Java), Ktor plugin & REST API, Admin UI & Debug Console, analytics events & evaluation counts, crash ingestion & list, Export/Import, Webhooks, Realtime (SSE), MCP, basic auth (JWT). The table below shows **where editions differ**.
@@ -20,16 +20,16 @@ Flagent is **feature flags + A/B experiments + analytics + crash analytics + int
 
 | Category | Capability | Open Source | SaaS (planned) | Enterprise |
 |----------|------------|:-----------:|:--------------:|:-----------:|
-| **Analytics** | Advanced analytics & insights (per-flag/variant) | — | ✓ | ✓ |
-| **Crash** | Crash rate by flag & anomaly integration | — | — | ✓ |
-| **Automation** | Anomaly detection & alerts | — | — | ✓ |
-| | Smart rollout (auto-rollback) | — | — | ✓ |
+| **Analytics** | Advanced analytics & insights (per-flag/variant) | ✓ | ✓ | ✓ |
+| **Crash** | Crash rate by flag & anomaly integration | ✓ | — | ✓ |
+| **Automation** | Anomaly detection & alerts | ✓ | — | ✓ |
+| | Smart rollout (auto-rollback) | ✓ | — | ✓ |
 | **Hosting** | Self-hosted | ✓ | ✓ | ✓ |
 | | Managed cloud (Flagent Cloud) | — | ✓ | ✓ |
 | | On-premise, multi-tenancy | — | — | ✓ |
-| **Security** | RBAC | Basic | Basic | Custom roles |
-| | SSO (SAML, OIDC) | — | — | ✓ |
-| | Audit log | — | Basic | Advanced |
+| **Security** | RBAC | Custom roles | Basic | Custom roles |
+| | SSO (OAuth/OIDC) | ✓ | — | ✓ |
+| | Audit log | ✓ | Basic | ✓ |
 | **Support** | Community | ✓ | ✓ | ✓ |
 | | Priority support | — | ✓ | ✓ |
 | | 99.9% uptime SLA | — | ✓ | ✓ |
@@ -37,7 +37,7 @@ Flagent is **feature flags + A/B experiments + analytics + crash analytics + int
 
 *✓ = included, — = not included*
 
-**Audit log:** Open Source does not persist audit events. SaaS (when available) and Enterprise provide who-changed-what audit trails; Enterprise adds advanced retention and filtering.
+**Audit log:** The public self-hosted build persists audit events and exposes `GET /api/v1/audit-logs`. SAML is not enabled in the public build; use OAuth/OIDC. Multi-tenancy, Stripe billing, plans, usage metering, and cloud signup stay private.
 
 ## Flagent Cloud (SaaS) — planned
 

@@ -23,7 +23,7 @@ So: **tenant = whose data we are working with**. Every request that touches flag
 - **Admin can:**
   - Log in to the **admin UI** (email/password or SSO, depending on config).
   - Create and list **tenants** (`POST /admin/tenants`, `GET /admin/tenants`).
-  - Manage billing, SSO, smart rollout, anomaly config (enterprise).
+  - Manage billing (private module). SSO, smart rollout, and anomaly config are available on one self-hosted instance.
   - Access **admin-only routes** protected by `X-Admin-Key` or JWT with `admin: true`.
 
 - **Admin does not automatically get:**

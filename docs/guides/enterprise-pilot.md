@@ -17,7 +17,7 @@ A paid pilot lets you run Flagent Enterprise for a fixed period with a defined s
 
 ## What you get
 
-- Enterprise build: multi-tenancy, SSO, RBAC, Smart Rollout, Anomaly Detection, audit log, crash-by-flag analytics, Slack notifications.
+- Private module: multi-tenancy and billing. SSO (OAuth/OIDC), RBAC, Smart Rollout, Anomaly Detection, audit log, crash-by-flag analytics, and Slack notifications are in the public self-hosted build. SAML is not enabled in the public build.
 - Support channel (email/chat).
 - Documentation and best-practice guidance.
 

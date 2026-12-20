@@ -34,12 +34,12 @@ The Flagent frontend follows **Clean Architecture** principles with clear separa
 **Components**:
 - `common/` - Reusable UI components (Pagination, SkeletonLoader, EmptyState, etc.)
 - `flags/` - Flag management UI
-- `metrics/` - Metrics visualization (Enterprise-only when `AppConfig.Features.enableMetrics`)
-- `rollout/` - Smart rollout UI (Enterprise-only)
-- `anomaly/` - Anomaly alerts UI (Enterprise-only)
+- `metrics/` - Metrics visualization
+- `rollout/` - Smart rollout UI
+- `anomaly/` - Anomaly alerts UI
 - `auth/` - Authentication UI
-- `tenants/` - Multi-tenancy UI (Enterprise-only)
-- `billing/` - Billing UI (Enterprise-only)
+- `tenants/` - Multi-tenancy UI (off in the open-source edition)
+- `billing/` - Billing UI (off in the open-source edition)
 - `realtime/` - Real-time status indicators
 
 Feature visibility is controlled by `AppConfig` (edition and feature flags). See [EDITION_GUIDE.md](EDITION_GUIDE.md).

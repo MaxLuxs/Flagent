@@ -86,10 +86,10 @@ window.ENV_API_TIMEOUT = "30000";
 // Edition: "open_source" (default) or "enterprise"
 window.ENV_EDITION = "open_source";
 
-// Feature flags (Enterprise-only features are gated by ENV_EDITION in code)
+// Feature flags. Multi-tenancy and billing stay off unless ENV_EDITION=enterprise
 window.ENV_FEATURE_AUTH = "true";
 window.ENV_FEATURE_REALTIME = "true";
-window.ENV_FEATURE_METRICS = "true";   // effective only when ENV_EDITION=enterprise
+window.ENV_FEATURE_METRICS = "true";
 window.ENV_FEATURE_MULTI_TENANCY = "true";
 window.ENV_FEATURE_SSO = "true";
 window.ENV_FEATURE_BILLING = "true";

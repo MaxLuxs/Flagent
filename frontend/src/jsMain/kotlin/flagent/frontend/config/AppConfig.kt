@@ -186,26 +186,29 @@ object AppConfig {
             (js("window.ENV_FEATURE_REALTIME") as? String)?.toBoolean() ?: true
         }
         
-        // Metrics, Smart Rollout, Anomaly: only when enterprise backend (hide when open-source)
         val enableMetrics: Boolean by lazy {
             (js("window.ENV_FEATURE_METRICS") as? String)?.toBoolean() ?: true
         }
         
         val enableSmartRollout: Boolean by lazy {
-            isEnterprise && ((js("window.ENV_FEATURE_SMART_ROLLOUT") as? String)?.toBoolean() ?: true)
+            (js("window.ENV_FEATURE_SMART_ROLLOUT") as? String)?.toBoolean() ?: true
         }
         
         val enableAnomalyDetection: Boolean by lazy {
-            isEnterprise && ((js("window.ENV_FEATURE_ANOMALY_DETECTION") as? String)?.toBoolean() ?: true)
+            (js("window.ENV_FEATURE_ANOMALY_DETECTION") as? String)?.toBoolean() ?: true
+        }
+
+        val enableProjects: Boolean by lazy {
+            (js("window.ENV_FEATURE_PROJECTS") as? String)?.toBoolean() ?: true
         }
         
-        // Enterprise-Only Features (only available in Enterprise edition)
+        // Multi-tenancy and billing stay off in the open-source edition.
         val enableMultiTenancy: Boolean by lazy {
             isEnterprise && ((js("window.ENV_FEATURE_MULTI_TENANCY") as? String)?.toBoolean() ?: true)
         }
         
         val enableSso: Boolean by lazy {
-            isEnterprise && ((js("window.ENV_FEATURE_SSO") as? String)?.toBoolean() ?: true)
+            (js("window.ENV_FEATURE_SSO") as? String)?.toBoolean() ?: true
         }
         
         val enableBilling: Boolean by lazy {
@@ -213,21 +216,19 @@ object AppConfig {
         }
         
         val enableSlack: Boolean by lazy {
-            isEnterprise && ((js("window.ENV_FEATURE_SLACK") as? String)?.toBoolean() ?: true)
+            (js("window.ENV_FEATURE_SLACK") as? String)?.toBoolean() ?: true
         }
         
         val enableAdvancedAnalytics: Boolean by lazy {
-            (plan == Plan.ENTERPRISE || plan == Plan.SAAS_ENTERPRISE) &&
-                ((js("window.ENV_FEATURE_ADVANCED_ANALYTICS") as? String)?.toBoolean() ?: true)
+            (js("window.ENV_FEATURE_ADVANCED_ANALYTICS") as? String)?.toBoolean() ?: true
         }
 
         val enableAuditLogs: Boolean by lazy {
-            (plan == Plan.ENTERPRISE || plan == Plan.SAAS_ENTERPRISE) &&
-                ((js("window.ENV_FEATURE_AUDIT_LOGS") as? String)?.toBoolean() ?: true)
+            (js("window.ENV_FEATURE_AUDIT_LOGS") as? String)?.toBoolean() ?: true
         }
         
         val enableRbac: Boolean by lazy {
-            isEnterprise && ((js("window.ENV_FEATURE_RBAC") as? String)?.toBoolean() ?: true)
+            (js("window.ENV_FEATURE_RBAC") as? String)?.toBoolean() ?: true
         }
 
         /** Crash Analytics dashboard. OSS: always available. Enterprise: when enabled. */

@@ -178,7 +178,7 @@ export FLAGENT_EVAL_LOGGING_ENABLED=true
 - Ensure **all traffic to Flagent goes through HTTPS** (reverse proxy or ingress with TLS).
 - Do **not** use default admin credentials or demo JWT secrets in production.
 - Store **JWT secrets and database credentials** in a secrets manager (Kubernetes Secrets, cloud secret store, etc.), not in source control.
-- Restrict access to the **admin UI** to trusted networks / VPN or SSO (when using Enterprise SSO).
+- Restrict access to the **admin UI** to trusted networks / VPN or OAuth/OIDC SSO.
 - Enable structured logging (`FLAGENT_LOGRUS_FORMAT=json`) and forward logs to a centralized system.
 
 ### Upgrade Path

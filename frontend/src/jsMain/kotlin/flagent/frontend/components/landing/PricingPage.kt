@@ -13,7 +13,8 @@ import org.jetbrains.compose.web.dom.*
  * Feature status (for maintainers):
  * - ✅ 100% in OSS: implemented in backend/frontend/sdk, tests, used in production path.
  * - 🔶 In OSS but partial: e.g. audit = registry only in core, full log in enterprise.
- * - Enterprise-only: Anomaly, Smart Rollout, SSO, crash-by-flag, custom RBAC — in internal/flagent-enterprise.
+ * - Public self-hosted: Anomaly, Smart Rollout, OAuth/OIDC SSO, crash-by-flag, custom RBAC. SAML is not enabled.
+ * - Private module: multi-tenancy, billing, cloud signup.
  * - SaaS/Pro/Enterprise "Yes" = planned; only self-hosted OSS is available today.
  */
 /** Plan availability: yes, no, or limit text */
@@ -48,15 +49,13 @@ private val FEATURE_COMPARISON = listOf(
         FeatureRow("Advanced analytics & insights (per-flag/variant)", PlanAvailability("No", "Yes", "Yes")),
         FeatureRow("Data recorders (Kafka, Kinesis, PubSub)", PlanAvailability("Yes", "Yes", "Yes")),
     ),
-    // Crash — ✅ ingestion + list in OSS; crash rate by flag + anomaly = enterprise
     listOf(
         FeatureRow("Crash reporting (ingestion, list, stack traces)", PlanAvailability("Yes", "Yes", "Yes")),
-        FeatureRow("Crash rate by flag & anomaly integration", PlanAvailability("No", "No", "Yes")),
+        FeatureRow("Crash rate by flag & anomaly integration", PlanAvailability("Yes", "No", "Yes")),
     ),
-    // Automation — enterprise only (internal/flagent-enterprise)
     listOf(
-        FeatureRow("Anomaly detection & alerts", PlanAvailability("No", "No", "Yes")),
-        FeatureRow("Smart rollout (auto-rollback)", PlanAvailability("No", "No", "Yes")),
+        FeatureRow("Anomaly detection & alerts", PlanAvailability("Yes", "No", "Yes")),
+        FeatureRow("Smart rollout (auto-rollback)", PlanAvailability("Yes", "No", "Yes")),
     ),
     // Integrations — ✅ Export/Import, Webhooks, SSE, MCP in OSS
     listOf(
@@ -68,9 +67,9 @@ private val FEATURE_COMPARISON = listOf(
     // Security — JWT ✅; RBAC/SSO/Audit: basic in OSS, full in enterprise
     listOf(
         FeatureRow("Basic auth (JWT)", PlanAvailability("Yes", "Yes", "Yes")),
-        FeatureRow("RBAC", PlanAvailability("Basic", "Basic", "Custom roles")),
-        FeatureRow("SSO (SAML, OIDC)", PlanAvailability("No", "No", "Yes")),
-        FeatureRow("Audit log", PlanAvailability("Basic", "Basic", "Advanced")),
+        FeatureRow("RBAC", PlanAvailability("Custom roles", "Basic", "Custom roles")),
+        FeatureRow("SSO (OAuth/OIDC)", PlanAvailability("Yes", "No", "Yes")),
+        FeatureRow("Audit log", PlanAvailability("Yes", "Basic", "Yes")),
     ),
     // Support — community only in OSS
     listOf(
@@ -298,8 +297,8 @@ fun PricingPage() {
                     description = "Dedicated infrastructure, custom development, SLA, on-premise, training.",
                     features = listOf(
                         "Everything in Pro / Team",
-                        "SSO (SAML, OIDC)",
-                        "Multi-tenancy & custom RBAC",
+                        "Multi-tenancy",
+                        "Dedicated support & SLA",
                         "On-premise deployment",
                         "Dedicated support"
                     ),

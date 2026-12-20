@@ -5,7 +5,7 @@
     <img src="docs/assets/flagent.png" alt="Flagent logo" width="160">
   </p>
   <p><strong>Ship Features Safely. Experiment Confidently.</strong></p>
-  <p>The first Kotlin-native feature flag platform: type-safe, coroutine-first flags and experimentation; optional Smart Rollout and anomaly detection (Enterprise).</p>
+    <p>The first Kotlin-native feature flag platform: type-safe, coroutine-first flags and experimentation, with Smart Rollout and anomaly detection in the self-hosted build.</p>
   
   <p>
     <a href="https://github.com/MaxLuxs/Flagent/actions/workflows/ci.yml?query=branch%3Amain+">
@@ -50,7 +50,7 @@
 
 ---
 
-**Flagent** is a modern, production-ready feature flag and experimentation platform built with **Kotlin/Ktor**. The first Kotlin-native solution in the feature flags ecosystem, combining type-safety, coroutines, and clean architecture for high-performance feature management. Enterprise build adds multi-tenancy, SSO, RBAC, Smart Rollout and anomaly detection.
+**Flagent** is a modern, production-ready feature flag and experimentation platform built with **Kotlin/Ktor**. The first Kotlin-native solution in the feature flags ecosystem, combining type-safety, coroutines, and clean architecture for high-performance feature management. The public self-hosted build includes Smart Rollout, anomaly detection, client metrics, OAuth/OIDC SSO, RBAC, audit log, Slack alerts, projects, environments, and change requests. Multi-tenancy, Stripe billing, and cloud signup stay in the private module.
 
 **Problem -> Solution:** Teams need to ship features safely, run A/B tests, and roll back instantly without redeploys. Flagent gives you feature flags, experiments, gradual rollouts, kill switches, and optional crash-by-flag analytics in one self-hosted or (planned) cloud platform — with Kotlin-native SDKs and a single UI.
 
@@ -67,9 +67,9 @@
 - **Ktor Ecosystem** - Seamless integration with Ktor applications
 - **Clean Architecture** - DDD principles and testable design
 
-### Smart Rollout and Anomaly (Enterprise)
-- **Smart Rollout** - Configurable automated gradual rollouts (metrics-based; Enterprise).
-- **Anomaly Detection** - Alerts and optional rollback on degradation (Enterprise).
+### Smart Rollout and Anomaly
+- **Smart Rollout** - Configurable automated gradual rollouts (metrics-based).
+- **Anomaly Detection** - Alerts and optional rollback on degradation.
 - **Roadmap:** Predictive targeting, A/B insights, ML-based automation.
 
 ### Enterprise-Ready
@@ -233,10 +233,11 @@ Backend serves the UI from `frontend/build/dist/js/developmentExecutable` when p
 
 ### Import/Export and Enterprise (internal module)
 - ✅ **Import/Export** - Flags as YAML/JSON: POST /import and export from Settings (OSS). No git sync or CLI yet.
-- ✅ **Multi-Tenancy** - Tenants, API key per tenant, X-Tenant-ID, tenant switcher in UI (Enterprise).
-- ✅ **SSO** - SAML and OAuth/OIDC providers, tenant-scoped login and JWT (Enterprise). Works with any IdP (e.g. Okta, Auth0, Azure AD).
-- ✅ **RBAC** - Custom roles and permissions, enforced on API routes (Enterprise).
-- ✅ **Smart Rollout & Anomaly** - Automated gradual rollout config and anomaly alerts with rollback options (Enterprise). No ML model; rules and metrics-based.
+- ✅ **Smart Rollout & Anomaly** - Automated gradual rollout config and anomaly alerts with rollback options. No ML model; rules and metrics-based.
+- ✅ **SSO** - OAuth/OIDC providers and JWT for one self-hosted instance. SAML is not enabled in the public build.
+- ✅ **RBAC** - Custom roles and permissions, enforced on API routes.
+- ✅ **Audit log, Slack alerts, projects, environments, change requests** - Available on one self-hosted instance.
+- ✅ **Multi-Tenancy** - Tenants, API key per tenant, X-Tenant-ID, tenant switcher in UI (private module).
 
 ## 📖 Documentation
 

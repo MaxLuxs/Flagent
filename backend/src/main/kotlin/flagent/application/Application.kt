@@ -120,7 +120,12 @@ private fun Application.configurePlugins() {
         addJwtProvider()
         addBasicProvider()
         addHeaderProvider()
-        ServiceLoader.load(EnterpriseConfigurator::class.java).firstOrNull()?.configureAuthentication(this)
+        val enterpriseAuth = ServiceLoader.load(EnterpriseConfigurator::class.java).firstOrNull()
+        if (enterpriseAuth != null) {
+            enterpriseAuth.configureAuthentication(this)
+        } else {
+            flagent.product.ProductBootstrap.configureAuthentication(this)
+        }
     }
     configureCookieAuth()
     configurePrometheusMetrics()
@@ -194,6 +199,9 @@ fun Application.module() {
         CoreDependenciesImpl(services.segmentService, repos.flagRepository, cacheAndSync.evalCache)
     val backendContext = EnterpriseBackendContextImpl(coreDeps)
     enterpriseConfigurator.configure(this, backendContext)
+    if (!EnterprisePresence.enterpriseEnabled) {
+        flagent.product.ProductBootstrap.configure(this, backendContext)
+    }
 
     routing {
         val routeConfig: Routing.() -> Unit = {
@@ -262,7 +270,7 @@ fun Application.module() {
                     }
                 }
 
-                if (!EnterprisePresence.enterpriseEnabled && services.coreMetricsService != null) {
+                if (services.coreMetricsService != null && !EnterprisePresence.enterpriseEnabled) {
                     configureCoreMetricsRoutes(services.coreMetricsService, services.flagService)
                 }
 
@@ -273,8 +281,12 @@ fun Application.module() {
                 configureAnalyticsEventsRoutes(services.analyticsEventsService)
                 configureAnalyticsFunnelRoutes(services.funnelAnalyticsService)
 
-                // Tenant, billing, SSO, AI rollouts: registered by enterprise when present
-                enterpriseConfigurator.configureRoutes(this, backendContext)
+                // Private enterprise JAR keeps tenant/billing/signup. Public build registers self-hosted product routes.
+                if (EnterprisePresence.enterpriseEnabled) {
+                    enterpriseConfigurator.configureRoutes(this, backendContext)
+                } else {
+                    flagent.product.ProductBootstrap.configureRoutes(this, backendContext)
+                }
             } else {
                 logger.info { "Running in EvalOnlyMode - CRUD and Export routes are disabled" }
             }

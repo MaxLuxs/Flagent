@@ -22,7 +22,8 @@
 | **Import/export** | YAML/JSON import (POST /import) and export from Settings (OSS). |
 | **Webhooks** | **Outgoing:** configurable URLs for flag events (created/updated/deleted/enabled/disabled); any endpoint (e.g. Slack, Datadog) via Settings → Webhooks. **Incoming:** GitHub webhook — auto-create flag from PR branch name ([GitOps](gitops.md#github-webhook)). |
 | **MCP** | Model Context Protocol for AI assistants ([MCP guide](mcp.md)). |
-| **Enterprise** *(internal module)* | Multi-tenancy (tenants, API keys, X-Tenant-ID), SSO (SAML + OAuth/OIDC), RBAC, Smart Rollout, Anomaly Detection (rules/metrics-based), crash-by-flag, Slack notifications. |
+| **Self-hosted product** | Smart Rollout, Anomaly Detection, client metrics and experiment insights, crash-rate linkage, Slack notifications, audit log, RBAC, OAuth/OIDC SSO, projects, instance environments, change requests. SAML is not enabled in the public build. |
+| **Private module** | Multi-tenancy (tenants, API keys, tenant admin), Stripe billing, plans, usage metering, public cloud signup, license issuance. |
 
 **In progress:** Documentation improvements.
 
@@ -48,10 +49,8 @@
 
 **Goal:** Enterprise operations and SaaS launch.
 
-- **Audit logs** — Who changed what, when; compliance-friendly.
 - **Compliance** — Policies and docs for regulated use.
-- **Advanced analytics** — Usage, experiments, impact.
-- **Flagent Cloud (SaaS)** — Managed offering; beta and launch.
+- **Flagent Cloud (SaaS)** — Managed offering; beta and launch. Audit log persistence is already in the public self-hosted build.
 
 ---
 
