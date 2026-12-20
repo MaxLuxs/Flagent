@@ -87,7 +87,20 @@ a { color: var(--copper-dark); }
     gap: 1rem;
 }
 
-.logo-link, .logo a { text-decoration: none; color: inherit; }
+.logo-link, .logo a {
+    text-decoration: none;
+    color: inherit;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+.logo-link::before, .logo a::before {
+    content: "";
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    background: url("assets/flagent-icon.svg") center / contain no-repeat;
+}
 
 .logo-text {
     font-family: var(--serif);

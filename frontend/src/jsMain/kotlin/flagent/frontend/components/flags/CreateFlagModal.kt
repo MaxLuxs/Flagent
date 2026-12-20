@@ -61,7 +61,7 @@ fun CreateFlagModal(
                 backgroundColor(FlagentTheme.cardBg(themeMode))
                 property("backdrop-filter", "blur(12px)")
                 property("-webkit-backdrop-filter", "blur(12px)")
-                padding(28.px)
+                padding(16.px)
                 borderRadius(12.px)
                 width(100.percent)
                 property("max-width", "520px")

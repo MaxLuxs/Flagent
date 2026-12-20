@@ -157,25 +157,14 @@ fun LandingPage() {
                     marginBottom(56.px)
                 }
             }) {
-                // Logo badge
                 Div({
                     style {
-                        width(72.px)
-                        height(72.px)
-                        property("margin", "0 auto 24px")
-                        borderRadius(18.px)
-                        property(
-                            "background",
-                            "linear-gradient(135deg, ${FlagentTheme.Primary} 0%, ${FlagentTheme.Secondary} 100%)"
-                        )
+                        property("margin", "0 auto 16px")
                         display(DisplayStyle.Flex)
-                        alignItems(AlignItems.Center)
                         justifyContent(JustifyContent.Center)
-                        property("box-shadow", "0 12px 40px rgba(14, 165, 233, 0.4)")
-                        property("animation", "float 8s ease-in-out infinite")
                     }
                 }) {
-                    Icon(name = "flag", size = 36.px, color = Color.white)
+                    FlagentMark(72)
                 }
                 H1({
                     style {

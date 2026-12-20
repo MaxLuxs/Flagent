@@ -74,6 +74,7 @@ tasks.named("jsBrowserProductionWebpack").configure {
             if (tokensCss.exists()) {
                 tokensCss.copyTo(file("$outDir/flagent-tokens.css"), overwrite = true)
             }
+            copyFrontendIcons(outDir)
         }
     }
 }
@@ -95,6 +96,22 @@ tasks.named("jsBrowserDevelopmentWebpack").configure {
             if (tokensCss.exists()) {
                 tokensCss.copyTo(file("$outDir/flagent-tokens.css"), overwrite = true)
             }
+            copyFrontendIcons(outDir)
+        }
+    }
+}
+
+fun copyFrontendIcons(outDir: java.io.File) {
+    listOf(
+        "flagent-icon.svg",
+        "favicon-16.png",
+        "favicon-32.png",
+        "favicon-48.png",
+        "apple-touch-icon.png",
+    ).forEach { name ->
+        val src = file("$projectDir/src/jsMain/resources/$name")
+        if (src.exists()) {
+            src.copyTo(file("$outDir/$name"), overwrite = true)
         }
     }
 }

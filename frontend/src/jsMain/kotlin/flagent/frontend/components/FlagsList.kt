@@ -155,7 +155,7 @@ private fun FlagTableRow(
     }) {
         Td({
             attr("class", "flag-col-select")
-            style { padding(14.px, 12.px); textAlign("center"); width(40.px) }
+            style { padding(8.px, 10.px); textAlign("center"); width(40.px) }
             onClick { it.stopPropagation() }
         }) {
             Input(InputType.Checkbox) {
@@ -172,27 +172,25 @@ private fun FlagTableRow(
             attr("class", "flag-col-key")
             attr("title", flag.key.ifBlank { "flag_${flag.id}" })
             style {
-                padding(14.px, 12.px)
+                padding(8.px, 10.px)
                 textAlign("left")
-                maxWidth(320.px)
-                property("overflow", "hidden")
-                property("text-overflow", "ellipsis")
-                property("white-space", "nowrap")
+                maxWidth(420.px)
+                property("white-space", "normal")
             }
         }) {
-            Div({ style { fontWeight("600"); fontSize(15.px); color(FlagentTheme.Primary) } }) {
+            Div({ style { fontWeight("600"); fontSize(14.px); color(FlagentTheme.Primary) } }) {
                 Text(flag.key.ifBlank { "flag_${flag.id}" }.replace("_", "_\u200B"))
             }
-        }
-        Td({
-            attr("class", "flag-col-secondary")
-            style { padding(14.px, 12.px); textAlign("left"); maxWidth(280.px) }
-        }) {
             if (flag.description.isNotBlank()) {
-                Div({ style { fontSize(13.px); color(FlagentTheme.textLight(themeMode)); marginBottom(6.px); property("display", "-webkit-box"); property("-webkit-line-clamp", "2"); property("-webkit-box-orient", "vertical"); overflow("hidden") } }) {
+                Div({ style { fontSize(12.px); color(FlagentTheme.textLight(themeMode)); marginTop(2.px) } }) {
                     Text(flag.description)
                 }
             }
+        }
+        Td({
+            attr("class", "flag-col-secondary flag-col-name")
+            style { padding(8.px, 10.px); textAlign("left"); maxWidth(280.px) }
+        }) {
             Div({ style { display(DisplayStyle.Flex); flexWrap(FlexWrap.Wrap); gap(6.px); alignItems(AlignItems.Center) } }) {
                 Span({ style { display(DisplayStyle.InlineBlock); padding(2.px, 8.px); backgroundColor(FlagentTheme.PrimaryLight); color(FlagentTheme.PrimaryDark); borderRadius(4.px); fontSize(11.px); fontWeight("500") } }) {
                     Text("#${flag.id}")
@@ -211,7 +209,7 @@ private fun FlagTableRow(
         }
         Td({
             attr("class", "flag-col-secondary")
-            style { padding(14.px, 12.px) }
+            style { padding(8.px, 10.px) }
         }) {
             if (flag.tags.isEmpty()) {
                 Span({ style { color(FlagentTheme.textLight(themeMode)); fontSize(12.px); fontStyle("italic") } }) {
@@ -241,19 +239,19 @@ private fun FlagTableRow(
         }
         Td({
             attr("class", "flag-col-secondary")
-            style { padding(14.px, 12.px); color(FlagentTheme.textLight(themeMode)); fontSize(13.px) }
+            style { padding(8.px, 10.px); color(FlagentTheme.textLight(themeMode)); fontSize(13.px) }
         }) {
             Text(flag.updatedBy ?: "—")
         }
         Td({
             attr("class", "flag-col-secondary")
-            style { padding(14.px, 12.px); color(FlagentTheme.textLight(themeMode)); fontSize(13.px) }
+            style { padding(8.px, 10.px); color(FlagentTheme.textLight(themeMode)); fontSize(13.px) }
         }) {
             Text(flag.updatedAt?.split(".")?.get(0) ?: "—")
         }
         Td({
             attr("class", "flag-col-status")
-            style { padding(14.px, 12.px); textAlign("left"); width(140.px) }
+            style { padding(8.px, 10.px); textAlign("left"); width(140.px) }
             onClick { it.stopPropagation() }
         }) {
             ToggleSwitch(
@@ -290,7 +288,7 @@ private fun GroupedFlagsTableBody(
             Td({
                 attr("colspan", "8")
                 style {
-                    padding(12.px, 16.px)
+                    padding(8.px, 10.px)
                     fontWeight("600")
                     fontSize(13.px)
                     color(FlagentTheme.text(themeMode))
@@ -777,8 +775,8 @@ fun FlagsList() {
         // Create Flag Section
         Div({
             style {
-                marginBottom(16.px)
-                padding(16.px)
+                marginBottom(10.px)
+                padding(10.px)
                 backgroundColor(FlagentTheme.cardBg(themeMode))
                 border {
                     width(1.px)
@@ -805,7 +803,7 @@ fun FlagsList() {
                     display(DisplayStyle.Flex)
                     alignItems(AlignItems.Center)
                     gap(8.px)
-                    marginBottom(15.px)
+                    marginBottom(8.px)
                 }
             }) {
                 Icon(
@@ -845,7 +843,7 @@ fun FlagsList() {
                     style {
                         flex(1)
                         property("min-width", "180px")
-                        padding(12.px, 16.px)
+                        padding(8.px, 10.px)
                         border {
                             width(1.px)
                             style(LineStyle.Solid)
@@ -864,37 +862,39 @@ fun FlagsList() {
                             FlagentTheme.cardBorder(themeMode).toString()
                     }
                 }
+                val createFlagDisabled = creatingFlag.value || newFlagDescription.value.isBlank()
                 Button({
                     onClick { createFlag() }
-                    if (creatingFlag.value || newFlagDescription.value.isBlank()) {
+                    if (createFlagDisabled) {
                         attr("disabled", "true")
                     }
                     style {
-                        padding(12.px, 20.px)
+                        padding(8.px, 12.px)
                         backgroundColor(
-                            if (creatingFlag.value || newFlagDescription.value.isBlank()) {
+                            if (createFlagDisabled) {
                                 FlagentTheme.inputBg(themeMode)
                             } else {
                                 FlagentTheme.Success
                             }
                         )
-                        color(Color.white)
+                        color(if (createFlagDisabled) FlagentTheme.textLight(themeMode) else Color.white)
                         border {
-                            width(0.px)
-                            style(LineStyle.None)
+                            width(1.px)
+                            style(LineStyle.Solid)
+                            color(if (createFlagDisabled) FlagentTheme.cardBorder(themeMode) else FlagentTheme.Success)
                         }
                         borderRadius(8.px)
-                        cursor(if (creatingFlag.value || newFlagDescription.value.isBlank()) "not-allowed" else "pointer")
+                        cursor(if (createFlagDisabled) "not-allowed" else "pointer")
                         fontWeight("600")
                         fontSize(14.px)
                         property("transition", "all 0.3s cubic-bezier(0.4, 0, 0.2, 1)")
                         property(
                             "box-shadow",
-                            if (creatingFlag.value || newFlagDescription.value.isBlank()) "none" else "0 4px 12px rgba(16, 185, 129, 0.3)"
+                            if (createFlagDisabled) "none" else "0 4px 12px rgba(16, 185, 129, 0.3)"
                         )
                     }
                     onMouseEnter {
-                        if (!creatingFlag.value && newFlagDescription.value.isNotBlank()) {
+                        if (!createFlagDisabled) {
                             val element = it.target as org.w3c.dom.HTMLElement
                             element.style.transform = "translateY(-2px) scale(1.02)"
                             element.style.setProperty(
@@ -908,21 +908,21 @@ fun FlagsList() {
                         element.style.transform = "translateY(0) scale(1)"
                         element.style.setProperty(
                             "box-shadow",
-                            if (creatingFlag.value || newFlagDescription.value.isBlank()) "none" else "0 4px 12px rgba(16, 185, 129, 0.3)"
+                            if (createFlagDisabled) "none" else "0 4px 12px rgba(16, 185, 129, 0.3)"
                         )
                     }
                 }) {
                     Icon(
                         name = if (creatingFlag.value) "hourglass_empty" else "auto_awesome",
                         size = 18.px,
-                        color = FlagentTheme.cardBg(themeMode)
+                        color = if (createFlagDisabled) FlagentTheme.textLight(themeMode) else Color.white
                     )
                     Text(if (creatingFlag.value) LocalizedStrings.creating else LocalizedStrings.createFlag)
                 }
                 Button({
                     onClick { showCreateFlagModal.value = true }
                     style {
-                        padding(12.px, 16.px)
+                        padding(8.px, 10.px)
                         property("background-color", "transparent")
                         color(FlagentTheme.text(themeMode))
                         border {
@@ -969,10 +969,10 @@ fun FlagsList() {
             style {
                 display(DisplayStyle.Flex)
                 flexWrap(FlexWrap.Wrap)
-                gap(12.px)
-                marginBottom(16.px)
+                gap(8.px)
+                marginBottom(10.px)
                 alignItems(AlignItems.Center)
-                padding(12.px)
+                padding(8.px)
                 backgroundColor(FlagentTheme.cardBg(themeMode))
                 border {
                     width(1.px)
@@ -995,7 +995,7 @@ fun FlagsList() {
                 style {
                     flex(1)
                     minWidth(160.px)
-                    padding(12.px, 16.px)
+                    padding(8.px, 10.px)
                     border {
                         width(1.px)
                         style(LineStyle.Solid)
@@ -1021,7 +1021,7 @@ fun FlagsList() {
                 onInput { event -> keyFilter.value = event.value }
                 style {
                     minWidth(140.px)
-                    padding(12.px, 16.px)
+                    padding(8.px, 10.px)
                     border {
                         width(1.px)
                         style(LineStyle.Solid)
@@ -1051,7 +1051,7 @@ fun FlagsList() {
                     }
                 }
                 style {
-                    padding(12.px, 16.px)
+                    padding(8.px, 10.px)
                     border {
                         width(1.px)
                         style(LineStyle.Solid)
@@ -1238,7 +1238,7 @@ fun FlagsList() {
                     display(DisplayStyle.Flex)
                     alignItems(AlignItems.Center)
                     gap(12.px)
-                    padding(12.px, 16.px)
+                    padding(8.px, 10.px)
                     marginBottom(12.px)
                     backgroundColor(FlagentTheme.PrimaryLight)
                     borderRadius(8.px)
@@ -1702,7 +1702,7 @@ fun FlagsList() {
                                     }
                                 }
                                 Th({
-                                    attr("class", "flag-col-secondary")
+                                    attr("class", "flag-col-secondary flag-col-name")
                                     onClick { sortFlags("description") }
                                     style {
                                         padding(10.px, 12.px)
@@ -1919,7 +1919,7 @@ fun FlagsList() {
                         display(DisplayStyle.Flex)
                         alignItems(AlignItems.Center)
                         justifyContent(JustifyContent.SpaceBetween)
-                        padding(12.px, 16.px)
+                        padding(8.px, 10.px)
                         border {
                             width(1.px)
                             style(LineStyle.Solid)
@@ -1968,7 +1968,7 @@ fun FlagsList() {
                         }
                     }
                     style {
-                        padding(12.px, 20.px)
+                        padding(8.px, 12.px)
                         backgroundColor(FlagentTheme.Neutral)
                         color(Color.white)
                         border {

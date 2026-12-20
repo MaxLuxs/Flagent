@@ -40,7 +40,7 @@ fun DebugConsole(initialFlagKey: String? = null) {
     
         Div({
             style {
-                padding(20.px)
+                padding(12.px)
                 border {
                     width(1.px)
                     style(LineStyle.Solid)
@@ -55,7 +55,7 @@ fun DebugConsole(initialFlagKey: String? = null) {
                 display(DisplayStyle.Flex)
                 alignItems(AlignItems.Center)
                 gap(12.px)
-                marginBottom(25.px)
+                marginBottom(12.px)
                 paddingBottom(12.px)
                 property("border-bottom", "1px solid ${FlagentTheme.cardBorder(themeMode)}")
             }
@@ -87,7 +87,7 @@ fun DebugConsole(initialFlagKey: String? = null) {
             style {
                 display(DisplayStyle.Flex)
                 gap(8.px)
-                marginBottom(25.px)
+                marginBottom(12.px)
                 property("border-bottom", "2px solid ${FlagentTheme.inputBorder(themeMode)}")
                 paddingBottom(0.px)
             }
@@ -214,10 +214,11 @@ private fun SingleEvaluationSection(initialFlagKey: String?) {
     }
     
     Div({
+        classes("debug-eval-layout")
         style {
             display(DisplayStyle.Flex)
             flexDirection(FlexDirection.Column)
-            gap(15.px)
+            gap(12.px)
         }
     }) {
         // Request section
@@ -399,7 +400,7 @@ private fun SingleEvaluationSection(initialFlagKey: String?) {
                         style {
                             width(100.percent)
                             padding(10.px)
-                            minHeight(150.px)
+                            minHeight(88.px)
                             fontFamily("monospace")
                             fontSize(12.px)
                             backgroundColor(FlagentTheme.inputBg(themeMode))

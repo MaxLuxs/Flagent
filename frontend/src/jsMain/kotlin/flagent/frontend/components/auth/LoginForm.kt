@@ -3,6 +3,7 @@ package flagent.frontend.components.auth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import flagent.frontend.components.FlagentMark
 import flagent.frontend.components.Icon
 import flagent.frontend.config.AppConfig
 import flagent.frontend.i18n.LocalizedStrings
@@ -270,24 +271,7 @@ fun LoginForm(
                             marginBottom(20.px)
                         }
                     }) {
-                        Div({
-                            style {
-                                width(44.px)
-                                height(44.px)
-                                flexShrink(0)
-                                borderRadius(12.px)
-                                property(
-                                    "background",
-                                    "linear-gradient(135deg, ${FlagentTheme.Primary} 0%, ${FlagentTheme.Secondary} 100%)"
-                                )
-                                display(DisplayStyle.Flex)
-                                alignItems(AlignItems.Center)
-                                justifyContent(JustifyContent.Center)
-                                property("box-shadow", "0 6px 16px rgba(14, 165, 233, 0.35)")
-                            }
-                        }) {
-                            Icon("flag", size = 22.px, color = Color.white)
-                        }
+                        FlagentMark(56)
                         Div({
                             style {
                                 flex(1)

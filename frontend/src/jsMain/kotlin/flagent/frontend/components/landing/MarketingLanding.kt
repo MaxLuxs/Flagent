@@ -6,6 +6,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import flagent.frontend.components.FlagentMark
 import flagent.frontend.components.Icon
 import flagent.frontend.api.ApiClient
 import flagent.frontend.api.PublicSignupRequest
@@ -204,22 +205,11 @@ private fun HeroSection() {
     }) {
         Div(attrs = {
             style {
-                width(72.px)
-                height(72.px)
                 property("margin", "0 auto 24px")
-                borderRadius(18.px)
-                property(
-                    "background",
-                    "linear-gradient(135deg, ${FlagentTheme.Primary} 0%, ${FlagentTheme.Secondary} 100%)"
-                )
-                display(DisplayStyle.Flex)
-                alignItems(AlignItems.Center)
-                justifyContent(JustifyContent.Center)
-                property("box-shadow", "0 12px 40px rgba(14, 165, 233, 0.4)")
                 property("animation", "float 8s ease-in-out infinite")
             }
         }) {
-            Icon("flag", size = 36.px, color = Color.white)
+            FlagentMark(72)
         }
         H1(attrs = {
             classes("hero-title")
