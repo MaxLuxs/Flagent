@@ -109,6 +109,11 @@
             scroll-behavior: smooth;
         }
         
+        .flagent-switch:focus-visible {
+            outline: 2px solid var(--flagent-color-primary);
+            outline-offset: 2px;
+        }
+
         /* Better button and input defaults */
         button, input, select, textarea {
             font-family: inherit;
@@ -172,8 +177,8 @@
                 flex-direction: column !important;
             }
             
-            /* Full-width buttons on mobile */
-            button {
+            /* Primary actions can opt into full width; keep switches and tabs compact */
+            button.btn-block {
                 width: 100%;
                 justify-content: center;
             }
@@ -240,8 +245,35 @@
                 width: auto !important;
             }
             .app-navbar-links {
-                flex-wrap: wrap;
+                flex-wrap: nowrap;
                 justify-content: flex-end;
+            }
+            .app-nav-secondary,
+            .app-nav-user,
+            .app-nav-version {
+                display: none !important;
+            }
+            .app-navbar {
+                padding: 10px 12px !important;
+            }
+            .app-nav-logout {
+                padding: 6px 10px !important;
+            }
+            .login-card {
+                margin: 16px !important;
+                padding: 20px !important;
+                gap: 20px !important;
+            }
+            .login-form-col,
+            .login-side-col {
+                min-width: 0 !important;
+                width: 100%;
+            }
+            .login-side-links {
+                border-left: none !important;
+                padding-left: 0 !important;
+                padding-top: 16px !important;
+                border-top: 1px solid rgba(255,255,255,0.08);
             }
         }
         

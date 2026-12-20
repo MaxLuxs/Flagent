@@ -190,6 +190,7 @@ private fun TopNavbar(
         } catch (_: Exception) { /* fallback to default */ }
     }
     Div(attrs = {
+        classes("app-navbar")
         style {
             property("background", "linear-gradient(135deg, rgba(14,165,233,0.25) 0%, rgba(15,23,42,0.85) 50%, rgba(15,23,42,0.9) 100%)")
             property("backdrop-filter", "blur(16px)")
@@ -259,6 +260,7 @@ private fun TopNavbar(
                 }
                 Span(attrs = { style { fontWeight("600"); fontSize(18.px) } }) { Text("Flagent") }
                 Span(attrs = {
+                    classes("app-nav-version")
                     style {
                         fontSize(11.px)
                         opacity(0.9)
@@ -311,6 +313,7 @@ private fun TopNavbar(
                 }
                 NavbarLink(AppConfig.docsUrl, "menu_book", flagent.frontend.i18n.LocalizedStrings.docs, external = true)
                 A(href = AppConfig.blogUrl, attrs = {
+                    classes("app-nav-secondary")
                     attr("target", "_blank")
                     attr("rel", "noopener noreferrer")
                     style {
@@ -357,10 +360,14 @@ private fun TopNavbar(
                 }
                 if ((AppConfig.requiresAuth || BackendOnboardingState.allowTenantsAndLogin) && authViewModel != null) {
                     if (authViewModel.isAuthenticated) {
-                        Span({ style { color(Color("rgba(255,255,255,0.9)")); fontSize(13.px); padding(0.px, 8.px) } }) {
+                        Span({
+                            classes("app-nav-user")
+                            style { color(Color("rgba(255,255,255,0.9)")); fontSize(13.px); padding(0.px, 8.px) }
+                        }) {
                             Text(authViewModel.currentUser?.name ?: authViewModel.currentUser?.email ?: flagent.frontend.i18n.LocalizedStrings.userFallback)
                         }
                         Button({
+                            classes("app-nav-logout")
                             onClick {
                                 scope.launch {
                                     runCatching { flagent.frontend.api.ApiClient.ssoLogout() }
@@ -483,6 +490,7 @@ private fun ShellFooter() {
 @Composable
 private fun NavbarLink(url: String, icon: String, label: String, external: Boolean = false) {
     A(href = url, attrs = {
+        classes("app-nav-secondary")
         if (external) {
             attr("target", "_blank")
             attr("rel", "noopener noreferrer")

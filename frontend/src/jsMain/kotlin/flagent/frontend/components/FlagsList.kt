@@ -167,7 +167,17 @@ private fun FlagTableRow(
                 style { cursor("pointer") }
             }
         }
-        Td({ style { padding(14.px, 12.px); textAlign("left"); maxWidth(180.px); property("overflow", "hidden"); property("text-overflow", "ellipsis") } }) {
+        Td({
+            attr("title", flag.key.ifBlank { "flag_${flag.id}" })
+            style {
+                padding(14.px, 12.px)
+                textAlign("left")
+                maxWidth(320.px)
+                property("overflow", "hidden")
+                property("text-overflow", "ellipsis")
+                property("white-space", "nowrap")
+            }
+        }) {
             Div({ style { fontWeight("600"); fontSize(15.px); color(FlagentTheme.Primary) } }) {
                 Text(flag.key.ifBlank { "flag_${flag.id}" })
             }
@@ -228,34 +238,18 @@ private fun FlagTableRow(
             Text(flag.updatedAt?.split(".")?.get(0) ?: "—")
         }
         Td({
-            style { padding(14.px, 12.px); textAlign("center"); width(100.px) }
+            style { padding(14.px, 12.px); textAlign("left"); width(140.px) }
             onClick { it.stopPropagation() }
         }) {
-            Div({
-                style {
-                    display(DisplayStyle.Flex)
-                    alignItems(AlignItems.Center)
-                    justifyContent(JustifyContent.Center)
-                    gap(6.px)
-                    padding(6.px, 12.px)
-                    borderRadius(16.px)
-                    backgroundColor(if (flag.enabled) FlagentTheme.Success else FlagentTheme.NeutralLighter)
-                    color(if (flag.enabled) Color.white else FlagentTheme.textLight(themeMode))
-                    cursor("pointer")
-                    fontWeight("600")
-                    fontSize(12.px)
-                    property("box-shadow", "0 1px 3px ${FlagentTheme.Shadow}")
-                }
-            }) {
-                ToggleSwitch(
-                    checked = flag.enabled,
-                    onCheckedChange = { checked ->
-                        onToggleEnabled(flag.id, checked)
-                    },
-                    size = ToggleSize.Small
-                )
-                Text(if (flag.enabled) "ON" else "OFF")
-            }
+            ToggleSwitch(
+                checked = flag.enabled,
+                onCheckedChange = { checked ->
+                    onToggleEnabled(flag.id, checked)
+                },
+                size = ToggleSize.Small,
+                label = if (flag.enabled) LocalizedStrings.enabled else LocalizedStrings.disabled,
+                ariaLabel = "${flag.key}: ${LocalizedStrings.flagEnabledSwitch}"
+            )
         }
     }
 }
@@ -825,6 +819,8 @@ fun FlagsList() {
                     display(DisplayStyle.Flex)
                     gap(10.px)
                     marginBottom(10.px)
+                    flexWrap(FlexWrap.Wrap)
+                    alignItems(AlignItems.Center)
                 }
             }) {
                 Input(InputType.Text) {
@@ -833,6 +829,7 @@ fun FlagsList() {
                     onInput { event -> newFlagDescription.value = event.value }
                     style {
                         flex(1)
+                        property("min-width", "180px")
                         padding(12.px, 16.px)
                         border {
                             width(1.px)
@@ -956,6 +953,7 @@ fun FlagsList() {
         Div({
             style {
                 display(DisplayStyle.Flex)
+                flexWrap(FlexWrap.Wrap)
                 gap(12.px)
                 marginBottom(16.px)
                 alignItems(AlignItems.Center)
@@ -981,6 +979,7 @@ fun FlagsList() {
                 onInput { event -> searchQuery.value = event.value }
                 style {
                     flex(1)
+                    minWidth(160.px)
                     padding(12.px, 16.px)
                     border {
                         width(1.px)

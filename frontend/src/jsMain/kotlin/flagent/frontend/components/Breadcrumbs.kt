@@ -8,6 +8,7 @@ import flagent.frontend.api.ApiClient
 import flagent.frontend.i18n.LocalizedStrings
 import flagent.frontend.navigation.Route
 import flagent.frontend.navigation.Router
+import flagent.frontend.state.FlagUiState
 import flagent.frontend.state.LocalThemeMode
 import flagent.frontend.theme.FlagentTheme
 import org.jetbrains.compose.web.css.*
@@ -20,28 +21,31 @@ import org.jetbrains.compose.web.dom.*
 fun Breadcrumbs() {
     val themeMode = LocalThemeMode.current
     val route = Router.currentRoute
-    val flagKey = remember { mutableStateOf<String?>(null) }
-    
-    // Load flag key for FlagDetail, FlagHistory, FlagMetrics, FlagRollout, FlagAnomalies routes
+    val flagId = when (route) {
+        is Route.FlagDetail -> route.flagId
+        is Route.FlagHistory -> route.flagId
+        is Route.FlagMetrics -> route.flagId
+        is Route.FlagRollout -> route.flagId
+        is Route.FlagAnomalies -> route.flagId
+        else -> null
+    }
+    val fetchedKey = remember(flagId) { mutableStateOf<String?>(flagId?.let { FlagUiState.keyFor(it) }) }
+    val flagKey = flagId?.let { FlagUiState.keyFor(it) } ?: fetchedKey.value
+
     LaunchedEffect(route) {
-        when (route) {
-            is Route.FlagDetail, is Route.FlagHistory, is Route.FlagMetrics, is Route.FlagRollout, is Route.FlagAnomalies -> {
-                try {
-                    val flagId = when (route) {
-                        is Route.FlagDetail -> route.flagId
-                        is Route.FlagHistory -> route.flagId
-                        is Route.FlagMetrics -> route.flagId
-                        is Route.FlagRollout -> route.flagId
-                        is Route.FlagAnomalies -> route.flagId
-                        else -> return@LaunchedEffect
-                    }
-                    val flag = ApiClient.getFlag(flagId)
-                    flagKey.value = flag.key
-                } catch (e: Exception) {
-                    flagKey.value = null
+        if (flagId != null) {
+            try {
+                val flag = ApiClient.getFlag(flagId)
+                fetchedKey.value = flag.key
+                val published = FlagUiState.keyFor(flagId)
+                if (published == null || published == flag.key) {
+                    FlagUiState.publish(flagId, flag.key)
                 }
+            } catch (e: Exception) {
+                fetchedKey.value = FlagUiState.keyFor(flagId)
             }
-            else -> flagKey.value = null
+        } else {
+            fetchedKey.value = null
         }
     }
     
@@ -135,7 +139,7 @@ fun Breadcrumbs() {
                             element.style.color = FlagentTheme.PrimaryLight.toString()
                         }
                     }) {
-                        Text(flagKey.value ?: LocalizedStrings.flagNumber(route.flagId))
+                        Text(flagKey ?: LocalizedStrings.flagNumber(route.flagId))
                     }
                 }
                 is Route.CreateFlag -> {
@@ -162,7 +166,7 @@ fun Breadcrumbs() {
                 }
                 is Route.FlagHistory -> {
                     BreadcrumbSeparator()
-                    if (flagKey.value != null) {
+                    if (flagKey != null) {
                         A(href = "#", attrs = {
                             onClick { 
                                 it.preventDefault()
@@ -184,7 +188,7 @@ fun Breadcrumbs() {
                                 element.style.color = FlagentTheme.PrimaryLight.toString()
                             }
                         }) {
-                            Text(flagKey.value ?: LocalizedStrings.flagNumber(route.flagId))
+                            Text(flagKey ?: LocalizedStrings.flagNumber(route.flagId))
                         }
                         BreadcrumbSeparator()
                     }
@@ -205,12 +209,12 @@ fun Breadcrumbs() {
                             fontWeight("500")
                         }
                     }) {
-                        Text(flagKey.value ?: LocalizedStrings.flagNumber(route.flagId))
+                        Text(flagKey ?: LocalizedStrings.flagNumber(route.flagId))
                     }
                 }
                 is Route.FlagRollout -> {
                     BreadcrumbSeparator()
-                    if (flagKey.value != null) {
+                    if (flagKey != null) {
                         A(href = "#", attrs = {
                             onClick {
                                 it.preventDefault()
@@ -232,7 +236,7 @@ fun Breadcrumbs() {
                                 element.style.color = FlagentTheme.PrimaryLight.toString()
                             }
                         }) {
-                            Text(flagKey.value ?: LocalizedStrings.flagNumber(route.flagId))
+                            Text(flagKey ?: LocalizedStrings.flagNumber(route.flagId))
                         }
                         BreadcrumbSeparator()
                     }
@@ -247,7 +251,7 @@ fun Breadcrumbs() {
                 }
                 is Route.FlagAnomalies -> {
                     BreadcrumbSeparator()
-                    if (flagKey.value != null) {
+                    if (flagKey != null) {
                         A(href = "#", attrs = {
                             onClick {
                                 it.preventDefault()
@@ -269,7 +273,7 @@ fun Breadcrumbs() {
                                 element.style.color = FlagentTheme.PrimaryLight.toString()
                             }
                         }) {
-                            Text(flagKey.value ?: LocalizedStrings.flagNumber(route.flagId))
+                            Text(flagKey ?: LocalizedStrings.flagNumber(route.flagId))
                         }
                         BreadcrumbSeparator()
                     }

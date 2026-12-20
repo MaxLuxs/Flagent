@@ -12,6 +12,7 @@ import flagent.frontend.components.Slider
 import flagent.frontend.components.common.ToggleSize
 import flagent.frontend.components.common.ToggleSwitch
 import flagent.frontend.i18n.LocalizedStrings
+import flagent.frontend.state.FlagUiState
 import flagent.frontend.state.LocalThemeMode
 import flagent.frontend.theme.FlagentTheme
 import flagent.api.constants.ConstraintOperators
@@ -65,6 +66,7 @@ fun FlagEditor(flagId: Int?) {
             try {
                 val fetchedFlag = ApiClient.getFlag(flagId)
                 flag.value = fetchedFlag
+                FlagUiState.publish(flagId, fetchedFlag.key)
             } catch (e: Exception) {
                 error.value = e.message ?: LocalizedStrings.failedToLoadFlag
             } finally {
@@ -75,69 +77,10 @@ fun FlagEditor(flagId: Int?) {
     
     Div({
         style {
-            marginTop(20.px)
-            padding(20.px)
+            marginTop(0.px)
+            padding(0.px)
         }
     }) {
-        // Breadcrumbs
-        Div({
-            style {
-                marginBottom(25.px)
-                display(DisplayStyle.Flex)
-                alignItems(AlignItems.Center)
-                gap(12.px)
-            }
-        }) {
-            Button({
-                onClick { Router.navigateBack() }
-                style {
-                    padding(10.px, 16.px)
-                    backgroundColor(FlagentTheme.Neutral)
-                    color(Color.white)
-                    border {
-                        width(0.px)
-                        style(LineStyle.None)
-                    }
-                    borderRadius(6.px)
-                    cursor("pointer")
-                    fontWeight("600")
-                    fontSize(14.px)
-                    display(DisplayStyle.Flex)
-                    alignItems(AlignItems.Center)
-                    gap(6.px)
-                    property("transition", "all 0.2s")
-                    property("box-shadow", "0 2px 4px ${FlagentTheme.Shadow}")
-                }
-                onMouseEnter {
-                    val element = it.target as HTMLElement
-                    element.style.backgroundColor = FlagentTheme.NeutralLight.toString()
-                    element.style.transform = "translateX(-2px)"
-                }
-                onMouseLeave {
-                    val element = it.target as HTMLElement
-                    element.style.backgroundColor = FlagentTheme.Neutral.toString()
-                    element.style.transform = "translateX(0)"
-                }
-            }) {
-                Span { Text("←") }
-                Text(LocalizedStrings.backToFlags)
-            }
-            if (flagId != null) {
-                Span({
-                    style {
-                        padding(6.px, 12.px)
-                        backgroundColor(FlagentTheme.PrimaryLight)
-                        color(FlagentTheme.PrimaryDark)
-                        borderRadius(6.px)
-                        fontSize(13.px)
-                        fontWeight("600")
-                    }
-                }) {
-                    Text("${LocalizedStrings.flagId}: $flagId")
-                }
-            }
-        }
-        
         if (loading.value) {
             Spinner()
         } else if (error.value != null) {
@@ -162,19 +105,17 @@ fun FlagEditor(flagId: Int?) {
                     width(100.percent)
                 }
             }) {
-                // Hero: flag name, description, big toggle (Unleash-style)
                 Div({
                     style {
-                        padding(24.px)
-                        marginBottom(24.px)
+                        padding(20.px)
+                        marginBottom(16.px)
                         backgroundColor(FlagentTheme.cardBg(themeMode))
                         border {
                             width(1.px)
                             style(LineStyle.Solid)
                             color(FlagentTheme.cardBorder(themeMode))
                         }
-                        borderRadius(12.px)
-                        property("box-shadow", "0 4px 12px ${FlagentTheme.Shadow}")
+                        borderRadius(8.px)
                     }
                 }) {
                     Div({
@@ -196,11 +137,11 @@ fun FlagEditor(flagId: Int?) {
                                 style {
                                     margin(0.px)
                                     fontSize(22.px)
-                                    fontWeight("700")
-                                    color(FlagentTheme.Primary)
-                                    property("letter-spacing", "-0.02em")
+                                    fontWeight("600")
+                                    color(FlagentTheme.text(themeMode))
                                     property("overflow", "hidden")
                                     property("text-overflow", "ellipsis")
+                                    property("word-break", "break-all")
                                 }
                             }) {
                                 Text(f.key.ifBlank { "flag_${f.id}" })
@@ -211,10 +152,6 @@ fun FlagEditor(flagId: Int?) {
                                         margin(6.px, 0.px, 0.px, 0.px)
                                         fontSize(14.px)
                                         color(FlagentTheme.textLight(themeMode))
-                                        property("display", "-webkit-box")
-                                        property("-webkit-line-clamp", "2")
-                                        property("-webkit-box-orient", "vertical")
-                                        overflow("hidden")
                                     }
                                 }) {
                                     Text(f.description)
@@ -228,105 +165,35 @@ fun FlagEditor(flagId: Int?) {
                                     display(DisplayStyle.InlineBlock)
                                 }
                             }) {
-                                Text(f.updatedAt?.split(".")?.get(0)?.let { "Updated $it" } ?: "")
+                                Text("${LocalizedStrings.flagId}: ${f.id}" + (f.updatedAt?.split(".")?.get(0)?.let { " · Updated $it" } ?: ""))
                             }
                         }
-                        Div({
-                            style {
-                                display(DisplayStyle.Flex)
-                                alignItems(AlignItems.Center)
-                                gap(12.px)
-                                padding(10.px, 18.px)
-                                backgroundColor(if (f.enabled) FlagentTheme.Success else FlagentTheme.Error)
-                                borderRadius(24.px)
-                                property("box-shadow", FlagentTheme.ShadowCard)
-                            }
-                        }) {
-                            ToggleSwitch(
-                                checked = f.enabled,
-                                onCheckedChange = { checked ->
-                                    CoroutineScope(Dispatchers.Main).launch {
-                                        try {
-                                            val updated = ApiClient.setFlagEnabled(flagId, checked)
-                                            flag.value = updated
-                                        } catch (_: Exception) {
-                                        }
-                                    }
-                                },
-                                size = ToggleSize.Medium
-                            )
-                            Icon(
-                                name = if (f.enabled) "check_circle" else "cancel",
-                                size = 22.px,
-                                color = Color.white
-                            )
-                            Text(if (f.enabled) LocalizedStrings.enabled else LocalizedStrings.disabled)
-                        }
-                    }
-                }
-
-                if (!f.enabled) {
-                    Div({
-                        style {
-                            marginTop(16.px)
-                            padding(12.px, 16.px)
-                            display(DisplayStyle.Flex)
-                            alignItems(AlignItems.Center)
-                            justifyContent(JustifyContent.SpaceBetween)
-                            flexWrap(FlexWrap.Wrap)
-                            gap(12.px)
-                            backgroundColor(FlagentTheme.cardBg(themeMode))
-                            border {
-                                width(1.px)
-                                style(LineStyle.Solid)
-                                color(FlagentTheme.Error)
-                            }
-                            borderRadius(8.px)
-                        }
-                    }) {
-                        Div({
-                            style {
-                                display(DisplayStyle.Flex)
-                                flexDirection(FlexDirection.Column)
-                                gap(4.px)
-                                property("min-width", "0")
-                            }
-                        }) {
-                            Span({
-                                style {
-                                    fontSize(13.px)
-                                    color(FlagentTheme.textLight(themeMode))
-                                }
-                            }) {
-                                Text("${LocalizedStrings.flagKeyWithColon} ${f.key}")
-                            }
-                            Text("This flag is disabled. Enable it before evaluation.")
-                        }
-                        Button({
-                            onClick {
+                        ToggleSwitch(
+                            checked = f.enabled,
+                            onCheckedChange = { checked ->
                                 CoroutineScope(Dispatchers.Main).launch {
                                     try {
-                                        val updated = ApiClient.setFlagEnabled(flagId, true)
+                                        val updated = ApiClient.setFlagEnabled(flagId, checked)
                                         flag.value = updated
+                                        FlagUiState.publish(flagId, updated.key)
                                     } catch (_: Exception) {
                                     }
                                 }
-                            }
+                            },
+                            size = ToggleSize.Medium,
+                            label = if (f.enabled) LocalizedStrings.enabled else LocalizedStrings.disabled,
+                            ariaLabel = LocalizedStrings.flagEnabledSwitch
+                        )
+                    }
+                    if (!f.enabled) {
+                        P({
                             style {
-                                padding(10.px, 16.px)
-                                backgroundColor(FlagentTheme.Success)
-                                color(Color.white)
-                                border {
-                                    width(0.px)
-                                    style(LineStyle.None)
-                                }
-                                borderRadius(6.px)
-                                cursor("pointer")
-                                fontWeight("600")
-                                fontSize(14.px)
+                                margin(12.px, 0.px, 0.px, 0.px)
+                                fontSize(13.px)
+                                color(FlagentTheme.textLight(themeMode))
                             }
                         }) {
-                            Text(LocalizedStrings.enableThisFlag)
+                            Text(LocalizedStrings.flagDisabledHint)
                         }
                     }
                 }
@@ -336,8 +203,9 @@ fun FlagEditor(flagId: Int?) {
                     style {
                         display(DisplayStyle.Flex)
                         gap(8.px)
+                        flexWrap(FlexWrap.Wrap)
                         property("border-bottom", "2px solid ${FlagentTheme.inputBorder(themeMode)}")
-                        marginBottom(25.px)
+                        marginBottom(16.px)
                         paddingBottom(0.px)
                     }
                 }) {
@@ -437,12 +305,18 @@ fun FlagEditor(flagId: Int?) {
                 // Tab content
                 val metricsMetricType = (route as? Route.FlagMetrics)?.metricType
                 when (activeTab) {
-                    "Config" -> FlagConfigTab(flag.value!!, flagId)
+                    "Config" -> FlagConfigTab(flag.value!!, flagId) { updated ->
+                        flag.value = updated
+                        FlagUiState.publish(flagId, updated.key)
+                    }
                     "History" -> FlagHistory(flagId)
                     "Metrics" -> MetricsDashboard(flagId, metricsMetricType)
                     "Rollout" -> SmartRolloutConfig(flagId)
                     "Anomalies" -> AnomalyAlertsList(flagId)
-                    else -> FlagConfigTab(flag.value!!, flagId)
+                    else -> FlagConfigTab(flag.value!!, flagId) { updated ->
+                        flag.value = updated
+                        FlagUiState.publish(flagId, updated.key)
+                    }
                 }
             }
         }
@@ -497,49 +371,98 @@ private fun CreateFlagForm() {
     Div({
         style {
             maxWidth(600.px)
+            padding(20.px)
+            backgroundColor(FlagentTheme.cardBg(themeMode))
+            border {
+                width(1.px)
+                style(LineStyle.Solid)
+                color(FlagentTheme.cardBorder(themeMode))
+            }
+            borderRadius(8.px)
         }
     }) {
+        H1({
+            style {
+                margin(0.px, 0.px, 8.px, 0.px)
+                fontSize(22.px)
+                fontWeight("600")
+                color(FlagentTheme.text(themeMode))
+            }
+        }) {
+            Text(LocalizedStrings.createFlag)
+        }
+        P({
+            style {
+                margin(0.px, 0.px, 16.px, 0.px)
+                fontSize(14.px)
+                color(FlagentTheme.textLight(themeMode))
+            }
+        }) {
+            Text("Creates a boolean flag with variant on and 100% rollout. Enable it on the next page before evaluation.")
+        }
         Div({
             style {
                 display(DisplayStyle.Flex)
                 flexDirection(FlexDirection.Column)
-                gap(15.px)
+                gap(14.px)
             }
         }) {
             Label {
-                Text("${LocalizedStrings.description}:")
+                Span({
+                    style {
+                        display(DisplayStyle.Block)
+                        marginBottom(6.px)
+                        fontWeight("600")
+                        fontSize(13.px)
+                        color(FlagentTheme.text(themeMode))
+                    }
+                }) {
+                    Text(LocalizedStrings.description)
+                }
                 Input(InputType.Text) {
                     attr("placeholder", LocalizedStrings.flagDescriptionPlaceholder)
                     value(description.value)
                     onInput { event -> description.value = event.value }
                     style {
                         width(100.percent)
-                        padding(8.px)
+                        padding(10.px, 12.px)
                         border {
                             width(1.px)
                             style(LineStyle.Solid)
                             color(FlagentTheme.inputBorder(themeMode))
                         }
-                        borderRadius(4.px)
+                        borderRadius(6.px)
+                        fontSize(14.px)
                     }
                 }
             }
             
             Label {
-                Text(LocalizedStrings.keyOptional)
+                Span({
+                    style {
+                        display(DisplayStyle.Block)
+                        marginBottom(6.px)
+                        fontWeight("600")
+                        fontSize(13.px)
+                        color(FlagentTheme.text(themeMode))
+                    }
+                }) {
+                    Text(LocalizedStrings.keyOptional)
+                }
                 Input(InputType.Text) {
                     attr("placeholder", LocalizedStrings.flagKeyPlaceholder)
                     value(key.value)
                     onInput { event -> key.value = event.value }
                     style {
                         width(100.percent)
-                        padding(8.px)
+                        padding(10.px, 12.px)
                         border {
                             width(1.px)
                             style(LineStyle.Solid)
                             color(FlagentTheme.inputBorder(themeMode))
                         }
-                        borderRadius(4.px)
+                        borderRadius(6.px)
+                        fontSize(14.px)
                     }
                 }
             }
@@ -588,14 +511,16 @@ private fun CreateFlagForm() {
                     attr("disabled", "true")
                 }
                 style {
-                    padding(10.px, 20.px)
-                    backgroundColor(if (saving.value || description.value.isBlank()) FlagentTheme.NeutralLighter else FlagentTheme.Success)
+                    padding(10.px, 16.px)
+                    backgroundColor(if (saving.value || description.value.isBlank()) FlagentTheme.NeutralLighter else FlagentTheme.Primary)
                     color(Color.white)
                     border {
                         width(0.px)
                         style(LineStyle.None)
                     }
-                    borderRadius(5.px)
+                    borderRadius(6.px)
+                    fontWeight("600")
+                    fontSize(14.px)
                     cursor(if (saving.value || description.value.isBlank()) "not-allowed" else "pointer")
                 }
             }) {
@@ -612,7 +537,8 @@ private fun CreateFlagForm() {
 @Composable
 private fun FlagConfigTab(
     flag: FlagResponse,
-    flagId: Int
+    flagId: Int,
+    onFlagChanged: (FlagResponse) -> Unit
 ) {
     val themeMode = LocalThemeMode.current
     val flagState = remember(flag.id) { mutableStateOf(flag) }
@@ -643,6 +569,7 @@ private fun FlagConfigTab(
             try {
                 val updated = ApiClient.getFlag(flagId)
                 flagState.value = updated
+                onFlagChanged(updated)
             } catch (e: Exception) {
                 // Silent fail
             }
@@ -783,79 +710,71 @@ private fun FlagSettingsCard(
     
     Div({
         style {
-            padding(25.px)
+            padding(20.px)
             border {
                 width(1.px)
                 style(LineStyle.Solid)
-                color(FlagentTheme.inputBorder(themeMode))
+                color(FlagentTheme.cardBorder(themeMode))
             }
-            borderRadius(10.px)
+            borderRadius(8.px)
             backgroundColor(FlagentTheme.cardBg(themeMode))
-            property("box-shadow", FlagentTheme.ShadowCard)
         }
     }) {
-        // Header with Enable/Disable switch
         Div({
             style {
                 display(DisplayStyle.Flex)
                 justifyContent(JustifyContent.SpaceBetween)
                 alignItems(AlignItems.Center)
-                marginBottom(25.px)
-                paddingBottom(20.px)
-                property("border-bottom", "2px solid ${FlagentTheme.Secondary}")
+                flexWrap(FlexWrap.Wrap)
+                gap(12.px)
+                marginBottom(16.px)
+                paddingBottom(12.px)
+                property("border-bottom", "1px solid ${FlagentTheme.cardBorder(themeMode)}")
             }
         }) {
             Div({
                 style {
                     display(DisplayStyle.Flex)
                     alignItems(AlignItems.Center)
-                    gap(12.px)
+                    gap(8.px)
                 }
             }) {
-                Span({
-                    style {
-                        fontSize(28.px)
-                    }
-                }) {
-                    Text("🚩")
-                }
                 H2({
                     style {
                         margin(0.px)
                         color(FlagentTheme.text(themeMode))
-                        fontSize(24.px)
-                        fontWeight("700")
+                        fontSize(18.px)
+                        fontWeight("600")
                     }
                 }) {
                     Text(LocalizedStrings.flagSettings)
                 }
                 InfoTooltip(
                     title = "Flag Settings",
-                    description = "Configure the basic properties of your feature flag: description, key, enabled status, and entity type. The key is used to reference the flag in your code.",
+                    description = "Set the flag key, description, and entity type. Turn the flag on or off with the switch at the top of the page.",
                     details = "Entity Type defines what kind of entity this flag applies to (e.g., 'user', 'report', 'order'). Tags help organize and filter flags."
                 )
             }
-            Div({
+            Button({
+                onClick { saveFlag() }
+                if (saving.value) {
+                    attr("disabled", "true")
+                }
                 style {
-                    display(DisplayStyle.Flex)
-                    alignItems(AlignItems.Center)
-                    gap(8.px)
                     padding(8.px, 16.px)
-                    backgroundColor(if (flag.enabled) FlagentTheme.Success else FlagentTheme.Error)
-                    borderRadius(20.px)
-                    property("box-shadow", "0 2px 4px ${FlagentTheme.Shadow}")
+                    backgroundColor(if (saving.value) FlagentTheme.NeutralLighter else FlagentTheme.Primary)
                     color(Color.white)
+                    border {
+                        width(0.px)
+                        style(LineStyle.None)
+                    }
+                    borderRadius(6.px)
+                    cursor(if (saving.value) "not-allowed" else "pointer")
+                    fontSize(14.px)
                     fontWeight("600")
                 }
             }) {
-                Span({
-                    style {
-                        fontSize(16.px)
-                    }
-                }) {
-                    Text(if (flag.enabled) "✓" else "✗")
-                }
-                Text(if (flag.enabled) "Enabled" else "Disabled")
+                Text(if (saving.value) LocalizedStrings.saving else LocalizedStrings.saveFlag)
             }
         }
         
@@ -873,91 +792,19 @@ private fun FlagSettingsCard(
             }
         }
         
-        // Flag ID and Save button
         Div({
             style {
                 display(DisplayStyle.Flex)
-                justifyContent(JustifyContent.SpaceBetween)
-                alignItems(AlignItems.Center)
-                marginBottom(20.px)
-                padding(12.px, 16.px)
-                backgroundColor(FlagentTheme.inputBg(themeMode))
-                borderRadius(8.px)
-            }
-        }) {
-            Span({
-                style {
-                    padding(6.px, 12.px)
-                    backgroundColor(FlagentTheme.Primary)
-                    color(Color.white)
-                    borderRadius(6.px)
-                    fontSize(13.px)
-                    fontWeight("600")
-                    display(DisplayStyle.Flex)
-                    alignItems(AlignItems.Center)
-                    gap(6.px)
-                }
-            }) {
-                Text("🆔")
-                Text("${LocalizedStrings.flagId}: $flagId")
-            }
-            Button({
-                onClick { saveFlag() }
-                if (saving.value) {
-                    attr("disabled", "true")
-                }
-                style {
-                    padding(10.px, 20.px)
-                    backgroundColor(if (saving.value) FlagentTheme.NeutralLighter else FlagentTheme.Primary)
-                    color(Color.white)
-                    border {
-                        width(0.px)
-                        style(LineStyle.None)
-                    }
-                    borderRadius(6.px)
-                    cursor(if (saving.value) "not-allowed" else "pointer")
-                    fontSize(14.px)
-                    fontWeight("600")
-                    display(DisplayStyle.Flex)
-                    alignItems(AlignItems.Center)
-                    gap(8.px)
-                    property("transition", "all 0.2s")
-                    property("box-shadow", if (saving.value) "none" else "0 2px 4px ${FlagentTheme.Shadow}")
-                }
-                onMouseEnter {
-                    if (!saving.value) {
-                        val element = it.target as HTMLElement
-                        element.style.transform = "translateY(-1px)"
-                        element.style.setProperty("box-shadow", "0 4px 6px ${FlagentTheme.ShadowHover}")
-                    }
-                }
-                onMouseLeave {
-                    if (!saving.value) {
-                        val element = it.target as HTMLElement
-                        element.style.transform = "translateY(0)"
-                        element.style.setProperty("box-shadow", "0 2px 4px ${FlagentTheme.Shadow}")
-                    }
-                }
-            }) {
-                Span {
-                    Text(if (saving.value) "⏳" else "💾")
-                }
-                Text(if (saving.value) LocalizedStrings.saving else LocalizedStrings.saveFlag)
-            }
-        }
-        
-        // Key and Data Records
-        Div({
-            style {
-                display(DisplayStyle.Flex)
-                gap(15.px)
+                gap(16.px)
                 marginBottom(15.px)
-                alignItems(AlignItems.Center)
+                alignItems(AlignItems.FlexStart)
+                flexWrap(FlexWrap.Wrap)
             }
         }) {
             Div({
                 style {
                     flex(1)
+                    property("min-width", "min(220px, 100%)")
                 }
             }) {
                 Label {
@@ -972,11 +819,10 @@ private fun FlagSettingsCard(
                             gap(6.px)
                         }
                     }) {
-                        Text("🔑")
                         Text(LocalizedStrings.flagKeyWithColon)
                         InfoTooltip(
                             title = LocalizedStrings.flagKey,
-                            description = "The key is used in code to evaluate this flag (e.g. isEnabled(\"my_flag_key\")). Leave empty to auto-generate from description.",
+                            description = "Apps evaluate this flag by this key, for example isEnabled(\"my_flag_key\").",
                             details = null
                         )
                     }
@@ -1007,30 +853,38 @@ private fun FlagSettingsCard(
             Div({
                 style {
                     display(DisplayStyle.Flex)
-                    alignItems(AlignItems.FlexStart)
-                    gap(10.px)
-                    alignSelf(AlignSelf.FlexStart)
+                    flexDirection(FlexDirection.Column)
+                    gap(6.px)
                     flexShrink(0)
-                    paddingTop(28.px)
+                    paddingTop(4.px)
+                    property("min-width", "180px")
                 }
             }) {
-                Div({
+                Span({
                     style {
-                        display(DisplayStyle.Flex)
-                        alignItems(AlignItems.Center)
-                        gap(5.px)
-                        cursor("pointer")
-                        whiteSpace("nowrap")
+                        fontWeight("600")
+                        fontSize(13.px)
+                        color(FlagentTheme.text(themeMode))
                     }
                 }) {
-                    ToggleSwitch(
-                        checked = dataRecordsEnabled.value,
-                        onCheckedChange = { checked ->
-                            dataRecordsEnabled.value = checked
-                        },
-                        size = ToggleSize.Small
-                    )
                     Text(LocalizedStrings.dataRecords)
+                }
+                ToggleSwitch(
+                    checked = dataRecordsEnabled.value,
+                    onCheckedChange = { checked ->
+                        dataRecordsEnabled.value = checked
+                    },
+                    size = ToggleSize.Small,
+                    label = if (dataRecordsEnabled.value) LocalizedStrings.enabled else LocalizedStrings.disabled,
+                    ariaLabel = LocalizedStrings.dataRecords
+                )
+                Span({
+                    style {
+                        fontSize(12.px)
+                        color(FlagentTheme.textLight(themeMode))
+                    }
+                }) {
+                    Text(LocalizedStrings.dataRecordsHint)
                 }
             }
         }
@@ -1482,15 +1336,14 @@ private fun VariantsSection(
     
     Div({
         style {
-            padding(25.px)
+            padding(20.px)
             border {
                 width(1.px)
                 style(LineStyle.Solid)
-                color(FlagentTheme.inputBorder(themeMode))
+                color(FlagentTheme.cardBorder(themeMode))
             }
-            borderRadius(10.px)
+            borderRadius(8.px)
             backgroundColor(FlagentTheme.cardBg(themeMode))
-            property("box-shadow", FlagentTheme.ShadowCard)
         }
     }) {
         Div({
@@ -1575,6 +1428,7 @@ private fun VariantsSection(
             Div({
                 style {
                     display(DisplayStyle.Flex)
+                    flexWrap(FlexWrap.Wrap)
                     gap(12.px)
                     alignItems(AlignItems.Center)
                 }
@@ -1590,6 +1444,7 @@ private fun VariantsSection(
                     }
                     style {
                         flex(1)
+                        property("min-width", "140px")
                         padding(12.px, 16.px)
                         border {
                             width(1.px)
@@ -2038,15 +1893,14 @@ private fun SegmentsSection(
     
     Div({
         style {
-            padding(25.px)
+            padding(20.px)
             border {
                 width(1.px)
                 style(LineStyle.Solid)
-                color(FlagentTheme.inputBorder(themeMode))
+                color(FlagentTheme.cardBorder(themeMode))
             }
-            borderRadius(10.px)
+            borderRadius(8.px)
             backgroundColor(FlagentTheme.cardBg(themeMode))
-            property("box-shadow", FlagentTheme.ShadowCard)
         }
     }) {
         // Header
@@ -2439,6 +2293,8 @@ private fun SegmentCard(
                 display(DisplayStyle.Flex)
                 justifyContent(JustifyContent.SpaceBetween)
                 alignItems(AlignItems.Center)
+                flexWrap(FlexWrap.Wrap)
+                gap(8.px)
                 marginBottom(15.px)
             }
         }) {
@@ -2456,6 +2312,7 @@ private fun SegmentCard(
             Div({
                 style {
                     display(DisplayStyle.Flex)
+                    flexWrap(FlexWrap.Wrap)
                     gap(5.px)
                 }
             }) {
@@ -2551,6 +2408,7 @@ private fun SegmentCard(
         Div({
             style {
                 display(DisplayStyle.Flex)
+                flexWrap(FlexWrap.Wrap)
                 gap(15.px)
                 marginBottom(15.px)
             }
@@ -2558,6 +2416,7 @@ private fun SegmentCard(
             Div({
                 style {
                     flex(1)
+                    property("min-width", "160px")
                 }
             }) {
                 Label {
@@ -2757,6 +2616,7 @@ private fun ConstraintsSection(
         Div({
             style {
                 display(DisplayStyle.Flex)
+                flexWrap(FlexWrap.Wrap)
                 gap(5.px)
                 marginTop(10.px)
             }
@@ -2767,6 +2627,7 @@ private fun ConstraintsSection(
                 onInput { event -> newConstraintProperty.value = event.value }
                 style {
                     flex(2)
+                    property("min-width", "120px")
                     padding(5.px)
                     border {
                         width(1.px)
@@ -2783,6 +2644,7 @@ private fun ConstraintsSection(
                 attr("value", newConstraintOperator.value)
                 style {
                     flexGrow(1)
+                    property("min-width", "80px")
                     padding(5.px)
                     border {
                         width(1.px)
@@ -2802,6 +2664,7 @@ private fun ConstraintsSection(
                 onInput { event -> newConstraintValue.value = event.value }
                 style {
                     flex(2)
+                    property("min-width", "120px")
                     padding(5.px)
                     border {
                         width(1.px)
@@ -2948,6 +2811,7 @@ private fun ConstraintRow(
         Div({
             style {
                 display(DisplayStyle.Flex)
+                flexWrap(FlexWrap.Wrap)
                 gap(5.px)
                 alignItems(AlignItems.Center)
             }
@@ -2958,6 +2822,7 @@ private fun ConstraintRow(
                 attr("placeholder", LocalizedStrings.propertyPlaceholder)
                 style {
                     flex(2)
+                    property("min-width", "100px")
                     padding(6.px, 8.px)
                     border {
                         width(1.px)
@@ -2975,6 +2840,7 @@ private fun ConstraintRow(
                 attr("value", operator.value)
                 style {
                     flexGrow(1)
+                    property("min-width", "72px")
                     padding(6.px, 8.px)
                     border {
                         width(1.px)
@@ -2995,6 +2861,7 @@ private fun ConstraintRow(
                 attr("placeholder", LocalizedStrings.valuePlaceholder)
                 style {
                     flex(2)
+                    property("min-width", "100px")
                     padding(6.px, 8.px)
                     border {
                         width(1.px)
