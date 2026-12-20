@@ -69,7 +69,7 @@ class OfflineFlagentManagerCore(
         }
     }
 
-    suspend fun bootstrap(forceRefresh: Boolean = false) = snapshotMutex.withLock {
+    suspend fun bootstrap(forceRefresh: Boolean = false): Unit = snapshotMutex.withLock {
         if (isBootstrapped && !forceRefresh) return
 
         if (!forceRefresh) {

@@ -1,6 +1,6 @@
 package com.flagent.enhanced.platform
 
-import kotlinx.datetime.Clock
+import kotlin.time.Clock
 
 actual fun currentTimeMs(): Long = Clock.System.now().toEpochMilliseconds()
 

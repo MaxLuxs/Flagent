@@ -15,17 +15,17 @@ group = "com.flagent"
 repositories {
     mavenCentral()
     google()
-    maven("https://maven.pkg.jetbrains.space/public/p/compose/dev")
+    maven("https://packages.jetbrains.team/maven/p/cmp/dev")
 }
 
 kotlin {
     jvm()
-    jvmToolchain(21)
+    jvmToolchain(25)
     androidLibrary {
         namespace = "com.flagent.debug.ui"
-        compileSdk = 35
+        compileSdk = 37
         compilerOptions {
-            jvmTarget.set(JvmTarget.JVM_21)
+            jvmTarget.set(JvmTarget.JVM_25)
         }
     }
     iosArm64()
@@ -70,7 +70,7 @@ kotlin {
                     else -> null
                 }
                 if (skikoClassifier != null) {
-                    implementation("org.jetbrains.skiko:skiko-awt-runtime-$skikoClassifier:0.9.37.3")
+                    implementation("org.jetbrains.skiko:skiko-awt-runtime-$skikoClassifier:0.156.1")
                 }
             }
         }
@@ -87,7 +87,7 @@ tasks.withType<KotlinCompile>().configureEach {
     compilerOptions {
         freeCompilerArgs.add("-opt-in=kotlin.RequiresOptIn")
         if (name.contains("Jvm", ignoreCase = true)) {
-            jvmTarget.set(JvmTarget.JVM_21)
+            jvmTarget.set(JvmTarget.JVM_25)
         }
     }
 }

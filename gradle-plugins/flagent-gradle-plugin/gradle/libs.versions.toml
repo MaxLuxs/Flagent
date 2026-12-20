@@ -1,6 +1,6 @@
 [versions]
-kotlin = "2.3.0"
-jackson = "2.21.0"
+kotlin = "2.5.0"
+jackson = "2.23.1"
 
 [libraries]
 jackson-dataformat-yaml = { module = "com.fasterxml.jackson.dataformat:jackson-dataformat-yaml", version.ref = "jackson" }

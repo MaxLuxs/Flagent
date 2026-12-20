@@ -28,7 +28,7 @@
 ## Что не перезаписывается
 
 - `src/commonMain/.../infrastructure/Engine.kt` — expect для платформенного движка.
-- Все `actual` в `jvmMain`, `androidMain`, `iosMain`, `jsMain`, `linuxX64Main`, `mingwX64Main`, `macosX64Main`.
+- Все `actual` в `jvmMain`, `androidMain`, `iosMain`, `jsMain`, `linuxX64Main`, `mingwX64Main`, `macosArm64Main`.
 - `InstantEpochMillisecondsSerializer.kt` — остаётся (при копировании infrastructure по файлам он не удаляется).
 
 ## Даты (Instant)

@@ -17,12 +17,12 @@ repositories {
 
 kotlin {
     jvm()
-    jvmToolchain(21)
+    jvmToolchain(25)
     androidLibrary {
         namespace = "com.flagent.koin"
         compileSdk = libs.versions.android.compile.sdk.get().toInt()
         compilerOptions {
-            jvmTarget.set(JvmTarget.JVM_21)
+            jvmTarget.set(JvmTarget.JVM_25)
         }
     }
     iosArm64()
@@ -75,7 +75,7 @@ kotlin {
 tasks.withType<KotlinCompile>().configureEach {
     compilerOptions {
         if (name.contains("Jvm", ignoreCase = true)) {
-            jvmTarget.set(JvmTarget.JVM_21)
+            jvmTarget.set(JvmTarget.JVM_25)
         }
     }
 }

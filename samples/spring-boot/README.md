@@ -11,7 +11,7 @@ Minimal Spring Boot application using the Flagent Spring Boot Starter for featur
 
 ## Requirements
 
-- JDK 21+
+- JDK 25+
 - Flagent backend running on `http://localhost:18000`
 
 ## Setup

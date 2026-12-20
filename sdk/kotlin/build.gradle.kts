@@ -19,12 +19,12 @@ repositories {
 
 kotlin {
     jvm()
-    jvmToolchain(21)
+    jvmToolchain(25)
     androidLibrary {
         namespace = "com.flagent.client"
         compileSdk = libs.versions.android.compile.sdk.get().toInt()
         compilerOptions {
-            jvmTarget.set(JvmTarget.JVM_21)
+            jvmTarget.set(JvmTarget.JVM_25)
         }
     }
     iosArm64()
@@ -34,7 +34,7 @@ kotlin {
     }
     linuxX64()
     mingwX64()
-    macosX64()
+    macosArm64()
 
     sourceSets {
         val commonMain by getting {
@@ -64,8 +64,8 @@ kotlin {
                 implementation(libs.kotlin.test.junit5)
                 implementation(libs.kotlinx.serialization.json)
                 implementation(libs.ktor.client.mock)
-                implementation("io.kotest:kotest-runner-junit5:5.8.0")
-                implementation("io.kotest:kotest-assertions-core:5.8.0")
+                implementation("io.kotest:kotest-runner-junit5:6.3.0")
+                implementation("io.kotest:kotest-assertions-core:6.3.0")
             }
         }
         val androidMain by getting {
@@ -101,7 +101,7 @@ kotlin {
                 implementation(libs.ktor.serialization.kotlinx.json)
             }
         }
-        val macosX64Main by getting {
+        val macosArm64Main by getting {
             dependencies {
                 implementation("io.ktor:ktor-client-curl:${libs.versions.ktor.get()}")
                 implementation(libs.ktor.serialization.kotlinx.json)
@@ -114,7 +114,7 @@ tasks.withType<KotlinCompile>().configureEach {
     compilerOptions {
         freeCompilerArgs.add("-opt-in=kotlin.RequiresOptIn")
         if (name.contains("Jvm", ignoreCase = true)) {
-            jvmTarget.set(JvmTarget.JVM_21)
+            jvmTarget.set(JvmTarget.JVM_25)
         }
     }
 }
