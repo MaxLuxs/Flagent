@@ -32,6 +32,10 @@ jobs:
       actions: read
       contents: read
       security-events: write
+    env:
+      # CodeQL 2.27.7 rejects Kotlin 2.5. Java analysis stays on; Kotlin extraction waits for a CLI that supports 2.5.
+      CODEQL_DISABLE_KOTLIN_ANALYSIS: 'true'
+      CODEQL_EXTRACTOR_JAVA_AGENT_DISABLE_KOTLIN: 'true'
 
     strategy:
       fail-fast: false
@@ -64,16 +68,17 @@ jobs:
         # queries: security-extended,security-and-quality
 
 
-    # For Java only compile java-client to avoid Kotlin (CodeQL Kotlin extractor does not support 2.3).
+    # Java: compile the standalone client so the included Kotlin Gradle plugin is not built.
+    # JavaScript: CodeQL extracts sources without a Gradle assemble, which would compile Kotlin 2.5.
     - name: Build
       run: |
         run_gradle() {
           if [ -f gradlew ]; then "$@"; else (cd flagent && "$@"); fi
         }
         if [ "${{ matrix.language }}" = "java" ]; then
-          run_gradle ./gradlew :java-client:compileJava --no-daemon
+          run_gradle ./gradlew -p sdk/java compileJava --no-daemon
         else
-          run_gradle ./gradlew clean assemble --no-daemon
+          echo "Skipping Gradle assemble for JavaScript CodeQL"
         fi
 
     - name: Perform CodeQL Analysis

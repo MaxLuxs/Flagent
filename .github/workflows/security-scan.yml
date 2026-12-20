@@ -113,6 +113,10 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       security-events: write
+    env:
+      # CodeQL 2.27.7 rejects Kotlin 2.5. Java analysis stays on; Kotlin extraction waits for a CLI that supports 2.5.
+      CODEQL_DISABLE_KOTLIN_ANALYSIS: 'true'
+      CODEQL_EXTRACTOR_JAVA_AGENT_DISABLE_KOTLIN: 'true'
     steps:
       - uses: actions/checkout@v4
 
@@ -130,9 +134,9 @@ jobs:
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
 
-      # Build only Java to avoid Kotlin (CodeQL Kotlin extractor does not support 2.3)
+      # Standalone sdk/java build: root :java-client still compiles the included Kotlin Gradle plugin.
       - name: Build
-        run: ./gradlew :java-client:compileJava --no-daemon
+        run: ./gradlew -p sdk/java compileJava --no-daemon
 
       - name: Perform CodeQL Analysis
         uses: github/codeql-action/analyze@v4
