@@ -65,17 +65,13 @@ COPY --from=build /app/frontend/build/kotlin-webpack/js/developmentExecutable ./
 COPY --from=data-dir --chown=65532:65532 /data /data
 VOLUME /data
 
-# Default environment variables
+# Default environment variables. JWT is on; secrets must come from the runtime env.
 ENV HOST=0.0.0.0
 ENV PORT=18000
 ENV FLAGENT_DB_DBDRIVER=sqlite3
 ENV FLAGENT_DB_DBCONNECTIONSTR=/data/flagent.sqlite
 ENV FLAGENT_STATIC_DIR=/app/static
-
-# Default credentials for dev (override in production)
-ENV FLAGENT_ADMIN_EMAIL=admin@local
-ENV FLAGENT_ADMIN_PASSWORD=admin
-ENV FLAGENT_JWT_AUTH_SECRET=dev-secret-min-32-chars-required-for-jwt
+ENV FLAGENT_JWT_AUTH_ENABLED=true
 
 # Expose port (health: use HTTP GET from orchestrator, e.g. k8s readinessProbe to /api/v1/health)
 EXPOSE 18000

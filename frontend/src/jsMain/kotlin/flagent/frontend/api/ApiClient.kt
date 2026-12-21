@@ -606,6 +606,11 @@ object ApiClient {
     suspend fun getSsoProviders(): List<SsoProviderResponse> {
         return client.get(getSsoProvidersListPath()).body()
     }
+
+    /** Public list for the login page. Secrets in metadata are already redacted by the server. */
+    suspend fun listSsoLoginProviders(): List<SsoProviderResponse> {
+        return client.get(getSsoAuthPath("/providers")).body()
+    }
     
     suspend fun createSsoProvider(request: CreateSsoProviderRequest): SsoProviderResponse {
         return client.post(getSsoPath("")) {
@@ -891,7 +896,7 @@ data class WebhookResponse(
     val id: Int,
     val url: String,
     val events: List<String>,
-    val secret: String? = null,
+    val secretSet: Boolean = false,
     val enabled: Boolean = true,
     val tenantId: String? = null,
     val createdAt: Long = 0,

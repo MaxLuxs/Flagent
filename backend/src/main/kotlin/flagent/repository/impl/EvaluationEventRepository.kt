@@ -19,13 +19,11 @@ class EvaluationEventRepository {
     suspend fun saveBatch(events: List<EvaluationEventRecord>): Unit = withContext(Dispatchers.IO) {
         if (events.isEmpty()) return@withContext
         Database.transaction {
-            events.forEach { ev ->
-                EvaluationEvents.insert {
-                    it[flagId] = ev.flagId
-                    it[timestampMs] = ev.timestampMs
-                    it[variantId] = ev.variantId
-                    ev.clientId?.let { cid -> it[clientId] = cid.take(255) }
-                }
+            EvaluationEvents.batchInsert(events) { ev ->
+                this[EvaluationEvents.flagId] = ev.flagId
+                this[EvaluationEvents.timestampMs] = ev.timestampMs
+                this[EvaluationEvents.variantId] = ev.variantId
+                this[EvaluationEvents.clientId] = ev.clientId?.take(255)
             }
         }
     }

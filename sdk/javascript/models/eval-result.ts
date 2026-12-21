@@ -30,7 +30,7 @@ export interface EvalResult {
     'variantKey'?: string | null;
     'variantAttachment'?: { [key: string]: any; } | null;
     'evalContext'?: EvalContext;
-    'timestamp'?: string;
+    'timestamp'?: number;
     'evalDebugLog'?: EvalDebugLog;
 }
 

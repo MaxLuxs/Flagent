@@ -73,11 +73,17 @@ fun CommandBar(
         buildList {
             add(CommandBarItem.Nav(LocalizedStrings.dashboardNav, "dashboard", Route.Dashboard))
             add(CommandBarItem.Nav(LocalizedStrings.flagsNav, "flag", Route.FlagsList))
-            add(CommandBarItem.Nav(LocalizedStrings.experimentsTitle, "science", Route.Experiments))
             add(CommandBarItem.Nav(LocalizedStrings.segmentsTitle, "segment", Route.Segments))
+            add(CommandBarItem.Nav(LocalizedStrings.debugConsole, "terminal", Route.DebugConsole()))
+            add(CommandBarItem.Nav(LocalizedStrings.settingsNav, "settings", Route.Settings))
+            add(CommandBarItem.Nav(LocalizedStrings.profileNav, "person", Route.Profile))
+            add(CommandBarItem.Nav(LocalizedStrings.experimentsTitle, "science", Route.Experiments))
             add(CommandBarItem.Nav(LocalizedStrings.analyticsTitle, "analytics", Route.Analytics))
             if (AppConfig.Features.enableCrashAnalytics) {
-                add(CommandBarItem.Nav(LocalizedStrings.crashNav, "bug_report", Route.Crash))
+                add(CommandBarItem.Nav(LocalizedStrings.crashNav, "report", Route.Crash))
+            }
+            if (AppConfig.Features.enableProjects) {
+                add(CommandBarItem.Nav(LocalizedStrings.projectsNav, "folder", Route.Projects))
             }
             if (AppConfig.Features.enableAnomalyDetection) {
                 add(CommandBarItem.Nav(LocalizedStrings.alertsNav, "notifications", Route.Alerts))
@@ -85,7 +91,6 @@ fun CommandBar(
             if (AppConfig.Features.enableMultiTenancy) {
                 add(CommandBarItem.Nav(LocalizedStrings.tenantsNav, "business", Route.Tenants))
             }
-            add(CommandBarItem.Nav(LocalizedStrings.settingsNav, "settings", Route.Settings))
         }
     }
 
@@ -199,7 +204,7 @@ fun CommandBar(
         Div({
             style {
                 backgroundColor(FlagentTheme.cardBg(themeMode))
-                borderRadius(12.px)
+                borderRadius(FlagentTheme.RadiusCard)
                 width(100.percent)
                 maxWidth(560.px)
                 maxHeight(70.vh)

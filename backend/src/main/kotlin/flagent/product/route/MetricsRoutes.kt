@@ -81,7 +81,8 @@ fun Route.configureMetricsRoutes(
             }
             val tenantId = call.tenantContextOrNull()?.tenantKey
             val variantId = call.request.queryParameters["variantId"]?.toIntOrNull() ?: call.request.queryParameters["variant_id"]?.toIntOrNull()
-            val metrics = metricsCollectionService.getMetricsByFlagId(flagId, startTime, endTime, metricType, variantId, tenantId)
+            val limit = call.request.queryParameters["limit"]?.toIntOrNull()?.coerceIn(1, 10_000) ?: 1_000
+            val metrics = metricsCollectionService.getMetricsByFlagId(flagId, startTime, endTime, metricType, variantId, tenantId, limit)
             call.respond(HttpStatusCode.OK, metrics)
         } catch (e: Exception) {
             logger.error("Get metrics failed", e)

@@ -29,11 +29,11 @@ class MetricsCollectionService(
         }
     }
 
-    suspend fun getMetricsByFlagId(flagId: Int, startTime: Long, endTime: Long, metricType: MetricDataPoint.MetricType? = null, variantId: Int? = null, tenantId: String? = null): List<MetricDataPoint> =
-        metricsRepository.findByFlagId(flagId, startTime, endTime, metricType, variantId, tenantId)
+    suspend fun getMetricsByFlagId(flagId: Int, startTime: Long, endTime: Long, metricType: MetricDataPoint.MetricType? = null, variantId: Int? = null, tenantId: String? = null, limit: Int? = null): List<MetricDataPoint> =
+        metricsRepository.findByFlagId(flagId, startTime, endTime, metricType, variantId, tenantId, limit)
 
-    suspend fun getMetricsByFlagKey(flagKey: String, startTime: Long, endTime: Long, metricType: MetricDataPoint.MetricType? = null, variantId: Int? = null, tenantId: String? = null): List<MetricDataPoint> =
-        metricsRepository.findByFlagKey(flagKey, startTime, endTime, metricType, variantId, tenantId)
+    suspend fun getMetricsByFlagKey(flagKey: String, startTime: Long, endTime: Long, metricType: MetricDataPoint.MetricType? = null, variantId: Int? = null, tenantId: String? = null, limit: Int? = null): List<MetricDataPoint> =
+        metricsRepository.findByFlagKey(flagKey, startTime, endTime, metricType, variantId, tenantId, limit)
 
     suspend fun getAggregation(flagId: Int, metricType: MetricDataPoint.MetricType, windowStartMs: Long, windowEndMs: Long, variantId: Int? = null, tenantId: String? = null) =
         metricsRepository.getAggregation(flagId, metricType, windowStartMs, windowEndMs, variantId, tenantId)

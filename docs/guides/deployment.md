@@ -17,14 +17,14 @@ You must pass admin credentials and JWT secret so login works. Data persists if 
 docker pull ghcr.io/maxluxs/flagent
 docker run -d -p 18000:18000 \
   -e FLAGENT_ADMIN_EMAIL=admin@local \
-  -e FLAGENT_ADMIN_PASSWORD=admin \
-  -e FLAGENT_JWT_AUTH_SECRET=change-me-min-32-chars-for-dev-only \
+  -e FLAGENT_ADMIN_PASSWORD='replace-with-a-strong-password' \
+  -e FLAGENT_JWT_AUTH_SECRET='replace-with-a-unique-secret-32chars-min' \
   -v flagent-data:/data \
   ghcr.io/maxluxs/flagent
 open http://localhost:18000
 ```
 
-**Login:** Email `admin@local`, Password `admin` (or whatever you set). See [Configuration](configuration.md#admin-auth-required-for-ui-login).
+**Login:** Email `admin@local` and the password you set. The image enables JWT and rejects the default password `admin`. Local-only: `-e FLAGENT_ALLOW_INSECURE_DEFAULTS=true`. See [Configuration](configuration.md#admin-auth-required-for-ui-login).
 
 ## Docker Compose (with PostgreSQL)
 
@@ -35,7 +35,9 @@ For a complete setup with PostgreSQL:
 git clone https://github.com/MaxLuxs/Flagent.git
 cd Flagent
 
-# Start with Docker Compose
+export POSTGRES_PASSWORD='replace-with-a-db-password'
+export FLAGENT_ADMIN_PASSWORD='replace-with-a-strong-password'
+export FLAGENT_JWT_AUTH_SECRET='replace-with-a-unique-secret-32chars-min'
 docker compose up -d
 
 # Access the UI
@@ -93,8 +95,9 @@ export PORT=18000
 export FLAGENT_DB_DBDRIVER=postgres
 export FLAGENT_DB_DBCONNECTIONSTR=jdbc:postgresql://localhost:5432/flagent?user=user&password=password
 export FLAGENT_ADMIN_EMAIL=admin@local
-export FLAGENT_ADMIN_PASSWORD=admin
-export FLAGENT_JWT_AUTH_SECRET=at-least-32-characters-secret
+export FLAGENT_ADMIN_PASSWORD='replace-with-a-strong-password'
+export FLAGENT_JWT_AUTH_SECRET='replace-with-a-unique-secret-32chars-min'
+export FLAGENT_JWT_AUTH_ENABLED=true
 export FLAGENT_LOGRUS_LEVEL=info
 export FLAGENT_LOGRUS_FORMAT=json
 

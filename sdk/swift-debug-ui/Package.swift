@@ -25,5 +25,10 @@ let package = Package(
             dependencies: ["AnyCodable", "FlagentClient", "FlagentEnhanced"],
             path: "Sources/FlagentDebugUI"
         ),
+        .testTarget(
+            name: "FlagentDebugUITests",
+            dependencies: ["FlagentDebugUI"],
+            path: "Tests/FlagentDebugUITests"
+        ),
     ]
 )

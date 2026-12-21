@@ -1,13 +1,12 @@
-// swift-tools-version:5.1
+// swift-tools-version:5.5
 import PackageDescription
 
 let package = Package(
     name: "FlagentSwiftSample",
     platforms: [
-        .iOS(.v11),
-        .macOS(.v10_13),
-        .tvOS(.v11),
-        .watchOS(.v4),
+        .iOS(.v13),
+        .macOS(.v10_15),
+        .tvOS(.v13),
     ],
     products: [
         .executable(
@@ -16,8 +15,8 @@ let package = Package(
         ),
     ],
     dependencies: [
-        .package(path: "../../sdk/swift"),
-        .package(path: "../../sdk/swift-enhanced"),
+        .package(path: "../../../sdk/swift"),
+        .package(path: "../../../sdk/swift-enhanced"),
     ],
     targets: [
         .executableTarget(

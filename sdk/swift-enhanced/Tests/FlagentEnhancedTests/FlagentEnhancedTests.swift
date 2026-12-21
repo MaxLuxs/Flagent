@@ -40,6 +40,23 @@ private final class MockFlagentEvaluating: FlagentEvaluating {
 
 @available(macOS 10.15, iOS 13.0, *)
 final class FlagentBuilderTests: XCTestCase {
+    private var savedBasePath = ""
+    private var savedHeaders: [String: String] = [:]
+    private var savedCredential: URLCredential?
+
+    override func setUp() {
+        super.setUp()
+        savedBasePath = FlagentClientAPI.basePath
+        savedHeaders = FlagentClientAPI.customHeaders
+        savedCredential = FlagentClientAPI.credential
+    }
+
+    override func tearDown() {
+        FlagentClientAPI.basePath = savedBasePath
+        FlagentClientAPI.customHeaders = savedHeaders
+        FlagentClientAPI.credential = savedCredential
+        super.tearDown()
+    }
 
     func testBuilderBuildReturnsFlagentClient() {
         let client = Flagent.builder()

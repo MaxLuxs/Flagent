@@ -60,6 +60,9 @@ function generateAnomalousMetric(flagId) {
     metricValue: isAnomaly ? (0.5 + Math.random() * 0.3) : (0.95 + Math.random() * 0.05),
     timestamp: Date.now(),
     entityId: `user_${Math.floor(Math.random() * 1000)}`,
+    segmentId: null,
+    variantId: null,
+    variantKey: null,
   });
   
   // Error rate metric
@@ -70,6 +73,9 @@ function generateAnomalousMetric(flagId) {
     metricValue: isAnomaly ? (0.1 + Math.random() * 0.2) : (Math.random() * 0.02),
     timestamp: Date.now(),
     entityId: `user_${Math.floor(Math.random() * 1000)}`,
+    segmentId: null,
+    variantId: null,
+    variantKey: null,
   });
   
   return metrics;
@@ -81,7 +87,7 @@ export function generateMetrics() {
   const metrics = generateAnomalousMetric(flagId);
   
   const response = http.post(
-    `${BASE_URL}/api/v1/metrics/batch`,
+    `${BASE_URL}/api/v1/metrics`,
     JSON.stringify(metrics),
     {
       headers: { 'Content-Type': 'application/json' },
@@ -118,7 +124,7 @@ export function detectAnomalies() {
     'response has data': (r) => {
       try {
         const body = JSON.parse(r.body);
-        return body.flag_id !== undefined;
+        return body.flagId !== undefined;
       } catch {
         return false;
       }
@@ -128,8 +134,8 @@ export function detectAnomalies() {
   if (success) {
     try {
       const body = JSON.parse(response.body);
-      if (body.has_anomalies) {
-        anomaliesDetected.add(body.anomalies_detected);
+      if (body.hasAnomalies) {
+        anomaliesDetected.add(body.anomalyCount);
       }
     } catch (e) {
       // Ignore parsing errors
@@ -224,7 +230,7 @@ export function setup() {
       }
     );
     
-    if (response.status !== 201) {
+    if (response.status !== 200 && response.status !== 201) {
       console.log(`Failed to create config for flag ${i}: ${response.status}`);
     }
   }

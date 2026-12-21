@@ -74,7 +74,7 @@ Swift console application demonstrating Flagent Swift SDK usage.
 
 **Run:**
 ```bash
-cd samples/swift
+cd samples/swift/app
 swift build
 swift run
 ```

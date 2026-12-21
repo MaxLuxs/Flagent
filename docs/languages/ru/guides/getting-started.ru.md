@@ -23,23 +23,26 @@ Flagent — это open-source платформа для feature flags и экс
 docker pull ghcr.io/maxluxs/flagent
 docker run -d -p 18000:18000 \
   -e FLAGENT_ADMIN_EMAIL=admin@local \
-  -e FLAGENT_ADMIN_PASSWORD=admin \
-  -e FLAGENT_JWT_AUTH_SECRET=change-me-min-32-chars-for-dev-only \
+  -e FLAGENT_ADMIN_PASSWORD='replace-with-a-strong-password' \
+  -e FLAGENT_JWT_AUTH_SECRET='replace-with-a-unique-secret-32chars-min' \
   -v flagent-data:/data \
   ghcr.io/maxluxs/flagent
 ```
 
-По умолчанию в образе используется SQLite (`/data/flagent.sqlite`). Том `-v flagent-data:/data` сохраняет данные между перезапусками.
+Образ включает JWT и не стартует с пустым паролем, паролем `admin` или шаблонным JWT secret. По умолчанию SQLite (`/data/flagent.sqlite`). Том `-v flagent-data:/data` сохраняет данные между перезапусками. Только для локальной отладки: `-e FLAGENT_ALLOW_INSECURE_DEFAULTS=true`.
 
 #### Через Docker Compose (PostgreSQL)
 
 ```bash
 git clone https://github.com/MaxLuxs/Flagent.git
 cd Flagent
+export POSTGRES_PASSWORD='replace-with-a-db-password'
+export FLAGENT_ADMIN_PASSWORD='replace-with-a-strong-password'
+export FLAGENT_JWT_AUTH_SECRET='replace-with-a-unique-secret-32chars-min'
 docker compose up -d
 ```
 
-В `docker-compose.yml` уже заданы PostgreSQL и учётные данные.
+Compose требует эти переменные, включает JWT и не подставляет пароль `admin`.
 
 #### Сборка из исходников
 
@@ -57,6 +60,8 @@ export FLAGENT_DB_DBCONNECTIONSTR=flagent.sqlite
 export FLAGENT_ADMIN_EMAIL=admin@local
 export FLAGENT_ADMIN_PASSWORD=admin
 export FLAGENT_JWT_AUTH_SECRET=dev-secret-at-least-32-characters-long
+export FLAGENT_JWT_AUTH_ENABLED=true
+export FLAGENT_ALLOW_INSECURE_DEFAULTS=true
 export PORT=18000
 ./gradlew :backend:run
 ```
@@ -212,14 +217,17 @@ asyncio.run(main())
 
 **Установка (Swift Package Manager):**
 ```swift
-.package(url: "https://github.com/MaxLuxs/Flagent.git", from: "0.1.6")
+.package(url: "https://github.com/MaxLuxs/Flagent.git", from: "0.2.0")
 ```
 
 **Минимальный код:**
 ```swift
-let client = FlagentClient(baseURL: "http://localhost:18000/api/v1")
-let result = try await client.evaluate(flagKey: "my_first_flag", entityID: "user123")
-if result.variantKey == "enabled" { /* функция включена */ }
+let client = Flagent.builder()
+    .baseURL("http://localhost:18000/api/v1")
+    .build()
+if try await client.isEnabled(flagKey: "my_first_flag", entityID: "user123", entityType: "user", entityContext: nil) {
+    /* функция включена */
+}
 ```
 
 **Проверь в Debug Console:** [Debug Console](frontend-ui.md#evaluation--debug-console) — ключ `my_first_flag`, entity ID `user123` → Evaluate.
@@ -534,11 +542,13 @@ const client = new FlagentClient({
 
 ```swift
 // Package.swift
-.package(url: "https://github.com/MaxLuxs/Flagent.git", from: "0.1.6")
+.package(url: "https://github.com/MaxLuxs/Flagent.git", from: "0.2.0")
 ```
 
 ```swift
-let client = FlagentClient(baseURL: "http://localhost:18000/api/v1")
+let client = Flagent.builder()
+    .baseURL("http://localhost:18000/api/v1")
+    .build()
 ```
 
 ## Продвинутые возможности

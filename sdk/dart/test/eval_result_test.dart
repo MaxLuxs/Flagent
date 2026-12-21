@@ -19,7 +19,7 @@ void main() {
     ..variantKey = 'control'
     ..variantAttachment = MapBuilder<String, JsonObject?>()
     ..evalContext = evalCtx.toBuilder()
-    ..timestamp = DateTime.utc(2024, 1, 1, 12, 0, 0)
+    ..timestamp = 1704067200000
     ..evalDebugLog = null);
 
   group(EvalResult, () {
@@ -65,7 +65,7 @@ void main() {
     });
 
     test('to test the property `timestamp`', () async {
-      expect(instance.timestamp, equals(DateTime.utc(2024, 1, 1, 12, 0, 0)));
+      expect(instance.timestamp, equals(1704067200000));
     });
 
     test('to test the property `evalDebugLog`', () async {

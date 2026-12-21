@@ -30,6 +30,9 @@ class ApplicationModuleTest {
         every { AppConfig.corsEnabled } returns false
         every { AppConfig.evalOnlyMode } returns false
         every { AppConfig.jwtAuthEnabled } returns false
+        every { AppConfig.cookieAuthEnabled } returns false
+        every { AppConfig.adminAuthEnabled } returns true
+        every { AppConfig.allowInsecureDefaults } returns true
         every { AppConfig.webPrefix } returns ""
         every { AppConfig.mcpEnabled } returns false
 
@@ -67,6 +70,9 @@ class ApplicationModuleTest {
         every { AppConfig.corsEnabled } returns false
         every { AppConfig.evalOnlyMode } returns false
         every { AppConfig.jwtAuthEnabled } returns false
+        every { AppConfig.cookieAuthEnabled } returns false
+        every { AppConfig.adminAuthEnabled } returns true
+        every { AppConfig.allowInsecureDefaults } returns true
         every { AppConfig.webPrefix } returns ""
         every { AppConfig.mcpEnabled } returns false
         every { AppConfig.dbDriver } returns "sqlite3"

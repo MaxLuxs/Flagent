@@ -17,7 +17,6 @@ package com.flagent.client.models
 
 import io.kotest.matchers.shouldBe
 import io.kotest.core.spec.style.ShouldSpec
-import kotlin.time.Instant
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 
@@ -26,7 +25,7 @@ class EvalResultTest : ShouldSpec() {
         val evalContext = EvalContext(entityID = "user-1", entityType = "user")
         val evalDebugLog = EvalDebugLog(msg = "Debug info")
         val variantAttachment = buildJsonObject { put("payload", "value") }
-        val timestamp = Instant.fromEpochMilliseconds(1704067200000L)
+        val timestamp = 1704067200000L
         val modelInstance = EvalResult(
             flagID = 1L,
             flagKey = "test_flag",

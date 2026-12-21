@@ -93,7 +93,7 @@ Results will vary with DB choice (SQLite vs PostgreSQL), network, and background
 1. **Start Flagent**  
    From repo root, either:
    - `./gradlew :backend:run` (default port 18000), or  
-   - Docker: `docker run -d -p 18000:18000 -e FLAGENT_ADMIN_EMAIL=admin@local -e FLAGENT_ADMIN_PASSWORD=admin -e FLAGENT_JWT_AUTH_SECRET=dev-secret-at-least-32-characters-long ghcr.io/maxluxs/flagent`
+   - Docker: `docker run -d -p 18000:18000 -e FLAGENT_ADMIN_EMAIL=admin@local -e FLAGENT_ADMIN_PASSWORD='replace-with-a-strong-password' -e FLAGENT_JWT_AUTH_SECRET='replace-with-a-unique-secret-32chars-min' ghcr.io/maxluxs/flagent`
 
 2. **Optional: seed one flag**  
    The evaluation load test script creates 5 flags in `setup()`. If you run the server without auth for local testing, the script will create them. For CI, the [workflow](https://github.com/MaxLuxs/Flagent/blob/main/.github/workflows/load-test.yml) creates flags via `curl` before k6. For a quick local run with default backend port 8000: ensure the server is on port 8000, or set `BASE_URL` in step 3.

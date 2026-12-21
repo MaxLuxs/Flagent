@@ -45,17 +45,17 @@ private fun ApplicationCall.getSubjectFromJWT(): String? {
 }
 
 /**
- * Extract subject from cookie
+ * Extract subject from cookie. When a JWT claim is configured, unsigned or plain
+ * cookie values are rejected.
  */
-private fun ApplicationCall.getSubjectFromCookie(): String? {
+fun ApplicationCall.getSubjectFromCookie(): String? {
     val cookie = request.cookies[AppConfig.cookieAuthUserField] ?: return null
 
-    // If JWT claim is configured, verify JWT from cookie value
     if (AppConfig.cookieAuthUserFieldJWTClaim.isNotEmpty()) {
         val decodedJWT = JwtUtils.verifyOrNull(cookie) ?: return null
         return decodedJWT.getClaim(AppConfig.cookieAuthUserFieldJWTClaim)?.asString()
+            ?.takeIf { it.isNotBlank() }
     }
 
-    // Otherwise, return cookie value directly
-    return cookie
+    return cookie.takeIf { it.isNotBlank() }
 }

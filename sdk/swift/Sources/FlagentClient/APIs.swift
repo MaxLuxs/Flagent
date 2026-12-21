@@ -9,7 +9,8 @@ import Foundation
 import FoundationNetworking
 #endif
 open class FlagentClientAPI {
-    public static var basePath = "http://localhost:18000/api/v1"
+    public static let defaultBasePath = "http://localhost:18000/api/v1"
+    public static var basePath = defaultBasePath
     public static var customHeaders: [String: String] = [:]
     public static var credential: URLCredential?
     public static var requestBuilderFactory: RequestBuilderFactory = URLSessionRequestBuilderFactory()

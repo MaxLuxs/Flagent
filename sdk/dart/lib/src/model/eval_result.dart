@@ -56,7 +56,7 @@ abstract class EvalResult implements Built<EvalResult, EvalResultBuilder> {
   EvalContext? get evalContext;
 
   @BuiltValueField(wireName: r'timestamp')
-  DateTime? get timestamp;
+  int? get timestamp;
 
   @BuiltValueField(wireName: r'evalDebugLog')
   EvalDebugLog? get evalDebugLog;
@@ -151,7 +151,7 @@ class _$EvalResultSerializer implements PrimitiveSerializer<EvalResult> {
       yield r'timestamp';
       yield serializers.serialize(
         object.timestamp,
-        specifiedType: const FullType(DateTime),
+        specifiedType: const FullType(int),
       );
     }
     if (object.evalDebugLog != null) {
@@ -255,8 +255,8 @@ class _$EvalResultSerializer implements PrimitiveSerializer<EvalResult> {
         case r'timestamp':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(DateTime),
-          ) as DateTime;
+            specifiedType: const FullType(int),
+          ) as int;
           result.timestamp = valueDes;
           break;
         case r'evalDebugLog':

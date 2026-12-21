@@ -6,7 +6,7 @@ Client libraries (SDK) for Flagent API - a feature flagging, A/B testing and dyn
 
 | Language | SDK | Status | Description |
 |----------|-----|--------|-------------|
-| Kotlin | [kotlin/](./kotlin/) | ✅ Available | Kotlin/JVM client library (Android, JVM) |
+| Kotlin | [kotlin/](./kotlin/) | ✅ Available | Kotlin Multiplatform client (JVM, Android, iOS, JS, native). Apps should use [kotlin-enhanced](./kotlin-enhanced/). |
 | Java | [java/](./java/) | ✅ Available | From Java via Kotlin Enhanced (`buildBlocking()`) |
 | JavaScript/TypeScript | [javascript/](./javascript/) | ✅ Available | TypeScript/JavaScript client library |
 | Swift | [swift/](./swift/) | ✅ Available | Native Swift client library (iOS, macOS) |
@@ -145,7 +145,7 @@ Users can use:
 
 ## API Compatibility
 
-All SDKs are generated from the OpenAPI specification (available at `http://localhost:18000/api/v1/openapi.yaml` when server is running) and are compatible with Flagent API version 0.1.x.
+All SDKs are generated from the OpenAPI specification (available at `http://localhost:18000/api/v1/openapi.yaml` when server is running) and are compatible with Flagent API version 0.2.x.
 
 ## Generation
 

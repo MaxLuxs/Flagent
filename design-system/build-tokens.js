@@ -213,7 +213,7 @@ function emitKotlin(tokens) {
     if (!name.startsWith('radius.')) continue;
     const k = name.replace('radius.', '');
     const num = parseInt(value, 10);
-    const caseName = k === 'sm' ? 'Sm' : k === 'md' ? 'Md' : k === 'lg' ? 'Lg' : 'Card';
+    const caseName = k === 'sm' ? 'Sm' : k === 'md' ? 'Md' : k === 'lg' ? 'Lg' : k === 'pill' ? 'Pill' : 'Card';
     lines.push(`        val ${caseName} = ${num}`);
   }
   lines.push('    }');
@@ -296,7 +296,7 @@ function emitSwift(tokens) {
     if (!name.startsWith('radius.')) continue;
     const k = name.replace('radius.', '');
     const num = parseInt(value, 10);
-    const caseName = k === 'sm' ? 'sm' : k === 'md' ? 'md' : k === 'lg' ? 'lg' : 'card';
+    const caseName = k === 'sm' ? 'sm' : k === 'md' ? 'md' : k === 'lg' ? 'lg' : k === 'pill' ? 'pill' : 'card';
     lines.push(`        public static let ${caseName}: CGFloat = ${num}`);
   }
   lines.push('    }');

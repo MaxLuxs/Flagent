@@ -26,7 +26,7 @@ class _$EvalResult extends EvalResult {
   @override
   final EvalContext? evalContext;
   @override
-  final DateTime? timestamp;
+  final int? timestamp;
   @override
   final EvalDebugLog? evalDebugLog;
 
@@ -151,9 +151,9 @@ class EvalResultBuilder implements Builder<EvalResult, EvalResultBuilder> {
   set evalContext(EvalContextBuilder? evalContext) =>
       _$this._evalContext = evalContext;
 
-  DateTime? _timestamp;
-  DateTime? get timestamp => _$this._timestamp;
-  set timestamp(DateTime? timestamp) => _$this._timestamp = timestamp;
+  int? _timestamp;
+  int? get timestamp => _$this._timestamp;
+  set timestamp(int? timestamp) => _$this._timestamp = timestamp;
 
   EvalDebugLogBuilder? _evalDebugLog;
   EvalDebugLogBuilder get evalDebugLog =>

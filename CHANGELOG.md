@@ -7,7 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-(No changes yet)
+## [0.2.0] - 2026-12-21
+
+### Added
+- `FLAGENT_ALLOW_INSECURE_DEFAULTS` local-only hatch for empty/`admin` password and placeholder JWT secrets
+- Root `Package.swift` and `FlagentClient.podspec` so SPM and CocoaPods resolve from the GitHub repo
+- Android and iOS SDK compile gates in CI; Swift tests run from the repo root
+
+### Changed
+- Console content uses the full available width; controls use pill/card radii from design tokens
+- Sidebar order is Dashboard, Flags, Segments, Debug Console, Settings, then Experiments and Analytics
+- Crash, Projects, and Alerts stay off unless the matching `ENV_FEATURE_*` is enabled; direct URLs show an empty state
+- SPA routes such as `/flags` and `/dashboard` serve `index.html` instead of a JSON 404
+- Docker image enables JWT and no longer ships default admin password or JWT secret; missing or placeholder secrets fail startup
+- Cookie auth protects management CRUD when enabled
+- Basic auth default whitelist no longer includes `/api/v1/flags`
+- Webhook API responses omit `secret` and expose `secretSet`; blank PUT secret keeps the stored value
+- GitHub webhooks reject unsigned requests; `FLAGENT_GITHUB_AUTO_CREATE_FLAG` defaults to false
+- UI fonts, SortableJS, and Chart.js are served locally instead of public CDNs
+- Kotlin and Swift SDK docs and samples point at `kotlin-enhanced` / `swift-enhanced`
 
 ## [0.1.7] - 2026-03-05
 
@@ -90,7 +108,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Security
 - Added CodeQL security scanning workflow
 
-[Unreleased]: https://github.com/MaxLuxs/Flagent/compare/v0.1.7...HEAD
+[Unreleased]: https://github.com/MaxLuxs/Flagent/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/MaxLuxs/Flagent/compare/v0.1.7...v0.2.0
 [0.1.7]: https://github.com/MaxLuxs/Flagent/compare/v0.1.6...v0.1.7
 [0.1.6]: https://github.com/MaxLuxs/Flagent/compare/v0.1.5...v0.1.6
 [0.1.5]: https://github.com/MaxLuxs/Flagent/compare/v0.1.4...v0.1.5

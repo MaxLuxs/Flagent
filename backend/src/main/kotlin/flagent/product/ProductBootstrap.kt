@@ -27,6 +27,7 @@ import flagent.product.repository.tables.CustomRolePermissions
 import flagent.product.repository.tables.CustomRoles
 import flagent.product.repository.tables.Environments
 import flagent.product.repository.tables.Instances
+import flagent.product.repository.tables.MetricAggBuckets
 import flagent.product.repository.tables.MetricDataPoints
 import flagent.product.repository.tables.Projects
 import flagent.product.repository.tables.SmartRolloutConfigs
@@ -66,6 +67,7 @@ import io.ktor.server.routing.Routing
 import kotlinx.coroutines.runBlocking
 import mu.KotlinLogging
 import org.jetbrains.exposed.v1.jdbc.SchemaUtils
+import org.jetbrains.exposed.v1.jdbc.transactions.TransactionManager
 
 private val logger = KotlinLogging.logger {}
 
@@ -81,6 +83,10 @@ object ProductBootstrap {
     fun configure(application: Application, context: EnterpriseBackendContext) {
         logger.info { "Configuring self-hosted product features" }
         context.runMigrations {
+            // 0.2.0 dropped uniqueness so several points can share a millisecond.
+            // Existing DBs still have UNIQUE indexes with the same names; recreate as non-unique.
+            relaxMetricTimestampIndexes()
+            relaxAnomalyAlertResolvedIndex()
             SchemaUtils.createMissingTablesAndColumns(
                 Tenants,
                 CustomRoles,
@@ -93,6 +99,7 @@ object ProductBootstrap {
                 SsoSessions,
                 SsoLoginAttempts,
                 MetricDataPoints,
+                MetricAggBuckets,
                 AnomalyAlerts,
                 AnomalyDetectionConfigs,
                 SmartRolloutConfigs,
@@ -103,6 +110,7 @@ object ProductBootstrap {
                 Applications,
                 Instances
             )
+            ensureMetricAggregationIndex()
         }
         val tenantRepository = TenantRepository(context)
         runBlocking { InstanceScope.ensure(tenantRepository) }
@@ -159,4 +167,30 @@ object ProductBootstrap {
         routing.configureSlackRoutes(slackNotificationService)
         logger.info { "Self-hosted product routes registered" }
     }
+}
+
+internal fun ensureMetricAggregationIndex() {
+    TransactionManager.current().exec(
+        """CREATE INDEX IF NOT EXISTS metric_data_points_flag_type_timestamp ON metric_data_points (flag_id, metric_type, "timestamp")"""
+    )
+}
+
+internal fun relaxMetricTimestampIndexes() {
+    val connection = TransactionManager.current()
+    listOf(
+        "metric_data_points_flag_id_timestamp",
+        "metric_data_points_flag_key_timestamp"
+    ).forEach { name ->
+        connection.exec("DROP INDEX IF EXISTS $name")
+    }
+}
+
+internal fun relaxAnomalyAlertResolvedIndex() {
+    val connection = TransactionManager.current()
+    try {
+        connection.exec("ALTER TABLE anomaly_alerts DROP CONSTRAINT IF EXISTS anomaly_alerts_flag_id_resolved")
+    } catch (_: Exception) {
+        // SQLite has no DROP CONSTRAINT; dropping the unique index is enough.
+    }
+    connection.exec("DROP INDEX IF EXISTS anomaly_alerts_flag_id_resolved")
 }

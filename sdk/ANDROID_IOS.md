@@ -1,219 +1,106 @@
-# Использование Flagent SDK на Android и iOS
+# Flagent SDK на Android и iOS
 
 Версию в примерах зависимостей см. в корневом [VERSION](https://github.com/MaxLuxs/Flagent/blob/main/VERSION) или [Releases](https://github.com/MaxLuxs/Flagent/releases).
 
 ## Решение
 
-- **Android**: Используйте [Kotlin SDK](./kotlin/) - работает нативно на Android через JVM
-- **iOS**: Используйте [Swift SDK](./swift/) - нативный Swift SDK для iOS
-- **React Native**: Используйте [JavaScript SDK](./REACT_NATIVE.md) - `@flagent/client` + `@flagent/enhanced-client`
-- **Flutter**: Используйте [Dart SDK](./dart/) + [Flutter Enhanced](./flutter-enhanced/) (в разработке)
+- **Android / KMP**: модуль [`sdk/kotlin`](./kotlin/) уже Kotlin Multiplatform (`com.flagent:kotlin-client`). Таргеты: jvm, androidLibrary, iosArm64, iosSimulatorArm64, js, linuxX64, mingwX64, macosArm64. Для приложений используйте [`kotlin-enhanced`](./kotlin-enhanced/) или [`kotlin-openfeature`](./kotlin-openfeature/).
+- **iOS**: [`swift-enhanced`](./swift-enhanced/) поверх [`swift`](./swift/).
+- **React Native**: [JavaScript SDK](./REACT_NATIVE.md) — `@flagent/client` + `@flagent/enhanced-client`
+- **Flutter**: [Dart SDK](./dart/) + [Flutter Enhanced](./flutter-enhanced/)
 
-Все base SDK генерируются из одной OpenAPI спецификации и полностью совместимы.
+Базовые клиенты генерируются из одной OpenAPI спецификации.
 
-## Использование
+## Android — enhanced KMP client
 
-### Android - Kotlin SDK
-
-#### Gradle (build.gradle.kts)
+### Gradle (build.gradle.kts)
 
 ```kotlin
 dependencies {
-    implementation("com.flagent:kotlin-client:0.1.7")
+    implementation("com.flagent:kotlin-enhanced:0.2.0")
 }
 ```
 
-#### Использование в Android
+`kotlin-enhanced` тянет KMP `kotlin-client`. Сырой generated API (`EvaluationApi` и остальные) оставляйте для низкоуровневых вызовов.
+
+### Использование
+
+Оценка идёт через корутины. `variantKey != null` значит флаг включён; выключенный или неизвестный ключ даёт `variantKey == null` без падения.
 
 ```kotlin
-import com.flagent.client.*
-import io.ktor.client.*
-import io.ktor.client.engine.android.*
-import kotlinx.coroutines.runBlocking
+import com.flagent.enhanced.entry.Flagent
+import kotlinx.coroutines.launch
 
-class MainActivity : AppCompatActivity() {
-    private val client = HttpClient(Android)
-    
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        
-        val api = DefaultApi(
-            baseUrl = "https://api.example.com/api/v1",
-            httpClient = client
-        )
-        
-        lifecycleScope.launch {
-            try {
-                val flags = api.findFlags()
-                // Использовать флаги
-            } catch (e: Exception) {
-                // Обработка ошибок
-            }
-        }
-    }
+val client = Flagent.builder()
+    .baseUrl("https://api.example.com/api/v1")
+    .cache(true)
+    .build()
+
+lifecycleScope.launch {
+    val result = client.evaluate(
+        flagKey = "new_android_ui",
+        entityID = "user123",
+        entityType = "user"
+    )
+    val enabled = result.variantKey != null
+    // enabled: вариант назначен
+    // !enabled && flagID > 0: флаг есть, но выключен или не попал в сегмент
+    // !enabled && flagID == 0: ключ не найден
 }
 ```
 
-### iOS - Swift SDK
+Образец приложения: [`samples/android`](../samples/android/).
 
-#### Swift Package Manager
+## iOS — Swift enhanced client
 
-Добавьте в `Package.swift` или через Xcode:
+SPM резолвит корневой `Package.swift`. Тег релиза: `v0.2.0`.
+
 ```swift
-.package(url: "https://github.com/MaxLuxs/Flagent.git", from: "0.1.7")
+.package(url: "https://github.com/MaxLuxs/Flagent.git", from: "0.2.0")
 ```
 
-#### Использование в iOS
+Продукты: `FlagentClient`, `FlagentEnhanced`, `FlagentDebugUI`. Для локальной сборки можно указать путь:
 
 ```swift
-import FlagentClient
+.package(path: "../Flagent")
+```
 
-let api = DefaultAPI(
-    Configuration(basePath: "https://api.example.com/api/v1")
-)
+Подпакеты в `sdk/swift*` остаются для разработки внутри репо.
 
-// Использование с async/await
+### CocoaPods
+
+Корневой `FlagentClient.podspec` ставится с git-тега. Локально:
+
+```ruby
+pod 'FlagentClient', :path => 'path/to/Flagent'
+```
+
+Приложениям лучше брать enhanced SDK.
+
+### Использование
+
+```swift
+import FlagentEnhanced
+
+let client = Flagent.builder()
+    .baseURL("https://api.example.com/api/v1")
+    .build()
+
 Task {
-    do {
-        let flags = try await api.findFlags()
-        // Использовать флаги
-    } catch {
-        print("Error: \(error)")
-    }
+    let result = try await client.evaluate(
+        flagKey: "new_checkout_flow",
+        flagID: nil,
+        entityID: "user123",
+        entityType: "user",
+        entityContext: nil,
+        enableDebug: false
+    )
+    let enabled = result.variantKey != nil
 }
 ```
 
-## Альтернативные варианты (если нужны)
-
-### Вариант 1: Kotlin Multiplatform SDK
-
-Создать KMP SDK, который будет работать на Android, iOS, и других платформах.
-
-#### Создание KMP SDK
-
-1. **Создать новую структуру** (`sdk/kotlin-multiplatform/`):
-
-```bash
-mkdir -p sdk/kotlin-multiplatform
-```
-
-2. **Обновить generate.sh** для использования `multiplatform` библиотеки:
-
-```bash
-openapi-generator-cli generate \
-    -i "$OPENAPI_SPEC" \
-    -g kotlin \
-    -o "$OUTPUT_DIR" \
-    --additional-properties=library=multiplatform,packageName=com.flagent.client,groupId=com.flagent,artifactId=flagent-kmp-client,artifactVersion=0.1.7,serializationLibrary=kotlinx_serialization,dateLibrary=kotlinx-datetime
-```
-
-3. **Настроить build.gradle.kts** для KMP:
-
-```kotlin
-plugins {
-    kotlin("multiplatform")
-    kotlin("plugin.serialization")
-    `maven-publish`
-}
-
-kotlin {
-    android()
-    ios()
-    jvm()
-    
-    sourceSets {
-        val commonMain by getting {
-            dependencies {
-                // Ktor Client Multiplatform
-                implementation("io.ktor:ktor-client-core:2.3.7")
-                implementation("io.ktor:ktor-client-content-negotiation:2.3.7")
-                implementation("io.ktor:ktor-serialization-kotlinx-json:2.3.7")
-                
-                // Kotlinx Serialization
-                implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.6.2")
-                implementation("org.jetbrains.kotlinx:kotlinx-datetime:0.6.2")
-                
-                // Coroutines
-                implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.3")
-            }
-        }
-        
-        val androidMain by getting {
-            dependencies {
-                implementation("io.ktor:ktor-client-android:2.3.7")
-            }
-        }
-        
-        val iosMain by getting {
-            dependencies {
-                implementation("io.ktor:ktor-client-darwin:2.3.7")
-            }
-        }
-        
-        val jvmMain by getting {
-            dependencies {
-                implementation("io.ktor:ktor-client-cio:2.3.7")
-            }
-        }
-    }
-}
-```
-
-### Вариант 2: Kotlin Multiplatform SDK (для общего кода)
-
-Текущий JVM SDK можно использовать на Android:
-
-#### Android Gradle (build.gradle.kts)
-
-```kotlin
-dependencies {
-    implementation("com.flagent:kotlin-client:0.1.7")
-}
-```
-
-#### Использование в Android
-
-```kotlin
-import com.flagent.client.*
-import io.ktor.client.*
-import io.ktor.client.engine.android.*
-import kotlinx.coroutines.runBlocking
-
-class MainActivity : AppCompatActivity() {
-    private val client = HttpClient(Android)
-    
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        
-        val api = DefaultApi(
-            baseUrl = "https://api.example.com/api/v1",
-            httpClient = client
-        )
-        
-        lifecycleScope.launch {
-            try {
-                val flags = api.findFlags()
-                // Использовать флаги
-            } catch (e: Exception) {
-                // Обработка ошибок
-            }
-        }
-    }
-}
-```
-
-### Вариант 3: JavaScript SDK (для React Native или Web)
-
-Для React Native или веб-приложений можно использовать JavaScript SDK:
-
-```bash
-npm install @flagent/client
-```
+Образец: [`samples/swift/app`](../samples/swift/app/).
 
 ## Рекомендация
 
-**Для нативных приложений:**
-- **Android**: Используйте Kotlin SDK (уже доступен)
-- **iOS**: Используйте Swift SDK (уже доступен)
-
-Оба SDK генерируются автоматически из OpenAPI спецификации и всегда синхронизированы с API.
+Для приложений используйте enhanced-клиент (Kotlin `Flagent.builder()` / Swift `Flagent.builder()`), не сырой generated API. OpenFeature-подобный слой: `kotlin-openfeature`.

@@ -1,4 +1,8 @@
-version: '3.8'
+# Pin the published image. After v0.2.0 is on GHCR, retag this to 0.2.0 or set FLAGENT_IMAGE.
+# Required secrets (no admin/admin happy path):
+#   FLAGENT_ADMIN_PASSWORD, FLAGENT_JWT_AUTH_SECRET (>=32 chars, not a placeholder),
+#   POSTGRES_PASSWORD
+# Local insecure defaults: FLAGENT_ALLOW_INSECURE_DEFAULTS=true (do not use in production).
 
 services:
   postgres:
@@ -6,21 +10,23 @@ services:
     container_name: flagent-postgres
     restart: unless-stopped
     environment:
-      POSTGRES_USER: flagent
-      POSTGRES_PASSWORD: flagent
-      POSTGRES_DB: flagent
+      POSTGRES_USER: ${POSTGRES_USER:-flagent}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB:-flagent}
     volumes:
       - flagent-pgdata:/var/lib/postgresql/data
     networks:
       - flagent-network
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U flagent -d flagent"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-flagent} -d ${POSTGRES_DB:-flagent}"]
       interval: 5s
       timeout: 3s
       retries: 5
+    security_opt:
+      - no-new-privileges:true
 
   backend:
-    image: ghcr.io/maxluxs/flagent:latest
+    image: ${FLAGENT_IMAGE:-ghcr.io/maxluxs/flagent:0.1.7}
     container_name: flagent-backend
     restart: unless-stopped
     ports:
@@ -29,18 +35,30 @@ services:
       HOST: 0.0.0.0
       PORT: 18000
       FLAGENT_DB_DBDRIVER: postgres
-      FLAGENT_DB_DBCONNECTIONSTR: jdbc:postgresql://postgres:5432/flagent?user=flagent&password=flagent
-      FLAGENT_ADMIN_EMAIL: admin@local
-      FLAGENT_ADMIN_PASSWORD: admin
-      FLAGENT_JWT_AUTH_SECRET: change-me-in-production-min-32-chars
+      FLAGENT_DB_DBCONNECTIONSTR: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-flagent}?user=${POSTGRES_USER:-flagent}&password=${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      FLAGENT_JWT_AUTH_ENABLED: "true"
+      FLAGENT_ADMIN_EMAIL: ${FLAGENT_ADMIN_EMAIL:-admin@local}
+      FLAGENT_ADMIN_PASSWORD: ${FLAGENT_ADMIN_PASSWORD:?set FLAGENT_ADMIN_PASSWORD}
+      FLAGENT_JWT_AUTH_SECRET: ${FLAGENT_JWT_AUTH_SECRET:?set FLAGENT_JWT_AUTH_SECRET}
     depends_on:
       postgres:
         condition: service_healthy
     networks:
       - flagent-network
+    volumes:
+      - flagent-data:/data
+    # Distroless has no shell. /data stays writable for SQLite if the driver is switched.
+    # read_only is omitted: the JVM writes hsperfdata and temp files outside /tmp on some JDKs.
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
 
 volumes:
   flagent-pgdata:
+  flagent-data:
 
 networks:
   flagent-network:

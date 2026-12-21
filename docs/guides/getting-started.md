@@ -50,24 +50,29 @@ The backend requires a **database** and **admin credentials** (and JWT secret fo
 docker pull ghcr.io/maxluxs/flagent
 docker run -d -p 18000:18000 \
   -e FLAGENT_ADMIN_EMAIL=admin@local \
-  -e FLAGENT_ADMIN_PASSWORD=admin \
-  -e FLAGENT_JWT_AUTH_SECRET=change-me-min-32-chars-for-dev-only \
+  -e FLAGENT_ADMIN_PASSWORD='replace-with-a-strong-password' \
+  -e FLAGENT_JWT_AUTH_SECRET='replace-with-a-unique-secret-32chars-min' \
   -v flagent-data:/data \
   ghcr.io/maxluxs/flagent
 ```
 
+- The image enables JWT and refuses missing secrets, placeholder JWT values, and the default password `admin`.
 - Default DB in the image: SQLite at `/data/flagent.sqlite`. Use `-v flagent-data:/data` so data persists.
 - For production use Docker Compose with PostgreSQL (see below).
+- Local-only: `-e FLAGENT_ALLOW_INSECURE_DEFAULTS=true` if you must boot with a weak password.
 
 #### Using Docker Compose (PostgreSQL, production-ready)
 
 ```bash
 git clone https://github.com/MaxLuxs/Flagent.git
 cd Flagent
+export POSTGRES_PASSWORD='replace-with-a-db-password'
+export FLAGENT_ADMIN_PASSWORD='replace-with-a-strong-password'
+export FLAGENT_JWT_AUTH_SECRET='replace-with-a-unique-secret-32chars-min'
 docker compose up -d
 ```
 
-Uses PostgreSQL and preconfigured admin/JWT from `docker-compose.yml`.
+Compose requires those env vars and enables JWT. The compose file still pins `ghcr.io/maxluxs/flagent:0.1.7` until the 0.2.0 image is published; override with `FLAGENT_IMAGE`.
 
 #### Build from Source
 
@@ -86,6 +91,8 @@ export FLAGENT_DB_DBCONNECTIONSTR=flagent.sqlite
 export FLAGENT_ADMIN_EMAIL=admin@local
 export FLAGENT_ADMIN_PASSWORD=admin
 export FLAGENT_JWT_AUTH_SECRET=dev-secret-at-least-32-characters-long
+export FLAGENT_JWT_AUTH_ENABLED=true
+export FLAGENT_ALLOW_INSECURE_DEFAULTS=true
 export PORT=18000
 ./gradlew :backend:run
 ```
@@ -137,7 +144,7 @@ Evaluate the flag from your app. Pick your platform (anchors): [Kotlin](#kotlin)
 **Install:**
 ```kotlin
 dependencies {
-    implementation("com.flagent:kotlin-client:0.1.7")  // use version from VERSION or Releases
+    implementation("com.flagent:kotlin-client:0.2.0")  // use version from VERSION or Releases
 }
 ```
 
@@ -177,7 +184,7 @@ for a full example of this integration.
 
 **Install:**
 ```kotlin
-implementation("com.flagent:ktor-flagent:0.1.7")
+implementation("com.flagent:ktor-flagent:0.2.0")
 ```
 
 **Minimal code:**
@@ -200,7 +207,7 @@ val result = client?.evaluate(EvaluationRequest(flagKey = "my_first_flag", entit
 
 **Install:**
 ```kotlin
-implementation("com.flagent:flagent-spring-boot-starter:0.1.7")
+implementation("com.flagent:flagent-spring-boot-starter:0.2.0")
 ```
 
 **Minimal code (e.g. in a controller):**
@@ -263,14 +270,17 @@ asyncio.run(main())
 
 **Install (Swift Package Manager):**
 ```swift
-.package(url: "https://github.com/MaxLuxs/Flagent.git", from: "0.1.7")
+.package(url: "https://github.com/MaxLuxs/Flagent.git", from: "0.2.0")
 ```
 
 **Minimal code:**
 ```swift
-let client = FlagentClient(baseURL: "http://localhost:18000/api/v1")
-let result = try await client.evaluate(flagKey: "my_first_flag", entityID: "user123")
-if result.variantKey == "enabled" { /* feature is on */ }
+let client = Flagent.builder()
+    .baseURL("http://localhost:18000/api/v1")
+    .build()
+if try await client.isEnabled(flagKey: "my_first_flag", entityID: "user123", entityType: "user", entityContext: nil) {
+    /* feature is on */
+}
 ```
 
 **Verify in Debug Console:** [Debug Console](frontend-ui.md#evaluation--debug-console) — flag key `my_first_flag`, entity ID `user123` → Evaluate.
@@ -545,7 +555,7 @@ Use the version from the root [`VERSION`](https://github.com/MaxLuxs/Flagent/blo
 
 ```kotlin
 dependencies {
-    implementation("com.flagent:kotlin-client:0.1.7")
+    implementation("com.flagent:kotlin-client:0.2.0")
 }
 ```
 
@@ -585,11 +595,13 @@ const client = new FlagentClient({
 
 ```swift
 // Package.swift
-.package(url: "https://github.com/MaxLuxs/Flagent.git", from: "0.1.7")
+.package(url: "https://github.com/MaxLuxs/Flagent.git", from: "0.2.0")
 ```
 
 ```swift
-let client = FlagentClient(baseURL: "http://localhost:18000/api/v1")
+let client = Flagent.builder()
+    .baseURL("http://localhost:18000/api/v1")
+    .build()
 ```
 
 ## Advanced Features

@@ -4,8 +4,12 @@ import flagent.application.module
 import flagent.config.AppConfig
 import flagent.test.PostgresTestcontainerExtension
 import io.ktor.client.request.get
+import io.ktor.client.request.header
 import io.ktor.client.request.post
+import io.ktor.client.request.setBody
 import io.ktor.client.statement.bodyAsText
+import io.ktor.http.ContentType
+import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpStatusCode
 import io.ktor.server.testing.testApplication
 import io.mockk.every
@@ -27,6 +31,9 @@ class ProductRoutesRegistrationTest {
         every { AppConfig.corsEnabled } returns false
         every { AppConfig.evalOnlyMode } returns false
         every { AppConfig.jwtAuthEnabled } returns false
+        every { AppConfig.cookieAuthEnabled } returns false
+        every { AppConfig.adminAuthEnabled } returns true
+        every { AppConfig.allowInsecureDefaults } returns true
         every { AppConfig.webPrefix } returns ""
         every { AppConfig.mcpEnabled } returns false
         every { AppConfig.dbDriver } returns "sqlite3"
@@ -87,5 +94,28 @@ class ProductRoutesRegistrationTest {
         val saml = client.post("/sso/saml/callback")
         assertEquals(HttpStatusCode.NotImplemented, saml.status, saml.bodyAsText())
         assertTrue(saml.bodyAsText().contains("SAML"))
+    }
+
+    @Test
+    fun `aggregation returns 200 for metrics stored with a variant`() = testApplication {
+        mockAppConfig()
+        application { module() }
+
+        val now = System.currentTimeMillis()
+        val created = client.post("/api/v1/metrics/single") {
+            header(HttpHeaders.ContentType, ContentType.Application.Json.toString())
+            setBody(
+                """
+                {"flagId":1,"flagKey":"test_flag_1","segmentId":null,"variantId":2,"variantKey":"variant_2","metricType":"SUCCESS_RATE","metricValue":0.97,"timestamp":$now,"entityId":"user_1"}
+                """.trimIndent()
+            )
+        }
+        assertEquals(HttpStatusCode.Created, created.status, created.bodyAsText())
+
+        val aggregation = client.get(
+            "/api/v1/flags/1/aggregation?metric_type=SUCCESS_RATE&window_start=${now - 1_000}&window_end=${now + 1_000}"
+        )
+        assertEquals(HttpStatusCode.OK, aggregation.status, aggregation.bodyAsText())
+        assertTrue(aggregation.bodyAsText().contains("\"count\":1") || aggregation.bodyAsText().contains("\"count\": 1"))
     }
 }

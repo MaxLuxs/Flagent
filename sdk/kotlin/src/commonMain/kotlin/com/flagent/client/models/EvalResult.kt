@@ -36,7 +36,7 @@ import kotlinx.serialization.encoding.*
  * @param variantKey 
  * @param variantAttachment 
  * @param evalContext 
- * @param timestamp 
+ * @param timestamp Evaluation time as Unix epoch milliseconds
  * @param evalDebugLog 
  */
 @Serializable
@@ -61,7 +61,7 @@ data class EvalResult (
 
     @SerialName(value = "evalContext") val evalContext: EvalContext? = null,
 
-    @SerialName(value = "timestamp") val timestamp: kotlin.time.Instant? = null,
+    @SerialName(value = "timestamp") val timestamp: kotlin.Long? = null,
 
     @SerialName(value = "evalDebugLog") val evalDebugLog: EvalDebugLog? = null
 

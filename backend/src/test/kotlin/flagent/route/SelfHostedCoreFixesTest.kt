@@ -133,6 +133,7 @@ class SelfHostedCoreFixesTest {
             every { AppConfig.jwtAuthExactWhitelistPaths } returns listOf("", "/")
             every { AppConfig.basicAuthEnabled } returns false
             every { AppConfig.headerAuthEnabled } returns false
+            every { AppConfig.cookieAuthEnabled } returns false
 
             val flagService = FlagService(FlagRepository())
             val evaluationService = mockk<EvaluationService>(relaxed = true)

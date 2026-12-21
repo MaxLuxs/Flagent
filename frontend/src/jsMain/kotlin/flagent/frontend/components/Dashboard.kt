@@ -15,6 +15,8 @@ import flagent.frontend.i18n.LocalizedStrings
 import flagent.frontend.navigation.Route
 import flagent.frontend.navigation.Router
 import flagent.frontend.state.BackendOnboardingState
+import flagent.frontend.state.DashboardLayout
+import flagent.frontend.state.DashboardLayoutState
 import flagent.frontend.state.LocalThemeMode
 import flagent.frontend.state.ThemeMode
 import flagent.frontend.theme.FlagentTheme
@@ -151,7 +153,7 @@ fun Dashboard(tenantViewModel: TenantViewModel? = null) {
                 style {
                     padding(20.px)
                     backgroundColor(FlagentTheme.errorBg(themeMode))
-                    borderRadius(8.px)
+                    borderRadius(FlagentTheme.RadiusCard)
                     color(FlagentTheme.errorText(themeMode))
                 }
             }) {
@@ -222,7 +224,7 @@ fun Dashboard(tenantViewModel: TenantViewModel? = null) {
                         textAlign("center")
                         padding(48.px, 24.px)
                         backgroundColor(FlagentTheme.cardBg(themeMode))
-                        borderRadius(8.px)
+                        borderRadius(FlagentTheme.RadiusCard)
                         property("border", "1px solid ${FlagentTheme.cardBorder(themeMode)}")
                     }
                 }) {
@@ -241,7 +243,7 @@ fun Dashboard(tenantViewModel: TenantViewModel? = null) {
                             backgroundColor(FlagentTheme.Primary)
                             color(Color.white)
                             border(0.px)
-                            borderRadius(6.px)
+                            borderRadius(FlagentTheme.RadiusPill)
                             cursor("pointer")
                             fontSize(14.px)
                             fontWeight("600")
@@ -253,9 +255,32 @@ fun Dashboard(tenantViewModel: TenantViewModel? = null) {
                 }
             } else {
             val s = stats!!
-            StatsRow(themeMode, s)
-            QuickLinksRow(themeMode, s)
+            var layout by remember { mutableStateOf(DashboardLayout.load()) }
+            var customizeDashboard by remember { mutableStateOf(false) }
+            fun persistLayout(next: DashboardLayoutState) {
+                layout = next
+                DashboardLayout.save(next)
+            }
+            DashboardLayoutToolbar(
+                themeMode = themeMode,
+                customize = customizeDashboard,
+                onToggle = { customizeDashboard = !customizeDashboard },
+                onReset = { persistLayout(DashboardLayout.defaultState()) }
+            )
+            Div({
+                style {
+                    display(DisplayStyle.Flex)
+                    flexDirection(FlexDirection.Column)
+                }
+            }) {
+            DashboardSlot("stats", layout, customizeDashboard, { persistLayout(it) }) {
+                StatsRow(themeMode, s)
+            }
+            DashboardSlot("quickLinks", layout, customizeDashboard, { persistLayout(it) }) {
+                QuickLinksRow(themeMode, s)
+            }
 
+            DashboardSlot("metrics", layout, customizeDashboard, { persistLayout(it) }) {
             // Metrics section: error message or charts
             if (AppConfig.Features.enableMetrics) {
                 if (isMetricsLoading && metricsOverview == null && metricsLoadError == null) {
@@ -275,7 +300,7 @@ fun Dashboard(tenantViewModel: TenantViewModel? = null) {
                         style {
                             padding(16.px)
                             backgroundColor(FlagentTheme.warningBg(themeMode))
-                            borderRadius(8.px)
+                            borderRadius(FlagentTheme.RadiusCard)
                             marginBottom(16.px)
                             property("border", "1px solid ${FlagentTheme.cardBorder(themeMode)}")
                             display(DisplayStyle.Flex)
@@ -302,7 +327,7 @@ fun Dashboard(tenantViewModel: TenantViewModel? = null) {
                 Div({
                     style {
                         backgroundColor(FlagentTheme.cardBg(themeMode))
-                        borderRadius(8.px)
+                        borderRadius(FlagentTheme.RadiusCard)
                         padding(16.px)
                         property("box-shadow", FlagentTheme.ShadowCard)
                         property("border", "1px solid ${FlagentTheme.cardBorder(themeMode)}")
@@ -343,7 +368,7 @@ fun Dashboard(tenantViewModel: TenantViewModel? = null) {
                                     style {
                                         padding(6.px, 12.px)
                                         fontSize(12.px)
-                                        borderRadius(6.px)
+                                        borderRadius(FlagentTheme.RadiusPill)
                                         border(1.px, LineStyle.Solid, FlagentTheme.cardBorder(themeMode))
                                         backgroundColor(if (metricsPeriod == period) FlagentTheme.Primary else FlagentTheme.inputBg(themeMode))
                                         color(if (metricsPeriod == period) Color.white else FlagentTheme.text(themeMode))
@@ -410,7 +435,7 @@ fun Dashboard(tenantViewModel: TenantViewModel? = null) {
                     Div({
                         style {
                             backgroundColor(FlagentTheme.cardBg(themeMode))
-                            borderRadius(8.px)
+                            borderRadius(FlagentTheme.RadiusCard)
                             padding(16.px)
                             property("box-shadow", FlagentTheme.ShadowCard)
                             property("border", "1px solid ${FlagentTheme.cardBorder(themeMode)}")
@@ -427,14 +452,16 @@ fun Dashboard(tenantViewModel: TenantViewModel? = null) {
                 }
                 }
             }
+            }
 
+            DashboardSlot("topFlags", layout, customizeDashboard, { persistLayout(it) }) {
             // Top Flags (from metrics)
             if (AppConfig.Features.enableMetrics && metricsOverview?.topFlags?.isNotEmpty() == true) {
                 val topFlagsList = metricsOverview!!.topFlags.take(5)
                 Div({
                     style {
                         backgroundColor(FlagentTheme.cardBg(themeMode))
-                        borderRadius(8.px)
+                        borderRadius(FlagentTheme.RadiusCard)
                         padding(16.px)
                         property("border", "1px solid ${FlagentTheme.cardBorder(themeMode)}")
                         marginBottom(16.px)
@@ -466,7 +493,7 @@ fun Dashboard(tenantViewModel: TenantViewModel? = null) {
                                     alignItems(AlignItems.Center)
                                     padding(8.px, 12.px)
                                     backgroundColor(FlagentTheme.inputBg(themeMode))
-                                    borderRadius(6.px)
+                                    borderRadius(FlagentTheme.RadiusPill)
                                     cursor("pointer")
                                 }
                                 onClick { Router.navigateTo(Route.FlagDetail(tf.flagId)) }
@@ -510,7 +537,9 @@ fun Dashboard(tenantViewModel: TenantViewModel? = null) {
                     }
                 }
             }
+            }
 
+            DashboardSlot("health", layout, customizeDashboard, { persistLayout(it) }) {
             HealthStatusCard(
                 themeMode = themeMode,
                 stats = s,
@@ -519,18 +548,22 @@ fun Dashboard(tenantViewModel: TenantViewModel? = null) {
                 enableMetrics = AppConfig.Features.enableMetrics,
                 enableAnomalyDetection = AppConfig.Features.enableAnomalyDetection
             )
-
-            if (AppConfig.Features.enableCrashAnalytics) {
-                CrashOverviewSection(themeMode, crashOverview)
             }
 
+            if (AppConfig.Features.enableCrashAnalytics) {
+                DashboardSlot("crash", layout, customizeDashboard, { persistLayout(it) }) {
+                    CrashOverviewSection(themeMode, crashOverview)
+                }
+            }
+
+            DashboardSlot("alerts", layout, customizeDashboard, { persistLayout(it) }) {
             // Unresolved Alerts
             if (AppConfig.Features.enableAnomalyDetection && anomalyViewModel != null) {
                 if (anomalyViewModel.alerts.isNotEmpty()) {
                     Div({
                         style {
                             backgroundColor(FlagentTheme.cardBg(themeMode))
-                            borderRadius(8.px)
+                            borderRadius(FlagentTheme.RadiusCard)
                             padding(20.px)
                             property("box-shadow", FlagentTheme.ShadowCard)
                             marginBottom(20.px)
@@ -560,7 +593,7 @@ fun Dashboard(tenantViewModel: TenantViewModel? = null) {
                                     backgroundColor(FlagentTheme.Primary)
                                     color(Color.white)
                                     border(0.px)
-                                    borderRadius(6.px)
+                                    borderRadius(FlagentTheme.RadiusPill)
                                     cursor("pointer")
                                     fontSize(14.px)
                                 }
@@ -577,7 +610,7 @@ fun Dashboard(tenantViewModel: TenantViewModel? = null) {
                                 style {
                                     padding(12.px)
                                     backgroundColor(FlagentTheme.inputBg(themeMode))
-                                    borderRadius(6.px)
+                                    borderRadius(FlagentTheme.RadiusPill)
                                     marginBottom(10.px)
                                 }
                             }) {
@@ -602,7 +635,9 @@ fun Dashboard(tenantViewModel: TenantViewModel? = null) {
                     }
                 }
             }
-            
+            }
+
+            DashboardSlot("recent", layout, customizeDashboard, { persistLayout(it) }) {
             // Recently updated flags
             if (flags.isNotEmpty()) {
                 val recentFlags = flags.sortedByDescending { f ->
@@ -611,7 +646,7 @@ fun Dashboard(tenantViewModel: TenantViewModel? = null) {
                 Div({
                     style {
                         backgroundColor(FlagentTheme.cardBg(themeMode))
-                        borderRadius(8.px)
+                        borderRadius(FlagentTheme.RadiusCard)
                         padding(16.px)
                         property("border", "1px solid ${FlagentTheme.cardBorder(themeMode)}")
                         marginBottom(16.px)
@@ -702,11 +737,139 @@ fun Dashboard(tenantViewModel: TenantViewModel? = null) {
                     }
                 }
             }
+            }
 
-            QuickActionsSection(themeMode)
+            DashboardSlot("actions", layout, customizeDashboard, { persistLayout(it) }) {
+                QuickActionsSection(themeMode)
+            }
+            }
             }
         }
     }
+}
+
+@Composable
+private fun DashboardLayoutToolbar(
+    themeMode: ThemeMode,
+    customize: Boolean,
+    onToggle: () -> Unit,
+    onReset: () -> Unit
+) {
+    Div({
+        style {
+            display(DisplayStyle.Flex)
+            justifyContent(JustifyContent.FlexEnd)
+            alignItems(AlignItems.Center)
+            gap(8.px)
+            marginBottom(12.px)
+        }
+    }) {
+        if (customize) {
+            Button({
+                style {
+                    padding(6.px, 12.px)
+                    fontSize(13.px)
+                    cursor("pointer")
+                    backgroundColor(FlagentTheme.inputBg(themeMode))
+                    color(FlagentTheme.text(themeMode))
+                    border(1.px, LineStyle.Solid, FlagentTheme.cardBorder(themeMode))
+                    borderRadius(FlagentTheme.RadiusPill)
+                }
+                onClick { onReset() }
+            }) { Text(LocalizedStrings.dashboardResetLayout) }
+        }
+        Button({
+            style {
+                padding(6.px, 12.px)
+                fontSize(13.px)
+                cursor("pointer")
+                backgroundColor(if (customize) FlagentTheme.Primary else FlagentTheme.inputBg(themeMode))
+                color(if (customize) Color.white else FlagentTheme.text(themeMode))
+                border(1.px, LineStyle.Solid, FlagentTheme.cardBorder(themeMode))
+                borderRadius(FlagentTheme.RadiusPill)
+            }
+            onClick { onToggle() }
+        }) {
+            Text(if (customize) LocalizedStrings.dashboardCustomizeDone else LocalizedStrings.dashboardCustomize)
+        }
+    }
+}
+
+@Composable
+private fun DashboardSlot(
+    id: String,
+    layout: DashboardLayoutState,
+    customize: Boolean,
+    onLayout: (DashboardLayoutState) -> Unit,
+    content: @Composable () -> Unit
+) {
+    val hidden = id in layout.hidden
+    if (hidden && !customize) return
+    val themeMode = LocalThemeMode.current
+    val order = layout.order.indexOf(id).coerceAtLeast(0)
+    Div({
+        style {
+            property("order", order.toString())
+            if (hidden) opacity(0.45)
+        }
+    }) {
+        if (customize) {
+            Div({
+                style {
+                    display(DisplayStyle.Flex)
+                    justifyContent(JustifyContent.SpaceBetween)
+                    alignItems(AlignItems.Center)
+                    gap(8.px)
+                    marginBottom(6.px)
+                    padding(4.px, 0.px)
+                }
+            }) {
+                Span({
+                    style {
+                        fontSize(12.px)
+                        color(FlagentTheme.textLight(themeMode))
+                        fontWeight("600")
+                    }
+                }) { Text(LocalizedStrings.dashboardWidgetTitle(id)) }
+                Div({
+                    style {
+                        display(DisplayStyle.Flex)
+                        gap(6.px)
+                    }
+                }) {
+                    DashboardLayoutButton(themeMode, LocalizedStrings.dashboardMoveUp) {
+                        onLayout(DashboardLayout.move(layout, id, -1))
+                    }
+                    DashboardLayoutButton(themeMode, LocalizedStrings.dashboardMoveDown) {
+                        onLayout(DashboardLayout.move(layout, id, 1))
+                    }
+                    DashboardLayoutButton(
+                        themeMode,
+                        if (hidden) LocalizedStrings.dashboardShowWidget else LocalizedStrings.dashboardHideWidget
+                    ) {
+                        onLayout(DashboardLayout.toggleHidden(layout, id))
+                    }
+                }
+            }
+        }
+        content()
+    }
+}
+
+@Composable
+private fun DashboardLayoutButton(themeMode: ThemeMode, label: String, onClick: () -> Unit) {
+    Button({
+        style {
+            padding(4.px, 8.px)
+            fontSize(12.px)
+            cursor("pointer")
+            backgroundColor(FlagentTheme.inputBg(themeMode))
+            color(FlagentTheme.text(themeMode))
+            border(1.px, LineStyle.Solid, FlagentTheme.cardBorder(themeMode))
+            borderRadius(FlagentTheme.RadiusPill)
+        }
+        onClick { onClick() }
+    }) { Text(label) }
 }
 
 @Composable
@@ -840,7 +1003,7 @@ private fun HealthStatusCard(
     Div({
         style {
             backgroundColor(FlagentTheme.cardBg(themeMode))
-            borderRadius(8.px)
+            borderRadius(FlagentTheme.RadiusCard)
             padding(16.px)
             property("border", "1px solid ${FlagentTheme.cardBorder(themeMode)}")
             marginBottom(16.px)
@@ -898,7 +1061,7 @@ private fun CrashOverviewSection(themeMode: ThemeMode, crashOverview: CrashListR
     Div({
         style {
             backgroundColor(FlagentTheme.cardBg(themeMode))
-            borderRadius(8.px)
+            borderRadius(FlagentTheme.RadiusCard)
             padding(16.px)
             property("border", "1px solid ${FlagentTheme.cardBorder(themeMode)}")
             marginBottom(16.px)
@@ -929,14 +1092,24 @@ private fun CrashOverviewSection(themeMode: ThemeMode, crashOverview: CrashListR
                     backgroundColor(FlagentTheme.Primary)
                     color(Color.white)
                     border(0.px)
-                    borderRadius(6.px)
+                    borderRadius(FlagentTheme.RadiusPill)
                 }
                 onClick { Router.navigateTo(Route.Crash) }
             }) {
                 Text(LocalizedStrings.openCrashDashboard)
             }
         }
-        if (items.isNotEmpty()) {
+        if (items.isEmpty()) {
+            P({
+                style {
+                    fontSize(13.px)
+                    color(FlagentTheme.textLight(themeMode))
+                    margin(0.px)
+                }
+            }) {
+                Text(LocalizedStrings.crashEmptyDashboard)
+            }
+        } else {
             Div({
                 style {
                     display(DisplayStyle.Flex)
@@ -949,7 +1122,7 @@ private fun CrashOverviewSection(themeMode: ThemeMode, crashOverview: CrashListR
                         style {
                             padding(8.px, 12.px)
                             backgroundColor(FlagentTheme.inputBg(themeMode))
-                            borderRadius(6.px)
+                            borderRadius(FlagentTheme.RadiusPill)
                             fontSize(13.px)
                             color(FlagentTheme.textLight(themeMode))
                         }
@@ -973,7 +1146,7 @@ private fun QuickActionsSection(themeMode: ThemeMode) {
     Div({
         style {
             backgroundColor(FlagentTheme.cardBg(themeMode))
-            borderRadius(8.px)
+            borderRadius(FlagentTheme.RadiusCard)
             padding(16.px)
             property("box-shadow", FlagentTheme.ShadowCard)
         }
@@ -1010,7 +1183,7 @@ private fun QuickActionsSection(themeMode: ThemeMode) {
             QuickActionButton(themeMode, LocalizedStrings.analyticsTitle, "analytics") {
                 Router.navigateTo(Route.Analytics)
             }
-            QuickActionButton(themeMode, LocalizedStrings.debugConsole, "bug_report") {
+            QuickActionButton(themeMode, LocalizedStrings.debugConsole, "terminal") {
                 Router.navigateTo(Route.DebugConsole())
             }
             if (AppConfig.Features.enableMultiTenancy) {
@@ -1027,7 +1200,7 @@ private fun StatCard(themeMode: ThemeMode, title: String, value: String, icon: S
     Div({
         style {
             backgroundColor(FlagentTheme.cardBg(themeMode))
-            borderRadius(8.px)
+            borderRadius(FlagentTheme.RadiusCard)
             padding(16.px)
             property("box-shadow", FlagentTheme.ShadowCard)
             property("transition", "transform 0.2s, box-shadow 0.2s")
@@ -1086,12 +1259,13 @@ private fun QuickLinkCard(
     onClick: () -> Unit
 ) {
     Button({
+        classes("flagent-card-btn")
         style {
             display(DisplayStyle.Block)
             textAlign("left")
             backgroundColor(FlagentTheme.cardBg(themeMode))
             border(1.px, LineStyle.Solid, FlagentTheme.cardBorder(themeMode))
-            borderRadius(8.px)
+            borderRadius(FlagentTheme.RadiusCard)
             padding(16.px)
             property("box-shadow", FlagentTheme.ShadowCard)
             property("transition", "transform 0.2s, box-shadow 0.2s")
@@ -1165,7 +1339,7 @@ private fun QuickActionButton(themeMode: ThemeMode, label: String, icon: String,
             padding(12.px, 16.px)
             backgroundColor(FlagentTheme.inputBg(themeMode))
             border(1.px, LineStyle.Solid, FlagentTheme.cardBorder(themeMode))
-            borderRadius(6.px)
+            borderRadius(FlagentTheme.RadiusPill)
             cursor("pointer")
             fontSize(14.px)
             fontWeight("500")

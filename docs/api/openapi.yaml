@@ -44,7 +44,7 @@ info:
     - Use `enableDebug: true` only in development environments
     - Preload flags with `preload=true` parameter when fetching flags to reduce subsequent API calls
     - Use tags to organize and filter flags efficiently
-  version: 0.1.7
+  version: 0.2.0
   contact:
     name: Flagent API Support
   license:
@@ -1615,7 +1615,7 @@ paths:
                   entityContext:
                     region: "US"
                     tier: "premium"
-                timestamp: "2024-01-01T00:00:00Z"
+                timestamp: 1704067200000
         '400':
           description: Bad request - invalid evaluation context
           content:
@@ -1693,7 +1693,7 @@ paths:
                       entityContext:
                         region: "US"
                         tier: "premium"
-                    timestamp: "2024-01-01T00:00:00Z"
+                    timestamp: 1704067200000
                   - flagID: 2
                     flagKey: "another_feature"
                     flagSnapshotID: 1
@@ -1708,7 +1708,7 @@ paths:
                       entityContext:
                         region: "US"
                         tier: "premium"
-                    timestamp: "2024-01-01T00:00:00Z"
+                    timestamp: 1704067200000
         '400':
           description: Bad request - invalid evaluation context
           content:
@@ -1829,7 +1829,7 @@ components:
           nullable: true
           description: Git commit hash
       example:
-        version: "0.1.7"
+        version: "0.2.0"
         buildTime: "2024-01-01T00:00:00Z"
         gitCommit: "abc123"
 
@@ -2421,8 +2421,9 @@ components:
         evalContext:
           $ref: '#/components/schemas/EvalContext'
         timestamp:
-          type: string
-          format: date-time
+          type: integer
+          format: int64
+          description: Evaluation time as Unix epoch milliseconds
         evalDebugLog:
           $ref: '#/components/schemas/EvalDebugLog'
           nullable: true
@@ -2441,7 +2442,7 @@ components:
           entityContext:
             region: "US"
             tier: "premium"
-        timestamp: "2024-01-01T00:00:00Z"
+        timestamp: 1704067200000
 
     EvalDebugLog:
       type: object
@@ -2563,4 +2564,4 @@ components:
               entityContext:
                 region: "US"
                 tier: "premium"
-            timestamp: "2024-01-01T00:00:00Z"
+            timestamp: 1704067200000

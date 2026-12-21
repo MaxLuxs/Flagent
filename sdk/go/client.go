@@ -13,7 +13,7 @@ import (
 
 const (
 	defaultTimeout   = 30 * time.Second
-	defaultUserAgent = "flagent-go-client/0.1.7"
+	defaultUserAgent = "flagent-go-client/0.2.0"
 )
 
 // ClientOption is a function that configures a Client

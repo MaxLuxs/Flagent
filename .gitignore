@@ -276,6 +276,11 @@ vendor/
 # Cursor IDE files (completely ignore Cursor directory)
 .cursor/
 
+# Frontend ships SortableJS, Chart.js, and fonts locally (no CDN at runtime)
+!frontend/src/jsMain/resources/vendor/
+!frontend/src/jsMain/resources/vendor/**
+!frontend/src/jsMain/resources/vendor/*.min.js
+
 # Documentation - track all docs, ignore only generated
 docs/.swagger-codegen/
 docs/.swagger-codegen-ignore

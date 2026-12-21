@@ -61,6 +61,8 @@ fun PageHeader(
                 display(DisplayStyle.Flex)
                 alignItems(AlignItems.Center)
                 gap(8.px)
+                property("flex-wrap", "wrap")
+                property("min-height", "36px")
             }
         }) {
             actions()

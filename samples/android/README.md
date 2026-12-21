@@ -4,7 +4,7 @@ Sample Android application demonstrating the usage of Flagent SDK for feature fl
 
 ## Features
 
-- **Single Flag Evaluation** - Evaluate individual flags using basic or enhanced SDK
+- **Single Flag Evaluation** - Evaluate flags with `kotlin-enhanced` (`Flagent.builder()`), including disabled and missing keys
 - **Batch Evaluation** - Evaluate multiple flags for multiple entities efficiently  
 - **Caching** - Enhanced SDK provides automatic caching of evaluation results
 - **Debug UI** - Visual debugging interface for flags and evaluations
@@ -57,8 +57,8 @@ The home screen provides an overview of the app and quick navigation to all feat
 
 Evaluate a single flag:
 
-1. Select SDK type (Basic or Enhanced with caching)
-2. Enter flag key or flag ID
+1. Uses the enhanced KMP client against the base URL from Settings
+2. Enter flag key (seeded demo key: `new_android_ui`)
 3. Enter entity ID and entity type
 4. Optionally provide entity context as JSON (e.g., `{"region": "US", "tier": "premium"}`)
 5. Toggle debug mode if needed

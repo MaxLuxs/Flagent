@@ -2,6 +2,7 @@ package flagent.frontend.components
 
 import androidx.compose.runtime.*
 import flagent.frontend.components.auth.LoginForm
+import flagent.frontend.components.common.EmptyState
 import flagent.frontend.components.common.NotificationToast
 import flagent.frontend.components.landing.BlogPage
 import flagent.frontend.components.landing.LandingBackgroundShapes
@@ -54,11 +55,7 @@ fun App() {
         when (route) {
             is Route.FlagMetrics -> if (!AppConfig.Features.enableMetrics) Router.navigateTo(Route.Analytics)
             is Route.FlagRollout -> if (!AppConfig.Features.enableSmartRollout) Router.navigateTo(Route.Home)
-            is Route.FlagAnomalies -> if (!AppConfig.Features.enableAnomalyDetection) Router.navigateTo(Route.Home)
-            is Route.Alerts -> if (!AppConfig.Features.enableAnomalyDetection) Router.navigateTo(Route.Home)
-            is Route.Crash -> if (!AppConfig.Features.enableCrashAnalytics) Router.navigateTo(Route.Home)
             is Route.Tenants -> if (!AppConfig.Features.enableMultiTenancy && !BackendOnboardingState.allowTenantsAndLogin) Router.navigateTo(Route.Home)
-            is Route.Projects, is Route.ProjectDetail, is Route.ApplicationDetail -> if (!AppConfig.Features.enableProjects) Router.navigateTo(Route.Home)
             is Route.SignupVerify, is Route.SignupGoogleVerify -> if (!AppConfig.isSaaS) Router.navigateTo(Route.Home)
             else -> {}
         }
@@ -115,6 +112,7 @@ fun App() {
             is Route.Alerts -> Route.Alerts.PATH
             is Route.Crash -> Route.Crash.PATH
             is Route.Settings -> Route.Settings.PATH
+            is Route.Profile -> Route.Profile.PATH
             is Route.Tenants -> Route.Tenants.PATH
             is Route.Projects -> Route.Projects.PATH
             is Route.ProjectDetail -> route.path()
@@ -227,11 +225,36 @@ private fun AppShell(
                 is Route.FlagMetrics -> FlagEditor(r.flagId)
                 is Route.FlagRollout -> FlagEditor(r.flagId)
                 is Route.FlagAnomalies -> FlagEditor(r.flagId)
-                is Route.Alerts -> flagent.frontend.components.alerts.AlertsPage()
-                is Route.Crash -> flagent.frontend.components.metrics.CrashDashboard()
+                is Route.Alerts -> if (AppConfig.Features.enableAnomalyDetection) {
+                    flagent.frontend.components.alerts.AlertsPage()
+                } else {
+                    EmptyState(
+                        icon = "notifications",
+                        title = "Alerts are off",
+                        description = "Enable ENV_FEATURE_ANOMALY_DETECTION to use anomaly alerts."
+                    )
+                }
+                is Route.Crash -> if (AppConfig.Features.enableCrashAnalytics) {
+                    flagent.frontend.components.metrics.CrashDashboard()
+                } else {
+                    EmptyState(
+                        icon = "report",
+                        title = "Crash analytics is off",
+                        description = "Enable ENV_FEATURE_CRASH_ANALYTICS to view crash reports."
+                    )
+                }
                 is Route.Settings -> flagent.frontend.components.settings.SettingsPage()
+                is Route.Profile -> ProfilePage(authViewModel)
                 is Route.Tenants -> flagent.frontend.components.tenants.TenantsList(tenantViewModel = vm)
-                is Route.Projects, is Route.ProjectDetail, is Route.ApplicationDetail -> flagent.frontend.components.projects.ProjectsPage()
+                is Route.Projects, is Route.ProjectDetail, is Route.ApplicationDetail -> if (AppConfig.Features.enableProjects) {
+                    flagent.frontend.components.projects.ProjectsPage()
+                } else {
+                    EmptyState(
+                        icon = "folder",
+                        title = "Projects are off",
+                        description = "Enable ENV_FEATURE_PROJECTS to organize flags by product or team."
+                    )
+                }
                 is Route.Login, is Route.SignupVerify, is Route.SignupGoogleVerify, is Route.SsoCallback, is Route.Pricing, is Route.Blog -> {}
             }
         }

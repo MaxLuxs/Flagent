@@ -154,7 +154,7 @@ object AppConfig {
 
     // GitHub Integration Webhook
     val githubWebhookSecret: String = System.getenv("FLAGENT_GITHUB_WEBHOOK_SECRET") ?: ""
-    val githubAutoCreateFlag: Boolean = System.getenv("FLAGENT_GITHUB_AUTO_CREATE_FLAG")?.toBoolean() ?: true
+    val githubAutoCreateFlag: Boolean = System.getenv("FLAGENT_GITHUB_AUTO_CREATE_FLAG")?.toBoolean() ?: false
 
     // MCP (Model Context Protocol) - for AI assistants (Cursor, Claude, GigaChat)
     val mcpEnabled: Boolean = System.getenv("FLAGENT_MCP_ENABLED")?.toBoolean() ?: false
@@ -312,7 +312,6 @@ object AppConfig {
         System.getenv("FLAGENT_BASIC_AUTH_WHITELIST_PATHS")?.split(",")?.map { it.trim() }
             ?: listOf(
                 "${ApiConstants.API_BASE_PATH}/health",
-                "${ApiConstants.API_BASE_PATH}/flags",
                 "${ApiConstants.API_BASE_PATH}/evaluation",
                 "${ApiConstants.API_BASE_PATH}/integrations/github/webhook"
             )
@@ -333,6 +332,10 @@ object AppConfig {
     val adminPassword: String = System.getenv("FLAGENT_ADMIN_PASSWORD") ?: ""
     val adminPasswordHash: String = System.getenv("FLAGENT_ADMIN_PASSWORD_HASH") ?: ""
     val adminApiKey: String = System.getenv("FLAGENT_ADMIN_API_KEY") ?: ""
+
+    // Local-only escape hatch for empty or default admin password / placeholder JWT secrets.
+    val allowInsecureDefaults: Boolean =
+        System.getenv("FLAGENT_ALLOW_INSECURE_DEFAULTS")?.toBoolean() ?: false
 
     // Slack/SSO env vars are also read by flagent.product when the private JAR is absent.
     // Multi-tenancy, Stripe, signup, and license issuance stay in flagent-enterprise.

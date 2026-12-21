@@ -61,8 +61,7 @@ fun Navbar(authViewModel: AuthViewModel? = null, tenantViewModel: TenantViewMode
                 display(DisplayStyle.Flex)
                 justifyContent(JustifyContent.SpaceBetween)
                 alignItems(AlignItems.Center)
-                maxWidth(1200.px)
-                property("margin", "0 auto")
+                property("width", "100%")
                 property("flex-wrap", "wrap")
                 gap(10.px)
             }
@@ -109,11 +108,11 @@ fun Navbar(authViewModel: AuthViewModel? = null, tenantViewModel: TenantViewMode
                         opacity(0.85)
                         padding(4.px, 8.px)
                         property("background-color", "rgba(255, 255, 255, 0.2)")
-                        borderRadius(12.px)
+                        borderRadius(FlagentTheme.RadiusPill)
                         fontWeight("500")
                     }
                 }) {
-                    Text("v0.1.7")
+                    Text("v0.2.0")
                 }
             }
             Div({
@@ -151,7 +150,7 @@ fun Navbar(authViewModel: AuthViewModel? = null, tenantViewModel: TenantViewMode
                                 alignItems(AlignItems.Center)
                                 gap(6.px)
                                 padding(8.px, 12.px)
-                                borderRadius(6.px)
+                                borderRadius(FlagentTheme.RadiusPill)
                                 property("transition", "background-color 0.2s")
                             }
                             onMouseEnter {
@@ -181,7 +180,7 @@ fun Navbar(authViewModel: AuthViewModel? = null, tenantViewModel: TenantViewMode
                                     fontSize(11.px)
                                     fontWeight("bold")
                                     padding(2.px, 6.px)
-                                    borderRadius(10.px)
+                                    borderRadius(FlagentTheme.RadiusPill)
                                     minWidth(18.px)
                                     textAlign("center")
                                 }
@@ -222,7 +221,7 @@ fun Navbar(authViewModel: AuthViewModel? = null, tenantViewModel: TenantViewMode
                                 backgroundColor(Color("transparent"))
                                 color(Color.white)
                                 border(1.px, LineStyle.Solid, FlagentTheme.Background)
-                                borderRadius(6.px)
+                                borderRadius(FlagentTheme.RadiusPill)
                                 cursor("pointer")
                                 fontSize(14.px)
                                 fontWeight("600")
@@ -241,7 +240,7 @@ fun Navbar(authViewModel: AuthViewModel? = null, tenantViewModel: TenantViewMode
                                 alignItems(AlignItems.Center)
                                 gap(6.px)
                                 padding(8.px, 12.px)
-                                borderRadius(6.px)
+                                borderRadius(FlagentTheme.RadiusPill)
                                 property("transition", "background-color 0.2s")
                             }
                             onMouseEnter {
@@ -272,7 +271,7 @@ fun Navbar(authViewModel: AuthViewModel? = null, tenantViewModel: TenantViewMode
                         alignItems(AlignItems.Center)
                         gap(6.px)
                         padding(8.px, 12.px)
-                        borderRadius(6.px)
+                        borderRadius(FlagentTheme.RadiusPill)
                         property("transition", "background-color 0.2s")
                     }
                     onMouseEnter {
@@ -306,7 +305,7 @@ private fun NavLink(label: String, icon: String, path: String) {
             alignItems(AlignItems.Center)
             gap(6.px)
             padding(8.px, 12.px)
-            borderRadius(6.px)
+            borderRadius(FlagentTheme.RadiusPill)
             property("transition", "background-color 0.2s")
         }
         onMouseEnter {

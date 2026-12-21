@@ -231,7 +231,7 @@ object AppConfig {
             (js("window.ENV_FEATURE_RBAC") as? String)?.toBoolean() ?: true
         }
 
-        /** Crash Analytics dashboard. OSS: always available. Enterprise: when enabled. */
+        /** Crash Analytics dashboard. On unless ENV_FEATURE_CRASH_ANALYTICS is false. */
         val enableCrashAnalytics: Boolean by lazy {
             (js("window.ENV_FEATURE_CRASH_ANALYTICS") as? String)?.toBoolean()
                 ?: true

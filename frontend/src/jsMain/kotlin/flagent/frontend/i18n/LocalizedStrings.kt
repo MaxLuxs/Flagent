@@ -94,6 +94,12 @@ object LocalizedStrings {
         "ru" -> "Назад на сайт"
         else -> "Back to site"
     }
+
+    val openDocumentation: String get() = when (currentLocale) {
+        "ru" -> "Документация"
+        "zh" -> "文档"
+        else -> "Documentation"
+    }
     
     val creating: String get() = when (currentLocale) {
         "ru" -> "Создание..."
@@ -441,6 +447,7 @@ object LocalizedStrings {
     
     val segments: String get() = when (currentLocale) {
         "ru" -> "Сегменты"
+        "zh" -> "分群"
         else -> "Segments"
     }
     
@@ -801,6 +808,7 @@ object LocalizedStrings {
     // Debug Console
     val debugConsole: String get() = when (currentLocale) {
         "ru" -> "Консоль отладки"
+        "zh" -> "调试控制台"
         else -> "Debug Console"
     }
 
@@ -1397,19 +1405,28 @@ object LocalizedStrings {
     }
     val languageLabel: String get() = when (currentLocale) {
         "ru" -> "Язык интерфейса"
+        "zh" -> "界面语言"
         else -> "Interface language"
     }
     val languageDescription: String get() = when (currentLocale) {
         "ru" -> "Выберите язык UI. Настройка сохраняется в этом браузере."
+        "zh" -> "选择界面语言。设置保存在此浏览器中。"
         else -> "Choose UI language. This setting is stored in this browser."
     }
     val languageRu: String get() = when (currentLocale) {
         "ru" -> "Русский"
+        "zh" -> "俄语"
         else -> "Russian"
     }
     val languageEn: String get() = when (currentLocale) {
         "ru" -> "Английский"
+        "zh" -> "英语"
         else -> "English"
+    }
+    val languageZh: String get() = when (currentLocale) {
+        "ru" -> "Китайский"
+        "zh" -> "中文"
+        else -> "Chinese"
     }
     val mcpSectionTitle: String get() = when (currentLocale) {
         "ru" -> "MCP (AI-ассистенты)"
@@ -1685,6 +1702,7 @@ object LocalizedStrings {
     }
     val dashboardOverview: String get() = when (currentLocale) {
         "ru" -> "Обзор флагов и статуса системы"
+        "zh" -> "功能开关与系统状态概览"
         else -> "Overview of your feature flags and system status"
     }
     val evaluationsOverTime: String get() = when (currentLocale) {
@@ -1934,42 +1952,57 @@ object LocalizedStrings {
     // Navigation labels (sidebar/navbar)
     val dashboardNav: String get() = when (currentLocale) {
         "ru" -> "Дашборд"
+        "zh" -> "仪表盘"
         else -> "Dashboard"
     }
     val flagsNav: String get() = when (currentLocale) {
         "ru" -> "Флаги"
+        "zh" -> "开关"
         else -> "Flags"
     }
     val experimentsNav: String get() = when (currentLocale) {
         "ru" -> "Эксперименты"
+        "zh" -> "实验"
         else -> "Experiments"
     }
     val analyticsNav: String get() = when (currentLocale) {
         "ru" -> "Аналитика"
+        "zh" -> "分析"
         else -> "Analytics"
     }
     val crashNav: String get() = when (currentLocale) {
         "ru" -> "Краши"
+        "zh" -> "崩溃"
         else -> "Crash"
+    }
+    val projectsNav: String get() = when (currentLocale) {
+        "ru" -> "Проекты"
+        "zh" -> "项目"
+        else -> "Projects"
     }
     val alertsNav: String get() = when (currentLocale) {
         "ru" -> "Оповещения"
+        "zh" -> "告警"
         else -> "Alerts"
     }
     val tenantsNav: String get() = when (currentLocale) {
         "ru" -> "Тенанты"
+        "zh" -> "租户"
         else -> "Tenants"
     }
     val settingsNav: String get() = when (currentLocale) {
         "ru" -> "Настройки"
+        "zh" -> "设置"
         else -> "Settings"
     }
     val loginButton: String get() = when (currentLocale) {
         "ru" -> "Войти"
+        "zh" -> "登录"
         else -> "Login"
     }
     val logoutButton: String get() = when (currentLocale) {
         "ru" -> "Выйти"
+        "zh" -> "退出"
         else -> "Logout"
     }
     val userFallback: String get() = when (currentLocale) {
@@ -2046,11 +2079,159 @@ object LocalizedStrings {
     }
     val orSignInWithSso: String get() = when (currentLocale) {
         "ru" -> "Или войдите через SSO"
+        "zh" -> "或使用 SSO 登录"
         else -> "Or sign in with SSO"
     }
     val loginWithSso: String get() = when (currentLocale) {
         "ru" -> "Войти через SSO"
+        "zh" -> "使用 SSO 登录"
         else -> "Login with SSO"
+    }
+    val ssoSetupTitle: String get() = when (currentLocale) {
+        "ru" -> "SSO ещё не настроен"
+        "zh" -> "尚未配置 SSO"
+        else -> "SSO is not configured yet"
+    }
+    val ssoSetupBody: String get() = when (currentLocale) {
+        "ru" -> "SSO — вход через корпоративный IdP (Okta, Auth0, Azure AD, Keycloak) по OAuth/OIDC. Сначала войдите email и паролем администратора, откройте Settings → SSO Providers и добавьте провайдера: client id, secret, issuer или authorization URL. SAML в публичной сборке выключен. Пока провайдера нет, используйте обычный логин."
+        "zh" -> "SSO 通过企业 IdP（Okta、Auth0、Azure AD、Keycloak）以 OAuth/OIDC 登录。请先用管理员邮箱和密码登录，打开 Settings → SSO Providers，填写 client id、secret、issuer 或 authorization URL。公开构建未启用 SAML。在配置提供方之前请使用邮箱密码登录。"
+        else -> "SSO signs in through your IdP (Okta, Auth0, Azure AD, Keycloak) with OAuth/OIDC. Sign in with the admin email and password, open Settings → SSO Providers, and add a provider: client id, secret, issuer or authorization URL. SAML is off in the public build. Until a provider exists, use email and password."
+    }
+    val ssoChooseProvider: String get() = when (currentLocale) {
+        "ru" -> "Выберите SSO-провайдера"
+        "zh" -> "选择 SSO 提供方"
+        else -> "Choose an SSO provider"
+    }
+    val ssoContinueWith: String get() = when (currentLocale) {
+        "ru" -> "Продолжить"
+        "zh" -> "继续"
+        else -> "Continue"
+    }
+    val profileNav: String get() = when (currentLocale) {
+        "ru" -> "Профиль"
+        "zh" -> "个人资料"
+        else -> "Profile"
+    }
+    val profileTitle: String get() = when (currentLocale) {
+        "ru" -> "Профиль"
+        "zh" -> "个人资料"
+        else -> "Profile"
+    }
+    val profileEmail: String get() = when (currentLocale) {
+        "ru" -> "Email"
+        "zh" -> "邮箱"
+        else -> "Email"
+    }
+    val profileName: String get() = when (currentLocale) {
+        "ru" -> "Имя"
+        "zh" -> "姓名"
+        else -> "Name"
+    }
+    val profileAuthMethod: String get() = when (currentLocale) {
+        "ru" -> "Вход"
+        "zh" -> "登录方式"
+        else -> "Sign-in"
+    }
+    val profileAdminPassword: String get() = when (currentLocale) {
+        "ru" -> "Email и пароль администратора"
+        "zh" -> "管理员邮箱和密码"
+        else -> "Admin email and password"
+    }
+    val sidebarCore: String get() = when (currentLocale) {
+        "ru" -> "Основное"
+        "zh" -> "核心"
+        else -> "Core"
+    }
+    val sidebarObserve: String get() = when (currentLocale) {
+        "ru" -> "Наблюдение"
+        "zh" -> "观测"
+        else -> "Observe"
+    }
+    val sidebarCollapse: String get() = when (currentLocale) {
+        "ru" -> "Свернуть меню"
+        "zh" -> "收起菜单"
+        else -> "Collapse menu"
+    }
+    val sidebarExpand: String get() = when (currentLocale) {
+        "ru" -> "Развернуть меню"
+        "zh" -> "展开菜单"
+        else -> "Expand menu"
+    }
+    val dashboardCustomize: String get() = when (currentLocale) {
+        "ru" -> "Настроить дашборд"
+        "zh" -> "自定义仪表盘"
+        else -> "Customize dashboard"
+    }
+    val dashboardCustomizeDone: String get() = when (currentLocale) {
+        "ru" -> "Готово"
+        "zh" -> "完成"
+        else -> "Done"
+    }
+    val dashboardResetLayout: String get() = when (currentLocale) {
+        "ru" -> "Сбросить"
+        "zh" -> "重置"
+        else -> "Reset"
+    }
+    val dashboardMoveUp: String get() = when (currentLocale) {
+        "ru" -> "Выше"
+        "zh" -> "上移"
+        else -> "Move up"
+    }
+    val dashboardMoveDown: String get() = when (currentLocale) {
+        "ru" -> "Ниже"
+        "zh" -> "下移"
+        else -> "Move down"
+    }
+    val dashboardHideWidget: String get() = when (currentLocale) {
+        "ru" -> "Скрыть"
+        "zh" -> "隐藏"
+        else -> "Hide"
+    }
+    val dashboardShowWidget: String get() = when (currentLocale) {
+        "ru" -> "Показать"
+        "zh" -> "显示"
+        else -> "Show"
+    }
+    val crashEmptyDashboard: String get() = when (currentLocale) {
+        "ru" -> "Крашей пока нет. SDK присылает отчёты в POST /api/v1/crashes."
+        "zh" -> "暂无崩溃。SDK 通过 POST /api/v1/crashes 上报。"
+        else -> "No crashes yet. SDKs report to POST /api/v1/crashes."
+    }
+    fun dashboardWidgetTitle(id: String): String = when (id) {
+        "stats" -> when (currentLocale) {
+            "ru" -> "Сводка"
+            "zh" -> "概览"
+            else -> "Summary"
+        }
+        "metrics" -> analyticsNav
+        "crash" -> crashNav
+        "quickLinks" -> when (currentLocale) {
+            "ru" -> "Быстрые ссылки"
+            "zh" -> "快捷入口"
+            else -> "Quick links"
+        }
+        "health" -> when (currentLocale) {
+            "ru" -> "Здоровье"
+            "zh" -> "健康状态"
+            else -> "Health"
+        }
+        "topFlags" -> when (currentLocale) {
+            "ru" -> "Топ флагов"
+            "zh" -> "热门开关"
+            else -> "Top flags"
+        }
+        "alerts" -> alertsNav
+        "recent" -> when (currentLocale) {
+            "ru" -> "Недавние флаги"
+            "zh" -> "最近更新"
+            else -> "Recently updated"
+        }
+        "actions" -> when (currentLocale) {
+            "ru" -> "Быстрые действия"
+            "zh" -> "快捷操作"
+            else -> "Quick actions"
+        }
+        else -> id
     }
     val supportLink: String get() = when (currentLocale) {
         "ru" -> "Поддержка"

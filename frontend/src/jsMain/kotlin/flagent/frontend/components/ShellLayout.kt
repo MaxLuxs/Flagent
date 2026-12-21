@@ -11,10 +11,12 @@ import flagent.frontend.config.AppConfig
 import flagent.frontend.i18n.LocalizedStrings
 import flagent.frontend.navigation.Route
 import flagent.frontend.navigation.Router
+import flagent.frontend.navigation.isFlagDetailRoute
 import flagent.frontend.components.Icon
 import flagent.frontend.state.BackendOnboardingState
 import flagent.frontend.state.LocalGlobalState
 import flagent.frontend.state.LocalThemeMode
+import flagent.frontend.state.SidebarState
 import flagent.frontend.state.ThemeMode
 import flagent.frontend.state.ThemeState
 import flagent.frontend.theme.FlagentTheme
@@ -129,7 +131,10 @@ fun ShellLayout(
             }
             Sidebar(
                 anomalyViewModel = anomalyViewModel,
+                authViewModel = authViewModel,
                 visible = !isNarrow.value || sidebarOpen.value,
+                collapsed = !isNarrow.value && SidebarState.collapsed.value,
+                onToggleCollapsed = { SidebarState.toggle() },
                 onNavigate = { sidebarOpen.value = false }
             )
             Div(attrs = {
@@ -156,8 +161,6 @@ fun ShellLayout(
                 }) {
                     Div({
                         style {
-                            maxWidth(1400.px)
-                            property("margin", "0 auto")
                             property("width", "100%")
                             property("box-sizing", "border-box")
                         }
@@ -182,7 +185,7 @@ private fun TopNavbar(
 ) {
     val scope = rememberCoroutineScope()
     val themeMode = LocalThemeMode.current
-    val version = remember { mutableStateOf("v0.1.7") }
+    val version = remember { mutableStateOf("v0.2.0") }
     LaunchedEffect(Unit) {
         try {
             val info = ApiClient.getInfo()
@@ -207,8 +210,7 @@ private fun TopNavbar(
                 display(DisplayStyle.Flex)
                 justifyContent(JustifyContent.SpaceBetween)
                 alignItems(AlignItems.Center)
-                maxWidth(1400.px)
-                property("margin", "0 auto")
+                property("width", "100%")
                 gap(12.px)
             }
         }) {
@@ -222,7 +224,7 @@ private fun TopNavbar(
                         backgroundColor(Color.transparent)
                         color(Color.white)
                         border(0.px)
-                        borderRadius(8.px)
+                        borderRadius(FlagentTheme.RadiusPill)
                         cursor("pointer")
                         display(DisplayStyle.Flex)
                         alignItems(AlignItems.Center)
@@ -253,7 +255,7 @@ private fun TopNavbar(
                         opacity(0.9)
                         padding(3.px, 8.px)
                         property("background", "rgba(255,255,255,0.12)")
-                        borderRadius(8.px)
+                        borderRadius(FlagentTheme.RadiusPill)
                         fontWeight("500")
                     }
                 }) { Text(version.value) }
@@ -276,7 +278,7 @@ private fun TopNavbar(
                         backgroundColor(Color.transparent)
                         color(Color("rgba(255,255,255,0.85)"))
                         border(0.px)
-                        borderRadius(8.px)
+                        borderRadius(FlagentTheme.RadiusPill)
                         cursor("pointer")
                         fontSize(13.px)
                         display(DisplayStyle.Flex)
@@ -311,7 +313,7 @@ private fun TopNavbar(
                         alignItems(AlignItems.Center)
                         gap(6.px)
                         padding(8.px, 12.px)
-                        borderRadius(8.px)
+                        borderRadius(FlagentTheme.RadiusPill)
                         property("transition", "all 0.2s ease")
                     }
                     onMouseEnter {
@@ -333,7 +335,7 @@ private fun TopNavbar(
                         backgroundColor(Color.transparent)
                         color(Color("rgba(255,255,255,0.9)"))
                         border(0.px)
-                        borderRadius(8.px)
+                        borderRadius(FlagentTheme.RadiusPill)
                         cursor("pointer")
                         fontSize(18.px)
                         display(DisplayStyle.Flex)
@@ -347,9 +349,17 @@ private fun TopNavbar(
                 }
                 if ((AppConfig.requiresAuth || BackendOnboardingState.allowTenantsAndLogin) && authViewModel != null) {
                     if (authViewModel.isAuthenticated) {
-                        Span({
+                        Button({
                             classes("app-nav-user")
-                            style { color(Color("rgba(255,255,255,0.9)")); fontSize(13.px); padding(0.px, 8.px) }
+                            onClick { Router.navigateTo(Route.Profile) }
+                            style {
+                                color(Color("rgba(255,255,255,0.9)"))
+                                fontSize(13.px)
+                                padding(6.px, 10.px)
+                                backgroundColor(Color.transparent)
+                                border(0.px)
+                                cursor("pointer")
+                            }
                         }) {
                             Text(authViewModel.currentUser?.name ?: authViewModel.currentUser?.email ?: flagent.frontend.i18n.LocalizedStrings.userFallback)
                         }
@@ -367,10 +377,12 @@ private fun TopNavbar(
                                 backgroundColor(Color.transparent)
                                 color(Color.white)
                                 border(1.px, LineStyle.Solid, Color("rgba(255,255,255,0.4)"))
-                                borderRadius(8.px)
+                                borderRadius(FlagentTheme.RadiusPill)
                                 cursor("pointer")
                                 fontSize(13.px)
                                 fontWeight("600")
+                                property("flex-shrink", "0")
+                                property("white-space", "nowrap")
                                 property("transition", "all 0.2s ease")
                             }
                             onMouseEnter {
@@ -394,7 +406,7 @@ private fun TopNavbar(
                                 alignItems(AlignItems.Center)
                                 gap(6.px)
                                 padding(8.px, 12.px)
-                                borderRadius(8.px)
+                                borderRadius(FlagentTheme.RadiusPill)
                                 property("transition", "all 0.2s ease")
                             }
                             onClick { e -> e.preventDefault(); Router.navigateTo(Route.Login) }
@@ -414,7 +426,7 @@ private fun TopNavbar(
 @Composable
 private fun ShellFooter() {
     val themeMode = LocalThemeMode.current
-    val version = remember { mutableStateOf("v0.1.7") }
+    val version = remember { mutableStateOf("v0.2.0") }
     LaunchedEffect(Unit) {
         try {
             val info = ApiClient.getInfo()
@@ -490,7 +502,7 @@ private fun NavbarLink(url: String, icon: String, label: String, external: Boole
             alignItems(AlignItems.Center)
             gap(6.px)
             padding(8.px, 12.px)
-            borderRadius(8.px)
+            borderRadius(FlagentTheme.RadiusPill)
             property("transition", "all 0.2s ease")
         }
         onMouseEnter {
@@ -512,7 +524,10 @@ private fun NavbarLink(url: String, icon: String, label: String, external: Boole
 @Composable
 private fun Sidebar(
     anomalyViewModel: AnomalyViewModel?,
+    authViewModel: AuthViewModel?,
     visible: Boolean,
+    collapsed: Boolean,
+    onToggleCollapsed: () -> Unit,
     onNavigate: () -> Unit
 ) {
     val route = Router.currentRoute
@@ -520,49 +535,69 @@ private fun Sidebar(
     Div(attrs = {
         classes("app-sidebar")
         if (visible) classes("app-sidebar-open")
+        if (collapsed) classes("app-sidebar-collapsed")
         style {
-            width(220.px)
+            width(if (collapsed) 72.px else 220.px)
             flexShrink(0)
-            property("overflow-y", "auto")
-            property("overflow-x", "hidden")
+            display(DisplayStyle.Flex)
+            flexDirection(FlexDirection.Column)
+            height(100.percent)
+            property("min-height", "0")
+            property("align-self", "stretch")
+            property("overflow", "hidden")
             backgroundColor(FlagentTheme.sidebarBg(themeMode))
             property("border-right", "1px solid ${FlagentTheme.cardBorder(themeMode)}")
-            padding(12.px, 0.px)
+            padding(8.px, 0.px)
             property("backdrop-filter", "blur(8px)")
+            property("transition", "width 0.18s ease")
+            property("box-sizing", "border-box")
         }
     }) {
-        SidebarLink(themeMode, LocalizedStrings.dashboardNav, "dashboard", Route.Dashboard.PATH, route is Route.Dashboard, onNavigate)
-        SidebarLink(themeMode, LocalizedStrings.flagsNav, "flag", Route.FlagsList.PATH, route is Route.FlagsList, onNavigate)
-        SidebarLink(themeMode, LocalizedStrings.experimentsNav, "science", Route.Experiments.PATH, route is Route.Experiments, onNavigate)
-        SidebarLink(themeMode, LocalizedStrings.segments, "segment", Route.Segments.PATH, route is Route.Segments, onNavigate)
-        SidebarLink(themeMode, LocalizedStrings.analyticsNav, "analytics", Route.Analytics.PATH, route is Route.Analytics, onNavigate)
-        if (AppConfig.Features.enableCrashAnalytics) {
-            SidebarLink(themeMode, LocalizedStrings.crashNav, "bug_report", Route.Crash.PATH, route is Route.Crash, onNavigate)
-        }
+        val flagsActive = route is Route.FlagsList || route is Route.CreateFlag || route.isFlagDetailRoute()
+        Div({
+            style {
+                flex(1)
+                property("min-height", "0")
+                property("overflow-y", "auto")
+                property("overflow-x", "hidden")
+            }
+        }) {
+        SidebarSectionLabel(themeMode, LocalizedStrings.sidebarCore, collapsed)
+        SidebarLink(themeMode, LocalizedStrings.dashboardNav, "dashboard", Route.Dashboard.PATH, route is Route.Dashboard, collapsed, onNavigate)
+        SidebarLink(themeMode, LocalizedStrings.flagsNav, "flag", Route.FlagsList.PATH, flagsActive, collapsed, onNavigate)
+        SidebarLink(themeMode, LocalizedStrings.segments, "segment", Route.Segments.PATH, route is Route.Segments, collapsed, onNavigate)
+        SidebarLink(themeMode, LocalizedStrings.debugConsole, "terminal", "/debug", route is Route.DebugConsole, collapsed, onNavigate)
         if (AppConfig.Features.enableProjects) {
-            SidebarLink(themeMode, "Projects", "folder", Route.Projects.PATH, route is Route.Projects || route is Route.ProjectDetail || route is Route.ApplicationDetail, onNavigate)
+            SidebarLink(themeMode, LocalizedStrings.projectsNav, "folder", Route.Projects.PATH, route is Route.Projects || route is Route.ProjectDetail || route is Route.ApplicationDetail, collapsed, onNavigate)
+        }
+        SidebarSectionLabel(themeMode, LocalizedStrings.sidebarObserve, collapsed)
+        SidebarLink(themeMode, LocalizedStrings.experimentsNav, "science", Route.Experiments.PATH, route is Route.Experiments, collapsed, onNavigate)
+        SidebarLink(themeMode, LocalizedStrings.analyticsNav, "analytics", Route.Analytics.PATH, route is Route.Analytics, collapsed, onNavigate)
+        if (AppConfig.Features.enableCrashAnalytics) {
+            SidebarLink(themeMode, LocalizedStrings.crashNav, "report", Route.Crash.PATH, route is Route.Crash, collapsed, onNavigate)
         }
         if (AppConfig.Features.enableAnomalyDetection && anomalyViewModel != null) {
             Div({ style { position(Position.Relative) } }) {
-                SidebarLink(themeMode, LocalizedStrings.alertsNav, "notifications", Route.Alerts.PATH, route is Route.Alerts, onNavigate)
+                SidebarLink(themeMode, LocalizedStrings.alertsNav, "notifications", Route.Alerts.PATH, route is Route.Alerts, collapsed, onNavigate)
                 if (anomalyViewModel.alerts.isNotEmpty()) {
                     Span({
                         style {
                             position(Position.Absolute)
                             property("top", "8px")
-                            property("right", "12px")
+                            property("right", if (collapsed) "8px" else "12px")
                             backgroundColor(FlagentTheme.Error)
                             color(Color.white)
                             fontSize(10.px)
                             fontWeight("bold")
                             padding(2.px, 5.px)
-                            borderRadius(8.px)
+                            borderRadius(FlagentTheme.RadiusPill)
                             minWidth(16.px)
                             textAlign("center")
                         }
                     }) { Text(anomalyViewModel.alerts.size.toString()) }
                 }
             }
+        }
         }
         Div(attrs = {
             style {
@@ -571,13 +606,69 @@ private fun Sidebar(
                 paddingTop(8.px)
             }
         }) {
-            SidebarLink(themeMode, flagent.frontend.i18n.LocalizedStrings.debugConsole, "bug_report", "/debug", route is Route.DebugConsole, onNavigate)
+            SidebarLink(themeMode, LocalizedStrings.settingsNav, "settings", Route.Settings.PATH, route is Route.Settings, collapsed, onNavigate)
+            SidebarLink(themeMode, LocalizedStrings.profileNav, "person", Route.Profile.PATH, route is Route.Profile, collapsed, onNavigate)
             if (AppConfig.Features.enableMultiTenancy) {
-                SidebarLink(themeMode, flagent.frontend.i18n.LocalizedStrings.tenantsNav, "business", Route.Tenants.PATH, route is Route.Tenants, onNavigate)
+                SidebarLink(themeMode, LocalizedStrings.tenantsNav, "business", Route.Tenants.PATH, route is Route.Tenants, collapsed, onNavigate)
             }
-            SidebarLink(themeMode, flagent.frontend.i18n.LocalizedStrings.settingsNav, "settings", Route.Settings.PATH, route is Route.Settings, onNavigate)
+            val userLabel = authViewModel?.currentUser?.email ?: authViewModel?.currentUser?.name
+            if (!collapsed && !userLabel.isNullOrBlank()) {
+                Span({
+                    style {
+                        display(DisplayStyle.Block)
+                        paddingTop(4.px)
+                        paddingLeft(16.px)
+                        paddingRight(16.px)
+                        paddingBottom(8.px)
+                        fontSize(11.px)
+                        color(FlagentTheme.textLight(themeMode))
+                        property("overflow", "hidden")
+                        property("text-overflow", "ellipsis")
+                        property("white-space", "nowrap")
+                    }
+                }) { Text(userLabel) }
+            }
+            Button({
+                classes("app-sidebar-collapse")
+                attr("aria-label", if (collapsed) LocalizedStrings.sidebarExpand else LocalizedStrings.sidebarCollapse)
+                attr("title", if (collapsed) LocalizedStrings.sidebarExpand else LocalizedStrings.sidebarCollapse)
+                onClick { onToggleCollapsed() }
+                style {
+                    display(DisplayStyle.Flex)
+                    alignItems(AlignItems.Center)
+                    justifyContent(if (collapsed) JustifyContent.Center else JustifyContent.FlexStart)
+                    gap(10.px)
+                    width(100.percent)
+                    padding(10.px, if (collapsed) 0.px else 16.px)
+                    backgroundColor(Color.transparent)
+                    color(FlagentTheme.textLight(themeMode))
+                    border(0.px)
+                    cursor("pointer")
+                    fontSize(13.px)
+                }
+            }) {
+                Icon(if (collapsed) "chevron_right" else "chevron_left", size = 20.px, color = FlagentTheme.textLight(themeMode))
+                if (!collapsed) Text(LocalizedStrings.sidebarCollapse)
+            }
         }
     }
+}
+
+@Composable
+private fun SidebarSectionLabel(themeMode: ThemeMode, label: String, collapsed: Boolean) {
+    if (collapsed) return
+    Span({
+        style {
+            display(DisplayStyle.Block)
+            padding(10.px, 16.px, 4.px)
+            fontSize(11.px)
+            fontWeight("600")
+            property("letter-spacing", "0.04em")
+            property("text-transform", "uppercase")
+            color(FlagentTheme.textLight(themeMode))
+            opacity(0.7)
+        }
+    }) { Text(label) }
 }
 
 @Composable
@@ -587,14 +678,18 @@ private fun SidebarLink(
     icon: String,
     path: String,
     isActive: Boolean,
+    collapsed: Boolean,
     onNavigate: () -> Unit
 ) {
     A(href = path, attrs = {
+        attr("title", label)
+        attr("aria-label", label)
         style {
             display(DisplayStyle.Flex)
             alignItems(AlignItems.Center)
+            justifyContent(if (collapsed) JustifyContent.Center else JustifyContent.FlexStart)
             gap(10.px)
-            padding(10.px, 16.px)
+            padding(10.px, if (collapsed) 0.px else 16.px)
             textDecoration("none")
             color(if (isActive) FlagentTheme.PrimaryLight else FlagentTheme.textLight(themeMode))
             fontWeight(if (isActive) "600" else "500")
@@ -618,6 +713,6 @@ private fun SidebarLink(
         }
     }) {
         Icon(icon, size = 20.px, color = if (isActive) FlagentTheme.PrimaryLight else FlagentTheme.textLight(themeMode))
-        Text(label)
+        if (!collapsed) Text(label)
     }
 }

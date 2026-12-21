@@ -52,7 +52,9 @@
 
 **Problem -> Solution:** Teams need to ship features safely, run A/B tests, and roll back instantly without redeploys. Flagent gives you feature flags, experiments, gradual rollouts, kill switches, and optional crash-by-flag analytics in one self-hosted platform — with Kotlin-native SDKs and a single UI.
 
-**Documentation:** [Getting Started](docs/guides/getting-started.md) · [Configuration](docs/guides/configuration.md) · [Public site](https://maxluxs.github.io/Flagent/).
+**Documentation:** [Getting Started](docs/guides/getting-started.md) · [Configuration](docs/guides/configuration.md) · [Public site](https://maxluxs.github.io/Flagent/) · [Russian docs](docs/languages/ru/README.md).
+
+Console UI languages: English, Russian, Chinese (Settings → Interface language). Remaining screens fall back to English until the Chinese catalog is complete.
 
 **Project status:** Flagent is in **active development**; we ship updates regularly. Self-hosted builds are available now. We welcome [sponsors](https://github.com/sponsors/MaxLuxs) and community support — see [Roadmap](docs/guides/roadmap.md).
 
@@ -88,15 +90,15 @@ docker run -d --name flagent -p 18000:18000 \
   -e FLAGENT_DB_DBDRIVER="sqlite3" \
   -e FLAGENT_DB_DBCONNECTIONSTR=":memory:" \
   -e FLAGENT_ADMIN_EMAIL="admin@local" \
-  -e FLAGENT_ADMIN_PASSWORD="admin" \
-  -e FLAGENT_JWT_AUTH_SECRET="dev-secret-at-least-32-characters-long" \
+  -e FLAGENT_ADMIN_PASSWORD="replace-with-a-strong-password" \
+  -e FLAGENT_JWT_AUTH_SECRET="replace-with-a-unique-secret-32chars-min" \
   ghcr.io/maxluxs/flagent
 
 # Open Flagent UI
 open http://localhost:18000
 ```
 
-**Default credentials:** `admin@local` / `admin`
+The image enables JWT. Set a non-default admin password and a unique JWT secret (min 32 chars).
 
 ⚠️ **Note:** In-memory database is reset on container restart. Use **Option 2** for persistent data.
 
@@ -108,8 +110,8 @@ docker run -d --name flagent -p 18000:18000 \
   -e FLAGENT_DB_DBDRIVER="sqlite3" \
   -e FLAGENT_DB_DBCONNECTIONSTR="/data/flagent.sqlite" \
   -e FLAGENT_ADMIN_EMAIL="admin@local" \
-  -e FLAGENT_ADMIN_PASSWORD="admin" \
-  -e FLAGENT_JWT_AUTH_SECRET="dev-secret-at-least-32-characters-long" \
+  -e FLAGENT_ADMIN_PASSWORD="replace-with-a-strong-password" \
+  -e FLAGENT_JWT_AUTH_SECRET="replace-with-a-unique-secret-32chars-min" \
   ghcr.io/maxluxs/flagent
 
 # Open Flagent UI
@@ -123,13 +125,16 @@ Data persists in the `flagent-db` volume across container restarts.
 ```bash
 git clone https://github.com/MaxLuxs/Flagent.git
 cd Flagent
+export POSTGRES_PASSWORD='replace-with-a-db-password'
+export FLAGENT_ADMIN_PASSWORD='replace-with-a-strong-password'
+export FLAGENT_JWT_AUTH_SECRET='replace-with-a-unique-secret-32chars-min'
 docker compose up -d
 
 # Open Flagent UI
 open http://localhost:18000
 ```
 
-See [docker-compose.yml](docker-compose.yml) for PostgreSQL setup.
+See [docker-compose.yml](docker-compose.yml). Compose fails if the required secrets are unset.
 
 ### Screenshots
 
@@ -150,10 +155,12 @@ See [docker-compose.yml](docker-compose.yml) for PostgreSQL setup.
   - MySQL: `jdbc:mysql://localhost:3306/flagent`
 
 **Admin Authentication:**
-`./gradlew :backend:run` does not set these. Export them before starting the backend (login fails otherwise). Docker image and Compose set the local values below.
+`./gradlew :backend:run` does not set these. Export them before starting the backend. Docker image and Compose require them at runtime.
 - `FLAGENT_ADMIN_EMAIL` - Admin email (use `admin@local` for local run)
-- `FLAGENT_ADMIN_PASSWORD` - Admin password (use `admin` for local run)
+- `FLAGENT_ADMIN_PASSWORD` - Admin password (must not be empty or `admin` unless `FLAGENT_ALLOW_INSECURE_DEFAULTS=true`)
 - `FLAGENT_JWT_AUTH_SECRET` - JWT secret for tokens (min 32 chars, required for login)
+- `FLAGENT_JWT_AUTH_ENABLED` - `true` in the Docker image; process default remains `false` for the local binary
+- `FLAGENT_ALLOW_INSECURE_DEFAULTS` - local-only hatch; do not use in production
 
 **Server:**
 - `PORT` - Server port (default: `18000`)
@@ -185,6 +192,8 @@ git clone https://github.com/MaxLuxs/Flagent.git flagent && cd flagent
 export FLAGENT_ADMIN_EMAIL=admin@local
 export FLAGENT_ADMIN_PASSWORD=admin
 export FLAGENT_JWT_AUTH_SECRET=dev-secret-at-least-32-characters-long
+export FLAGENT_JWT_AUTH_ENABLED=true
+export FLAGENT_ALLOW_INSECURE_DEFAULTS=true
 ./gradlew :backend:run
 
 # Terminal 2 – frontend
@@ -198,6 +207,8 @@ Then open http://localhost:8080. Frontend defaults to edition `open_source` and 
 export FLAGENT_ADMIN_EMAIL=admin@local
 export FLAGENT_ADMIN_PASSWORD=admin
 export FLAGENT_JWT_AUTH_SECRET=dev-secret-at-least-32-characters-long
+export FLAGENT_JWT_AUTH_ENABLED=true
+export FLAGENT_ALLOW_INSECURE_DEFAULTS=true
 ./gradlew :backend:run
 ```
 Backend serves the UI from `frontend/build/kotlin-webpack/js/developmentExecutable` when present; open http://localhost:18000.
@@ -233,8 +244,9 @@ Backend serves the UI from `frontend/build/kotlin-webpack/js/developmentExecutab
 - ✅ **Docker Ready** - Production-ready Docker images with Compose
 - ✅ **Official SDKs** - Kotlin, JavaScript/TypeScript, Swift, Python, Go with Enhanced variants
 - ✅ **Ktor Plugin** - First-class Ktor server-side integration
-- ✅ **Admin UI** - Modern Compose for Web dashboard
+- ✅ **Admin UI** - Modern Compose for Web dashboard, collapsible sidebar, profile, dashboard widget order
 - ✅ **Debug Console** - Real-time evaluation testing and debugging
+- Planned SDK: `@FeatureFlag("new_checkout", enabled = true)` on a function or class so the matching implementation is selected automatically. Today use Compose/React `FeatureFlag` ([declarative UI](docs/guides/declarative-ui.md)).
 
 ### Import/Export and Enterprise (internal module)
 - ✅ **Import/Export** - Flags as YAML/JSON: POST /import and export from Settings (OSS). No git sync or CLI yet.
@@ -360,15 +372,15 @@ repositories {
 
 dependencies {
     // Ktor plugin (server)
-    implementation("com.flagent:ktor-flagent:0.1.7")
+    implementation("com.flagent:ktor-flagent:0.2.0")
     // Kotlin client
-    implementation("com.flagent:kotlin-client:0.1.7")
+    implementation("com.flagent:kotlin-client:0.2.0")
     // Kotlin Enhanced (offline eval, SSE)
-    implementation("com.flagent:kotlin-enhanced:0.1.7")
+    implementation("com.flagent:kotlin-enhanced:0.2.0")
     // Kotlin Debug UI
-    implementation("com.flagent:kotlin-debug-ui:0.1.7")
+    implementation("com.flagent:kotlin-debug-ui:0.2.0")
     // Shared (KMP; pulled transitively by ktor-flagent, or use for multi-platform)
-    implementation("com.flagent:shared:0.1.7")
+    implementation("com.flagent:shared:0.2.0")
 }
 ```
 

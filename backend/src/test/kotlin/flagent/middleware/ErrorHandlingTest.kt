@@ -162,6 +162,33 @@ class ErrorHandlingTest {
         assertTrue(response.bodyAsText().contains("Bad request"))
         unmockkObject(AppConfig)
     }
+
+    @Test
+    fun testSsoLoginNotFoundReturnsJson() = testApplication {
+        mockkObject(AppConfig)
+        every { AppConfig.sentryEnabled } returns false
+        application {
+            install(ContentNegotiation) { json(Json { ignoreUnknownKeys = true }) }
+            configureErrorHandling()
+            routing {
+                get("/sso/login/{id}") {
+                    call.respond(HttpStatusCode.NotFound, mapOf("error" to "SSO provider not found"))
+                }
+            }
+        }
+        val response = client.get("/sso/login/1")
+        assertEquals(HttpStatusCode.NotFound, response.status)
+        assertTrue(response.bodyAsText().contains("Not found") || response.bodyAsText().contains("SSO provider not found"))
+        assertTrue(response.contentType()?.match(ContentType.Application.Json) == true)
+        unmockkObject(AppConfig)
+    }
+
+    @Test
+    fun isSsoApiPathLeavesCallbackForSpa() {
+        assertTrue(isSsoApiPath("/sso/login/1"))
+        assertTrue(!isSsoApiPath("/sso/callback"))
+        assertTrue(!isSsoApiPath("/login"))
+    }
 }
 
 class CustomTestException(message: String) : RuntimeException(message)

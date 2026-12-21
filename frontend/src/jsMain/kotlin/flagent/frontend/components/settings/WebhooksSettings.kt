@@ -153,6 +153,11 @@ fun WebhooksSettings() {
                                 Div({ style { fontSize(13.px); color(FlagentTheme.textLight(themeMode)); marginTop(4.px) } }) {
                                     Text(wh.events.joinToString(", "))
                                 }
+                                if (wh.secretSet) {
+                                    Div({ style { fontSize(12.px); color(FlagentTheme.textLight(themeMode)); marginTop(2.px) } }) {
+                                        Text("HMAC secret is set")
+                                    }
+                                }
                             }
                             Div({
                                 style {
@@ -215,7 +220,8 @@ fun WebhooksSettings() {
         WebhookEditDialog(
             initialUrl = wh.url,
             initialEvents = wh.events,
-            initialSecret = wh.secret ?: "",
+            initialSecret = "",
+            secretAlreadySet = wh.secretSet,
             initialEnabled = wh.enabled,
             saveError = dialogError.value,
             onClearError = { dialogError.value = null },
@@ -264,6 +270,7 @@ private fun WebhookEditDialog(
     initialUrl: String = "",
     initialEvents: List<String> = emptyList(),
     initialSecret: String = "",
+    secretAlreadySet: Boolean = false,
     initialEnabled: Boolean = true,
     saveError: String? = null,
     onClearError: () -> Unit = {},
@@ -388,7 +395,7 @@ private fun WebhookEditDialog(
                         fontWeight("500")
                         color(FlagentTheme.text(themeMode))
                     }
-                }) { Text("Secret (optional, for HMAC)") }
+                }) { Text(if (secretAlreadySet) "Secret (leave blank to keep current)" else "Secret (optional, for HMAC)") }
                 Input(InputType.Password) {
                     value(secret)
                     onInput { secret = it.value; onClearError() }

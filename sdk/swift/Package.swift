@@ -29,5 +29,10 @@ let package = Package(
             dependencies: ["AnyCodable", ],
             path: "Sources/FlagentClient"
         ),
+        .testTarget(
+            name: "FlagentClientTests",
+            dependencies: ["FlagentClient"],
+            path: "Tests/FlagentClientTests"
+        ),
     ]
 )

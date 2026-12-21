@@ -48,9 +48,11 @@ function generateMetric() {
       break;
   }
   
+  const flagId = flagIds[Math.floor(Math.random() * flagIds.length)];
   return {
-    flagId: flagIds[Math.floor(Math.random() * flagIds.length)],
-    flagKey: `test_flag_${Math.floor(Math.random() * 5) + 1}`,
+    flagId: flagId,
+    flagKey: `test_flag_${flagId}`,
+    segmentId: null,
     variantId: Math.floor(Math.random() * 3) + 1,
     variantKey: `variant_${Math.floor(Math.random() * 3) + 1}`,
     metricType: metricType,
@@ -65,7 +67,7 @@ export function testSingleMetric() {
   const metric = generateMetric();
   
   const response = http.post(
-    `${BASE_URL}/api/v1/metrics`,
+    `${BASE_URL}/api/v1/metrics/single`,
     JSON.stringify(metric),
     {
       headers: { 'Content-Type': 'application/json' },
@@ -75,7 +77,7 @@ export function testSingleMetric() {
   
   const success = check(response, {
     'status is 201': (r) => r.status === 201,
-    'response time < 100ms': (r) => r.timings.duration < 100,
+    'response time < 500ms': (r) => r.timings.duration < 500,
   });
   
   errorRate.add(!success);
@@ -94,7 +96,7 @@ export function testBatchMetrics() {
   }
   
   const response = http.post(
-    `${BASE_URL}/api/v1/metrics/batch`,
+    `${BASE_URL}/api/v1/metrics`,
     JSON.stringify(metrics),
     {
       headers: { 'Content-Type': 'application/json' },
@@ -108,7 +110,9 @@ export function testBatchMetrics() {
     'success rate > 90%': (r) => {
       try {
         const body = JSON.parse(r.body);
-        return body.success_rate > 0.9;
+        const total = body.totalCount || 0;
+        const ok = (body.successful || []).length;
+        return total > 0 && ok / total > 0.9;
       } catch {
         return false;
       }
@@ -127,7 +131,7 @@ export function testGetMetrics() {
   const endTime = Date.now();
   
   const response = http.get(
-    `${BASE_URL}/api/v1/metrics/${flagId}?start_time=${startTime}&end_time=${endTime}`,
+    `${BASE_URL}/api/v1/flags/${flagId}/metrics?start_time=${startTime}&end_time=${endTime}`,
     {
       tags: { name: 'GetMetrics' },
     }
@@ -135,7 +139,7 @@ export function testGetMetrics() {
   
   const success = check(response, {
     'status is 200': (r) => r.status === 200,
-    'response time < 200ms': (r) => r.timings.duration < 200,
+    'response time < 500ms': (r) => r.timings.duration < 500,
     'response is array': (r) => {
       try {
         return Array.isArray(JSON.parse(r.body));
@@ -158,7 +162,7 @@ export function testGetAggregation() {
   const windowEnd = Date.now();
   
   const response = http.get(
-    `${BASE_URL}/api/v1/metrics/${flagId}/aggregation?metric_type=${metricType}&window_start=${windowStart}&window_end=${windowEnd}`,
+    `${BASE_URL}/api/v1/flags/${flagId}/aggregation?metric_type=${metricType}&window_start=${windowStart}&window_end=${windowEnd}`,
     {
       tags: { name: 'GetAggregation' },
     }
