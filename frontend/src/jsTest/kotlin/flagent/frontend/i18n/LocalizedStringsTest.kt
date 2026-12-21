@@ -82,12 +82,16 @@ class LocalizedStringsTest {
 
     @Test
     fun ssoSetupAndProfileStringsNonBlank() {
-        listOf("ru", "en").forEach { locale ->
+        listOf("ru", "en", "zh").forEach { locale ->
             LocalizedStrings.currentLocale = locale
             assertTrue(LocalizedStrings.ssoSetupTitle.isNotBlank())
             assertTrue(LocalizedStrings.ssoSetupBody.isNotBlank())
             assertTrue(LocalizedStrings.openDocumentation.isNotBlank())
             assertTrue(LocalizedStrings.profileTitle.isNotBlank())
+            assertTrue(LocalizedStrings.dashboardNav.isNotBlank())
+            assertTrue(LocalizedStrings.dashboardCustomize.isNotBlank())
+            assertTrue(LocalizedStrings.sidebarCollapse.isNotBlank())
+            assertTrue(LocalizedStrings.languageZh.isNotBlank())
         }
     }
 }

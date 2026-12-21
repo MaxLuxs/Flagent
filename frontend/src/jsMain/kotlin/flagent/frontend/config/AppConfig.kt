@@ -195,11 +195,11 @@ object AppConfig {
         }
         
         val enableAnomalyDetection: Boolean by lazy {
-            (js("window.ENV_FEATURE_ANOMALY_DETECTION") as? String)?.toBoolean() ?: false
+            (js("window.ENV_FEATURE_ANOMALY_DETECTION") as? String)?.toBoolean() ?: true
         }
 
         val enableProjects: Boolean by lazy {
-            (js("window.ENV_FEATURE_PROJECTS") as? String)?.toBoolean() ?: false
+            (js("window.ENV_FEATURE_PROJECTS") as? String)?.toBoolean() ?: true
         }
         
         // Multi-tenancy and billing stay off in the open-source edition.

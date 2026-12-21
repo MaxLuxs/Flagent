@@ -238,7 +238,7 @@ private fun AppShell(
                     flagent.frontend.components.metrics.CrashDashboard()
                 } else {
                     EmptyState(
-                        icon = "bug_report",
+                        icon = "report",
                         title = "Crash analytics is off",
                         description = "Enable ENV_FEATURE_CRASH_ANALYTICS to view crash reports."
                     )

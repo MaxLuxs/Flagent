@@ -353,6 +353,12 @@ private fun GeneralSettings(themeMode: flagent.frontend.state.ThemeMode) {
                     isActive = currentLocale == "en",
                     onClick = { LanguageState.set("en") }
                 )
+                LanguageOptionButton(
+                    themeMode = themeMode,
+                    label = LocalizedStrings.languageZh,
+                    isActive = currentLocale == "zh",
+                    onClick = { LanguageState.set("zh") }
+                )
             }
         }
 

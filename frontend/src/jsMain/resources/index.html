@@ -48,8 +48,8 @@
         // Open Source Features (available in both editions)
         window.ENV_FEATURE_METRICS = window.ENV_FEATURE_METRICS || "true";
         window.ENV_FEATURE_SMART_ROLLOUT = window.ENV_FEATURE_SMART_ROLLOUT || "true";
-        window.ENV_FEATURE_ANOMALY_DETECTION = window.ENV_FEATURE_ANOMALY_DETECTION || "false";
-        window.ENV_FEATURE_PROJECTS = window.ENV_FEATURE_PROJECTS || "false";
+        window.ENV_FEATURE_ANOMALY_DETECTION = window.ENV_FEATURE_ANOMALY_DETECTION || "true";
+        window.ENV_FEATURE_PROJECTS = window.ENV_FEATURE_PROJECTS || "true";
         window.ENV_FEATURE_CRASH_ANALYTICS = window.ENV_FEATURE_CRASH_ANALYTICS || "true";
         
         // Enterprise-Only Features (automatically disabled in open_source edition)
@@ -237,7 +237,7 @@
                 display: none !important;
             }
             .app-sidebar.app-sidebar-open {
-                display: block !important;
+                display: flex !important;
                 position: fixed !important;
                 top: 66px;
                 left: 0;
@@ -245,6 +245,9 @@
                 z-index: 40;
                 width: 220px !important;
                 box-shadow: 4px 0 16px rgba(0,0,0,0.35);
+            }
+            .app-sidebar-collapse {
+                display: none !important;
             }
             .app-sidebar-backdrop {
                 display: block;

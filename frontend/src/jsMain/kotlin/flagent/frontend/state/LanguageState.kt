@@ -31,6 +31,7 @@ object LanguageState {
         when (locale?.lowercase()) {
             "ru" -> "ru"
             "en" -> "en"
+            "zh", "zh-cn", "zh-hans", "zh-sg" -> "zh"
             else -> "en"
         }
 

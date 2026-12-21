@@ -52,7 +52,9 @@
 
 **Problem -> Solution:** Teams need to ship features safely, run A/B tests, and roll back instantly without redeploys. Flagent gives you feature flags, experiments, gradual rollouts, kill switches, and optional crash-by-flag analytics in one self-hosted platform — with Kotlin-native SDKs and a single UI.
 
-**Documentation:** [Getting Started](docs/guides/getting-started.md) · [Configuration](docs/guides/configuration.md) · [Public site](https://maxluxs.github.io/Flagent/).
+**Documentation:** [Getting Started](docs/guides/getting-started.md) · [Configuration](docs/guides/configuration.md) · [Public site](https://maxluxs.github.io/Flagent/) · [Russian docs](docs/languages/ru/README.md).
+
+Console UI languages: English, Russian, Chinese (Settings → Interface language). Remaining screens fall back to English until the Chinese catalog is complete.
 
 **Project status:** Flagent is in **active development**; we ship updates regularly. Self-hosted builds are available now. We welcome [sponsors](https://github.com/sponsors/MaxLuxs) and community support — see [Roadmap](docs/guides/roadmap.md).
 
@@ -242,8 +244,9 @@ Backend serves the UI from `frontend/build/kotlin-webpack/js/developmentExecutab
 - ✅ **Docker Ready** - Production-ready Docker images with Compose
 - ✅ **Official SDKs** - Kotlin, JavaScript/TypeScript, Swift, Python, Go with Enhanced variants
 - ✅ **Ktor Plugin** - First-class Ktor server-side integration
-- ✅ **Admin UI** - Modern Compose for Web dashboard
+- ✅ **Admin UI** - Modern Compose for Web dashboard, collapsible sidebar, profile, dashboard widget order
 - ✅ **Debug Console** - Real-time evaluation testing and debugging
+- Planned SDK: `@FeatureFlag("new_checkout", enabled = true)` on a function or class so the matching implementation is selected automatically. Today use Compose/React `FeatureFlag` ([declarative UI](docs/guides/declarative-ui.md)).
 
 ### Import/Export and Enterprise (internal module)
 - ✅ **Import/Export** - Flags as YAML/JSON: POST /import and export from Settings (OSS). No git sync or CLI yet.

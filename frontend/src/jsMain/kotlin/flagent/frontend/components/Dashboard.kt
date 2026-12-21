@@ -15,6 +15,8 @@ import flagent.frontend.i18n.LocalizedStrings
 import flagent.frontend.navigation.Route
 import flagent.frontend.navigation.Router
 import flagent.frontend.state.BackendOnboardingState
+import flagent.frontend.state.DashboardLayout
+import flagent.frontend.state.DashboardLayoutState
 import flagent.frontend.state.LocalThemeMode
 import flagent.frontend.state.ThemeMode
 import flagent.frontend.theme.FlagentTheme
@@ -253,9 +255,32 @@ fun Dashboard(tenantViewModel: TenantViewModel? = null) {
                 }
             } else {
             val s = stats!!
-            StatsRow(themeMode, s)
-            QuickLinksRow(themeMode, s)
+            var layout by remember { mutableStateOf(DashboardLayout.load()) }
+            var customizeDashboard by remember { mutableStateOf(false) }
+            fun persistLayout(next: DashboardLayoutState) {
+                layout = next
+                DashboardLayout.save(next)
+            }
+            DashboardLayoutToolbar(
+                themeMode = themeMode,
+                customize = customizeDashboard,
+                onToggle = { customizeDashboard = !customizeDashboard },
+                onReset = { persistLayout(DashboardLayout.defaultState()) }
+            )
+            Div({
+                style {
+                    display(DisplayStyle.Flex)
+                    flexDirection(FlexDirection.Column)
+                }
+            }) {
+            DashboardSlot("stats", layout, customizeDashboard, { persistLayout(it) }) {
+                StatsRow(themeMode, s)
+            }
+            DashboardSlot("quickLinks", layout, customizeDashboard, { persistLayout(it) }) {
+                QuickLinksRow(themeMode, s)
+            }
 
+            DashboardSlot("metrics", layout, customizeDashboard, { persistLayout(it) }) {
             // Metrics section: error message or charts
             if (AppConfig.Features.enableMetrics) {
                 if (isMetricsLoading && metricsOverview == null && metricsLoadError == null) {
@@ -427,7 +452,9 @@ fun Dashboard(tenantViewModel: TenantViewModel? = null) {
                 }
                 }
             }
+            }
 
+            DashboardSlot("topFlags", layout, customizeDashboard, { persistLayout(it) }) {
             // Top Flags (from metrics)
             if (AppConfig.Features.enableMetrics && metricsOverview?.topFlags?.isNotEmpty() == true) {
                 val topFlagsList = metricsOverview!!.topFlags.take(5)
@@ -510,7 +537,9 @@ fun Dashboard(tenantViewModel: TenantViewModel? = null) {
                     }
                 }
             }
+            }
 
+            DashboardSlot("health", layout, customizeDashboard, { persistLayout(it) }) {
             HealthStatusCard(
                 themeMode = themeMode,
                 stats = s,
@@ -519,11 +548,15 @@ fun Dashboard(tenantViewModel: TenantViewModel? = null) {
                 enableMetrics = AppConfig.Features.enableMetrics,
                 enableAnomalyDetection = AppConfig.Features.enableAnomalyDetection
             )
-
-            if (AppConfig.Features.enableCrashAnalytics) {
-                CrashOverviewSection(themeMode, crashOverview)
             }
 
+            if (AppConfig.Features.enableCrashAnalytics) {
+                DashboardSlot("crash", layout, customizeDashboard, { persistLayout(it) }) {
+                    CrashOverviewSection(themeMode, crashOverview)
+                }
+            }
+
+            DashboardSlot("alerts", layout, customizeDashboard, { persistLayout(it) }) {
             // Unresolved Alerts
             if (AppConfig.Features.enableAnomalyDetection && anomalyViewModel != null) {
                 if (anomalyViewModel.alerts.isNotEmpty()) {
@@ -602,7 +635,9 @@ fun Dashboard(tenantViewModel: TenantViewModel? = null) {
                     }
                 }
             }
-            
+            }
+
+            DashboardSlot("recent", layout, customizeDashboard, { persistLayout(it) }) {
             // Recently updated flags
             if (flags.isNotEmpty()) {
                 val recentFlags = flags.sortedByDescending { f ->
@@ -702,11 +737,139 @@ fun Dashboard(tenantViewModel: TenantViewModel? = null) {
                     }
                 }
             }
+            }
 
-            QuickActionsSection(themeMode)
+            DashboardSlot("actions", layout, customizeDashboard, { persistLayout(it) }) {
+                QuickActionsSection(themeMode)
+            }
+            }
             }
         }
     }
+}
+
+@Composable
+private fun DashboardLayoutToolbar(
+    themeMode: ThemeMode,
+    customize: Boolean,
+    onToggle: () -> Unit,
+    onReset: () -> Unit
+) {
+    Div({
+        style {
+            display(DisplayStyle.Flex)
+            justifyContent(JustifyContent.FlexEnd)
+            alignItems(AlignItems.Center)
+            gap(8.px)
+            marginBottom(12.px)
+        }
+    }) {
+        if (customize) {
+            Button({
+                style {
+                    padding(6.px, 12.px)
+                    fontSize(13.px)
+                    cursor("pointer")
+                    backgroundColor(FlagentTheme.inputBg(themeMode))
+                    color(FlagentTheme.text(themeMode))
+                    border(1.px, LineStyle.Solid, FlagentTheme.cardBorder(themeMode))
+                    borderRadius(FlagentTheme.RadiusPill)
+                }
+                onClick { onReset() }
+            }) { Text(LocalizedStrings.dashboardResetLayout) }
+        }
+        Button({
+            style {
+                padding(6.px, 12.px)
+                fontSize(13.px)
+                cursor("pointer")
+                backgroundColor(if (customize) FlagentTheme.Primary else FlagentTheme.inputBg(themeMode))
+                color(if (customize) Color.white else FlagentTheme.text(themeMode))
+                border(1.px, LineStyle.Solid, FlagentTheme.cardBorder(themeMode))
+                borderRadius(FlagentTheme.RadiusPill)
+            }
+            onClick { onToggle() }
+        }) {
+            Text(if (customize) LocalizedStrings.dashboardCustomizeDone else LocalizedStrings.dashboardCustomize)
+        }
+    }
+}
+
+@Composable
+private fun DashboardSlot(
+    id: String,
+    layout: DashboardLayoutState,
+    customize: Boolean,
+    onLayout: (DashboardLayoutState) -> Unit,
+    content: @Composable () -> Unit
+) {
+    val hidden = id in layout.hidden
+    if (hidden && !customize) return
+    val themeMode = LocalThemeMode.current
+    val order = layout.order.indexOf(id).coerceAtLeast(0)
+    Div({
+        style {
+            property("order", order.toString())
+            if (hidden) opacity(0.45)
+        }
+    }) {
+        if (customize) {
+            Div({
+                style {
+                    display(DisplayStyle.Flex)
+                    justifyContent(JustifyContent.SpaceBetween)
+                    alignItems(AlignItems.Center)
+                    gap(8.px)
+                    marginBottom(6.px)
+                    padding(4.px, 0.px)
+                }
+            }) {
+                Span({
+                    style {
+                        fontSize(12.px)
+                        color(FlagentTheme.textLight(themeMode))
+                        fontWeight("600")
+                    }
+                }) { Text(LocalizedStrings.dashboardWidgetTitle(id)) }
+                Div({
+                    style {
+                        display(DisplayStyle.Flex)
+                        gap(6.px)
+                    }
+                }) {
+                    DashboardLayoutButton(themeMode, LocalizedStrings.dashboardMoveUp) {
+                        onLayout(DashboardLayout.move(layout, id, -1))
+                    }
+                    DashboardLayoutButton(themeMode, LocalizedStrings.dashboardMoveDown) {
+                        onLayout(DashboardLayout.move(layout, id, 1))
+                    }
+                    DashboardLayoutButton(
+                        themeMode,
+                        if (hidden) LocalizedStrings.dashboardShowWidget else LocalizedStrings.dashboardHideWidget
+                    ) {
+                        onLayout(DashboardLayout.toggleHidden(layout, id))
+                    }
+                }
+            }
+        }
+        content()
+    }
+}
+
+@Composable
+private fun DashboardLayoutButton(themeMode: ThemeMode, label: String, onClick: () -> Unit) {
+    Button({
+        style {
+            padding(4.px, 8.px)
+            fontSize(12.px)
+            cursor("pointer")
+            backgroundColor(FlagentTheme.inputBg(themeMode))
+            color(FlagentTheme.text(themeMode))
+            border(1.px, LineStyle.Solid, FlagentTheme.cardBorder(themeMode))
+            borderRadius(FlagentTheme.RadiusPill)
+        }
+        onClick { onClick() }
+    }) { Text(label) }
 }
 
 @Composable
@@ -936,7 +1099,17 @@ private fun CrashOverviewSection(themeMode: ThemeMode, crashOverview: CrashListR
                 Text(LocalizedStrings.openCrashDashboard)
             }
         }
-        if (items.isNotEmpty()) {
+        if (items.isEmpty()) {
+            P({
+                style {
+                    fontSize(13.px)
+                    color(FlagentTheme.textLight(themeMode))
+                    margin(0.px)
+                }
+            }) {
+                Text(LocalizedStrings.crashEmptyDashboard)
+            }
+        } else {
             Div({
                 style {
                     display(DisplayStyle.Flex)
@@ -1010,7 +1183,7 @@ private fun QuickActionsSection(themeMode: ThemeMode) {
             QuickActionButton(themeMode, LocalizedStrings.analyticsTitle, "analytics") {
                 Router.navigateTo(Route.Analytics)
             }
-            QuickActionButton(themeMode, LocalizedStrings.debugConsole, "bug_report") {
+            QuickActionButton(themeMode, LocalizedStrings.debugConsole, "terminal") {
                 Router.navigateTo(Route.DebugConsole())
             }
             if (AppConfig.Features.enableMultiTenancy) {
