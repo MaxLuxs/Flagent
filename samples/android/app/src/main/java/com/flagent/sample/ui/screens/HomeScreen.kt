@@ -125,7 +125,7 @@ fun HomeScreen(
                     )
 
                     Text(
-                        text = "• Single Flag Evaluation - Evaluate individual flags using basic or enhanced SDK",
+                        text = "• Single Flag Evaluation - Evaluate flags with the enhanced KMP client (enabled, disabled, missing)",
                         style = MaterialTheme.typography.bodyMedium
                     )
                     Text(

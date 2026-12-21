@@ -31,6 +31,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.flagent.sample.viewmodel.EvaluationState
+import com.flagent.sample.viewmodel.FlagEvalStatus
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
@@ -45,7 +46,7 @@ fun EvaluationScreen(
     viewModel.initialize(baseUrl)
     val state by viewModel.state.collectAsState()
 
-    var flagKey by remember { mutableStateOf("my_feature_flag") }
+    var flagKey by remember { mutableStateOf("new_android_ui") }
     var entityID by remember { mutableStateOf("user1") }
     var entityType by remember { mutableStateOf("user") }
     var entityContextJson by remember { mutableStateOf("{\"region\": \"US\", \"tier\": \"premium\"}") }
@@ -101,11 +102,11 @@ fun EvaluationScreen(
 
         Button(
             onClick = {
-                viewModel.evaluateBasic(
+                viewModel.evaluateEnhanced(
                     flagKey = flagKey.takeIf { it.isNotBlank() },
                     entityID = entityID.takeIf { it.isNotBlank() },
                     entityType = entityType.ifBlank { "user" },
-                    entityContext = parseContextOrNull(entityContextJson)
+                    entityContext = parseContextMapOrNull(entityContextJson)
                 )
             },
             modifier = Modifier.fillMaxWidth(),
@@ -118,22 +119,21 @@ fun EvaluationScreen(
                 )
                 Spacer(modifier = Modifier.width(8.dp))
             }
-            Text(if (state is EvaluationState.Loading) "Evaluating…" else "Evaluate (Basic API)")
+            Text(if (state is EvaluationState.Loading) "Evaluating…" else "Evaluate (Enhanced SDK)")
         }
 
         Button(
             onClick = {
                 viewModel.evaluateEnhanced(
-                    flagKey = flagKey.takeIf { it.isNotBlank() },
+                    flagKey = "missing_flagent_sample_key",
                     entityID = entityID.takeIf { it.isNotBlank() },
-                    entityType = entityType.ifBlank { "user" },
-                    entityContext = parseContextMapOrNull(entityContextJson)
+                    entityType = entityType.ifBlank { "user" }
                 )
             },
             modifier = Modifier.fillMaxWidth(),
             enabled = state !is EvaluationState.Loading
         ) {
-            Text("Evaluate (Enhanced SDK)")
+            Text("Evaluate unknown key")
         }
 
         Divider()
@@ -196,7 +196,11 @@ fun EvaluationScreen(
                             color = MaterialTheme.colorScheme.onPrimaryContainer
                         )
                         Text(
-                            text = "Variant: ${s.result.variantKey}",
+                            text = when (s.status) {
+                                FlagEvalStatus.Enabled -> "Enabled, variant: ${s.result.variantKey}"
+                                FlagEvalStatus.Disabled -> "Disabled (no variant)"
+                                FlagEvalStatus.NotFound -> "Flag not found"
+                            },
                             style = MaterialTheme.typography.bodyMedium,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onPrimaryContainer
@@ -287,8 +291,6 @@ fun EvaluationScreen(
         }
     }
 }
-
-private fun parseContextOrNull(json: String): Map<String, Any>? = parseContextMapOrNull(json)
 
 private fun parseContextMapOrNull(json: String): Map<String, Any>? {
     if (json.isBlank()) return null

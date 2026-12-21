@@ -6,11 +6,11 @@ Enhanced Swift client library for Flagent API with caching and a unified entry p
 
 Version: see root [VERSION](https://github.com/MaxLuxs/Flagent/blob/main/VERSION) or [Releases](https://github.com/MaxLuxs/Flagent/releases).
 
-Add to your `Package.swift`:
+Swift packages live under `sdk/` and the repo has no root `Package.swift`, so SPM cannot resolve `https://github.com/MaxLuxs/Flagent.git` with `from: "0.1.7"`. Use a local path (release tags are `v0.1.7`):
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/MaxLuxs/Flagent.git", from: "0.1.7"),
+    .package(path: "../Flagent/sdk/swift-enhanced"),
 ]
 ```
 

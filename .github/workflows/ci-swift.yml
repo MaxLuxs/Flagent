@@ -4,9 +4,9 @@ name: ci-swift
 on:
   push:
     branches: ['main']
-    paths: ['sdk/swift/**', 'sdk/swift-enhanced/**', 'sdk/swift-debug-ui/**']
+    paths: ['sdk/swift/**', 'sdk/swift-enhanced/**', 'sdk/swift-debug-ui/**', 'samples/swift/**', '.github/workflows/ci-swift.yml']
   pull_request:
-    paths: ['sdk/swift/**', 'sdk/swift-enhanced/**', 'sdk/swift-debug-ui/**']
+    paths: ['sdk/swift/**', 'sdk/swift-enhanced/**', 'sdk/swift-debug-ui/**', 'samples/swift/**', '.github/workflows/ci-swift.yml']
 
 concurrency:
   group: ci-swift-${{ github.ref }}
@@ -19,7 +19,15 @@ jobs:
       - uses: actions/checkout@v4
       - name: Build sdk/swift
         run: cd sdk/swift && swift build
+      - name: Test sdk/swift
+        run: cd sdk/swift && swift test
       - name: Build sdk/swift-enhanced
         run: cd sdk/swift-enhanced && swift build
+      - name: Test sdk/swift-enhanced
+        run: cd sdk/swift-enhanced && swift test
       - name: Build sdk/swift-debug-ui
         run: cd sdk/swift-debug-ui && swift build
+      - name: Test sdk/swift-debug-ui
+        run: cd sdk/swift-debug-ui && swift test
+      - name: Build samples/swift
+        run: cd samples/swift/app && swift build
