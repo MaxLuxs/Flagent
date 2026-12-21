@@ -42,15 +42,17 @@ fun Routing.configureIntegrationWebhookRoutes(flagService: FlagService) {
         route("/integrations") {
             route("/github") {
                 post("/webhook") {
-                    if (!AppConfig.githubAutoCreateFlag) {
-                        call.respond(HttpStatusCode.OK, mapOf("message" to "GitHub auto-create disabled"))
-                        return@post
-                    }
                     val signature = call.request.header("X-Hub-Signature-256")
                     val payload = call.receiveText()
-                    if (AppConfig.githubWebhookSecret.isNotBlank() && !verifyGitHubSignature(payload, signature, AppConfig.githubWebhookSecret)) {
+                    if (AppConfig.githubWebhookSecret.isBlank() ||
+                        !verifyGitHubSignature(payload, signature, AppConfig.githubWebhookSecret)
+                    ) {
                         log.warn { "GitHub webhook signature verification failed" }
                         call.respond(HttpStatusCode.Unauthorized, mapOf("error" to "Invalid signature"))
+                        return@post
+                    }
+                    if (!AppConfig.githubAutoCreateFlag) {
+                        call.respond(HttpStatusCode.OK, mapOf("message" to "GitHub auto-create disabled"))
                         return@post
                     }
                     try {

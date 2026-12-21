@@ -370,6 +370,98 @@ class AuthMiddlewareTest {
         
         unmockkObject(AppConfig)
     }
+
+    @Test
+    fun testCookieAuthRejectsPlainCookieWhenClaimModeOn() = testApplication {
+        mockkObject(AppConfig)
+        every { AppConfig.cookieAuthEnabled } returns true
+        every { AppConfig.cookieAuthUserField } returns "CF_Authorization"
+        every { AppConfig.cookieAuthUserFieldJWTClaim } returns "email"
+        every { AppConfig.jwtAuthEnabled } returns false
+        every { AppConfig.headerAuthEnabled } returns false
+        every { AppConfig.jwtAuthSecret } returns "test-secret"
+        every { AppConfig.jwtAuthSigningMethod } returns "HS256"
+
+        application {
+            install(ContentNegotiation) {
+                json(Json { ignoreUnknownKeys = true })
+            }
+            configureCookieAuth()
+
+            routing {
+                get("/protected") {
+                    val subject = call.getSubject()
+                    if (subject.isNotEmpty()) {
+                        call.respond(mapOf("email" to subject))
+                    } else {
+                        call.respond(
+                            HttpStatusCode.Unauthorized,
+                            mapOf("error" to "Not authorized")
+                        )
+                    }
+                }
+            }
+        }
+
+        val response = client.get("/protected") {
+            cookie("CF_Authorization", "plain-user@example.com")
+        }
+
+        assertEquals(HttpStatusCode.Unauthorized, response.status)
+
+        unmockkObject(AppConfig)
+    }
+
+    @Test
+    fun testCookieOnlyManagementAuthProtectsCrud() = testApplication {
+        mockkObject(AppConfig)
+        every { AppConfig.cookieAuthEnabled } returns true
+        every { AppConfig.cookieAuthUserField } returns "CF_Authorization"
+        every { AppConfig.cookieAuthUserFieldJWTClaim } returns "email"
+        every { AppConfig.jwtAuthEnabled } returns false
+        every { AppConfig.basicAuthEnabled } returns false
+        every { AppConfig.headerAuthEnabled } returns false
+        every { AppConfig.jwtAuthSecret } returns "test-secret-at-least-32-characters"
+        every { AppConfig.jwtAuthSigningMethod } returns "HS256"
+        every { AppConfig.jwtAuthPrefixWhitelistPaths } returns listOf("/api/v1/health")
+        every { AppConfig.jwtAuthExactWhitelistPaths } returns listOf("", "/")
+
+        val secret = "test-secret-at-least-32-characters"
+        val token = JWT.create()
+            .withClaim("email", "user@example.com")
+            .sign(Algorithm.HMAC256(secret))
+
+        application {
+            install(ContentNegotiation) {
+                json(Json { ignoreUnknownKeys = true })
+            }
+            install(Authentication) {
+                addCookieProvider()
+            }
+            routing {
+                withManagementAuth {
+                    get("/api/v1/flags") {
+                        call.respond(mapOf("ok" to true))
+                    }
+                }
+            }
+        }
+
+        val missing = client.get("/api/v1/flags")
+        assertEquals(HttpStatusCode.Unauthorized, missing.status)
+
+        val unsigned = client.get("/api/v1/flags") {
+            cookie("CF_Authorization", "plain-user")
+        }
+        assertEquals(HttpStatusCode.Unauthorized, unsigned.status)
+
+        val ok = client.get("/api/v1/flags") {
+            cookie("CF_Authorization", token)
+        }
+        assertEquals(HttpStatusCode.OK, ok.status)
+
+        unmockkObject(AppConfig)
+    }
     
     @Test
     fun testCookieAuthWithMalformedJWT() = testApplication {

@@ -35,20 +35,28 @@ docker-build:
 .PHONY: docker-run
 docker-run:
 	@echo "Running Docker container..."
-	@docker run -it -p 18000:18000 -v flagent-data:/data flagent:latest
+	@docker run -it -p 18000:18000 -v flagent-data:/data \
+		-e FLAGENT_ADMIN_EMAIL="$${FLAGENT_ADMIN_EMAIL:-admin@local}" \
+		-e FLAGENT_ADMIN_PASSWORD="$${FLAGENT_ADMIN_PASSWORD:?set FLAGENT_ADMIN_PASSWORD}" \
+		-e FLAGENT_JWT_AUTH_SECRET="$${FLAGENT_JWT_AUTH_SECRET:?set FLAGENT_JWT_AUTH_SECRET}" \
+		flagent:latest
 
 .PHONY: docker-build-run
 docker-build-run:
 	@echo "Building and running Docker (detached)..."
 	@docker rm -f flagent-local 2>/dev/null || true
-	@docker build -t flagent:local . && docker run -d -p 18000:18000 --name flagent-local flagent:local
-	@echo "Flagent running at http://localhost:18000 (admin@local / admin)"
+	@docker build -t flagent:local . && docker run -d -p 18000:18000 --name flagent-local \
+		-e FLAGENT_ADMIN_EMAIL="$${FLAGENT_ADMIN_EMAIL:-admin@local}" \
+		-e FLAGENT_ADMIN_PASSWORD="$${FLAGENT_ADMIN_PASSWORD:?set FLAGENT_ADMIN_PASSWORD}" \
+		-e FLAGENT_JWT_AUTH_SECRET="$${FLAGENT_JWT_AUTH_SECRET:?set FLAGENT_JWT_AUTH_SECRET}" \
+		flagent:local
+	@echo "Flagent running at http://localhost:18000"
 
 .PHONY: run-flagent
 run-flagent:
 	@echo "Starting Flagent via Docker Compose..."
 	@docker compose up -d
-	@echo "Flagent at http://localhost:18000 (admin@local / admin)"
+	@echo "Flagent at http://localhost:18000"
 
 .PHONY: run-sample-ktor
 run-sample-ktor:

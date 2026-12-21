@@ -17,13 +17,32 @@ import io.mockk.coVerify
 import io.mockk.mockk
 import io.mockk.mockkObject
 import io.mockk.slot
+import io.mockk.unmockkObject
 import kotlinx.serialization.json.Json
 import org.junit.jupiter.api.Disabled
+import javax.crypto.Mac
+import javax.crypto.spec.SecretKeySpec
+import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
 class IntegrationWebhookRoutesTest {
+
+    private val webhookSecret =
+        System.getenv("FLAGENT_GITHUB_WEBHOOK_SECRET") ?: "test-github-webhook-secret"
+
+    @AfterTest
+    fun tearDown() {
+        unmockkObject(AppConfig)
+    }
+
+    private fun sign(payload: String, secret: String = webhookSecret): String {
+        val mac = Mac.getInstance("HmacSHA256")
+        mac.init(SecretKeySpec(secret.toByteArray(Charsets.UTF_8), "HmacSHA256"))
+        return "sha256=" + mac.doFinal(payload.toByteArray(Charsets.UTF_8))
+            .joinToString("") { "%02x".format(it) }
+    }
 
     /**
      * Disabled: in testApplication the webhook handler can return 500 (e.g. missing app scope or config).
@@ -49,6 +68,7 @@ class IntegrationWebhookRoutesTest {
         val payload = """{"action":"opened","pull_request":{"number":42,"head":{"ref":"feature/new-payment"}}}"""
         val response = client.post("/api/v1/integrations/github/webhook") {
             contentType(ContentType.Application.Json)
+            header("X-Hub-Signature-256", sign(payload))
             setBody(payload)
         }
 
@@ -58,9 +78,16 @@ class IntegrationWebhookRoutesTest {
         assertTrue(createSlot.captured.description.contains("PR #42"))
     }
 
+    private fun stubWebhookConfig(autoCreate: Boolean = true, secret: String = webhookSecret) {
+        mockkObject(AppConfig)
+        io.mockk.every { AppConfig.githubAutoCreateFlag } returns autoCreate
+        io.mockk.every { AppConfig.githubWebhookSecret } returns secret
+    }
+
     @Test
     fun `POST github webhook skips when flag already exists`() = testApplication {
         val flagService = mockk<FlagService>(relaxed = true)
+        stubWebhookConfig()
         coEvery { flagService.findFlags(key = "feature_existing", limit = 1) } returns listOf(
             Flag(id = 1, key = "feature_existing", description = "existing")
         )
@@ -73,6 +100,7 @@ class IntegrationWebhookRoutesTest {
         val payload = """{"action":"opened","pull_request":{"head":{"ref":"feature/existing"}}}"""
         val response = client.post("/api/v1/integrations/github/webhook") {
             contentType(ContentType.Application.Json)
+            header("X-Hub-Signature-256", sign(payload))
             setBody(payload)
         }
 
@@ -83,6 +111,7 @@ class IntegrationWebhookRoutesTest {
     @Test
     fun `POST github webhook ignores closed action`() = testApplication {
         val flagService = mockk<FlagService>(relaxed = true)
+        stubWebhookConfig()
 
         application {
             install(ContentNegotiation) { json(Json { ignoreUnknownKeys = true }) }
@@ -92,6 +121,7 @@ class IntegrationWebhookRoutesTest {
         val payload = """{"action":"closed","pull_request":{"head":{"ref":"feature/foo"}}}"""
         val response = client.post("/api/v1/integrations/github/webhook") {
             contentType(ContentType.Application.Json)
+            header("X-Hub-Signature-256", sign(payload))
             setBody(payload)
         }
 
@@ -103,8 +133,7 @@ class IntegrationWebhookRoutesTest {
     fun `POST github webhook returns 200 when auto-create disabled`() = testApplication {
         val flagService = mockk<FlagService>(relaxed = true)
 
-        mockkObject(AppConfig)
-        io.mockk.every { AppConfig.githubAutoCreateFlag } returns false
+        stubWebhookConfig(autoCreate = false)
 
         application {
             install(ContentNegotiation) { json(Json { ignoreUnknownKeys = true }) }
@@ -114,6 +143,7 @@ class IntegrationWebhookRoutesTest {
         val payload = """{"action":"opened","pull_request":{"head":{"ref":"feature/foo"}}}"""
         val response = client.post("/api/v1/integrations/github/webhook") {
             contentType(ContentType.Application.Json)
+            header("X-Hub-Signature-256", sign(payload))
             setBody(payload)
         }
 
@@ -127,9 +157,7 @@ class IntegrationWebhookRoutesTest {
     fun `POST github webhook rejects invalid signature`() = testApplication {
         val flagService = mockk<FlagService>(relaxed = true)
 
-        mockkObject(AppConfig)
-        io.mockk.every { AppConfig.githubAutoCreateFlag } returns true
-        io.mockk.every { AppConfig.githubWebhookSecret } returns "secret"
+        stubWebhookConfig(secret = "secret")
 
         application {
             install(ContentNegotiation) { json(Json { ignoreUnknownKeys = true }) }
@@ -146,6 +174,27 @@ class IntegrationWebhookRoutesTest {
         assertEquals(HttpStatusCode.Unauthorized, response.status)
         val body = response.bodyAsText()
         assertTrue(body.contains("Invalid signature"))
+        coVerify(exactly = 0) { flagService.createFlag(any(), any()) }
+    }
+
+    @Test
+    fun `POST github webhook rejects when secret is blank`() = testApplication {
+        val flagService = mockk<FlagService>(relaxed = true)
+
+        stubWebhookConfig(secret = "")
+
+        application {
+            install(ContentNegotiation) { json(Json { ignoreUnknownKeys = true }) }
+            routing { configureIntegrationWebhookRoutes(flagService) }
+        }
+
+        val payload = """{"action":"opened","pull_request":{"head":{"ref":"feature/foo"}}}"""
+        val response = client.post("/api/v1/integrations/github/webhook") {
+            contentType(ContentType.Application.Json)
+            setBody(payload)
+        }
+
+        assertEquals(HttpStatusCode.Unauthorized, response.status)
         coVerify(exactly = 0) { flagService.createFlag(any(), any()) }
     }
 }

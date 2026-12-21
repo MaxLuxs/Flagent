@@ -1,0 +1,5 @@
+DM Sans is licensed under the SIL Open Font License 1.1.
+Material Icons are licensed under the Apache License 2.0.
+
+Font files were downloaded from Google Fonts for offline serving.
+SortableJS 1.15.0 is MIT. Chart.js 4.4.0 is MIT.

@@ -6,6 +6,7 @@ import io.ktor.server.application.*
 import io.ktor.server.application.pluginOrNull
 import io.ktor.server.auth.*
 import io.ktor.server.auth.jwt.*
+import flagent.util.getSubjectFromCookie
 import io.ktor.server.request.*
 import io.ktor.server.response.*
 import io.ktor.server.routing.Route
@@ -127,8 +128,37 @@ fun io.ktor.server.auth.AuthenticationConfig.addHeaderProvider() {
     }
 }
 
+/** Adds cookie auth provider. Verifies JWT cookies when a claim is configured. */
+fun io.ktor.server.auth.AuthenticationConfig.addCookieProvider() {
+    if (!AppConfig.cookieAuthEnabled) return
+    provider("cookie") {
+        authenticate { context ->
+            val call = context.call
+            val path = call.request.path()
+            if (isWhitelisted(
+                    path = path,
+                    prefixWhitelist = AppConfig.jwtAuthPrefixWhitelistPaths,
+                    exactWhitelist = AppConfig.jwtAuthExactWhitelistPaths,
+                    noTokenStatusCode = 401
+                )
+            ) {
+                return@authenticate
+            }
+            val subject = call.getSubjectFromCookie()
+            if (subject.isNullOrBlank()) {
+                context.challenge("cookie", AuthenticationFailedCause.InvalidCredentials) { challenge, call ->
+                    call.respond(HttpStatusCode.Unauthorized, mapOf("error" to "Not authorized"))
+                    challenge.complete()
+                }
+            } else {
+                context.principal(UserIdPrincipal(subject))
+            }
+        }
+    }
+}
+
 /**
- * Require configured management auth providers (JWT / Basic / Header) when any is enabled.
+ * Require configured management auth providers (JWT / Basic / Header / Cookie) when any is enabled.
  * Evaluation and health routes must stay outside this wrapper.
  */
 fun Route.withManagementAuth(build: Route.() -> Unit) {
@@ -136,6 +166,7 @@ fun Route.withManagementAuth(build: Route.() -> Unit) {
         if (AppConfig.jwtAuthEnabled) add("jwt")
         if (AppConfig.basicAuthEnabled) add("basic")
         if (AppConfig.headerAuthEnabled) add("header")
+        if (AppConfig.cookieAuthEnabled) add("cookie")
     }
     // Route unit tests install routing without the Authentication plugin.
     if (providers.isEmpty() || !hasAuthenticationPlugin()) {
@@ -154,15 +185,10 @@ private fun Route.hasAuthenticationPlugin(): Boolean {
 }
 
 /**
- * Cookie Authentication middleware
- * Supports both JWT tokens in cookies and plain cookie values
+ * Cookie Authentication middleware. Provider is registered via addCookieProvider().
  */
 fun Application.configureCookieAuth() {
-    if (!AppConfig.cookieAuthEnabled) return
-    
-    // Cookie auth is handled in Subject utility (flagent.util.Subject.kt)
-    // Cookie authentication is extracted directly from cookies without requiring
-    // authentication middleware
+    // No-op: see install(Authentication) in Application.kt
 }
 
 /**

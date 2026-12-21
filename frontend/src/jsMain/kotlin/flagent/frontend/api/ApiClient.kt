@@ -891,7 +891,7 @@ data class WebhookResponse(
     val id: Int,
     val url: String,
     val events: List<String>,
-    val secret: String? = null,
+    val secretSet: Boolean = false,
     val enabled: Boolean = true,
     val tenantId: String? = null,
     val createdAt: Long = 0,
