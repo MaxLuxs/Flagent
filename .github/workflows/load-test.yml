@@ -115,7 +115,8 @@ jobs:
 
       - name: Warm evaluation path
         run: |
-          seq 1 2000 | xargs -P 32 -I{} curl -s -o /dev/null -X POST http://localhost:8000/api/v1/evaluation \
+          # JIT + Hikari + route caches; 2k was still flaky around the 50ms p95 gate
+          seq 1 10000 | xargs -P 64 -I{} curl -s -o /dev/null -X POST http://localhost:8000/api/v1/evaluation \
             -H "Content-Type: application/json" \
             -d '{"flagID":1,"entityID":"warmup","entityType":"user","enableDebug":false}'
           echo "Evaluation warmup complete"

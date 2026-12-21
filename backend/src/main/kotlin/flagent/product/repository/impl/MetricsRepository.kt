@@ -11,65 +11,93 @@ import flagent.product.domain.entity.VariantConversionStats
 import flagent.product.domain.repository.IMetricsRepository
 import flagent.product.repository.tables.MetricAggBuckets
 import flagent.product.repository.tables.MetricDataPoints
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
+import mu.KotlinLogging
 import org.jetbrains.exposed.v1.core.ResultRow
 import org.jetbrains.exposed.v1.core.*
 import org.jetbrains.exposed.v1.core.statements.StatementType
 import org.jetbrains.exposed.v1.jdbc.*
 import org.jetbrains.exposed.v1.jdbc.transactions.TransactionManager
 import java.time.LocalDateTime
+import java.util.concurrent.ConcurrentHashMap
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.sqrt
 
+private val logger = KotlinLogging.logger {}
+
 /**
  * Metrics repository implementation (enterprise).
  *
- * Raw points stay in [MetricDataPoints]. Aggregation reads minute buckets in
- * [MetricAggBuckets] that are updated on every ingest, so GetAggregation stays
- * cheap under concurrent writes (load-test / anomaly / smart rollout).
+ * Raw points stay in [MetricDataPoints]. Minute rollups live in [MetricAggBuckets].
+ * Ingest only writes raw rows synchronously; bucket deltas are coalesced in-memory and
+ * flushed by a single background writer so hot PK upserts do not serialize under k6.
  */
 class MetricsRepository(
     private val context: EnterpriseBackendContext
 ) : IMetricsRepository {
 
-    private suspend fun <T> dbQuery(block: suspend () -> T): T = context.runTransactionSuspend { block() }
+    private val scope = CoroutineScope(Dispatchers.IO + SupervisorJob())
+    private val pendingBuckets = ConcurrentHashMap<BucketKey, AggState>()
 
-    override suspend fun save(metric: MetricDataPoint): MetricDataPoint = dbQuery {
-        val id = MetricDataPoints.insert {
-            it[flagId] = metric.flagId
-            it[flagKey] = metric.flagKey
-            it[segmentId] = metric.segmentId
-            it[variantId] = metric.variantId
-            it[variantKey] = metric.variantKey
-            it[MetricDataPoints.metricType] = metric.metricType.name
-            it[MetricDataPoints.metricValue] = metric.metricValue.toBigDecimal()
-            it[timestamp] = metric.timestamp
-            it[entityId] = metric.entityId
-            it[tenantId] = metric.tenantId
-            it[createdAt] = LocalDateTime.now()
-        }[MetricDataPoints.id].value
-        upsertAggBuckets(listOf(metric))
-        metric.copy(id = id)
+    init {
+        scope.launch {
+            while (isActive) {
+                delay(FLUSH_INTERVAL_MS)
+                flushPendingBuckets()
+            }
+        }
     }
 
-    override suspend fun saveBatch(metrics: List<MetricDataPoint>): List<MetricDataPoint> = dbQuery {
-        if (metrics.isEmpty()) return@dbQuery emptyList()
-        val now = LocalDateTime.now()
-        val rows = MetricDataPoints.batchInsert(metrics) { m ->
-            this[MetricDataPoints.flagId] = m.flagId
-            this[MetricDataPoints.flagKey] = m.flagKey
-            this[MetricDataPoints.segmentId] = m.segmentId
-            this[MetricDataPoints.variantId] = m.variantId
-            this[MetricDataPoints.variantKey] = m.variantKey
-            this[MetricDataPoints.metricType] = m.metricType.name
-            this[MetricDataPoints.metricValue] = m.metricValue.toBigDecimal()
-            this[MetricDataPoints.timestamp] = m.timestamp
-            this[MetricDataPoints.entityId] = m.entityId
-            this[MetricDataPoints.tenantId] = m.tenantId
-            this[MetricDataPoints.createdAt] = now
+    private suspend fun <T> dbQuery(block: suspend () -> T): T = context.runTransactionSuspend { block() }
+
+    override suspend fun save(metric: MetricDataPoint): MetricDataPoint {
+        val saved = dbQuery {
+            val id = MetricDataPoints.insert {
+                it[flagId] = metric.flagId
+                it[flagKey] = metric.flagKey
+                it[segmentId] = metric.segmentId
+                it[variantId] = metric.variantId
+                it[variantKey] = metric.variantKey
+                it[MetricDataPoints.metricType] = metric.metricType.name
+                it[MetricDataPoints.metricValue] = metric.metricValue.toBigDecimal()
+                it[timestamp] = metric.timestamp
+                it[entityId] = metric.entityId
+                it[tenantId] = metric.tenantId
+                it[createdAt] = LocalDateTime.now()
+            }[MetricDataPoints.id].value
+            metric.copy(id = id)
         }
-        upsertAggBuckets(metrics)
-        metrics.mapIndexed { i, m -> m.copy(id = rows[i][MetricDataPoints.id].value) }
+        enqueueAggBuckets(listOf(metric))
+        return saved
+    }
+
+    override suspend fun saveBatch(metrics: List<MetricDataPoint>): List<MetricDataPoint> {
+        if (metrics.isEmpty()) return emptyList()
+        val saved = dbQuery {
+            val now = LocalDateTime.now()
+            val rows = MetricDataPoints.batchInsert(metrics) { m ->
+                this[MetricDataPoints.flagId] = m.flagId
+                this[MetricDataPoints.flagKey] = m.flagKey
+                this[MetricDataPoints.segmentId] = m.segmentId
+                this[MetricDataPoints.variantId] = m.variantId
+                this[MetricDataPoints.variantKey] = m.variantKey
+                this[MetricDataPoints.metricType] = m.metricType.name
+                this[MetricDataPoints.metricValue] = m.metricValue.toBigDecimal()
+                this[MetricDataPoints.timestamp] = m.timestamp
+                this[MetricDataPoints.entityId] = m.entityId
+                this[MetricDataPoints.tenantId] = m.tenantId
+                this[MetricDataPoints.createdAt] = now
+            }
+            metrics.mapIndexed { i, m -> m.copy(id = rows[i][MetricDataPoints.id].value) }
+        }
+        enqueueAggBuckets(metrics)
+        return saved
     }
 
     override suspend fun findByFlagId(
@@ -121,9 +149,17 @@ class MetricsRepository(
         windowEndMs: Long,
         variantId: Int?,
         tenantId: String?
-    ): MetricAggregation? = dbQuery {
-        aggregateFromBuckets(flagId, metricType, windowStartMs, windowEndMs, variantId, tenantId)
-            ?: aggregateMetricsRaw(flagId, metricType, windowStartMs, windowEndMs, variantId, tenantId)
+    ): MetricAggregation? {
+        val pending = pendingTotals(flagId, metricType, windowStartMs, windowEndMs, variantId, tenantId)
+        val fromDb = dbQuery {
+            aggregateFromBuckets(flagId, metricType, windowStartMs, windowEndMs, variantId, tenantId)
+        }
+        val merged = mergeAggregations(fromDb, pending, flagId, metricType, windowStartMs, windowEndMs, variantId, tenantId)
+        if (merged != null) return merged
+        // Pre-rollup historical rows only; avoid under concurrent ingest (pending/buckets cover that path).
+        return dbQuery {
+            aggregateMetricsRaw(flagId, metricType, windowStartMs, windowEndMs, variantId, tenantId)
+        }
     }
 
     override suspend fun getAggregations(
@@ -132,10 +168,9 @@ class MetricsRepository(
         windowStartMs: Long,
         windowEndMs: Long,
         tenantId: String?
-    ): List<MetricAggregation> = dbQuery {
-        flagIds.mapNotNull { flagId ->
-            aggregateFromBuckets(flagId, metricType, windowStartMs, windowEndMs, null, tenantId)
-                ?: aggregateMetricsRaw(flagId, metricType, windowStartMs, windowEndMs, null, tenantId)
+    ): List<MetricAggregation> {
+        return flagIds.mapNotNull { flagId ->
+            getAggregation(flagId, metricType, windowStartMs, windowEndMs, null, tenantId)
         }
     }
 
@@ -145,7 +180,6 @@ class MetricsRepository(
         val whereOp = cond.reduce { a, b -> a and b }
         val count = MetricDataPoints.select(MetricDataPoints.id).where { whereOp }.count().toInt()
         MetricDataPoints.deleteWhere { whereOp }
-        // Best-effort: drop buckets that can no longer contain live points.
         val tenantKey = tenantId ?: ""
         MetricAggBuckets.deleteWhere {
             (MetricAggBuckets.bucketStartMs less (timestamp - BUCKET_MS)) and
@@ -276,22 +310,87 @@ class MetricsRepository(
         val metricType: String,
         val tenantKey: String,
         val variantKey: Int,
-        val bucketStartMs: Long,
+        val bucketStartMs: Long
+    )
+
+    private class AggState {
+        @Volatile var flagKey: String = ""
+        var cnt: Long = 0
+        var sum: Double = 0.0
+        var sumSq: Double = 0.0
+        var minV: Double = Double.POSITIVE_INFINITY
+        var maxV: Double = Double.NEGATIVE_INFINITY
+    }
+
+    private data class AggTotals(
+        val cnt: Long,
+        val sum: Double,
+        val sumSq: Double,
+        val minV: Double,
+        val maxV: Double,
         val flagKey: String
     )
 
-    private fun upsertAggBuckets(points: List<MetricDataPoint>) {
+    private fun enqueueAggBuckets(points: List<MetricDataPoint>) {
         if (points.isEmpty()) return
-        val grouped = points.groupBy {
-            BucketKey(
-                flagId = it.flagId,
-                metricType = it.metricType.name,
-                tenantKey = it.tenantId ?: "",
-                variantKey = it.variantId ?: -1,
-                bucketStartMs = (it.timestamp / BUCKET_MS) * BUCKET_MS,
-                flagKey = it.flagKey
+        for (p in points) {
+            val key = BucketKey(
+                flagId = p.flagId,
+                metricType = p.metricType.name,
+                tenantKey = p.tenantId ?: "",
+                variantKey = p.variantId ?: -1,
+                bucketStartMs = (p.timestamp / BUCKET_MS) * BUCKET_MS
             )
+            val value = p.metricValue
+            pendingBuckets.compute(key) { _, existing ->
+                val state = existing ?: AggState()
+                synchronized(state) {
+                    state.flagKey = p.flagKey
+                    state.cnt += 1
+                    state.sum += value
+                    state.sumSq += value * value
+                    if (value < state.minV) state.minV = value
+                    if (value > state.maxV) state.maxV = value
+                }
+                state
+            }
         }
+    }
+
+    private suspend fun flushPendingBuckets() {
+        if (pendingBuckets.isEmpty()) return
+        val snapshot = LinkedHashMap<BucketKey, AggState>()
+        for (key in pendingBuckets.keys.toList()) {
+            val state = pendingBuckets.remove(key) ?: continue
+            snapshot[key] = state
+        }
+        if (snapshot.isEmpty()) return
+        try {
+            dbQuery { upsertAggStates(snapshot) }
+        } catch (e: Exception) {
+            logger.warn(e) { "metric_agg_buckets flush failed; re-queueing ${snapshot.size} keys" }
+            snapshot.forEach { (key, state) ->
+                pendingBuckets.compute(key) { _, existing ->
+                    if (existing == null) state
+                    else {
+                        synchronized(existing) {
+                            synchronized(state) {
+                                existing.flagKey = state.flagKey.ifEmpty { existing.flagKey }
+                                existing.cnt += state.cnt
+                                existing.sum += state.sum
+                                existing.sumSq += state.sumSq
+                                if (state.minV < existing.minV) existing.minV = state.minV
+                                if (state.maxV > existing.maxV) existing.maxV = state.maxV
+                            }
+                        }
+                        existing
+                    }
+                }
+            }
+        }
+    }
+
+    private fun upsertAggStates(snapshot: Map<BucketKey, AggState>) {
         val sql = """
             INSERT INTO metric_agg_buckets
                 (flag_id, metric_type, tenant_key, variant_key, bucket_start_ms, flag_key, cnt, sum_v, sum_sq, min_v, max_v)
@@ -306,12 +405,11 @@ class MetricsRepository(
                 flag_key = excluded.flag_key
         """.trimIndent()
         val tx = TransactionManager.current()
-        for ((key, group) in grouped) {
-            val cnt = group.size.toLong()
-            val sum = group.sumOf { it.metricValue }
-            val sumSq = group.sumOf { it.metricValue * it.metricValue }
-            val minV = group.minOf { it.metricValue }
-            val maxV = group.maxOf { it.metricValue }
+        for ((key, state) in snapshot) {
+            val (cnt, sum, sumSq, minV, maxV, flagKey) = synchronized(state) {
+                AggTotals(state.cnt, state.sum, state.sumSq, state.minV, state.maxV, state.flagKey)
+            }
+            if (cnt <= 0L) continue
             tx.exec(
                 sql,
                 listOf(
@@ -320,7 +418,7 @@ class MetricsRepository(
                     VarCharColumnType(255) to key.tenantKey,
                     IntegerColumnType() to key.variantKey,
                     LongColumnType() to key.bucketStartMs,
-                    VarCharColumnType(64) to key.flagKey,
+                    VarCharColumnType(64) to flagKey,
                     LongColumnType() to cnt,
                     DoubleColumnType() to sum,
                     DoubleColumnType() to sumSq,
@@ -330,6 +428,85 @@ class MetricsRepository(
                 StatementType.INSERT
             ) {}
         }
+    }
+
+    private fun pendingTotals(
+        flagId: Int,
+        metricType: MetricDataPoint.MetricType,
+        windowStartMs: Long,
+        windowEndMs: Long,
+        variantId: Int?,
+        tenantId: String?
+    ): AggTotals? {
+        val tenantKey = tenantId ?: ""
+        val bucketFrom = (windowStartMs / BUCKET_MS) * BUCKET_MS
+        var cnt = 0L
+        var sum = 0.0
+        var sumSq = 0.0
+        var minV = Double.POSITIVE_INFINITY
+        var maxV = Double.NEGATIVE_INFINITY
+        var flagKey = ""
+        for ((key, state) in pendingBuckets) {
+            if (key.flagId != flagId) continue
+            if (key.metricType != metricType.name) continue
+            if (key.tenantKey != tenantKey) continue
+            if (variantId != null && key.variantKey != variantId) continue
+            if (key.bucketStartMs < bucketFrom || key.bucketStartMs > windowEndMs) continue
+            synchronized(state) {
+                cnt += state.cnt
+                sum += state.sum
+                sumSq += state.sumSq
+                if (state.minV < minV) minV = state.minV
+                if (state.maxV > maxV) maxV = state.maxV
+                if (flagKey.isEmpty()) flagKey = state.flagKey
+            }
+        }
+        if (cnt <= 0L) return null
+        return AggTotals(cnt, sum, sumSq, minV, maxV, flagKey)
+    }
+
+    private fun mergeAggregations(
+        fromDb: MetricAggregation?,
+        pending: AggTotals?,
+        flagId: Int,
+        metricType: MetricDataPoint.MetricType,
+        windowStartMs: Long,
+        windowEndMs: Long,
+        variantId: Int?,
+        tenantId: String?
+    ): MetricAggregation? {
+        if (fromDb == null && pending == null) return null
+        val dbCnt = fromDb?.count?.toLong() ?: 0L
+        val dbSum = (fromDb?.avgValue ?: 0.0) * dbCnt
+        val dbSumSq = if (fromDb != null) {
+            // rebuild second moment from avg/stdDev: E[x^2] = var + avg^2
+            val avg = fromDb.avgValue
+            val std = fromDb.stdDev
+            (std * std + avg * avg) * dbCnt
+        } else 0.0
+        val cnt = dbCnt + (pending?.cnt ?: 0L)
+        if (cnt <= 0L) return null
+        val sum = dbSum + (pending?.sum ?: 0.0)
+        val sumSq = dbSumSq + (pending?.sumSq ?: 0.0)
+        val avg = sum / cnt
+        val variance = (sumSq / cnt - avg * avg).coerceAtLeast(0.0)
+        val minV = listOfNotNull(fromDb?.minValue, pending?.minV).minOrNull() ?: 0.0
+        val maxV = listOfNotNull(fromDb?.maxValue, pending?.maxV).maxOrNull() ?: 0.0
+        return MetricAggregation(
+            flagId = flagId,
+            flagKey = fromDb?.flagKey?.takeIf { it.isNotEmpty() } ?: pending?.flagKey.orEmpty(),
+            variantId = variantId,
+            variantKey = null,
+            metricType = metricType,
+            avgValue = avg,
+            minValue = minV,
+            maxValue = maxV,
+            stdDev = sqrt(variance),
+            count = cnt.toInt(),
+            windowStartMs = windowStartMs,
+            windowEndMs = windowEndMs,
+            tenantId = tenantId
+        )
     }
 
     private fun aggregateFromBuckets(
@@ -475,5 +652,6 @@ class MetricsRepository(
 
     companion object {
         const val BUCKET_MS = 60_000L
+        private const val FLUSH_INTERVAL_MS = 250L
     }
 }
