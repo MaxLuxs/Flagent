@@ -6,6 +6,7 @@ import flagent.product.domain.entity.MetricDataPoint
 import flagent.product.repository.impl.AnomalyAlertRepository
 import flagent.product.repository.impl.MetricsRepository
 import flagent.product.repository.tables.AnomalyAlerts
+import flagent.product.repository.tables.MetricAggBuckets
 import flagent.product.repository.tables.MetricDataPoints
 import flagent.repository.Database
 import flagent.test.PostgresTestcontainerExtension
@@ -30,7 +31,7 @@ class ProductMetricsAndAlertsTest {
     @BeforeTest
     fun setup() {
         transaction(Database.getDatabase()) {
-            SchemaUtils.createMissingTablesAndColumns(MetricDataPoints, AnomalyAlerts)
+            SchemaUtils.createMissingTablesAndColumns(MetricDataPoints, MetricAggBuckets, AnomalyAlerts)
         }
         metrics = MetricsRepository(context)
         alerts = AnomalyAlertRepository(context)
@@ -40,7 +41,7 @@ class ProductMetricsAndAlertsTest {
     fun cleanup() {
         try {
             transaction(Database.getDatabase()) {
-                SchemaUtils.drop(MetricDataPoints, AnomalyAlerts)
+                SchemaUtils.drop(MetricAggBuckets, MetricDataPoints, AnomalyAlerts)
             }
         } catch (_: Exception) {
         }

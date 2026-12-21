@@ -27,6 +27,7 @@ import flagent.product.repository.tables.CustomRolePermissions
 import flagent.product.repository.tables.CustomRoles
 import flagent.product.repository.tables.Environments
 import flagent.product.repository.tables.Instances
+import flagent.product.repository.tables.MetricAggBuckets
 import flagent.product.repository.tables.MetricDataPoints
 import flagent.product.repository.tables.Projects
 import flagent.product.repository.tables.SmartRolloutConfigs
@@ -98,6 +99,7 @@ object ProductBootstrap {
                 SsoSessions,
                 SsoLoginAttempts,
                 MetricDataPoints,
+                MetricAggBuckets,
                 AnomalyAlerts,
                 AnomalyDetectionConfigs,
                 SmartRolloutConfigs,

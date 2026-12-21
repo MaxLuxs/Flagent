@@ -1,5 +1,6 @@
 package flagent.product.repository.tables
 
+import org.jetbrains.exposed.v1.core.Table
 import org.jetbrains.exposed.v1.core.dao.id.IntIdTable
 import org.jetbrains.exposed.v1.core.dao.id.LongIdTable
 import org.jetbrains.exposed.v1.javatime.datetime
@@ -125,6 +126,25 @@ object MetricDataPoints : LongIdTable("metric_data_points") {
         index("metric_data_points_flag_id_timestamp", false, flagId, timestamp)
         index("metric_data_points_flag_key_timestamp", false, flagKey, timestamp)
         index("metric_data_points_flag_type_timestamp", false, flagId, metricType, timestamp)
+    }
+}
+
+/** Per-minute rollups updated on ingest. '' / -1 stand in for NULL tenant / variant. */
+object MetricAggBuckets : Table("metric_agg_buckets") {
+    val flagId = integer("flag_id")
+    val metricType = varchar("metric_type", 50)
+    val tenantKey = varchar("tenant_key", 255).default("")
+    val variantKey = integer("variant_key").default(-1)
+    val bucketStartMs = long("bucket_start_ms")
+    val flagKey = varchar("flag_key", 64).default("")
+    val cnt = long("cnt").default(0)
+    val sumV = double("sum_v").default(0.0)
+    val sumSq = double("sum_sq").default(0.0)
+    val minV = double("min_v")
+    val maxV = double("max_v")
+    override val primaryKey = PrimaryKey(flagId, metricType, tenantKey, variantKey, bucketStartMs)
+    init {
+        index("metric_agg_buckets_flag_type_bucket", false, flagId, metricType, tenantKey, bucketStartMs)
     }
 }
 

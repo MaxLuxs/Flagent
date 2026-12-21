@@ -79,6 +79,8 @@ jobs:
           FLAGENT_DB_DBDRIVER: postgresql
           FLAGENT_DB_DBCONNECTIONSTR: jdbc:postgresql://localhost:5432/flagent?user=flagent&password=flagent
           FLAGENT_ALLOW_INSECURE_DEFAULTS: "true"
+          # 200 VU metrics write+agg; default 50 was saturated under concurrent inserts
+          DB_POOL_SIZE: "100"
         run: |
           java -jar backend/build/libs/backend-all.jar > flagent.log 2>&1 &
           echo $! > flagent.pid
