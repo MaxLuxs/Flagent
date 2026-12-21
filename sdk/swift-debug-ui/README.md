@@ -6,13 +6,15 @@ Debug UI library for Flagent Enhanced SDK using SwiftUI.
 
 Version: see root [VERSION](https://github.com/MaxLuxs/Flagent/blob/main/VERSION) or [Releases](https://github.com/MaxLuxs/Flagent/releases).
 
-Swift packages live under `sdk/` and the repo has no root `Package.swift`, so SPM cannot resolve `https://github.com/MaxLuxs/Flagent.git` with `from: "0.1.7"`. Use a local path (release tags are `v0.1.7`):
+SPM resolves the root `Package.swift` (release tags are `v0.1.7`):
 
 ```swift
 dependencies: [
-    .package(path: "../Flagent/sdk/swift-debug-ui"),
+    .package(url: "https://github.com/MaxLuxs/Flagent.git", from: "0.1.7"),
 ]
 ```
+
+Then depend on product `FlagentDebugUI`. Local path: `.package(path: "../Flagent")`.
 
 ## Usage
 

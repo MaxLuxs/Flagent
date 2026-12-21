@@ -53,23 +53,27 @@ lifecycleScope.launch {
 
 ## iOS — Swift enhanced client
 
-Пакеты Swift лежат в подкаталогах репозитория. В корне нет `Package.swift`, поэтому `.package(url: "https://github.com/MaxLuxs/Flagent.git", from: "0.1.7")` SPM не резолвит. Для локальной сборки укажите путь:
+SPM резолвит корневой `Package.swift`. Тег релиза: `v0.1.7`.
 
 ```swift
-.package(path: "../Flagent/sdk/swift-enhanced")
+.package(url: "https://github.com/MaxLuxs/Flagent.git", from: "0.1.7")
 ```
 
-Тег релиза: `v0.1.7` (см. [Releases](https://github.com/MaxLuxs/Flagent/releases)).
+Продукты: `FlagentClient`, `FlagentEnhanced`, `FlagentDebugUI`. Для локальной сборки можно указать путь:
+
+```swift
+.package(path: "../Flagent")
+```
+
+Подпакеты в `sdk/swift*` остаются для разработки внутри репо.
 
 ### CocoaPods
 
-Podspec лежит в `sdk/swift/FlagentClient.podspec`. `source_files` заданы относительно этой папки.
+Корневой `FlagentClient.podspec` ставится с git-тега. Локально:
 
 ```ruby
-pod 'FlagentClient', :path => 'path/to/Flagent/sdk/swift'
+pod 'FlagentClient', :path => 'path/to/Flagent'
 ```
-
-Для git-тега укажите podspec из этого каталога, например из чекаута репозитория: `pod 'FlagentClient', :podspec => 'path/to/Flagent/sdk/swift/FlagentClient.podspec'`.
 
 Приложениям лучше брать enhanced SDK.
 

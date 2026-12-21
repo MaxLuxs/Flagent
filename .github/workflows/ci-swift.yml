@@ -4,9 +4,9 @@ name: ci-swift
 on:
   push:
     branches: ['main']
-    paths: ['sdk/swift/**', 'sdk/swift-enhanced/**', 'sdk/swift-debug-ui/**', 'samples/swift/**', '.github/workflows/ci-swift.yml']
+    paths: ['Package.swift', 'FlagentClient.podspec', 'sdk/swift/**', 'sdk/swift-enhanced/**', 'sdk/swift-debug-ui/**', 'samples/swift/**', '.github/workflows/ci-swift.yml']
   pull_request:
-    paths: ['sdk/swift/**', 'sdk/swift-enhanced/**', 'sdk/swift-debug-ui/**', 'samples/swift/**', '.github/workflows/ci-swift.yml']
+    paths: ['Package.swift', 'FlagentClient.podspec', 'sdk/swift/**', 'sdk/swift-enhanced/**', 'sdk/swift-debug-ui/**', 'samples/swift/**', '.github/workflows/ci-swift.yml']
 
 concurrency:
   group: ci-swift-${{ github.ref }}
@@ -17,6 +17,8 @@ jobs:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Build and test root Swift package
+        run: swift build && swift test
       - name: Build sdk/swift
         run: cd sdk/swift && swift build
       - name: Test sdk/swift

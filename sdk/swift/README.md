@@ -30,20 +30,26 @@ Version: see root [VERSION](https://github.com/MaxLuxs/Flagent/blob/main/VERSION
 
 Apps should use [swift-enhanced](../swift-enhanced/) (`Flagent.builder()`) rather than the generated `EvaluationAPI`.
 
-Swift packages live in subdirectories (`sdk/swift`, `sdk/swift-enhanced`). There is no root `Package.swift`, so SPM cannot resolve `.package(url: "https://github.com/MaxLuxs/Flagent.git", from: "0.1.7")`. Point a local package at the subdirectory:
+SPM resolves the root `Package.swift`. Release tags use the `v0.1.7` form.
 
 ```swift
-.package(path: "../Flagent/sdk/swift")
+.package(url: "https://github.com/MaxLuxs/Flagent.git", from: "0.1.7")
 ```
 
-Release tags use the `v0.1.7` form.
+Products: `FlagentClient`, `FlagentEnhanced`, `FlagentDebugUI`. Local checkout:
+
+```swift
+.package(path: "../Flagent")
+```
+
+The packages under `sdk/swift*` remain for in-repo development.
 
 ### CocoaPods
 
-The podspec is `sdk/swift/FlagentClient.podspec`. `source_files` is relative to that directory.
+Root `FlagentClient.podspec` installs from the git tag. Local:
 
 ```ruby
-pod 'FlagentClient', :path => 'path/to/Flagent/sdk/swift'
+pod 'FlagentClient', :path => 'path/to/Flagent'
 ```
 
 ### Carthage

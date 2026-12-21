@@ -100,10 +100,12 @@ if [ -f sdk/swift/project.yml ]; then sed -i '' "s/version: [0-9.]*/version: $VE
 # sdk/ANDROID_IOS.md OpenAPI generator artifactVersion
 if [ -f sdk/ANDROID_IOS.md ]; then sed -i '' "s/artifactVersion=[0-9][0-9.]*/artifactVersion=$VERSION/" sdk/ANDROID_IOS.md; fi
 
-if [ -f sdk/swift/FlagentClient.podspec ]; then
-  sed -i '' "s/s.version = '[^']*'/s.version = '$VERSION'/" sdk/swift/FlagentClient.podspec
-  sed -i '' "s/:tag => 'v[^']*'/:tag => 'v$VERSION'/" sdk/swift/FlagentClient.podspec
-fi
+for f in FlagentClient.podspec sdk/swift/FlagentClient.podspec; do
+  if [ -f "$f" ]; then
+    sed -i '' "s/s.version = '[^']*'/s.version = '$VERSION'/" "$f"
+    sed -i '' "s/:tag => 'v[^']*'/:tag => 'v$VERSION'/" "$f"
+  fi
+done
 
 # Docs and README: com.flagent:artifact:VERSION, backend-X-all.jar, from: "VERSION", @flagent/client@X
 for f in README.md README.ru.md docs/guides/getting-started.md docs/guides/getting-started.ru.md docs/guides/deployment.md docs/guides/deployment.ru.md; do
