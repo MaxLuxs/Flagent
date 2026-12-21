@@ -268,9 +268,12 @@ asyncio.run(main())
 
 **Minimal code:**
 ```swift
-let client = FlagentClient(baseURL: "http://localhost:18000/api/v1")
-let result = try await client.evaluate(flagKey: "my_first_flag", entityID: "user123")
-if result.variantKey == "enabled" { /* feature is on */ }
+let client = Flagent.builder()
+    .baseURL("http://localhost:18000/api/v1")
+    .build()
+if try await client.isEnabled(flagKey: "my_first_flag", entityID: "user123", entityType: "user", entityContext: nil) {
+    /* feature is on */
+}
 ```
 
 **Verify in Debug Console:** [Debug Console](frontend-ui.md#evaluation--debug-console) — flag key `my_first_flag`, entity ID `user123` → Evaluate.
@@ -589,7 +592,9 @@ const client = new FlagentClient({
 ```
 
 ```swift
-let client = FlagentClient(baseURL: "http://localhost:18000/api/v1")
+let client = Flagent.builder()
+    .baseURL("http://localhost:18000/api/v1")
+    .build()
 ```
 
 ## Advanced Features

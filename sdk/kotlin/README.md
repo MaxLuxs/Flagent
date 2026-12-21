@@ -1,4 +1,6 @@
-# com.flagent.client - Kotlin client library for Flagent API
+# com.flagent.client - Kotlin Multiplatform client library for Flagent API
+
+`sdk/kotlin` is already a KMP module (`com.flagent:kotlin-client`): jvm, androidLibrary, iosArm64, iosSimulatorArm64, js, linuxX64, mingwX64, macosArm64. Application code should call [`kotlin-enhanced`](../kotlin-enhanced/) (`Flagent.builder()`) or [`kotlin-openfeature`](../kotlin-openfeature/) instead of the generated APIs.
 
 Flagent is a feature flagging, A/B testing and dynamic configuration microservice. The base path for all the APIs is \"/api/v1\".
 ## Authentication

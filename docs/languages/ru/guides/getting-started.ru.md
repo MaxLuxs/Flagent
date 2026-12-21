@@ -212,14 +212,17 @@ asyncio.run(main())
 
 **Установка (Swift Package Manager):**
 ```swift
-.package(url: "https://github.com/MaxLuxs/Flagent.git", from: "0.1.6")
+.package(url: "https://github.com/MaxLuxs/Flagent.git", from: "0.1.7")
 ```
 
 **Минимальный код:**
 ```swift
-let client = FlagentClient(baseURL: "http://localhost:18000/api/v1")
-let result = try await client.evaluate(flagKey: "my_first_flag", entityID: "user123")
-if result.variantKey == "enabled" { /* функция включена */ }
+let client = Flagent.builder()
+    .baseURL("http://localhost:18000/api/v1")
+    .build()
+if try await client.isEnabled(flagKey: "my_first_flag", entityID: "user123", entityType: "user", entityContext: nil) {
+    /* функция включена */
+}
 ```
 
 **Проверь в Debug Console:** [Debug Console](frontend-ui.md#evaluation--debug-console) — ключ `my_first_flag`, entity ID `user123` → Evaluate.
@@ -534,11 +537,13 @@ const client = new FlagentClient({
 
 ```swift
 // Package.swift
-.package(url: "https://github.com/MaxLuxs/Flagent.git", from: "0.1.6")
+.package(url: "https://github.com/MaxLuxs/Flagent.git", from: "0.1.7")
 ```
 
 ```swift
-let client = FlagentClient(baseURL: "http://localhost:18000/api/v1")
+let client = Flagent.builder()
+    .baseURL("http://localhost:18000/api/v1")
+    .build()
 ```
 
 ## Продвинутые возможности

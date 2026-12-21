@@ -2,11 +2,10 @@ package com.flagent.sample.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.flagent.client.apis.EvaluationApi
-import com.flagent.client.models.EvalContext
 import com.flagent.client.models.EvalResult
-import com.flagent.enhanced.manager.FlagentManager
-import com.flagent.sample.di.AppModule
+import com.flagent.enhanced.config.FlagentConfig
+import com.flagent.enhanced.entry.Flagent
+import com.flagent.enhanced.entry.FlagentClient
 import com.flagent.openfeature.AttributeValue
 import com.flagent.openfeature.DefaultOpenFeatureClient
 import com.flagent.openfeature.EvaluationContext as OfEvaluationContext
@@ -16,14 +15,21 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import kotlinx.serialization.json.Json
-import kotlinx.serialization.json.JsonObject
-import kotlinx.serialization.json.JsonPrimitive
+
+enum class FlagEvalStatus {
+    Enabled,
+    Disabled,
+    NotFound
+}
 
 sealed class EvaluationState {
     object Idle : EvaluationState()
     object Loading : EvaluationState()
-    data class Success(val result: EvalResult, val fromCache: Boolean = false) : EvaluationState()
+    data class Success(
+        val result: EvalResult,
+        val status: FlagEvalStatus,
+        val fromCache: Boolean = false
+    ) : EvaluationState()
     data class Error(val message: String, val throwable: Throwable? = null) : EvaluationState()
     data class OpenFeatureSuccess(
         val enabled: Boolean,
@@ -35,61 +41,23 @@ sealed class EvaluationState {
 class EvaluationViewModel : ViewModel() {
     private val _state = MutableStateFlow<EvaluationState>(EvaluationState.Idle)
     val state: StateFlow<EvaluationState> = _state.asStateFlow()
-    
+
     private var currentBaseUrl: String = ""
-    private var evaluationApi: EvaluationApi? = null
-    private var flagentManager: FlagentManager? = null
+    private var client: FlagentClient? = null
     private var openFeatureClient: DefaultOpenFeatureClient? = null
-    
+
     fun initialize(baseUrl: String) {
         if (currentBaseUrl != baseUrl) {
             currentBaseUrl = baseUrl
-            evaluationApi = AppModule.getEvaluationApi(baseUrl)
-            flagentManager = AppModule.getFlagentManager(baseUrl, com.flagent.enhanced.config.FlagentConfig())
+            client = Flagent.builder()
+                .baseUrl(baseUrl)
+                .cache(true, FlagentConfig().cacheTtlMs)
+                .build()
             openFeatureClient = DefaultOpenFeatureClient(
                 FlagentOpenFeatureProvider(
-                    FlagentOpenFeatureConfig(baseUrl = baseUrl) { api ->
-                        // Reuse the same auth as other SDKs if configured in AppModule in the future.
-                        // For now this sample uses default public dev settings.
-                    }
+                    FlagentOpenFeatureConfig(baseUrl = baseUrl) { }
                 )
             )
-        }
-    }
-    
-    fun evaluateBasic(
-        flagKey: String? = null,
-        flagID: Long? = null,
-        entityID: String? = null,
-        entityType: String? = null,
-        entityContext: Map<String, Any>? = null,
-        enableDebug: Boolean = false
-    ) {
-        if (evaluationApi == null) {
-            _state.value = EvaluationState.Error("API not initialized. Please configure base URL in settings.")
-            return
-        }
-        
-        viewModelScope.launch {
-            _state.value = EvaluationState.Loading
-            try {
-                val evalContext = EvalContext(
-                    flagKey = flagKey,
-                    flagID = flagID,
-                    entityID = entityID,
-                    entityType = entityType,
-                    entityContext = entityContext?.let { convertToJsonObject(it) },
-                    enableDebug = enableDebug
-                )
-                val response = evaluationApi!!.postEvaluation(evalContext)
-                val result = response.body()
-                _state.value = EvaluationState.Success(result, fromCache = false)
-            } catch (e: Exception) {
-                _state.value = EvaluationState.Error(
-                    message = e.message ?: "Unknown error occurred",
-                    throwable = e
-                )
-            }
         }
     }
 
@@ -99,8 +67,8 @@ class EvaluationViewModel : ViewModel() {
         entityType: String? = null,
         entityContext: Map<String, Any>? = null
     ) {
-        val client = openFeatureClient
-        if (client == null) {
+        val ofClient = openFeatureClient
+        if (ofClient == null) {
             _state.value = EvaluationState.Error("OpenFeature client not initialized. Please configure base URL in settings.")
             return
         }
@@ -122,17 +90,17 @@ class EvaluationViewModel : ViewModel() {
                     }
                 )
 
-                val enabled = client.getBooleanValue(
+                val enabled = ofClient.getBooleanValue(
                     key = flagKey,
                     defaultValue = false,
                     context = ctx
                 )
-                val maxItems = client.getIntValue(
+                val maxItems = ofClient.getIntValue(
                     key = "cart_max_items",
                     defaultValue = 20,
                     context = ctx
                 )
-                val discount = client.getDoubleValue(
+                val discount = ofClient.getDoubleValue(
                     key = "discount_rate",
                     defaultValue = 0.0,
                     context = ctx
@@ -151,7 +119,7 @@ class EvaluationViewModel : ViewModel() {
             }
         }
     }
-    
+
     fun evaluateEnhanced(
         flagKey: String? = null,
         flagID: Long? = null,
@@ -160,15 +128,16 @@ class EvaluationViewModel : ViewModel() {
         entityContext: Map<String, Any>? = null,
         enableDebug: Boolean = false
     ) {
-        if (flagentManager == null) {
-            _state.value = EvaluationState.Error("Manager not initialized. Please configure base URL in settings.")
+        val flagent = client
+        if (flagent == null) {
+            _state.value = EvaluationState.Error("Client not initialized. Please configure base URL in settings.")
             return
         }
-        
+
         viewModelScope.launch {
             _state.value = EvaluationState.Loading
             try {
-                val result = flagentManager!!.evaluate(
+                val result = flagent.evaluate(
                     flagKey = flagKey,
                     flagID = flagID,
                     entityID = entityID,
@@ -176,7 +145,11 @@ class EvaluationViewModel : ViewModel() {
                     entityContext = entityContext,
                     enableDebug = enableDebug
                 )
-                _state.value = EvaluationState.Success(result, fromCache = false)
+                _state.value = EvaluationState.Success(
+                    result = result,
+                    status = classify(result),
+                    fromCache = false
+                )
             } catch (e: Exception) {
                 _state.value = EvaluationState.Error(
                     message = e.message ?: "Unknown error occurred",
@@ -185,22 +158,17 @@ class EvaluationViewModel : ViewModel() {
             }
         }
     }
-    
+
     fun resetState() {
         _state.value = EvaluationState.Idle
     }
-    
-    private fun convertToJsonObject(map: Map<String, Any>): JsonObject {
-        return kotlinx.serialization.json.buildJsonObject {
-            map.forEach { (key, value) ->
-                val prim = when (val v = value) {
-                    is String -> JsonPrimitive(v)
-                    is Number -> JsonPrimitive(v)
-                    is Boolean -> JsonPrimitive(v)
-                    else -> JsonPrimitive(v.toString())
-                }
-                put(key, prim)
-            }
+
+    companion object {
+        fun classify(result: EvalResult): FlagEvalStatus {
+            if (result.variantKey != null) return FlagEvalStatus.Enabled
+            val missing = (result.flagID == null || result.flagID == 0L) ||
+                result.evalDebugLog?.msg?.contains("not found", ignoreCase = true) == true
+            return if (missing) FlagEvalStatus.NotFound else FlagEvalStatus.Disabled
         }
     }
 }

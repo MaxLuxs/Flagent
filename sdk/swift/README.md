@@ -28,13 +28,33 @@ Version: see root [VERSION](https://github.com/MaxLuxs/Flagent/blob/main/VERSION
 
 ## Installation
 
-### Carthage
+Apps should use [swift-enhanced](../swift-enhanced/) (`Flagent.builder()`) rather than the generated `EvaluationAPI`.
 
-Run `carthage update`
+SPM resolves the root `Package.swift`. Release tags use the `v0.1.7` form.
+
+```swift
+.package(url: "https://github.com/MaxLuxs/Flagent.git", from: "0.1.7")
+```
+
+Products: `FlagentClient`, `FlagentEnhanced`, `FlagentDebugUI`. Local checkout:
+
+```swift
+.package(path: "../Flagent")
+```
+
+The packages under `sdk/swift*` remain for in-repo development.
 
 ### CocoaPods
 
-Run `pod install`
+Root `FlagentClient.podspec` installs from the git tag. Local:
+
+```ruby
+pod 'FlagentClient', :path => 'path/to/Flagent'
+```
+
+### Carthage
+
+`Cartfile` is generated; prefer SPM path or CocoaPods as above.
 
 ## Documentation for API Endpoints
 
