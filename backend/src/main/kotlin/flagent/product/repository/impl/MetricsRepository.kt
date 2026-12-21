@@ -12,7 +12,9 @@ import flagent.product.domain.repository.IMetricsRepository
 import flagent.product.repository.tables.MetricDataPoints
 import org.jetbrains.exposed.v1.core.ResultRow
 import org.jetbrains.exposed.v1.core.*
+import org.jetbrains.exposed.v1.core.statements.StatementType
 import org.jetbrains.exposed.v1.jdbc.*
+import org.jetbrains.exposed.v1.jdbc.transactions.TransactionManager
 import java.time.LocalDateTime
 import kotlin.math.sqrt
 import kotlin.math.min
@@ -69,17 +71,19 @@ class MetricsRepository(
         endTime: Long,
         metricType: MetricDataPoint.MetricType?,
         variantId: Int?,
-        tenantId: String?
+        tenantId: String?,
+        limit: Int?
     ): List<MetricDataPoint> = dbQuery {
         val cond = listOf(
             MetricDataPoints.flagId eq flagId,
             MetricDataPoints.timestamp greaterEq startTime,
             MetricDataPoints.timestamp lessEq endTime
-        ) + (tenantId?.let { listOf(MetricDataPoints.tenantId eq it) } ?: listOf(MetricDataPoints.tenantId.isNull())) +
-            (variantId?.let { listOf(MetricDataPoints.variantId eq it) } ?: listOf(MetricDataPoints.variantId.isNull())) +
+        ) + tenantFilter(tenantId) + variantFilter(variantId) +
             (metricType?.let { listOf(MetricDataPoints.metricType eq it.name) } ?: emptyList())
         val whereOp = cond.reduce { a, b -> a and b }
-        MetricDataPoints.selectAll().where { whereOp }.map { it.toMetricDataPoint() }
+        val query = MetricDataPoints.selectAll().where { whereOp }
+            .orderBy(MetricDataPoints.timestamp, SortOrder.DESC)
+        (if (limit != null) query.limit(limit) else query).map { it.toMetricDataPoint() }
     }
 
     override suspend fun findByFlagKey(
@@ -88,17 +92,19 @@ class MetricsRepository(
         endTime: Long,
         metricType: MetricDataPoint.MetricType?,
         variantId: Int?,
-        tenantId: String?
+        tenantId: String?,
+        limit: Int?
     ): List<MetricDataPoint> = dbQuery {
         val cond = listOf(
             MetricDataPoints.flagKey eq flagKey,
             MetricDataPoints.timestamp greaterEq startTime,
             MetricDataPoints.timestamp lessEq endTime
-        ) + (tenantId?.let { listOf(MetricDataPoints.tenantId eq it) } ?: listOf(MetricDataPoints.tenantId.isNull())) +
-            (variantId?.let { listOf(MetricDataPoints.variantId eq it) } ?: listOf(MetricDataPoints.variantId.isNull())) +
+        ) + tenantFilter(tenantId) + variantFilter(variantId) +
             (metricType?.let { listOf(MetricDataPoints.metricType eq it.name) } ?: emptyList())
         val whereOp = cond.reduce { a, b -> a and b }
-        MetricDataPoints.selectAll().where { whereOp }.map { it.toMetricDataPoint() }
+        val query = MetricDataPoints.selectAll().where { whereOp }
+            .orderBy(MetricDataPoints.timestamp, SortOrder.DESC)
+        (if (limit != null) query.limit(limit) else query).map { it.toMetricDataPoint() }
     }
 
     override suspend fun getAggregation(
@@ -109,38 +115,7 @@ class MetricsRepository(
         variantId: Int?,
         tenantId: String?
     ): MetricAggregation? = dbQuery {
-        val cond = listOf(
-            MetricDataPoints.flagId eq flagId,
-            MetricDataPoints.metricType eq metricType.name,
-            MetricDataPoints.timestamp greaterEq windowStartMs,
-            MetricDataPoints.timestamp lessEq windowEndMs
-        ) + (tenantId?.let { listOf(MetricDataPoints.tenantId eq it) } ?: listOf(MetricDataPoints.tenantId.isNull())) +
-            (variantId?.let { listOf(MetricDataPoints.variantId eq it) } ?: listOf(MetricDataPoints.variantId.isNull()))
-        val whereOp = cond.reduce { a, b -> a and b }
-        val rows = MetricDataPoints.select(MetricDataPoints.metricValue, MetricDataPoints.flagKey).where { whereOp }.toList()
-        if (rows.isEmpty()) return@dbQuery null
-        val values = rows.map { it[MetricDataPoints.metricValue].toDouble() }
-        val avg = values.average()
-        val min = values.minOrNull() ?: 0.0
-        val max = values.maxOrNull() ?: 0.0
-        val variance = values.map { (it - avg).let { d -> d * d } }.average()
-        val stdDev = sqrt(variance)
-        val flagKey = rows.firstOrNull()?.get(MetricDataPoints.flagKey) ?: ""
-        MetricAggregation(
-            flagId = flagId,
-            flagKey = flagKey,
-            variantId = variantId,
-            variantKey = null,
-            metricType = metricType,
-            avgValue = avg,
-            minValue = min,
-            maxValue = max,
-            stdDev = stdDev,
-            count = values.size,
-            windowStartMs = windowStartMs,
-            windowEndMs = windowEndMs,
-            tenantId = tenantId
-        )
+        aggregateMetrics(flagId, metricType, windowStartMs, windowEndMs, variantId, tenantId)
     }
 
     override suspend fun getAggregations(
@@ -174,8 +149,7 @@ class MetricsRepository(
             MetricDataPoints.flagId eq flagId,
             MetricDataPoints.timestamp greaterEq startTime,
             MetricDataPoints.timestamp lessEq endTime
-        ) + (tenantId?.let { listOf(MetricDataPoints.tenantId eq it) } ?: listOf(MetricDataPoints.tenantId.isNull())) +
-            (variantId?.let { listOf(MetricDataPoints.variantId eq it) } ?: listOf(MetricDataPoints.variantId.isNull())) +
+        ) + tenantFilter(tenantId) + variantFilter(variantId) +
             (metricType?.let { listOf(MetricDataPoints.metricType eq it.name) } ?: emptyList())
         val whereOp = cond.reduce { a, b -> a and b }
         MetricDataPoints.selectAll().where { whereOp }.count().toInt()
@@ -272,6 +246,69 @@ class MetricsRepository(
             )
         }.sortedBy { it.variantId }
         flagKey to stats
+    }
+
+    private fun tenantFilter(tenantId: String?) =
+        tenantId?.let { listOf(MetricDataPoints.tenantId eq it) } ?: listOf(MetricDataPoints.tenantId.isNull())
+
+    private fun variantFilter(variantId: Int?) =
+        variantId?.let { listOf(MetricDataPoints.variantId eq it) } ?: emptyList()
+
+    private fun aggregateMetrics(
+        flagId: Int,
+        metricType: MetricDataPoint.MetricType,
+        windowStartMs: Long,
+        windowEndMs: Long,
+        variantId: Int?,
+        tenantId: String?
+    ): MetricAggregation? {
+        val sql = buildString {
+            append(
+                """
+                SELECT COUNT(*) AS cnt,
+                       AVG(metric_value) AS avg_v,
+                       MIN(metric_value) AS min_v,
+                       MAX(metric_value) AS max_v,
+                       AVG(metric_value * metric_value) AS avg_sq,
+                       MIN(flag_key) AS flag_key
+                FROM metric_data_points
+                WHERE flag_id = ? AND metric_type = ? AND "timestamp" >= ? AND "timestamp" <= ?
+                """.trimIndent()
+            )
+            if (tenantId != null) append(" AND tenant_id = ?") else append(" AND tenant_id IS NULL")
+            if (variantId != null) append(" AND variant_id = ?")
+        }
+        val args = mutableListOf<Pair<IColumnType<*>, Any?>>(
+            IntegerColumnType() to flagId,
+            VarCharColumnType(50) to metricType.name,
+            LongColumnType() to windowStartMs,
+            LongColumnType() to windowEndMs
+        )
+        if (tenantId != null) args += VarCharColumnType(255) to tenantId
+        if (variantId != null) args += IntegerColumnType() to variantId
+        return TransactionManager.current().exec(sql, args, StatementType.SELECT) { rs ->
+            if (!rs.next()) return@exec null
+            val count = rs.getInt("cnt")
+            if (count <= 0) return@exec null
+            val avg = rs.getDouble("avg_v")
+            val avgSq = rs.getDouble("avg_sq")
+            val variance = (avgSq - avg * avg).coerceAtLeast(0.0)
+            MetricAggregation(
+                flagId = flagId,
+                flagKey = rs.getString("flag_key") ?: "",
+                variantId = variantId,
+                variantKey = null,
+                metricType = metricType,
+                avgValue = avg,
+                minValue = rs.getDouble("min_v"),
+                maxValue = rs.getDouble("max_v"),
+                stdDev = sqrt(variance),
+                count = count,
+                windowStartMs = windowStartMs,
+                windowEndMs = windowEndMs,
+                tenantId = tenantId
+            )
+        }
     }
 
     private fun wilsonScoreInterval(successes: Int, n: Int): Pair<Double, Double> {

@@ -148,8 +148,8 @@ object AnomalyAlerts : IntIdTable("anomaly_alerts") {
     val createdAt = datetime("created_at")
     val updatedAt = datetime("updated_at").nullable()
     init {
-        // Match existing DB index name anomaly_alerts_flag_id_resolved
-        index("anomaly_alerts_flag_id_resolved", true, flagId, resolved)
+        // Several alerts per flag can be open or resolved at once.
+        index("anomaly_alerts_flag_id_resolved", false, flagId, resolved)
     }
 }
 

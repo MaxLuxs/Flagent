@@ -85,6 +85,7 @@ object ProductBootstrap {
             // 0.2.0 dropped uniqueness so several points can share a millisecond.
             // Existing DBs still have UNIQUE indexes with the same names; recreate as non-unique.
             relaxMetricTimestampIndexes()
+            relaxAnomalyAlertResolvedIndex()
             SchemaUtils.createMissingTablesAndColumns(
                 Tenants,
                 CustomRoles,
@@ -173,4 +174,14 @@ internal fun relaxMetricTimestampIndexes() {
     ).forEach { name ->
         connection.exec("DROP INDEX IF EXISTS $name")
     }
+}
+
+internal fun relaxAnomalyAlertResolvedIndex() {
+    val connection = TransactionManager.current()
+    try {
+        connection.exec("ALTER TABLE anomaly_alerts DROP CONSTRAINT IF EXISTS anomaly_alerts_flag_id_resolved")
+    } catch (_: Exception) {
+        // SQLite has no DROP CONSTRAINT; dropping the unique index is enough.
+    }
+    connection.exec("DROP INDEX IF EXISTS anomaly_alerts_flag_id_resolved")
 }

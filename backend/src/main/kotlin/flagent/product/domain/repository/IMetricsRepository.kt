@@ -15,7 +15,8 @@ interface IMetricsRepository {
         endTime: Long,
         metricType: MetricDataPoint.MetricType? = null,
         variantId: Int? = null,
-        tenantId: String? = null
+        tenantId: String? = null,
+        limit: Int? = null
     ): List<MetricDataPoint>
     suspend fun findByFlagKey(
         flagKey: String,
@@ -23,7 +24,8 @@ interface IMetricsRepository {
         endTime: Long,
         metricType: MetricDataPoint.MetricType? = null,
         variantId: Int? = null,
-        tenantId: String? = null
+        tenantId: String? = null,
+        limit: Int? = null
     ): List<MetricDataPoint>
     suspend fun getAggregation(
         flagId: Int,

@@ -107,6 +107,13 @@ jobs:
 
           echo "Test data created"
 
+      - name: Warm evaluation path
+        run: |
+          seq 1 2000 | xargs -P 32 -I{} curl -s -o /dev/null -X POST http://localhost:8000/api/v1/evaluation \
+            -H "Content-Type: application/json" \
+            -d '{"flagID":1,"entityID":"warmup","entityType":"user","enableDebug":false}'
+          echo "Evaluation warmup complete"
+
       - name: Install K6
         run: |
           # apt on current ubuntu-latest ignores keyrings written by gpg --recv-keys
