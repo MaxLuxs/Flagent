@@ -46,7 +46,7 @@ fun DebugConsole(initialFlagKey: String? = null) {
                     style(LineStyle.Solid)
                     color(FlagentTheme.cardBorder(themeMode))
                 }
-            borderRadius(8.px)
+            borderRadius(FlagentTheme.RadiusCard)
             backgroundColor(FlagentTheme.cardBg(themeMode))
         }
     }) {
@@ -290,7 +290,7 @@ private fun SingleEvaluationSection(initialFlagKey: String?) {
                             width(0.px)
                             style(LineStyle.None)
                         }
-                        borderRadius(6.px)
+                        borderRadius(FlagentTheme.RadiusPill)
                         cursor(if (loading.value || flagKey.value.isBlank()) "not-allowed" else "pointer")
                         fontSize(14.px)
                         fontWeight("600")
@@ -346,7 +346,7 @@ private fun SingleEvaluationSection(initialFlagKey: String?) {
                                 style(LineStyle.Solid)
                                 color(FlagentTheme.inputBorder(themeMode))
                             }
-                            borderRadius(6.px)
+                            borderRadius(FlagentTheme.RadiusPill)
                             fontSize(14.px)
                         }
                     }
@@ -366,7 +366,7 @@ private fun SingleEvaluationSection(initialFlagKey: String?) {
                                 style(LineStyle.Solid)
                                 color(FlagentTheme.inputBorder(themeMode))
                             }
-                            borderRadius(6.px)
+                            borderRadius(FlagentTheme.RadiusPill)
                             fontSize(14.px)
                         }
                     }
@@ -386,7 +386,7 @@ private fun SingleEvaluationSection(initialFlagKey: String?) {
                                 style(LineStyle.Solid)
                                 color(FlagentTheme.inputBorder(themeMode))
                             }
-                            borderRadius(6.px)
+                            borderRadius(FlagentTheme.RadiusPill)
                             fontSize(14.px)
                         }
                     }
@@ -470,7 +470,7 @@ private fun SingleEvaluationSection(initialFlagKey: String?) {
                         color(FlagentTheme.errorText(themeMode))
                         padding(10.px)
                         backgroundColor(FlagentTheme.errorBg(themeMode))
-                        borderRadius(5.px)
+                        borderRadius(FlagentTheme.RadiusPill)
                     }
                 }) {
                     Text("${LocalizedStrings.error}: ${error.value}")
@@ -486,7 +486,7 @@ private fun SingleEvaluationSection(initialFlagKey: String?) {
                             style(LineStyle.Solid)
                             color(FlagentTheme.cardBorder(themeMode))
                         }
-                        borderRadius(6.px)
+                        borderRadius(FlagentTheme.RadiusPill)
                     }
                 }) {
                     Div({
@@ -519,7 +519,7 @@ private fun SingleEvaluationSection(initialFlagKey: String?) {
                             style(LineStyle.Solid)
                             color(FlagentTheme.inputBorder(themeMode))
                         }
-                        borderRadius(5.px)
+                        borderRadius(FlagentTheme.RadiusPill)
                         overflow("auto")
                         maxHeight(400.px)
                         fontFamily("monospace")
@@ -541,7 +541,7 @@ private fun SingleEvaluationSection(initialFlagKey: String?) {
                             style(LineStyle.Solid)
                             color(FlagentTheme.inputBorder(themeMode))
                         }
-                        borderRadius(5.px)
+                        borderRadius(FlagentTheme.RadiusPill)
                         minHeight(200.px)
                         color(FlagentTheme.textLight(themeMode))
                     }
@@ -745,7 +745,7 @@ private fun BatchEvaluationSection(initialFlagKey: String?) {
                                 style(LineStyle.Solid)
                                 color(FlagentTheme.inputBorder(themeMode))
                             }
-                            borderRadius(6.px)
+                            borderRadius(FlagentTheme.RadiusPill)
                             fontSize(14.px)
                         }
                     }
@@ -766,7 +766,7 @@ private fun BatchEvaluationSection(initialFlagKey: String?) {
                                 style(LineStyle.Solid)
                                 color(FlagentTheme.inputBorder(themeMode))
                             }
-                            borderRadius(6.px)
+                            borderRadius(FlagentTheme.RadiusPill)
                             fontSize(14.px)
                         }
                     }
@@ -817,7 +817,7 @@ private fun BatchEvaluationSection(initialFlagKey: String?) {
                         color(FlagentTheme.errorText(themeMode))
                         padding(10.px)
                         backgroundColor(FlagentTheme.errorBg(themeMode))
-                        borderRadius(5.px)
+                        borderRadius(FlagentTheme.RadiusPill)
                     }
                 }) {
                     Text("${LocalizedStrings.error}: ${error.value}")
@@ -832,7 +832,7 @@ private fun BatchEvaluationSection(initialFlagKey: String?) {
                             style(LineStyle.Solid)
                             color(FlagentTheme.inputBorder(themeMode))
                         }
-                        borderRadius(5.px)
+                        borderRadius(FlagentTheme.RadiusPill)
                         overflow("auto")
                         maxHeight(400.px)
                         fontFamily("monospace")
@@ -854,7 +854,7 @@ private fun BatchEvaluationSection(initialFlagKey: String?) {
                             style(LineStyle.Solid)
                             color(FlagentTheme.inputBorder(themeMode))
                         }
-                        borderRadius(5.px)
+                        borderRadius(FlagentTheme.RadiusPill)
                         minHeight(200.px)
                         color(FlagentTheme.textLight(themeMode))
                     }

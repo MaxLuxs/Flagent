@@ -7,6 +7,7 @@ import flagent.frontend.api.ApplicationResponse
 import flagent.frontend.api.InstanceResponse
 import flagent.frontend.api.ProjectResponse
 import flagent.frontend.components.Icon
+import flagent.frontend.components.common.EmptyState
 import flagent.frontend.components.common.PageHeader
 import flagent.frontend.i18n.LocalizedStrings
 import flagent.frontend.navigation.Route
@@ -63,14 +64,11 @@ private fun ProjectsListView() {
         if (isLoading) {
             Div({ style { textAlign("center"); padding(40.px) } }) { Text(LocalizedStrings.loading) }
         } else if (error != null) {
-            Div({
-                style {
-                    padding(20.px)
-                    backgroundColor(FlagentTheme.Error)
-                    borderRadius(8.px)
-                    color(Color.white)
-                }
-            }) { Text(error!!) }
+            EmptyState(
+                icon = "folder",
+                title = "Projects unavailable",
+                description = error
+            )
         } else {
             Button({
                 style {
@@ -133,18 +131,12 @@ private fun ProjectsListView() {
                 }
             }
             if (projects.isEmpty() && !showCreate) {
-                Div({
-                    style {
-                        marginTop(24.px)
-                        padding(40.px)
-                        backgroundColor(FlagentTheme.cardBg(themeMode))
-                        borderRadius(8.px)
-                        textAlign("center")
-                    }
-                }) {
-                    Icon("folder", size = 48.px, color = FlagentTheme.textLight(themeMode))
-                    P({ style { marginTop(16.px); color(FlagentTheme.text(themeMode)); fontSize(16.px) } }) { Text("No projects yet") }
-                    Text("Create a project to group applications and instances.")
+                Div({ style { marginTop(24.px) } }) {
+                    EmptyState(
+                        icon = "folder",
+                        title = "No projects yet",
+                        description = "Create a project to group applications and instances."
+                    )
                 }
             } else {
                 Div({

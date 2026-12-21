@@ -195,11 +195,11 @@ object AppConfig {
         }
         
         val enableAnomalyDetection: Boolean by lazy {
-            (js("window.ENV_FEATURE_ANOMALY_DETECTION") as? String)?.toBoolean() ?: true
+            (js("window.ENV_FEATURE_ANOMALY_DETECTION") as? String)?.toBoolean() ?: false
         }
 
         val enableProjects: Boolean by lazy {
-            (js("window.ENV_FEATURE_PROJECTS") as? String)?.toBoolean() ?: true
+            (js("window.ENV_FEATURE_PROJECTS") as? String)?.toBoolean() ?: false
         }
         
         // Multi-tenancy and billing stay off in the open-source edition.
@@ -231,10 +231,10 @@ object AppConfig {
             (js("window.ENV_FEATURE_RBAC") as? String)?.toBoolean() ?: true
         }
 
-        /** Crash Analytics dashboard. OSS: always available. Enterprise: when enabled. */
+        /** Crash Analytics dashboard. Off unless ENV_FEATURE_CRASH_ANALYTICS is true. */
         val enableCrashAnalytics: Boolean by lazy {
             (js("window.ENV_FEATURE_CRASH_ANALYTICS") as? String)?.toBoolean()
-                ?: true
+                ?: false
         }
 
         /** Firebase integration settings tab (read-only status) */

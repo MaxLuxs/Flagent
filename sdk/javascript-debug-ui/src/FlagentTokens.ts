@@ -73,10 +73,11 @@ export const FlagentTokens = {
     "25": "25px"
   },
   "radius": {
-    "sm": "3px",
-    "md": "6px",
-    "lg": "8px",
-    "card": "10px"
+    "sm": "8px",
+    "md": "14px",
+    "lg": "24px",
+    "card": "16px",
+    "pill": "999px"
   },
   "typography": {
     "fontFamily": "'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif",

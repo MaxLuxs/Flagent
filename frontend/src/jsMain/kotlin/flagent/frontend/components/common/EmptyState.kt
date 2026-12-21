@@ -94,7 +94,7 @@ fun EmptyState(
                         )
                         color(Color.white)
                         border(0.px)
-                        borderRadius(10.px)
+                        borderRadius(FlagentTheme.RadiusPill)
                         cursor("pointer")
                         fontSize(14.px)
                         fontWeight(600)

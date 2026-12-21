@@ -85,7 +85,7 @@ fun Modal(
             style {
                 backgroundColor(FlagentTheme.cardBg(themeMode))
                 padding(30.px)
-                borderRadius(10.px)
+                borderRadius(FlagentTheme.RadiusCard)
                 maxWidth(width)
                 width(90.percent)
                 maxHeight(maxHeight)
@@ -132,7 +132,7 @@ fun Modal(
                             width(0.px)
                             style(LineStyle.None)
                         }
-                        borderRadius(4.px)
+                        borderRadius(FlagentTheme.RadiusPill)
                         cursor("pointer")
                         fontSize(20.px)
                         property("line-height", "1")
@@ -185,7 +185,7 @@ fun Modal(
                                 width(0.px)
                                 style(LineStyle.None)
                             }
-                            borderRadius(5.px)
+                            borderRadius(FlagentTheme.RadiusPill)
                             cursor("pointer")
                             property("transition", "background-color 0.2s")
                         }
@@ -218,7 +218,7 @@ fun Modal(
                                 width(0.px)
                                 style(LineStyle.None)
                             }
-                            borderRadius(5.px)
+                            borderRadius(FlagentTheme.RadiusPill)
                             cursor(if (confirmDisabled || confirmLoading) "not-allowed" else "pointer")
                             property("transition", "background-color 0.2s")
                         }

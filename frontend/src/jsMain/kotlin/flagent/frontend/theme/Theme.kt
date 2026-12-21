@@ -138,4 +138,10 @@ object FlagentTheme {
 
     /** CSS variable string for use in property("border", "1px solid ${FlagentTheme.cssVar(\"color-dark-cardBorder\")}") etc. */
     fun cssVar(suffix: String) = "var(--flagent-$suffix)"
+
+    val RadiusSm = 8.px
+    val RadiusMd = 14.px
+    val RadiusLg = 24.px
+    val RadiusCard = 16.px
+    val RadiusPill = 999.px
 }

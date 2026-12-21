@@ -31,15 +31,11 @@ import org.jetbrains.compose.web.dom.*
 fun CrashDashboard() {
     val themeMode = LocalThemeMode.current
     if (!AppConfig.Features.enableCrashAnalytics) {
-        Div({
-            style {
-                padding(24.px)
-                color(FlagentTheme.textLight(themeMode))
-                fontSize(14.px)
-            }
-        }) {
-            Text("Crash Analytics is not available for this edition.")
-        }
+        EmptyState(
+            icon = "bug_report",
+            title = "Crash analytics is off",
+            description = "Enable ENV_FEATURE_CRASH_ANALYTICS to view crash reports."
+        )
         return
     }
 
@@ -296,18 +292,11 @@ fun CrashDashboard() {
 
         if (activeTab == "overview") {
             if (crashOverviewError != null) {
-                Div({
-                    style {
-                        padding(16.px)
-                        backgroundColor(FlagentTheme.errorBg(themeMode))
-                        borderRadius(6.px)
-                        color(FlagentTheme.errorText(themeMode))
-                        fontSize(14.px)
-                        marginBottom(16.px)
-                    }
-                }) {
-                    Text(crashOverviewError!!)
-                }
+                EmptyState(
+                    icon = "bug_report",
+                    title = "Crash data unavailable",
+                    description = crashOverviewError
+                )
             } else if (isLoadingOverview) {
                 SkeletonLoader(height = 200.px)
             } else if (crashOverview != null) {
@@ -711,17 +700,11 @@ fun CrashDashboard() {
         } else if (isLoading) {
             SkeletonLoader(height = 200.px)
         } else if (error != null) {
-            Div({
-                style {
-                    padding(16.px)
-                    backgroundColor(FlagentTheme.errorBg(themeMode))
-                    borderRadius(6.px)
-                    color(FlagentTheme.errorText(themeMode))
-                    fontSize(14.px)
-                }
-            }) {
-                Text(error!!)
-            }
+            EmptyState(
+                icon = "bug_report",
+                title = "Crash analytics unavailable",
+                description = error
+            )
         } else if (flags.isEmpty()) {
             EmptyState(
                 icon = "bug_report",

@@ -3,6 +3,7 @@ package flagent.frontend.components.alerts
 import androidx.compose.runtime.*
 import flagent.frontend.components.CircularProgress
 import flagent.frontend.components.Icon
+import flagent.frontend.components.common.EmptyState
 import flagent.frontend.config.AppConfig
 import flagent.frontend.navigation.Route
 import flagent.frontend.navigation.Router
@@ -16,14 +17,11 @@ import org.jetbrains.compose.web.dom.*
 @Composable
 fun AlertsPage() {
     if (!AppConfig.Features.enableAnomalyDetection) {
-        Div({
-            style {
-                padding(20.px)
-                textAlign("center")
-            }
-        }) {
-            Text("Anomaly Detection feature is not enabled")
-        }
+        EmptyState(
+            icon = "notifications",
+            title = "Alerts are off",
+            description = "Enable ENV_FEATURE_ANOMALY_DETECTION to use anomaly alerts."
+        )
         return
     }
     
@@ -100,16 +98,11 @@ fun AlertsPage() {
                 Text("Loading...")
             }
         } else if (viewModel.error != null) {
-            Div({
-                style {
-                    padding(20.px)
-                    backgroundColor(FlagentTheme.errorBg(themeMode))
-                    borderRadius(8.px)
-                    color(FlagentTheme.errorText(themeMode))
-                }
-            }) {
-                Text(viewModel.error!!)
-            }
+            EmptyState(
+                icon = "notifications",
+                title = "Alerts unavailable",
+                description = viewModel.error
+            )
         } else if (viewModel.alerts.isEmpty()) {
             Div({
                 style {
