@@ -3,6 +3,9 @@ package flagent.frontend.components.auth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import flagent.frontend.api.ApiClient
+import flagent.frontend.api.SsoProviderResponse
 import flagent.frontend.components.FlagentMark
 import flagent.frontend.components.Icon
 import flagent.frontend.config.AppConfig
@@ -14,6 +17,7 @@ import flagent.frontend.theme.AppGradientBackground
 import flagent.frontend.theme.FlagentTheme
 import flagent.frontend.viewmodel.AuthViewModel
 import kotlinx.browser.window
+import kotlinx.coroutines.launch
 import org.w3c.dom.url.URLSearchParams
 import org.jetbrains.compose.web.attributes.InputType
 import org.jetbrains.compose.web.css.AlignItems
@@ -79,6 +83,10 @@ fun LoginForm(
     val password = remember { mutableStateOf("") }
     val passwordVisible = remember { mutableStateOf(false) }
     val rememberMe = remember { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
+    val ssoHelpVisible = remember { mutableStateOf(false) }
+    val ssoLoading = remember { mutableStateOf(false) }
+    val ssoProviders = remember { mutableStateOf<List<SsoProviderResponse>>(emptyList()) }
     // Optional tenant key from URL (?tenant=my-tenant) for Google OAuth state
     val tenantKeyFromUrl = remember {
         runCatching {
@@ -224,13 +232,13 @@ fun LoginForm(
                         property("min-width", "240px")
                     }
                 }) {
-                    // Top: Back to site (first element in card)
+                    // Self-hosted has no marketing site; send people to docs instead of a dead Dashboard redirect.
                     Button({
                         onClick {
                             if (AppConfig.showMarketingLanding) {
                                 Router.navigateTo(Route.Home)
                             } else {
-                                Router.navigateTo(Route.Dashboard)
+                                window.open(AppConfig.docsUrl, "_blank")
                             }
                         }
                         style {
@@ -258,8 +266,15 @@ fun LoginForm(
                             (it.target as HTMLElement).style.color = "rgba(255,255,255,0.8)"
                         }
                     }) {
-                        Icon("arrow_back", size = 18.px, color = Color("rgba(255,255,255,0.8)"))
-                        Text(LocalizedStrings.backToSite)
+                        Icon(
+                            if (AppConfig.showMarketingLanding) "arrow_back" else "menu_book",
+                            size = 18.px,
+                            color = Color("rgba(255,255,255,0.8)")
+                        )
+                        Text(
+                            if (AppConfig.showMarketingLanding) LocalizedStrings.backToSite
+                            else LocalizedStrings.openDocumentation
+                        )
                     }
 
                     // Header: logo + title
@@ -639,14 +654,24 @@ fun LoginForm(
                             }
                             Button({
                                 onClick {
-                                    val base = AppConfig.apiBaseUrl
-                                    val url =
-                                        if (base.isEmpty() || base == "http://localhost" || base == "https://localhost") {
-                                            "${window.location.origin}/sso/login/1"
-                                        } else {
-                                            "$base/sso/login/1"
+                                    if (ssoLoading.value) return@onClick
+                                    ssoLoading.value = true
+                                    scope.launch {
+                                        val enabled = runCatching {
+                                            LoginSso.enabledLoginProviders(ApiClient.listSsoLoginProviders())
+                                        }.getOrDefault(emptyList())
+                                        ssoProviders.value = enabled
+                                        ssoLoading.value = false
+                                        when (enabled.size) {
+                                            0 -> ssoHelpVisible.value = true
+                                            1 -> window.location.href = LoginSso.loginUrl(
+                                                enabled.first().id,
+                                                window.location.origin,
+                                                AppConfig.apiBaseUrl
+                                            )
+                                            else -> ssoHelpVisible.value = true
                                         }
-                                    window.location.href = url
+                                    }
                                 }
                                 style {
                                     width(100.percent)
@@ -674,6 +699,60 @@ fun LoginForm(
                             }) {
                                 Icon("login", size = 18.px, color = FlagentTheme.PrimaryLight)
                                 Text(LocalizedStrings.loginWithSso)
+                            }
+                            if (ssoHelpVisible.value) {
+                                Div({
+                                    style {
+                                        marginTop(12.px)
+                                        padding(12.px)
+                                        backgroundColor(Color("rgba(14, 165, 233, 0.12)"))
+                                        property("border", "1px solid rgba(14, 165, 233, 0.35)")
+                                        borderRadius(FlagentTheme.RadiusCard)
+                                        color(Color("rgba(255,255,255,0.88)"))
+                                        fontSize(12.px)
+                                    }
+                                }) {
+                                    Div({
+                                        style {
+                                            fontWeight(600)
+                                            marginBottom(8.px)
+                                            color(FlagentTheme.PrimaryLight)
+                                        }
+                                    }) {
+                                        Text(
+                                            if (ssoProviders.value.isEmpty()) LocalizedStrings.ssoSetupTitle
+                                            else LocalizedStrings.ssoChooseProvider
+                                        )
+                                    }
+                                    if (ssoProviders.value.isEmpty()) {
+                                        Text(LocalizedStrings.ssoSetupBody)
+                                    } else {
+                                        ssoProviders.value.forEach { provider ->
+                                            Button({
+                                                onClick {
+                                                    window.location.href = LoginSso.loginUrl(
+                                                        provider.id,
+                                                        window.location.origin,
+                                                        AppConfig.apiBaseUrl
+                                                    )
+                                                }
+                                                style {
+                                                    width(100.percent)
+                                                    marginTop(8.px)
+                                                    padding(8.px, 12.px)
+                                                    backgroundColor(Color.transparent)
+                                                    color(FlagentTheme.PrimaryLight)
+                                                    border(1.px, LineStyle.Solid, Color("rgba(14, 165, 233, 0.5)"))
+                                                    borderRadius(FlagentTheme.RadiusCard)
+                                                    cursor("pointer")
+                                                    fontSize(13.px)
+                                                }
+                                            }) {
+                                                Text("${LocalizedStrings.ssoContinueWith}: ${provider.name}")
+                                            }
+                                        }
+                                    }
+                                }
                             }
                         }
                         // Optional Google OAuth for public SaaS: sign in to specific tenant by key from URL

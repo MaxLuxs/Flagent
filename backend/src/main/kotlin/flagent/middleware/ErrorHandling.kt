@@ -49,7 +49,7 @@ fun Application.configureErrorHandling() {
 
         status(HttpStatusCode.NotFound) { call, _ ->
             val path = call.request.path()
-            if (path.startsWith("/api/") || path == "/api") {
+            if (path.startsWith("/api/") || path == "/api" || isSsoApiPath(path)) {
                 call.respond(
                     HttpStatusCode.NotFound,
                     mapOf("error" to "Not found")
@@ -66,4 +66,9 @@ fun Application.configureErrorHandling() {
             }
         }
     }
+}
+
+internal fun isSsoApiPath(path: String): Boolean {
+    if (path == "/sso/callback") return false
+    return path == "/sso" || path.startsWith("/sso/") || path.startsWith("/tenants/me/sso")
 }

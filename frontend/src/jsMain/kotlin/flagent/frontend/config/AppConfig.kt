@@ -231,10 +231,10 @@ object AppConfig {
             (js("window.ENV_FEATURE_RBAC") as? String)?.toBoolean() ?: true
         }
 
-        /** Crash Analytics dashboard. Off unless ENV_FEATURE_CRASH_ANALYTICS is true. */
+        /** Crash Analytics dashboard. On unless ENV_FEATURE_CRASH_ANALYTICS is false. */
         val enableCrashAnalytics: Boolean by lazy {
             (js("window.ENV_FEATURE_CRASH_ANALYTICS") as? String)?.toBoolean()
-                ?: false
+                ?: true
         }
 
         /** Firebase integration settings tab (read-only status) */

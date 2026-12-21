@@ -94,6 +94,11 @@ object LocalizedStrings {
         "ru" -> "Назад на сайт"
         else -> "Back to site"
     }
+
+    val openDocumentation: String get() = when (currentLocale) {
+        "ru" -> "Документация"
+        else -> "Documentation"
+    }
     
     val creating: String get() = when (currentLocale) {
         "ru" -> "Создание..."
@@ -2051,6 +2056,46 @@ object LocalizedStrings {
     val loginWithSso: String get() = when (currentLocale) {
         "ru" -> "Войти через SSO"
         else -> "Login with SSO"
+    }
+    val ssoSetupTitle: String get() = when (currentLocale) {
+        "ru" -> "SSO ещё не настроен"
+        else -> "SSO is not configured yet"
+    }
+    val ssoSetupBody: String get() = when (currentLocale) {
+        "ru" -> "SSO — вход через корпоративный IdP (Okta, Auth0, Azure AD, Keycloak) по OAuth/OIDC. Сначала войдите email и паролем администратора, откройте Settings → SSO Providers и добавьте провайдера: client id, secret, issuer или authorization URL. SAML в публичной сборке выключен. Пока провайдера нет, используйте обычный логин."
+        else -> "SSO signs in through your IdP (Okta, Auth0, Azure AD, Keycloak) with OAuth/OIDC. Sign in with the admin email and password, open Settings → SSO Providers, and add a provider: client id, secret, issuer or authorization URL. SAML is off in the public build. Until a provider exists, use email and password."
+    }
+    val ssoChooseProvider: String get() = when (currentLocale) {
+        "ru" -> "Выберите SSO-провайдера"
+        else -> "Choose an SSO provider"
+    }
+    val ssoContinueWith: String get() = when (currentLocale) {
+        "ru" -> "Продолжить"
+        else -> "Continue"
+    }
+    val profileNav: String get() = when (currentLocale) {
+        "ru" -> "Профиль"
+        else -> "Profile"
+    }
+    val profileTitle: String get() = when (currentLocale) {
+        "ru" -> "Профиль"
+        else -> "Profile"
+    }
+    val profileEmail: String get() = when (currentLocale) {
+        "ru" -> "Email"
+        else -> "Email"
+    }
+    val profileName: String get() = when (currentLocale) {
+        "ru" -> "Имя"
+        else -> "Name"
+    }
+    val profileAuthMethod: String get() = when (currentLocale) {
+        "ru" -> "Вход"
+        else -> "Sign-in"
+    }
+    val profileAdminPassword: String get() = when (currentLocale) {
+        "ru" -> "Email и пароль администратора"
+        else -> "Admin email and password"
     }
     val supportLink: String get() = when (currentLocale) {
         "ru" -> "Поддержка"

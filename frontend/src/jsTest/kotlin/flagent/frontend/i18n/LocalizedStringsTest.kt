@@ -79,4 +79,15 @@ class LocalizedStringsTest {
             assertTrue(LocalizedStrings.crashAnalyticsDescription.isNotBlank(), "crashAnalyticsDescription should be non-blank for $locale")
         }
     }
+
+    @Test
+    fun ssoSetupAndProfileStringsNonBlank() {
+        listOf("ru", "en").forEach { locale ->
+            LocalizedStrings.currentLocale = locale
+            assertTrue(LocalizedStrings.ssoSetupTitle.isNotBlank())
+            assertTrue(LocalizedStrings.ssoSetupBody.isNotBlank())
+            assertTrue(LocalizedStrings.openDocumentation.isNotBlank())
+            assertTrue(LocalizedStrings.profileTitle.isNotBlank())
+        }
+    }
 }

@@ -76,6 +76,7 @@ fun CommandBar(
             add(CommandBarItem.Nav(LocalizedStrings.segmentsTitle, "segment", Route.Segments))
             add(CommandBarItem.Nav(LocalizedStrings.debugConsole, "bug_report", Route.DebugConsole()))
             add(CommandBarItem.Nav(LocalizedStrings.settingsNav, "settings", Route.Settings))
+            add(CommandBarItem.Nav(LocalizedStrings.profileNav, "person", Route.Profile))
             add(CommandBarItem.Nav(LocalizedStrings.experimentsTitle, "science", Route.Experiments))
             add(CommandBarItem.Nav(LocalizedStrings.analyticsTitle, "analytics", Route.Analytics))
             if (AppConfig.Features.enableCrashAnalytics) {

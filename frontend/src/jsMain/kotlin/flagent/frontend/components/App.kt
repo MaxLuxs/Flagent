@@ -112,6 +112,7 @@ fun App() {
             is Route.Alerts -> Route.Alerts.PATH
             is Route.Crash -> Route.Crash.PATH
             is Route.Settings -> Route.Settings.PATH
+            is Route.Profile -> Route.Profile.PATH
             is Route.Tenants -> Route.Tenants.PATH
             is Route.Projects -> Route.Projects.PATH
             is Route.ProjectDetail -> route.path()
@@ -243,6 +244,7 @@ private fun AppShell(
                     )
                 }
                 is Route.Settings -> flagent.frontend.components.settings.SettingsPage()
+                is Route.Profile -> ProfilePage(authViewModel)
                 is Route.Tenants -> flagent.frontend.components.tenants.TenantsList(tenantViewModel = vm)
                 is Route.Projects, is Route.ProjectDetail, is Route.ApplicationDetail -> if (AppConfig.Features.enableProjects) {
                     flagent.frontend.components.projects.ProjectsPage()

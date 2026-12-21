@@ -345,9 +345,17 @@ private fun TopNavbar(
                 }
                 if ((AppConfig.requiresAuth || BackendOnboardingState.allowTenantsAndLogin) && authViewModel != null) {
                     if (authViewModel.isAuthenticated) {
-                        Span({
+                        Button({
                             classes("app-nav-user")
-                            style { color(Color("rgba(255,255,255,0.9)")); fontSize(13.px); padding(0.px, 8.px) }
+                            onClick { Router.navigateTo(Route.Profile) }
+                            style {
+                                color(Color("rgba(255,255,255,0.9)"))
+                                fontSize(13.px)
+                                padding(6.px, 10.px)
+                                backgroundColor(Color.transparent)
+                                border(0.px)
+                                cursor("pointer")
+                            }
                         }) {
                             Text(authViewModel.currentUser?.name ?: authViewModel.currentUser?.email ?: flagent.frontend.i18n.LocalizedStrings.userFallback)
                         }
@@ -537,6 +545,7 @@ private fun Sidebar(
         SidebarLink(themeMode, LocalizedStrings.segments, "segment", Route.Segments.PATH, route is Route.Segments, onNavigate)
         SidebarLink(themeMode, flagent.frontend.i18n.LocalizedStrings.debugConsole, "bug_report", "/debug", route is Route.DebugConsole, onNavigate)
         SidebarLink(themeMode, flagent.frontend.i18n.LocalizedStrings.settingsNav, "settings", Route.Settings.PATH, route is Route.Settings, onNavigate)
+        SidebarLink(themeMode, LocalizedStrings.profileNav, "person", Route.Profile.PATH, route is Route.Profile, onNavigate)
         Div(attrs = {
             style {
                 property("border-top", "1px solid ${FlagentTheme.cardBorder(themeMode)}")

@@ -66,6 +66,7 @@ import io.ktor.server.routing.Routing
 import kotlinx.coroutines.runBlocking
 import mu.KotlinLogging
 import org.jetbrains.exposed.v1.jdbc.SchemaUtils
+import org.jetbrains.exposed.v1.jdbc.transactions.TransactionManager
 
 private val logger = KotlinLogging.logger {}
 
@@ -81,6 +82,9 @@ object ProductBootstrap {
     fun configure(application: Application, context: EnterpriseBackendContext) {
         logger.info { "Configuring self-hosted product features" }
         context.runMigrations {
+            // 0.2.0 dropped uniqueness so several points can share a millisecond.
+            // Existing DBs still have UNIQUE indexes with the same names; recreate as non-unique.
+            relaxMetricTimestampIndexes()
             SchemaUtils.createMissingTablesAndColumns(
                 Tenants,
                 CustomRoles,
@@ -158,5 +162,15 @@ object ProductBootstrap {
         routing.configureMetricsRoutes(metricsCollectionService, experimentInsightsService)
         routing.configureSlackRoutes(slackNotificationService)
         logger.info { "Self-hosted product routes registered" }
+    }
+}
+
+internal fun relaxMetricTimestampIndexes() {
+    val connection = TransactionManager.current()
+    listOf(
+        "metric_data_points_flag_id_timestamp",
+        "metric_data_points_flag_key_timestamp"
+    ).forEach { name ->
+        connection.exec("DROP INDEX IF EXISTS $name")
     }
 }
