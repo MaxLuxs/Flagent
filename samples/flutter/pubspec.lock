@@ -71,14 +71,14 @@ packages:
       path: "../../sdk/dart"
       relative: true
     source: path
-    version: "0.1.7"
+    version: "0.2.0"
   flagent_enhanced:
     dependency: "direct main"
     description:
       path: "../../sdk/flutter-enhanced"
       relative: true
     source: path
-    version: "0.1.7"
+    version: "0.2.0"
   http_parser:
     dependency: transitive
     description:

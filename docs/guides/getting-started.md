@@ -72,7 +72,7 @@ export FLAGENT_JWT_AUTH_SECRET='replace-with-a-unique-secret-32chars-min'
 docker compose up -d
 ```
 
-Compose requires those env vars, enables JWT, and pins `ghcr.io/maxluxs/flagent:0.1.7` unless `FLAGENT_IMAGE` is set. 0.2.0 will retag after release.
+Compose requires those env vars, enables JWT, and pins `ghcr.io/maxluxs/flagent:0.2.0` unless `FLAGENT_IMAGE` is set.
 
 #### Build from Source
 
@@ -91,6 +91,8 @@ export FLAGENT_DB_DBCONNECTIONSTR=flagent.sqlite
 export FLAGENT_ADMIN_EMAIL=admin@local
 export FLAGENT_ADMIN_PASSWORD=admin
 export FLAGENT_JWT_AUTH_SECRET=dev-secret-at-least-32-characters-long
+export FLAGENT_JWT_AUTH_ENABLED=true
+export FLAGENT_ALLOW_INSECURE_DEFAULTS=true
 export PORT=18000
 ./gradlew :backend:run
 ```
@@ -142,7 +144,7 @@ Evaluate the flag from your app. Pick your platform (anchors): [Kotlin](#kotlin)
 **Install:**
 ```kotlin
 dependencies {
-    implementation("com.flagent:kotlin-client:0.1.7")  // use version from VERSION or Releases
+    implementation("com.flagent:kotlin-client:0.2.0")  // use version from VERSION or Releases
 }
 ```
 
@@ -182,7 +184,7 @@ for a full example of this integration.
 
 **Install:**
 ```kotlin
-implementation("com.flagent:ktor-flagent:0.1.7")
+implementation("com.flagent:ktor-flagent:0.2.0")
 ```
 
 **Minimal code:**
@@ -205,7 +207,7 @@ val result = client?.evaluate(EvaluationRequest(flagKey = "my_first_flag", entit
 
 **Install:**
 ```kotlin
-implementation("com.flagent:flagent-spring-boot-starter:0.1.7")
+implementation("com.flagent:flagent-spring-boot-starter:0.2.0")
 ```
 
 **Minimal code (e.g. in a controller):**
@@ -268,7 +270,7 @@ asyncio.run(main())
 
 **Install (Swift Package Manager):**
 ```swift
-.package(url: "https://github.com/MaxLuxs/Flagent.git", from: "0.1.7")
+.package(url: "https://github.com/MaxLuxs/Flagent.git", from: "0.2.0")
 ```
 
 **Minimal code:**
@@ -553,7 +555,7 @@ Use the version from the root [`VERSION`](https://github.com/MaxLuxs/Flagent/blo
 
 ```kotlin
 dependencies {
-    implementation("com.flagent:kotlin-client:0.1.7")
+    implementation("com.flagent:kotlin-client:0.2.0")
 }
 ```
 
@@ -593,7 +595,7 @@ const client = new FlagentClient({
 
 ```swift
 // Package.swift
-.package(url: "https://github.com/MaxLuxs/Flagent.git", from: "0.1.7")
+.package(url: "https://github.com/MaxLuxs/Flagent.git", from: "0.2.0")
 ```
 
 ```swift

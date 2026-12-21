@@ -190,6 +190,8 @@ git clone https://github.com/MaxLuxs/Flagent.git flagent && cd flagent
 export FLAGENT_ADMIN_EMAIL=admin@local
 export FLAGENT_ADMIN_PASSWORD=admin
 export FLAGENT_JWT_AUTH_SECRET=dev-secret-at-least-32-characters-long
+export FLAGENT_JWT_AUTH_ENABLED=true
+export FLAGENT_ALLOW_INSECURE_DEFAULTS=true
 ./gradlew :backend:run
 
 # Terminal 2 – frontend
@@ -203,6 +205,8 @@ Then open http://localhost:8080. Frontend defaults to edition `open_source` and 
 export FLAGENT_ADMIN_EMAIL=admin@local
 export FLAGENT_ADMIN_PASSWORD=admin
 export FLAGENT_JWT_AUTH_SECRET=dev-secret-at-least-32-characters-long
+export FLAGENT_JWT_AUTH_ENABLED=true
+export FLAGENT_ALLOW_INSECURE_DEFAULTS=true
 ./gradlew :backend:run
 ```
 Backend serves the UI from `frontend/build/kotlin-webpack/js/developmentExecutable` when present; open http://localhost:18000.
@@ -365,15 +369,15 @@ repositories {
 
 dependencies {
     // Ktor plugin (server)
-    implementation("com.flagent:ktor-flagent:0.1.7")
+    implementation("com.flagent:ktor-flagent:0.2.0")
     // Kotlin client
-    implementation("com.flagent:kotlin-client:0.1.7")
+    implementation("com.flagent:kotlin-client:0.2.0")
     // Kotlin Enhanced (offline eval, SSE)
-    implementation("com.flagent:kotlin-enhanced:0.1.7")
+    implementation("com.flagent:kotlin-enhanced:0.2.0")
     // Kotlin Debug UI
-    implementation("com.flagent:kotlin-debug-ui:0.1.7")
+    implementation("com.flagent:kotlin-debug-ui:0.2.0")
     // Shared (KMP; pulled transitively by ktor-flagent, or use for multi-platform)
-    implementation("com.flagent:shared:0.1.7")
+    implementation("com.flagent:shared:0.2.0")
 }
 ```
 

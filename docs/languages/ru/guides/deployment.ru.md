@@ -18,15 +18,18 @@
 docker pull ghcr.io/maxluxs/flagent
 
 # Запустить Flagent
-docker run -d -p 18000:18000 ghcr.io/maxluxs/flagent
+docker run -d -p 18000:18000 \
+  -e FLAGENT_ADMIN_EMAIL=admin@local \
+  -e FLAGENT_ADMIN_PASSWORD='replace-with-a-strong-password' \
+  -e FLAGENT_JWT_AUTH_SECRET='replace-with-a-unique-secret-32chars-min' \
+  -v flagent-data:/data \
+  ghcr.io/maxluxs/flagent
 
 # Открыть Flagent UI
 open http://localhost:18000
 ```
 
-**Данные по умолчанию:**
-- Email: `admin@local`
-- Пароль: `admin`
+**Вход:** Email `admin@local` и пароль, который вы задали. Образ включает JWT и не принимает пароль `admin`.
 
 ## Docker Compose (с PostgreSQL)
 
@@ -37,7 +40,9 @@ open http://localhost:18000
 git clone https://github.com/MaxLuxs/Flagent.git
 cd Flagent
 
-# Запустить с Docker Compose
+export POSTGRES_PASSWORD='replace-with-a-db-password'
+export FLAGENT_ADMIN_PASSWORD='replace-with-a-strong-password'
+export FLAGENT_JWT_AUTH_SECRET='replace-with-a-unique-secret-32chars-min'
 docker compose up -d
 
 # Открыть UI

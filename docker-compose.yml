@@ -1,4 +1,4 @@
-# Pin the image; 0.2.0 will retag after that release exists.
+# Pin the image. Override with FLAGENT_IMAGE until ghcr.io/maxluxs/flagent:0.2.0 is published.
 # Required secrets (no admin/admin happy path):
 #   FLAGENT_ADMIN_PASSWORD, FLAGENT_JWT_AUTH_SECRET (>=32 chars, not a placeholder),
 #   POSTGRES_PASSWORD
@@ -26,7 +26,7 @@ services:
       - no-new-privileges:true
 
   backend:
-    image: ${FLAGENT_IMAGE:-ghcr.io/maxluxs/flagent:0.1.7}
+    image: ${FLAGENT_IMAGE:-ghcr.io/maxluxs/flagent:0.2.0}
     container_name: flagent-backend
     restart: unless-stopped
     ports:

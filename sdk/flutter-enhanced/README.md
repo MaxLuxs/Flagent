@@ -25,7 +25,7 @@ Or when published to pub.dev:
 
 ```yaml
 dependencies:
-  flagent_enhanced: ^0.1.7
+  flagent_enhanced: ^0.2.0
 ```
 
 ## Usage

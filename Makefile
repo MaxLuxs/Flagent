@@ -25,7 +25,12 @@ clean:
 .PHONY: run
 run:
 	@echo "Running Flagent server..."
-	@./gradlew :backend:run --no-daemon
+	@FLAGENT_ADMIN_EMAIL="$${FLAGENT_ADMIN_EMAIL:-admin@local}" \
+	 FLAGENT_ADMIN_PASSWORD="$${FLAGENT_ADMIN_PASSWORD:-admin}" \
+	 FLAGENT_JWT_AUTH_SECRET="$${FLAGENT_JWT_AUTH_SECRET:-dev-secret-at-least-32-characters-long}" \
+	 FLAGENT_JWT_AUTH_ENABLED="$${FLAGENT_JWT_AUTH_ENABLED:-true}" \
+	 FLAGENT_ALLOW_INSECURE_DEFAULTS="$${FLAGENT_ALLOW_INSECURE_DEFAULTS:-true}" \
+	 ./gradlew :backend:run --no-daemon
 
 .PHONY: docker-build
 docker-build:
