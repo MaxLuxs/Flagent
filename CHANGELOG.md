@@ -7,7 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-(No changes yet)
+### Changed
+- Docker image enables JWT and no longer ships default admin password or JWT secret; missing or placeholder secrets fail startup
+- Cookie auth protects management CRUD when enabled
+- Basic auth default whitelist no longer includes `/api/v1/flags`
+- Webhook API responses omit `secret` and expose `secretSet`; blank PUT secret keeps the stored value
+- GitHub webhooks reject unsigned requests; `FLAGENT_GITHUB_AUTO_CREATE_FLAG` defaults to false
+- UI fonts, SortableJS, and Chart.js are served locally instead of public CDNs
+
+### Added
+- `FLAGENT_ALLOW_INSECURE_DEFAULTS` local-only hatch for empty/`admin` password and placeholder JWT secrets
 
 ## [0.1.7] - 2026-03-05
 

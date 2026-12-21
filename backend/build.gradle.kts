@@ -160,6 +160,7 @@ tasks.register<JavaExec>("runDev") {
     // Enable JWT auth so /admin/users and admin login work in dev run
     environment("FLAGENT_JWT_AUTH_ENABLED", "true")
     environment("FLAGENT_ADMIN_API_KEY", "dev-admin-key")
+    environment("FLAGENT_ALLOW_INSECURE_DEFAULTS", "true")
 }
 
 tasks.jar {
@@ -216,6 +217,7 @@ tasks.test {
     }
     // IntegrationWebhookRoutesTest - GitHub webhook auto-create
     environment("FLAGENT_GITHUB_AUTO_CREATE_FLAG", "true")
+    environment("FLAGENT_GITHUB_WEBHOOK_SECRET", "test-github-webhook-secret")
     reports {
         junitXml.required.set(false)
         html.required.set(false)

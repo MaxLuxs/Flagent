@@ -64,6 +64,21 @@ class AppConfigTest {
     }
 
     @Test
+    fun basicAuthPrefixWhitelistDoesNotIncludeFlags() {
+        assertTrue(AppConfig.basicAuthPrefixWhitelistPaths.none { it.endsWith("/flags") })
+        assertTrue(AppConfig.basicAuthPrefixWhitelistPaths.any { it.contains("health") })
+        assertTrue(AppConfig.basicAuthPrefixWhitelistPaths.any { it.contains("evaluation") })
+    }
+
+    @Test
+    fun githubAutoCreateFlagDefaultsOffUnlessOverridden() {
+        val env = System.getenv("FLAGENT_GITHUB_AUTO_CREATE_FLAG")
+        if (env.isNullOrBlank()) {
+            assertTrue(!AppConfig.githubAutoCreateFlag)
+        }
+    }
+
+    @Test
     fun middlewareVerboseLoggerExcludeURLsIsList() {
         @Suppress("USELESS_IS_CHECK") // Config type is List; test documents the contract
         assertTrue(AppConfig.middlewareVerboseLoggerExcludeURLs is List<*>)

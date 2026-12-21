@@ -50,24 +50,29 @@ The backend requires a **database** and **admin credentials** (and JWT secret fo
 docker pull ghcr.io/maxluxs/flagent
 docker run -d -p 18000:18000 \
   -e FLAGENT_ADMIN_EMAIL=admin@local \
-  -e FLAGENT_ADMIN_PASSWORD=admin \
-  -e FLAGENT_JWT_AUTH_SECRET=change-me-min-32-chars-for-dev-only \
+  -e FLAGENT_ADMIN_PASSWORD='replace-with-a-strong-password' \
+  -e FLAGENT_JWT_AUTH_SECRET='replace-with-a-unique-secret-32chars-min' \
   -v flagent-data:/data \
   ghcr.io/maxluxs/flagent
 ```
 
+- The image enables JWT and refuses missing secrets, placeholder JWT values, and the default password `admin`.
 - Default DB in the image: SQLite at `/data/flagent.sqlite`. Use `-v flagent-data:/data` so data persists.
 - For production use Docker Compose with PostgreSQL (see below).
+- Local-only: `-e FLAGENT_ALLOW_INSECURE_DEFAULTS=true` if you must boot with a weak password.
 
 #### Using Docker Compose (PostgreSQL, production-ready)
 
 ```bash
 git clone https://github.com/MaxLuxs/Flagent.git
 cd Flagent
+export POSTGRES_PASSWORD='replace-with-a-db-password'
+export FLAGENT_ADMIN_PASSWORD='replace-with-a-strong-password'
+export FLAGENT_JWT_AUTH_SECRET='replace-with-a-unique-secret-32chars-min'
 docker compose up -d
 ```
 
-Uses PostgreSQL and preconfigured admin/JWT from `docker-compose.yml`.
+Compose requires those env vars, enables JWT, and pins `ghcr.io/maxluxs/flagent:0.1.7` unless `FLAGENT_IMAGE` is set. 0.2.0 will retag after release.
 
 #### Build from Source
 

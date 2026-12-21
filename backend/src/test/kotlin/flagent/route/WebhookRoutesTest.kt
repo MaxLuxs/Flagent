@@ -15,6 +15,7 @@ import io.ktor.serialization.kotlinx.json.*
 import io.ktor.server.testing.*
 import io.mockk.coEvery
 import io.mockk.mockk
+import io.mockk.slot
 import kotlinx.serialization.json.Json
 import kotlin.test.*
 
@@ -26,7 +27,7 @@ class WebhookRoutesTest {
     fun `GET webhooks returns 200 and list`() = testApplication {
         val webhookService = mockk<WebhookService>(relaxed = true)
         coEvery { webhookService.findAll() } returns listOf(
-            Webhook(id = 1, url = "https://a.com", events = listOf(WebhookEvents.FLAG_CREATED))
+            Webhook(id = 1, url = "https://a.com", events = listOf(WebhookEvents.FLAG_CREATED), secret = "super-secret")
         )
         application {
             install(ContentNegotiation) { json(Json { ignoreUnknownKeys = true; encodeDefaults = true }) }
@@ -34,7 +35,11 @@ class WebhookRoutesTest {
         }
         val response = client.get(basePath)
         assertEquals(HttpStatusCode.OK, response.status)
-        assertTrue(response.bodyAsText().contains("https://a.com"))
+        val body = response.bodyAsText()
+        assertTrue(body.contains("https://a.com"))
+        assertTrue(body.contains("\"secretSet\":true") || body.contains("\"secretSet\": true"))
+        assertTrue(!body.contains("super-secret"))
+        assertTrue(!body.contains("\"secret\":"))
     }
 
     @Test
@@ -110,7 +115,7 @@ class WebhookRoutesTest {
     @Test
     fun `GET webhooks by id found returns 200`() = testApplication {
         val webhookService = mockk<WebhookService>(relaxed = true)
-        val w = Webhook(id = 1, url = "https://x.com", events = listOf(WebhookEvents.FLAG_UPDATED))
+        val w = Webhook(id = 1, url = "https://x.com", events = listOf(WebhookEvents.FLAG_UPDATED), secret = "keep-me")
         coEvery { webhookService.findById(1) } returns w
         application {
             install(ContentNegotiation) { json(Json { ignoreUnknownKeys = true; encodeDefaults = true }) }
@@ -118,7 +123,35 @@ class WebhookRoutesTest {
         }
         val response = client.get("$basePath/1")
         assertEquals(HttpStatusCode.OK, response.status)
-        assertTrue(response.bodyAsText().contains("x.com"))
+        val body = response.bodyAsText()
+        assertTrue(body.contains("x.com"))
+        assertTrue(!body.contains("keep-me"))
+        assertTrue(body.contains("secretSet"))
+    }
+
+    @Test
+    fun `PUT webhooks blank secret keeps existing secret`() = testApplication {
+        val webhookService = mockk<WebhookService>(relaxed = true)
+        val existing = Webhook(
+            id = 1,
+            url = "https://old.com",
+            events = listOf(WebhookEvents.FLAG_CREATED),
+            secret = "keep-me"
+        )
+        val updateSlot = slot<Webhook>()
+        coEvery { webhookService.findById(1) } returns existing
+        coEvery { webhookService.update(capture(updateSlot)) } answers { updateSlot.captured }
+        application {
+            install(ContentNegotiation) { json(Json { ignoreUnknownKeys = true; encodeDefaults = true }) }
+            routing { configureWebhookRoutes(webhookService) }
+        }
+        val response = client.put("$basePath/1") {
+            contentType(ContentType.Application.Json)
+            setBody("""{"url":"https://new.com","events":["flag.created"],"secret":""}""")
+        }
+        assertEquals(HttpStatusCode.OK, response.status)
+        assertEquals("keep-me", updateSlot.captured.secret)
+        assertTrue(!response.bodyAsText().contains("keep-me"))
     }
 
     @Test

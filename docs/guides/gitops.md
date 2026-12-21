@@ -129,8 +129,8 @@ When a Pull Request is opened, Flagent can create a flag from the branch name.
 
 | Variable | Description | Default |
 |----------|-------------|---------|
-| `FLAGENT_GITHUB_WEBHOOK_SECRET` | Secret for signature verification (required in production) | — |
-| `FLAGENT_GITHUB_AUTO_CREATE_FLAG` | Enable auto-create flag on PR | `true` |
+| `FLAGENT_GITHUB_WEBHOOK_SECRET` | Secret for signature verification (required) | — |
+| `FLAGENT_GITHUB_AUTO_CREATE_FLAG` | Enable auto-create flag on PR | `false` |
 
 ### Behavior
 
@@ -142,18 +142,13 @@ When a Pull Request is opened, Flagent can create a flag from the branch name.
 
 ### Security
 
-- **Always** set `FLAGENT_GITHUB_WEBHOOK_SECRET` in production
+- `FLAGENT_GITHUB_WEBHOOK_SECRET` is required; a blank secret rejects the request with 401
 - Webhook validates `X-Hub-Signature-256` (HMAC SHA256)
-- Without valid secret, requests are rejected with 401
+- Unsigned requests are rejected with 401
 
 ### Testing webhook
 
-```bash
-# Without secret (only if FLAGENT_GITHUB_WEBHOOK_SECRET is empty)
-curl -X POST https://your-flagent.com/api/v1/integrations/github/webhook \
-  -H "Content-Type: application/json" \
-  -d '{"action":"opened","pull_request":{"number":1,"head":{"ref":"feature/test"}}}'
-```
+Sign the body with the same secret configured on the server (`X-Hub-Signature-256: sha256=<hmac>`). Unsigned curl calls return 401.
 
 The backend unit test that mocks this flow is disabled (it can return 500 in `testApplication`); the create-from-PR flow is verified against a live Flagent server or in integration tests.
 

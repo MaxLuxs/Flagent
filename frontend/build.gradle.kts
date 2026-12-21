@@ -75,6 +75,7 @@ tasks.named("jsBrowserProductionWebpack").configure {
                 tokensCss.copyTo(file("$outDir/flagent-tokens.css"), overwrite = true)
             }
             copyFrontendIcons(outDir)
+            copyFrontendVendor(outDir)
         }
     }
 }
@@ -97,7 +98,15 @@ tasks.named("jsBrowserDevelopmentWebpack").configure {
                 tokensCss.copyTo(file("$outDir/flagent-tokens.css"), overwrite = true)
             }
             copyFrontendIcons(outDir)
+            copyFrontendVendor(outDir)
         }
+    }
+}
+
+fun copyFrontendVendor(outDir: java.io.File) {
+    val src = file("$projectDir/src/jsMain/resources/vendor")
+    if (src.exists()) {
+        src.copyRecursively(file("$outDir/vendor"), overwrite = true)
     }
 }
 

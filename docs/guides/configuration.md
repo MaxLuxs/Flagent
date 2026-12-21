@@ -240,6 +240,8 @@ FLAGENT_COOKIE_AUTH_USER_FIELD=CF_Authorization
 # FLAGENT_COOKIE_AUTH_USER_FIELD_JWT_CLAIM=email
 ```
 
+When cookie auth is enabled, management CRUD requires a valid cookie. If the JWT claim is set (default `email`), the cookie value must be a verified JWT; unsigned or plain cookies are rejected.
+
 ## Admin Auth (required for UI login)
 
 Admin auth is **enabled by default**. To log in to the UI you **must** set admin credentials and a JWT secret; otherwise you get "Admin credentials not configured".
@@ -247,8 +249,11 @@ Admin auth is **enabled by default**. To log in to the UI you **must** set admin
 ```bash
 # Required for login to work
 FLAGENT_ADMIN_EMAIL=admin@local
-FLAGENT_ADMIN_PASSWORD=admin
+FLAGENT_ADMIN_PASSWORD=replace-with-a-strong-password
 FLAGENT_JWT_AUTH_SECRET=at-least-32-characters-secret
+
+# Local only. Allows empty/`admin` password and placeholder JWT secrets.
+# FLAGENT_ALLOW_INSECURE_DEFAULTS=true
 
 # Optional: disable admin auth (dev only, not recommended)
 # FLAGENT_ADMIN_AUTH_ENABLED=false

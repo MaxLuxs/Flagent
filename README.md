@@ -88,15 +88,15 @@ docker run -d --name flagent -p 18000:18000 \
   -e FLAGENT_DB_DBDRIVER="sqlite3" \
   -e FLAGENT_DB_DBCONNECTIONSTR=":memory:" \
   -e FLAGENT_ADMIN_EMAIL="admin@local" \
-  -e FLAGENT_ADMIN_PASSWORD="admin" \
-  -e FLAGENT_JWT_AUTH_SECRET="dev-secret-at-least-32-characters-long" \
+  -e FLAGENT_ADMIN_PASSWORD="replace-with-a-strong-password" \
+  -e FLAGENT_JWT_AUTH_SECRET="replace-with-a-unique-secret-32chars-min" \
   ghcr.io/maxluxs/flagent
 
 # Open Flagent UI
 open http://localhost:18000
 ```
 
-**Default credentials:** `admin@local` / `admin`
+The image enables JWT. Set a non-default admin password and a unique JWT secret (min 32 chars).
 
 ⚠️ **Note:** In-memory database is reset on container restart. Use **Option 2** for persistent data.
 
@@ -108,8 +108,8 @@ docker run -d --name flagent -p 18000:18000 \
   -e FLAGENT_DB_DBDRIVER="sqlite3" \
   -e FLAGENT_DB_DBCONNECTIONSTR="/data/flagent.sqlite" \
   -e FLAGENT_ADMIN_EMAIL="admin@local" \
-  -e FLAGENT_ADMIN_PASSWORD="admin" \
-  -e FLAGENT_JWT_AUTH_SECRET="dev-secret-at-least-32-characters-long" \
+  -e FLAGENT_ADMIN_PASSWORD="replace-with-a-strong-password" \
+  -e FLAGENT_JWT_AUTH_SECRET="replace-with-a-unique-secret-32chars-min" \
   ghcr.io/maxluxs/flagent
 
 # Open Flagent UI
@@ -123,13 +123,16 @@ Data persists in the `flagent-db` volume across container restarts.
 ```bash
 git clone https://github.com/MaxLuxs/Flagent.git
 cd Flagent
+export POSTGRES_PASSWORD='replace-with-a-db-password'
+export FLAGENT_ADMIN_PASSWORD='replace-with-a-strong-password'
+export FLAGENT_JWT_AUTH_SECRET='replace-with-a-unique-secret-32chars-min'
 docker compose up -d
 
 # Open Flagent UI
 open http://localhost:18000
 ```
 
-See [docker-compose.yml](docker-compose.yml) for PostgreSQL setup.
+See [docker-compose.yml](docker-compose.yml). Compose fails if the required secrets are unset.
 
 ### Screenshots
 
@@ -150,10 +153,12 @@ See [docker-compose.yml](docker-compose.yml) for PostgreSQL setup.
   - MySQL: `jdbc:mysql://localhost:3306/flagent`
 
 **Admin Authentication:**
-`./gradlew :backend:run` does not set these. Export them before starting the backend (login fails otherwise). Docker image and Compose set the local values below.
+`./gradlew :backend:run` does not set these. Export them before starting the backend. Docker image and Compose require them at runtime.
 - `FLAGENT_ADMIN_EMAIL` - Admin email (use `admin@local` for local run)
-- `FLAGENT_ADMIN_PASSWORD` - Admin password (use `admin` for local run)
+- `FLAGENT_ADMIN_PASSWORD` - Admin password (must not be empty or `admin` unless `FLAGENT_ALLOW_INSECURE_DEFAULTS=true`)
 - `FLAGENT_JWT_AUTH_SECRET` - JWT secret for tokens (min 32 chars, required for login)
+- `FLAGENT_JWT_AUTH_ENABLED` - `true` in the Docker image; process default remains `false` for the local binary
+- `FLAGENT_ALLOW_INSECURE_DEFAULTS` - local-only hatch; do not use in production
 
 **Server:**
 - `PORT` - Server port (default: `18000`)

@@ -40,7 +40,7 @@ data class WebhookResponse(
     val id: Int,
     val url: String,
     val events: List<String>,
-    val secret: String? = null,
+    val secretSet: Boolean = false,
     val enabled: Boolean,
     val tenantId: String? = null,
     val createdAt: Long,
@@ -51,7 +51,7 @@ private fun Webhook.toResponse(): WebhookResponse = WebhookResponse(
     id = id,
     url = url,
     events = events,
-    secret = secret,
+    secretSet = !secret.isNullOrBlank(),
     enabled = enabled,
     tenantId = tenantId,
     createdAt = createdAt,
@@ -119,7 +119,7 @@ fun Routing.configureWebhookRoutes(webhookService: WebhookService) {
                         existing.copy(
                             url = request.url,
                             events = validEvents,
-                            secret = request.secret,
+                            secret = request.secret?.takeIf { it.isNotBlank() } ?: existing.secret,
                             enabled = request.enabled
                         )
                     )

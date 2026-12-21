@@ -2,8 +2,10 @@ package flagent.application
 
 import flagent.api.EnterpriseConfigurator
 import flagent.config.AppConfig
+import flagent.config.SecurityConfig
 import flagent.mcp.configureMcpRoutes
 import flagent.middleware.addBasicProvider
+import flagent.middleware.addCookieProvider
 import flagent.middleware.addHeaderProvider
 import flagent.middleware.addJwtProvider
 import flagent.middleware.configureCompression
@@ -120,6 +122,7 @@ private fun Application.configurePlugins() {
         addJwtProvider()
         addBasicProvider()
         addHeaderProvider()
+        addCookieProvider()
         val enterpriseAuth = ServiceLoader.load(EnterpriseConfigurator::class.java).firstOrNull()
         if (enterpriseAuth != null) {
             enterpriseAuth.configureAuthentication(this)
@@ -154,6 +157,7 @@ fun main() {
 }
 
 fun Application.module() {
+    SecurityConfig.validateOrThrow()
     logger.info { "Starting Flagent server on ${AppConfig.host}:${AppConfig.port}" }
 
     // Initialize database
