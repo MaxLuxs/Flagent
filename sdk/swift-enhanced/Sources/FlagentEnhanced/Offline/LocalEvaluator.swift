@@ -20,7 +20,7 @@ struct OfflineEvalResult {
             variantKey: variantKey,
             variantAttachment: variantAttachment,
             evalContext: nil,
-            timestamp: Date(),
+            timestamp: Int64(Date().timeIntervalSince1970 * 1000),
             evalDebugLog: evalDebugLog
         )
     }

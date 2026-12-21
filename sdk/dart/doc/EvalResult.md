@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 **variantKey** | **String** |  | [optional] 
 **variantAttachment** | [**BuiltMap&lt;String, JsonObject&gt;**](JsonObject.md) |  | [optional] 
 **evalContext** | [**EvalContext**](EvalContext.md) |  | [optional] 
-**timestamp** | [**DateTime**](DateTime.md) |  | [optional] 
+**timestamp** | **int** | Evaluation time as Unix epoch milliseconds | [optional] 
 **evalDebugLog** | [**EvalDebugLog**](EvalDebugLog.md) |  | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

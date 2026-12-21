@@ -1,6 +1,5 @@
 package com.flagent.client.model;
 
-import java.time.OffsetDateTime;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
@@ -18,7 +17,7 @@ class EvalResultTest {
     void testEvalResult() {
         EvalContext ctx = new EvalContext().entityID("e1").entityType("user");
         EvalDebugLog debugLog = new EvalDebugLog().msg("ok");
-        OffsetDateTime ts = OffsetDateTime.now();
+        Long ts = 1704067200000L;
         EvalResult model = new EvalResult()
             .flagID(1L)
             .flagKey("my_flag")
@@ -104,7 +103,7 @@ class EvalResultTest {
 
     @Test
     void timestampTest() {
-        OffsetDateTime ts = OffsetDateTime.now();
+        Long ts = 1704067200000L;
         EvalResult model = new EvalResult().timestamp(ts);
         Assertions.assertEquals(ts, model.getTimestamp());
     }

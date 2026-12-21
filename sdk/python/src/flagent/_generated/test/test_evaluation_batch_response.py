@@ -36,13 +36,13 @@ class TestEvaluationBatchResponse(unittest.TestCase):
         if include_optional:
             return EvaluationBatchResponse(
                 evaluation_results = [
-                    {"flagID":1,"flagKey":"new_feature","flagSnapshotID":1,"flagTags":[],"segmentID":1,"variantID":1,"variantKey":"control","variantAttachment":{},"evalContext":{"entityID":"user123","entityType":"user","entityContext":{"region":"US","tier":"premium"}},"timestamp":"2024-01-01T00:00:00Z"}
+                    {"flagID":1,"flagKey":"new_feature","flagSnapshotID":1,"flagTags":[],"segmentID":1,"variantID":1,"variantKey":"control","variantAttachment":{},"evalContext":{"entityID":"user123","entityType":"user","entityContext":{"region":"US","tier":"premium"}},"timestamp":1704067200000}
                     ]
             )
         else:
             return EvaluationBatchResponse(
                 evaluation_results = [
-                    {"flagID":1,"flagKey":"new_feature","flagSnapshotID":1,"flagTags":[],"segmentID":1,"variantID":1,"variantKey":"control","variantAttachment":{},"evalContext":{"entityID":"user123","entityType":"user","entityContext":{"region":"US","tier":"premium"}},"timestamp":"2024-01-01T00:00:00Z"}
+                    {"flagID":1,"flagKey":"new_feature","flagSnapshotID":1,"flagTags":[],"segmentID":1,"variantID":1,"variantKey":"control","variantAttachment":{},"evalContext":{"entityID":"user123","entityType":"user","entityContext":{"region":"US","tier":"premium"}},"timestamp":1704067200000}
                     ],
         )
         """

@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from flagent._generated.models.eval_context import EvalContext
@@ -38,7 +37,7 @@ class EvalResult(BaseModel):
     variant_key: Optional[StrictStr] = Field(default=None, alias="variantKey")
     variant_attachment: Optional[Dict[str, Any]] = Field(default=None, alias="variantAttachment")
     eval_context: Optional[EvalContext] = Field(default=None, alias="evalContext")
-    timestamp: Optional[datetime] = None
+    timestamp: Optional[StrictInt] = None
     eval_debug_log: Optional[EvalDebugLog] = Field(default=None, alias="evalDebugLog")
     __properties: ClassVar[List[str]] = ["flagID", "flagKey", "flagSnapshotID", "flagTags", "segmentID", "variantID", "variantKey", "variantAttachment", "evalContext", "timestamp", "evalDebugLog"]
 

@@ -1,7 +1,7 @@
 /*
 Flagent API
 
-Flagent is a feature flagging, A/B testing and dynamic configuration microservice. The base path for all the APIs is \"/api/v1\". ## Authentication Flagent supports multiple authentication methods (configured via environment variables): - **JWT Authentication**: Bearer token authentication - **Basic Authentication**: Username/password authentication - **Header Authentication**: Custom header-based authentication - **Cookie Authentication**: Cookie-based authentication Some endpoints (like `/health`, `/evaluation`) may be whitelisted and don't require authentication. ## Error Responses All error responses follow the same format: ```json {   \"message\": \"Error description\" } ``` Common HTTP status codes: - `200`: Success - `400`: Bad Request - invalid input parameters - `404`: Not Found - resource doesn't exist - `429`: Too Many Requests - rate limit exceeded - `500`: Internal Server Error - server error ## Rate Limiting Rate limiting is configured via environment variables: - `FLAGENT_RATELIMITER_PERFLAG_PERSECOND_CONSOLE_LOGGING`: Maximum evaluations per flag per second (default: 100) When rate limit is exceeded, the API returns `429 Too Many Requests` status code. ## Best Practices - Use batch evaluation (`/evaluation/batch`) when evaluating multiple flags for multiple entities - Use `enableDebug: true` only in development environments - Preload flags with `preload=true` parameter when fetching flags to reduce subsequent API calls - Use tags to organize and filter flags efficiently 
+Flagent is a feature flagging, A/B testing and dynamic configuration microservice. The base path for all the APIs is \"/api/v1\". ## Authentication Flagent supports multiple authentication methods (configured via environment variables): - **JWT Authentication**: Bearer token authentication - **Basic Authentication**: Username/password authentication - **Header Authentication**: Custom header-based authentication - **Cookie Authentication**: Cookie-based authentication Some endpoints (like `/health`, `/evaluation`) may be whitelisted and don't require authentication. ## Error Responses All error responses follow the same format: ```json {   \"message\": \"Error description\" } ``` Common HTTP status codes: - `200`: Success - `400`: Bad Request - invalid input parameters - `404`: Not Found - resource doesn't exist - `429`: Too Many Requests - rate limit exceeded - `500`: Internal Server Error - server error ## Rate Limiting Rate limiting is configured via environment variables: - `FLAGENT_RATELIMITER_PERFLAG_PERSECOND_CONSOLE_LOGGING`: Maximum evaluations per flag per second (default: 100) When rate limit is exceeded, the API returns `429 Too Many Requests` status code. ## Best Practices - Use batch evaluation (`/evaluation/batch`) when evaluating multiple flags for multiple entities - Use `enableDebug: true` only in development environments - Preload flags with `preload=true` parameter when fetching flags to reduce subsequent API calls - Use tags to organize and filter flags efficiently
 
 API version: 0.2.0
 */
@@ -12,7 +12,6 @@ package api
 
 import (
 	"encoding/json"
-	"time"
 )
 
 // checks if the EvalResult type satisfies the MappedNullable interface at compile time
@@ -20,17 +19,17 @@ var _ MappedNullable = &EvalResult{}
 
 // EvalResult struct for EvalResult
 type EvalResult struct {
-	FlagID *int64 `json:"flagID,omitempty"`
-	FlagKey *string `json:"flagKey,omitempty"`
-	FlagSnapshotID *int64 `json:"flagSnapshotID,omitempty"`
-	FlagTags []string `json:"flagTags,omitempty"`
-	SegmentID NullableInt64 `json:"segmentID,omitempty"`
-	VariantID NullableInt64 `json:"variantID,omitempty"`
-	VariantKey NullableString `json:"variantKey,omitempty"`
+	FlagID            *int64                 `json:"flagID,omitempty"`
+	FlagKey           *string                `json:"flagKey,omitempty"`
+	FlagSnapshotID    *int64                 `json:"flagSnapshotID,omitempty"`
+	FlagTags          []string               `json:"flagTags,omitempty"`
+	SegmentID         NullableInt64          `json:"segmentID,omitempty"`
+	VariantID         NullableInt64          `json:"variantID,omitempty"`
+	VariantKey        NullableString         `json:"variantKey,omitempty"`
 	VariantAttachment map[string]interface{} `json:"variantAttachment,omitempty"`
-	EvalContext *EvalContext `json:"evalContext,omitempty"`
-	Timestamp *time.Time `json:"timestamp,omitempty"`
-	EvalDebugLog *EvalDebugLog `json:"evalDebugLog,omitempty"`
+	EvalContext       *EvalContext           `json:"evalContext,omitempty"`
+	Timestamp         *int64                 `json:"timestamp,omitempty"`
+	EvalDebugLog      *EvalDebugLog          `json:"evalDebugLog,omitempty"`
 }
 
 // NewEvalResult instantiates a new EvalResult object
@@ -211,6 +210,7 @@ func (o *EvalResult) HasSegmentID() bool {
 func (o *EvalResult) SetSegmentID(v int64) {
 	o.SegmentID.Set(&v)
 }
+
 // SetSegmentIDNil sets the value for SegmentID to be an explicit nil
 func (o *EvalResult) SetSegmentIDNil() {
 	o.SegmentID.Set(nil)
@@ -253,6 +253,7 @@ func (o *EvalResult) HasVariantID() bool {
 func (o *EvalResult) SetVariantID(v int64) {
 	o.VariantID.Set(&v)
 }
+
 // SetVariantIDNil sets the value for VariantID to be an explicit nil
 func (o *EvalResult) SetVariantIDNil() {
 	o.VariantID.Set(nil)
@@ -295,6 +296,7 @@ func (o *EvalResult) HasVariantKey() bool {
 func (o *EvalResult) SetVariantKey(v string) {
 	o.VariantKey.Set(&v)
 }
+
 // SetVariantKeyNil sets the value for VariantKey to be an explicit nil
 func (o *EvalResult) SetVariantKeyNil() {
 	o.VariantKey.Set(nil)
@@ -371,9 +373,9 @@ func (o *EvalResult) SetEvalContext(v EvalContext) {
 }
 
 // GetTimestamp returns the Timestamp field value if set, zero value otherwise.
-func (o *EvalResult) GetTimestamp() time.Time {
+func (o *EvalResult) GetTimestamp() int64 {
 	if o == nil || IsNil(o.Timestamp) {
-		var ret time.Time
+		var ret int64
 		return ret
 	}
 	return *o.Timestamp
@@ -381,7 +383,7 @@ func (o *EvalResult) GetTimestamp() time.Time {
 
 // GetTimestampOk returns a tuple with the Timestamp field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *EvalResult) GetTimestampOk() (*time.Time, bool) {
+func (o *EvalResult) GetTimestampOk() (*int64, bool) {
 	if o == nil || IsNil(o.Timestamp) {
 		return nil, false
 	}
@@ -397,8 +399,8 @@ func (o *EvalResult) HasTimestamp() bool {
 	return false
 }
 
-// SetTimestamp gets a reference to the given time.Time and assigns it to the Timestamp field.
-func (o *EvalResult) SetTimestamp(v time.Time) {
+// SetTimestamp gets a reference to the given int64 and assigns it to the Timestamp field.
+func (o *EvalResult) SetTimestamp(v int64) {
 	o.Timestamp = &v
 }
 
@@ -435,7 +437,7 @@ func (o *EvalResult) SetEvalDebugLog(v EvalDebugLog) {
 }
 
 func (o EvalResult) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -515,5 +517,3 @@ func (v *NullableEvalResult) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

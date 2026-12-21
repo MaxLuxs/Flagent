@@ -46,7 +46,7 @@ class TestEvalResult(unittest.TestCase):
                 variant_key = '',
                 variant_attachment = { },
                 eval_context = {"flagID":1,"entityID":"user123","entityType":"user","entityContext":{"region":"US","tier":"premium"},"enableDebug":false},
-                timestamp = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                timestamp = 1704067200000,
                 eval_debug_log = {"msg":"Evaluation completed","segmentDebugLogs":[{"segmentID":1,"msg":"Segment matched"}]}
             )
         else:

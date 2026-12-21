@@ -26,7 +26,6 @@ import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
 import com.flagent.client.model.EvalContext;
 import com.flagent.client.model.EvalDebugLog;
-import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -91,7 +90,7 @@ public class EvalResult {
 
   public static final String JSON_PROPERTY_TIMESTAMP = "timestamp";
   @jakarta.annotation.Nullable
-  private OffsetDateTime timestamp;
+  private Long timestamp;
 
   public static final String JSON_PROPERTY_EVAL_DEBUG_LOG = "evalDebugLog";
   @jakarta.annotation.Nullable
@@ -380,7 +379,7 @@ public class EvalResult {
   }
 
 
-  public EvalResult timestamp(@jakarta.annotation.Nullable OffsetDateTime timestamp) {
+  public EvalResult timestamp(@jakarta.annotation.Nullable Long timestamp) {
     this.timestamp = timestamp;
     return this;
   }
@@ -392,14 +391,14 @@ public class EvalResult {
   @jakarta.annotation.Nullable
   @JsonProperty(value = JSON_PROPERTY_TIMESTAMP, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public OffsetDateTime getTimestamp() {
+  public Long getTimestamp() {
     return timestamp;
   }
 
 
   @JsonProperty(value = JSON_PROPERTY_TIMESTAMP, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setTimestamp(@jakarta.annotation.Nullable OffsetDateTime timestamp) {
+  public void setTimestamp(@jakarta.annotation.Nullable Long timestamp) {
     this.timestamp = timestamp;
   }
 

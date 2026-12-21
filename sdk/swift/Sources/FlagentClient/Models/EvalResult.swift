@@ -21,10 +21,11 @@ public struct EvalResult: Codable, JSONEncodable, Hashable {
     public var variantKey: String?
     public var variantAttachment: [String: AnyCodable]?
     public var evalContext: EvalContext?
-    public var timestamp: Date?
+    /** Evaluation time as Unix epoch milliseconds */
+    public var timestamp: Int64?
     public var evalDebugLog: EvalDebugLog?
 
-    public init(flagID: Int64? = nil, flagKey: String? = nil, flagSnapshotID: Int64? = nil, flagTags: [String]? = nil, segmentID: Int64? = nil, variantID: Int64? = nil, variantKey: String? = nil, variantAttachment: [String: AnyCodable]? = nil, evalContext: EvalContext? = nil, timestamp: Date? = nil, evalDebugLog: EvalDebugLog? = nil) {
+    public init(flagID: Int64? = nil, flagKey: String? = nil, flagSnapshotID: Int64? = nil, flagTags: [String]? = nil, segmentID: Int64? = nil, variantID: Int64? = nil, variantKey: String? = nil, variantAttachment: [String: AnyCodable]? = nil, evalContext: EvalContext? = nil, timestamp: Int64? = nil, evalDebugLog: EvalDebugLog? = nil) {
         self.flagID = flagID
         self.flagKey = flagKey
         self.flagSnapshotID = flagSnapshotID
