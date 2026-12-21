@@ -72,7 +72,7 @@ export FLAGENT_JWT_AUTH_SECRET='replace-with-a-unique-secret-32chars-min'
 docker compose up -d
 ```
 
-Compose requires those env vars, enables JWT, and pins `ghcr.io/maxluxs/flagent:0.2.0` unless `FLAGENT_IMAGE` is set.
+Compose requires those env vars and enables JWT. The compose file still pins `ghcr.io/maxluxs/flagent:0.1.7` until the 0.2.0 image is published; override with `FLAGENT_IMAGE`.
 
 #### Build from Source
 
