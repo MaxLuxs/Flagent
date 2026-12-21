@@ -122,8 +122,8 @@ object MetricDataPoints : LongIdTable("metric_data_points") {
     val createdAt = datetime("created_at")
     init {
         // Match existing DB index names to avoid Exposed warnings
-        index("metric_data_points_flag_id_timestamp", true, flagId, timestamp)
-        index("metric_data_points_flag_key_timestamp", true, flagKey, timestamp)
+        index("metric_data_points_flag_id_timestamp", false, flagId, timestamp)
+        index("metric_data_points_flag_key_timestamp", false, flagKey, timestamp)
     }
 }
 

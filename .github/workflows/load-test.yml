@@ -123,64 +123,79 @@ jobs:
             -e BASE_URL=http://localhost:8000 \
             --out json=evaluation-results.json \
             --summary-export=evaluation-summary.json \
-            || echo "Evaluation load test completed with warnings"
+            --summary-trend-stats='avg,min,med,max,p(90),p(95),p(99)' \
+            --no-thresholds
 
       - name: Run Metrics Load Test
         if: ${{ github.event.inputs.scenario == 'metrics' || github.event.inputs.scenario == 'all' || github.event.inputs.scenario == '' }}
         run: |
           k6 run infrastructure/load-tests/metrics-load-test.js \
+            -e BASE_URL=http://localhost:8000 \
             --out json=metrics-results.json \
             --summary-export=metrics-summary.json \
-            || echo "Load test completed with warnings"
+            --summary-trend-stats='avg,min,med,max,p(90),p(95),p(99)' \
+            --no-thresholds
 
       - name: Run Anomaly Detection Load Test
         if: ${{ github.event.inputs.scenario == 'anomaly' || github.event.inputs.scenario == 'all' || github.event.inputs.scenario == '' }}
         run: |
           k6 run infrastructure/load-tests/anomaly-detection-load-test.js \
+            -e BASE_URL=http://localhost:8000 \
             --out json=anomaly-results.json \
             --summary-export=anomaly-summary.json \
-            || echo "Load test completed with warnings"
+            --summary-trend-stats='avg,min,med,max,p(90),p(95),p(99)' \
+            --no-thresholds
 
       - name: Parse Results
         id: parse_results
         run: |
-          # Parse evaluation summary
+          # k6 2 summary-export puts stats on the metric object; older k6 nested them under .values
+          k6_stat() {
+            local file="$1" metric="$2" field="$3"
+            jq -r --arg m "$metric" --arg f "$field" '
+              .metrics[$m] as $x
+              | if $x == null then empty
+                elif $x[$f] != null then $x[$f]
+                elif ($x.values != null and $x.values[$f] != null) then $x.values[$f]
+                else empty
+                end
+            ' "$file"
+          }
+          k6_rate() {
+            local file="$1" metric="$2"
+            jq -r --arg m "$metric" '
+              .metrics[$m] as $x
+              | if $x == null then empty
+                elif $x.rate != null then $x.rate
+                elif $x.value != null then $x.value
+                elif ($x.values != null and $x.values.rate != null) then $x.values.rate
+                else empty
+                end
+            ' "$file"
+          }
+
           if [ -f evaluation-summary.json ]; then
-            EVAL_P95=$(jq -r '.metrics.http_req_duration.values["p(95)"] // empty' evaluation-summary.json)
-            EVAL_P99=$(jq -r '.metrics.http_req_duration.values["p(99)"] // empty' evaluation-summary.json)
-            EVAL_RATE=$(jq -r '.metrics.http_reqs.values.rate // empty' evaluation-summary.json)
-            EVAL_ERROR=$(jq -r '.metrics.http_req_failed.values.rate // empty' evaluation-summary.json)
             {
-              echo "eval_p95=${EVAL_P95:-}"
-              echo "eval_p99=${EVAL_P99:-}"
-              echo "eval_rate=${EVAL_RATE:-}"
-              echo "eval_error_rate=${EVAL_ERROR:-}"
+              echo "eval_p95=$(k6_stat evaluation-summary.json http_req_duration 'p(95)')"
+              echo "eval_p99=$(k6_stat evaluation-summary.json http_req_duration 'p(99)')"
+              echo "eval_rate=$(k6_rate evaluation-summary.json http_reqs)"
+              echo "eval_error_rate=$(k6_rate evaluation-summary.json http_req_failed)"
             } >> "$GITHUB_OUTPUT"
           fi
 
-          # Parse metrics summary
           if [ -f metrics-summary.json ]; then
-            METRICS_P95=$(jq -r '.metrics.http_req_duration.values.["p(95)"]' metrics-summary.json)
-            METRICS_P99=$(jq -r '.metrics.http_req_duration.values.["p(99)"]' metrics-summary.json)
-            METRICS_ERROR_RATE=$(jq -r '.metrics.http_req_failed.values.rate' metrics-summary.json)
-
             {
-              echo "metrics_p95=${METRICS_P95}"
-              echo "metrics_p99=${METRICS_P99}"
-              echo "metrics_error_rate=${METRICS_ERROR_RATE}"
+              echo "metrics_p95=$(k6_stat metrics-summary.json http_req_duration 'p(95)')"
+              echo "metrics_p99=$(k6_stat metrics-summary.json http_req_duration 'p(99)')"
+              echo "metrics_error_rate=$(k6_rate metrics-summary.json http_req_failed)"
             } >> "$GITHUB_OUTPUT"
           fi
 
-          # Parse anomaly summary
           if [ -f anomaly-summary.json ]; then
-            ANOMALY_P95=$(jq -r '.metrics.http_req_duration.values.["p(95)"]' anomaly-summary.json)
-            ANOMALY_P99=$(jq -r '.metrics.http_req_duration.values.["p(99)"]' anomaly-summary.json)
-            ANOMALY_ERROR_RATE=$(jq -r '.metrics.http_req_failed.values.rate' anomaly-summary.json)
-
             {
-              echo "anomaly_p95=${ANOMALY_P95}"
-              echo "anomaly_p99=${ANOMALY_P99}"
-              echo "anomaly_error_rate=${ANOMALY_ERROR_RATE}"
+              echo "anomaly_p95=$(k6_stat anomaly-summary.json http_req_duration 'p(95)')"
+              echo "anomaly_p99=$(k6_stat anomaly-summary.json http_req_duration 'p(99)')"
+              echo "anomaly_error_rate=$(k6_rate anomaly-summary.json http_req_failed)"
             } >> "$GITHUB_OUTPUT"
           fi
 
@@ -188,7 +203,20 @@ jobs:
         run: |
           FAILED=0
 
+          require_metric() {
+            if [ -z "$1" ] || [ "$1" = "null" ]; then
+              echo "❌ Missing load-test metric: $2"
+              FAILED=1
+              return 1
+            fi
+            return 0
+          }
+
           # Evaluation API thresholds
+          if [ -f evaluation-summary.json ]; then
+            require_metric "${{ steps.parse_results.outputs.eval_p95 }}" "eval_p95" || true
+            require_metric "${{ steps.parse_results.outputs.eval_error_rate }}" "eval_error_rate" || true
+          fi
           if [ -n "${{ steps.parse_results.outputs.eval_p95 }}" ] && [ "${{ steps.parse_results.outputs.eval_p95 }}" != "null" ]; then
             if (( $(echo "${{ steps.parse_results.outputs.eval_p95 }} > 50" | bc -l 2>/dev/null || echo 0) )); then
               echo "❌ Evaluation API p95 (${{ steps.parse_results.outputs.eval_p95 }}ms) exceeds threshold (50ms)"
@@ -205,7 +233,11 @@ jobs:
           fi
 
           # Metrics API thresholds
-          if [ -n "${{ steps.parse_results.outputs.metrics_p95 }}" ]; then
+          if [ -f metrics-summary.json ]; then
+            require_metric "${{ steps.parse_results.outputs.metrics_p95 }}" "metrics_p95" || true
+            require_metric "${{ steps.parse_results.outputs.metrics_error_rate }}" "metrics_error_rate" || true
+          fi
+          if [ -n "${{ steps.parse_results.outputs.metrics_p95 }}" ] && [ "${{ steps.parse_results.outputs.metrics_p95 }}" != "null" ]; then
             if (( $(echo "${{ steps.parse_results.outputs.metrics_p95 }} > 500" | bc -l) )); then
               echo "❌ Metrics API p95 (${{ steps.parse_results.outputs.metrics_p95 }}ms) exceeds threshold (500ms)"
               FAILED=1
@@ -222,7 +254,10 @@ jobs:
           fi
 
           # Anomaly Detection thresholds
-          if [ -n "${{ steps.parse_results.outputs.anomaly_p95 }}" ]; then
+          if [ -f anomaly-summary.json ]; then
+            require_metric "${{ steps.parse_results.outputs.anomaly_p95 }}" "anomaly_p95" || true
+          fi
+          if [ -n "${{ steps.parse_results.outputs.anomaly_p95 }}" ] && [ "${{ steps.parse_results.outputs.anomaly_p95 }}" != "null" ]; then
             if (( $(echo "${{ steps.parse_results.outputs.anomaly_p95 }} > 2000" | bc -l) )); then
               echo "❌ Anomaly Detection p95 (${{ steps.parse_results.outputs.anomaly_p95 }}ms) exceeds threshold (2000ms)"
               FAILED=1
