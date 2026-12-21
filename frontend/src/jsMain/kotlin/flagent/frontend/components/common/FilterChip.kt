@@ -34,7 +34,7 @@ fun FilterChip(
                 style(LineStyle.Solid)
                 color(if (active) FlagentTheme.Primary else FlagentTheme.cardBorder(themeMode))
             }
-            borderRadius(16.px)
+            borderRadius(FlagentTheme.RadiusPill)
             fontSize(12.px)
             cursor("pointer")
         }

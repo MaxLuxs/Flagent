@@ -192,7 +192,7 @@ private fun FlagTableRow(
             style { padding(8.px, 10.px); textAlign("left"); maxWidth(280.px) }
         }) {
             Div({ style { display(DisplayStyle.Flex); flexWrap(FlexWrap.Wrap); gap(6.px); alignItems(AlignItems.Center) } }) {
-                Span({ style { display(DisplayStyle.InlineBlock); padding(2.px, 8.px); backgroundColor(FlagentTheme.PrimaryLight); color(FlagentTheme.PrimaryDark); borderRadius(4.px); fontSize(11.px); fontWeight("500") } }) {
+                Span({ style { display(DisplayStyle.InlineBlock); padding(2.px, 8.px); backgroundColor(FlagentTheme.PrimaryLight); color(FlagentTheme.PrimaryDark); borderRadius(FlagentTheme.RadiusPill); fontSize(11.px); fontWeight("500") } }) {
                     Text("#${flag.id}")
                 }
                 if (flag.variants.isNotEmpty()) {
@@ -224,7 +224,7 @@ private fun FlagTableRow(
                             margin(2.px, 4.px)
                             backgroundColor(FlagentTheme.Accent)
                             color(Color.white)
-                            borderRadius(12.px)
+                            borderRadius(FlagentTheme.RadiusCard)
                             fontSize(11.px)
                             fontWeight("500")
                             cursor("pointer")
@@ -783,7 +783,7 @@ fun FlagsList() {
                     style(LineStyle.Solid)
                     color(FlagentTheme.cardBorder(themeMode))
                 }
-                borderRadius(12.px)
+                borderRadius(FlagentTheme.RadiusCard)
                 property("box-shadow", "0 4px 12px ${FlagentTheme.Shadow}")
                 property("transition", "all 0.3s cubic-bezier(0.4, 0, 0.2, 1)")
             }
@@ -849,7 +849,7 @@ fun FlagsList() {
                             style(LineStyle.Solid)
                             color(FlagentTheme.cardBorder(themeMode))
                         }
-                        borderRadius(6.px)
+                        borderRadius(FlagentTheme.RadiusPill)
                         fontSize(14.px)
                         property("transition", "border-color 0.2s")
                     }
@@ -883,7 +883,7 @@ fun FlagsList() {
                             style(LineStyle.Solid)
                             color(if (createFlagDisabled) FlagentTheme.cardBorder(themeMode) else FlagentTheme.Success)
                         }
-                        borderRadius(8.px)
+                        borderRadius(FlagentTheme.RadiusPill)
                         cursor(if (createFlagDisabled) "not-allowed" else "pointer")
                         fontWeight("600")
                         fontSize(14.px)
@@ -930,7 +930,7 @@ fun FlagsList() {
                             style(LineStyle.Solid)
                             color(FlagentTheme.cardBorder(themeMode))
                         }
-                        borderRadius(8.px)
+                        borderRadius(FlagentTheme.RadiusPill)
                         fontSize(14.px)
                         cursor("pointer")
                         property("transition", "all 0.2s")
@@ -979,7 +979,7 @@ fun FlagsList() {
                     style(LineStyle.Solid)
                     color(FlagentTheme.cardBorder(themeMode))
                 }
-                borderRadius(8.px)
+                borderRadius(FlagentTheme.RadiusCard)
                 property("box-shadow", "0 1px 3px ${FlagentTheme.Shadow}")
             }
         }) {
@@ -1001,7 +1001,7 @@ fun FlagsList() {
                         style(LineStyle.Solid)
                         color(FlagentTheme.cardBorder(themeMode))
                     }
-                    borderRadius(6.px)
+                    borderRadius(FlagentTheme.RadiusPill)
                     fontSize(14.px)
                     color(FlagentTheme.text(themeMode))
                     property("transition", "border-color 0.2s")
@@ -1027,7 +1027,7 @@ fun FlagsList() {
                         style(LineStyle.Solid)
                         color(FlagentTheme.cardBorder(themeMode))
                     }
-                    borderRadius(6.px)
+                    borderRadius(FlagentTheme.RadiusPill)
                     fontSize(14.px)
                     color(FlagentTheme.text(themeMode))
                     property("transition", "border-color 0.2s")
@@ -1057,7 +1057,7 @@ fun FlagsList() {
                         style(LineStyle.Solid)
                         color(FlagentTheme.cardBorder(themeMode))
                     }
-                    borderRadius(6.px)
+                    borderRadius(FlagentTheme.RadiusPill)
                     fontSize(14.px)
                     backgroundColor(FlagentTheme.cardBg(themeMode))
                     color(FlagentTheme.text(themeMode))
@@ -1170,7 +1170,7 @@ fun FlagsList() {
                     style {
                         padding(8.px, 12.px)
                         border { width(1.px); style(LineStyle.Solid); color(FlagentTheme.cardBorder(themeMode)) }
-                        borderRadius(6.px)
+                        borderRadius(FlagentTheme.RadiusPill)
                         fontSize(13.px)
                         backgroundColor(FlagentTheme.cardBg(themeMode))
                         color(FlagentTheme.text(themeMode))
@@ -1191,7 +1191,7 @@ fun FlagsList() {
                         backgroundColor(FlagentTheme.inputBg(themeMode))
                         color(FlagentTheme.text(themeMode))
                         border { width(1.px); style(LineStyle.Solid); color(FlagentTheme.cardBorder(themeMode)) }
-                        borderRadius(6.px)
+                        borderRadius(FlagentTheme.RadiusPill)
                         cursor("pointer")
                         fontSize(13.px)
                     }
@@ -1241,7 +1241,7 @@ fun FlagsList() {
                     padding(8.px, 10.px)
                     marginBottom(12.px)
                     backgroundColor(FlagentTheme.PrimaryLight)
-                    borderRadius(8.px)
+                    borderRadius(FlagentTheme.RadiusCard)
                     border { width(1.px); style(LineStyle.Solid); color(FlagentTheme.Primary) }
                 }
             }) {
@@ -1264,7 +1264,7 @@ fun FlagsList() {
                         backgroundColor(FlagentTheme.Success)
                         color(Color.white)
                         border(0.px)
-                        borderRadius(6.px)
+                        borderRadius(FlagentTheme.RadiusPill)
                         cursor("pointer")
                         fontSize(13.px)
                         fontWeight("600")
@@ -1282,7 +1282,7 @@ fun FlagsList() {
                         backgroundColor(FlagentTheme.Error)
                         color(Color.white)
                         border(0.px)
-                        borderRadius(6.px)
+                        borderRadius(FlagentTheme.RadiusPill)
                         cursor("pointer")
                         fontSize(13.px)
                         fontWeight("600")
@@ -1297,7 +1297,7 @@ fun FlagsList() {
                         backgroundColor(FlagentTheme.cardBg(themeMode))
                         color(FlagentTheme.text(themeMode))
                         border(1.px, LineStyle.Solid, FlagentTheme.cardBorder(themeMode))
-                        borderRadius(6.px)
+                        borderRadius(FlagentTheme.RadiusPill)
                         cursor("pointer")
                         fontSize(13.px)
                     }
@@ -1327,7 +1327,7 @@ fun FlagsList() {
                         style {
                             padding(10.px, 14.px)
                             border { width(1.px); style(LineStyle.Solid); color(FlagentTheme.cardBorder(themeMode)) }
-                            borderRadius(6.px)
+                            borderRadius(FlagentTheme.RadiusPill)
                             fontSize(14.px)
                         }
                     }
@@ -1340,7 +1340,7 @@ fun FlagsList() {
                             backgroundColor(FlagentTheme.Primary)
                             color(Color.white)
                             border(0.px)
-                            borderRadius(6.px)
+                            borderRadius(FlagentTheme.RadiusPill)
                             cursor("pointer")
                             fontWeight("600")
                         }
@@ -1367,7 +1367,7 @@ fun FlagsList() {
                                 backgroundColor(FlagentTheme.inputBg(themeMode))
                                 color(FlagentTheme.text(themeMode))
                                 border { width(1.px); style(LineStyle.Solid); color(FlagentTheme.cardBorder(themeMode)) }
-                                borderRadius(6.px)
+                                borderRadius(FlagentTheme.RadiusPill)
                                 cursor("pointer")
                                 fontSize(13.px)
                             }
@@ -1385,7 +1385,7 @@ fun FlagsList() {
                                 backgroundColor(FlagentTheme.inputBg(themeMode))
                                 color(FlagentTheme.text(themeMode))
                                 border { width(1.px); style(LineStyle.Solid); color(FlagentTheme.cardBorder(themeMode)) }
-                                borderRadius(6.px)
+                                borderRadius(FlagentTheme.RadiusPill)
                                 cursor("pointer")
                                 fontSize(13.px)
                             }
@@ -1423,7 +1423,7 @@ fun FlagsList() {
                                 backgroundColor(FlagentTheme.inputBg(themeMode))
                                 color(FlagentTheme.text(themeMode))
                                 border { width(1.px); style(LineStyle.Solid); color(FlagentTheme.cardBorder(themeMode)) }
-                                borderRadius(6.px)
+                                borderRadius(FlagentTheme.RadiusPill)
                                 cursor("pointer")
                                 fontSize(13.px)
                             }
@@ -1458,7 +1458,7 @@ fun FlagsList() {
                     color(FlagentTheme.Error)
                     padding(10.px)
                     property("background-color", "rgba(239, 68, 68, 0.1)")
-                    borderRadius(5.px)
+                    borderRadius(FlagentTheme.RadiusPill)
                 }
             }) {
                 Text("${LocalizedStrings.error}: $err")
@@ -1577,7 +1577,7 @@ fun FlagsList() {
                             style(LineStyle.Solid)
                             color(FlagentTheme.cardBorder(themeMode))
                         }
-                        borderRadius(8.px)
+                        borderRadius(FlagentTheme.RadiusCard)
                     }
                 }) {
                     Icon(
@@ -1614,7 +1614,7 @@ fun FlagsList() {
                             style(LineStyle.Solid)
                             color(FlagentTheme.cardBorder(themeMode))
                         }
-                        borderRadius(12.px)
+                        borderRadius(FlagentTheme.RadiusCard)
                         overflow("hidden")
                         overflowX("auto")
                         property("box-shadow", "0 4px 16px ${FlagentTheme.Shadow}")
@@ -1956,7 +1956,7 @@ fun FlagsList() {
                         style(LineStyle.Solid)
                         color(FlagentTheme.cardBorder(themeMode))
                     }
-                    borderRadius(8.px)
+                    borderRadius(FlagentTheme.RadiusCard)
                     property("box-shadow", "0 2px 4px ${FlagentTheme.Shadow}")
                 }
             }) {
@@ -1975,7 +1975,7 @@ fun FlagsList() {
                             width(0.px)
                             style(LineStyle.None)
                         }
-                        borderRadius(6.px)
+                        borderRadius(FlagentTheme.RadiusPill)
                         cursor("pointer")
                         marginBottom(15.px)
                         fontWeight("600")
@@ -2014,7 +2014,7 @@ fun FlagsList() {
                                 textAlign("center")
                                 color(FlagentTheme.textLight(themeMode))
                                 backgroundColor(FlagentTheme.inputBg(themeMode))
-                                borderRadius(6.px)
+                                borderRadius(FlagentTheme.RadiusPill)
                             }
                         }) {
                             Icon(
@@ -2039,7 +2039,7 @@ fun FlagsList() {
                                     style(LineStyle.Solid)
                                     color(FlagentTheme.cardBorder(themeMode))
                                 }
-                                borderRadius(8.px)
+                                borderRadius(FlagentTheme.RadiusCard)
                                 overflow("hidden")
                                 overflowX("auto")
                             }
@@ -2222,7 +2222,7 @@ fun FlagsList() {
                                                             width(0.px)
                                                             style(LineStyle.None)
                                                         }
-                                                        borderRadius(6.px)
+                                                        borderRadius(FlagentTheme.RadiusPill)
                                                         cursor("pointer")
                                                         fontWeight("600")
                                                         fontSize(13.px)
@@ -2268,7 +2268,7 @@ fun FlagsList() {
                                                             width(0.px)
                                                             style(LineStyle.None)
                                                         }
-                                                        borderRadius(6.px)
+                                                        borderRadius(FlagentTheme.RadiusPill)
                                                         cursor("pointer")
                                                         fontWeight("600")
                                                         fontSize(13.px)

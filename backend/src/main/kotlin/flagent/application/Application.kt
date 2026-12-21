@@ -371,7 +371,7 @@ private fun Routing.configureStaticFiles() {
     )
     for (dir in explicitPaths) {
         if (dir.exists() && dir.isDirectory) {
-            staticFiles("/", dir) { default("index.html") }
+            serveFrontend(dir)
             logger.info { "Static files from config: ${dir.absolutePath}" }
             return
         }
@@ -387,9 +387,31 @@ private fun Routing.configureStaticFiles() {
     val frontendDir = fallbackPaths.firstOrNull { it.exists() && it.isDirectory }
 
     if (frontendDir != null) {
-        staticFiles("/", frontendDir) { default("index.html") }
+        serveFrontend(frontendDir)
         logger.info { "Static files serving enabled from: ${frontendDir.absolutePath}" }
     } else {
         logger.warn { "Frontend static files directory not found, static file serving disabled" }
     }
+}
+
+private fun Routing.serveFrontend(dir: File) {
+    staticFiles("/", dir) { default("index.html") }
+}
+
+internal fun resolveFrontendIndex(): File? {
+    val currentDir = File(System.getProperty("user.dir"))
+    val explicitPaths = listOfNotNull(
+        AppConfig.frontendStaticDir?.let { File(it) },
+        AppConfig.staticDir?.let { File(it) }
+    )
+    val dir = explicitPaths.firstOrNull { it.exists() && it.isDirectory }
+        ?: listOf(
+            File(currentDir, "frontend/build/kotlin-webpack/js/productionExecutable"),
+            File(currentDir, "frontend/build/kotlin-webpack/js/developmentExecutable"),
+            File(currentDir, "frontend/build/dist/js/productionExecutable"),
+            File(currentDir.parentFile, "frontend/build/kotlin-webpack/js/productionExecutable"),
+            File(currentDir.parentFile, "frontend/build/kotlin-webpack/js/developmentExecutable")
+        ).firstOrNull { it.exists() && it.isDirectory }
+    val index = dir?.let { File(it, "index.html") }
+    return index?.takeIf { it.exists() }
 }

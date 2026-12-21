@@ -151,7 +151,7 @@ fun Dashboard(tenantViewModel: TenantViewModel? = null) {
                 style {
                     padding(20.px)
                     backgroundColor(FlagentTheme.errorBg(themeMode))
-                    borderRadius(8.px)
+                    borderRadius(FlagentTheme.RadiusCard)
                     color(FlagentTheme.errorText(themeMode))
                 }
             }) {
@@ -222,7 +222,7 @@ fun Dashboard(tenantViewModel: TenantViewModel? = null) {
                         textAlign("center")
                         padding(48.px, 24.px)
                         backgroundColor(FlagentTheme.cardBg(themeMode))
-                        borderRadius(8.px)
+                        borderRadius(FlagentTheme.RadiusCard)
                         property("border", "1px solid ${FlagentTheme.cardBorder(themeMode)}")
                     }
                 }) {
@@ -241,7 +241,7 @@ fun Dashboard(tenantViewModel: TenantViewModel? = null) {
                             backgroundColor(FlagentTheme.Primary)
                             color(Color.white)
                             border(0.px)
-                            borderRadius(6.px)
+                            borderRadius(FlagentTheme.RadiusPill)
                             cursor("pointer")
                             fontSize(14.px)
                             fontWeight("600")
@@ -275,7 +275,7 @@ fun Dashboard(tenantViewModel: TenantViewModel? = null) {
                         style {
                             padding(16.px)
                             backgroundColor(FlagentTheme.warningBg(themeMode))
-                            borderRadius(8.px)
+                            borderRadius(FlagentTheme.RadiusCard)
                             marginBottom(16.px)
                             property("border", "1px solid ${FlagentTheme.cardBorder(themeMode)}")
                             display(DisplayStyle.Flex)
@@ -302,7 +302,7 @@ fun Dashboard(tenantViewModel: TenantViewModel? = null) {
                 Div({
                     style {
                         backgroundColor(FlagentTheme.cardBg(themeMode))
-                        borderRadius(8.px)
+                        borderRadius(FlagentTheme.RadiusCard)
                         padding(16.px)
                         property("box-shadow", FlagentTheme.ShadowCard)
                         property("border", "1px solid ${FlagentTheme.cardBorder(themeMode)}")
@@ -343,7 +343,7 @@ fun Dashboard(tenantViewModel: TenantViewModel? = null) {
                                     style {
                                         padding(6.px, 12.px)
                                         fontSize(12.px)
-                                        borderRadius(6.px)
+                                        borderRadius(FlagentTheme.RadiusPill)
                                         border(1.px, LineStyle.Solid, FlagentTheme.cardBorder(themeMode))
                                         backgroundColor(if (metricsPeriod == period) FlagentTheme.Primary else FlagentTheme.inputBg(themeMode))
                                         color(if (metricsPeriod == period) Color.white else FlagentTheme.text(themeMode))
@@ -410,7 +410,7 @@ fun Dashboard(tenantViewModel: TenantViewModel? = null) {
                     Div({
                         style {
                             backgroundColor(FlagentTheme.cardBg(themeMode))
-                            borderRadius(8.px)
+                            borderRadius(FlagentTheme.RadiusCard)
                             padding(16.px)
                             property("box-shadow", FlagentTheme.ShadowCard)
                             property("border", "1px solid ${FlagentTheme.cardBorder(themeMode)}")
@@ -434,7 +434,7 @@ fun Dashboard(tenantViewModel: TenantViewModel? = null) {
                 Div({
                     style {
                         backgroundColor(FlagentTheme.cardBg(themeMode))
-                        borderRadius(8.px)
+                        borderRadius(FlagentTheme.RadiusCard)
                         padding(16.px)
                         property("border", "1px solid ${FlagentTheme.cardBorder(themeMode)}")
                         marginBottom(16.px)
@@ -466,7 +466,7 @@ fun Dashboard(tenantViewModel: TenantViewModel? = null) {
                                     alignItems(AlignItems.Center)
                                     padding(8.px, 12.px)
                                     backgroundColor(FlagentTheme.inputBg(themeMode))
-                                    borderRadius(6.px)
+                                    borderRadius(FlagentTheme.RadiusPill)
                                     cursor("pointer")
                                 }
                                 onClick { Router.navigateTo(Route.FlagDetail(tf.flagId)) }
@@ -530,7 +530,7 @@ fun Dashboard(tenantViewModel: TenantViewModel? = null) {
                     Div({
                         style {
                             backgroundColor(FlagentTheme.cardBg(themeMode))
-                            borderRadius(8.px)
+                            borderRadius(FlagentTheme.RadiusCard)
                             padding(20.px)
                             property("box-shadow", FlagentTheme.ShadowCard)
                             marginBottom(20.px)
@@ -560,7 +560,7 @@ fun Dashboard(tenantViewModel: TenantViewModel? = null) {
                                     backgroundColor(FlagentTheme.Primary)
                                     color(Color.white)
                                     border(0.px)
-                                    borderRadius(6.px)
+                                    borderRadius(FlagentTheme.RadiusPill)
                                     cursor("pointer")
                                     fontSize(14.px)
                                 }
@@ -577,7 +577,7 @@ fun Dashboard(tenantViewModel: TenantViewModel? = null) {
                                 style {
                                     padding(12.px)
                                     backgroundColor(FlagentTheme.inputBg(themeMode))
-                                    borderRadius(6.px)
+                                    borderRadius(FlagentTheme.RadiusPill)
                                     marginBottom(10.px)
                                 }
                             }) {
@@ -611,7 +611,7 @@ fun Dashboard(tenantViewModel: TenantViewModel? = null) {
                 Div({
                     style {
                         backgroundColor(FlagentTheme.cardBg(themeMode))
-                        borderRadius(8.px)
+                        borderRadius(FlagentTheme.RadiusCard)
                         padding(16.px)
                         property("border", "1px solid ${FlagentTheme.cardBorder(themeMode)}")
                         marginBottom(16.px)
@@ -840,7 +840,7 @@ private fun HealthStatusCard(
     Div({
         style {
             backgroundColor(FlagentTheme.cardBg(themeMode))
-            borderRadius(8.px)
+            borderRadius(FlagentTheme.RadiusCard)
             padding(16.px)
             property("border", "1px solid ${FlagentTheme.cardBorder(themeMode)}")
             marginBottom(16.px)
@@ -898,7 +898,7 @@ private fun CrashOverviewSection(themeMode: ThemeMode, crashOverview: CrashListR
     Div({
         style {
             backgroundColor(FlagentTheme.cardBg(themeMode))
-            borderRadius(8.px)
+            borderRadius(FlagentTheme.RadiusCard)
             padding(16.px)
             property("border", "1px solid ${FlagentTheme.cardBorder(themeMode)}")
             marginBottom(16.px)
@@ -929,7 +929,7 @@ private fun CrashOverviewSection(themeMode: ThemeMode, crashOverview: CrashListR
                     backgroundColor(FlagentTheme.Primary)
                     color(Color.white)
                     border(0.px)
-                    borderRadius(6.px)
+                    borderRadius(FlagentTheme.RadiusPill)
                 }
                 onClick { Router.navigateTo(Route.Crash) }
             }) {
@@ -949,7 +949,7 @@ private fun CrashOverviewSection(themeMode: ThemeMode, crashOverview: CrashListR
                         style {
                             padding(8.px, 12.px)
                             backgroundColor(FlagentTheme.inputBg(themeMode))
-                            borderRadius(6.px)
+                            borderRadius(FlagentTheme.RadiusPill)
                             fontSize(13.px)
                             color(FlagentTheme.textLight(themeMode))
                         }
@@ -973,7 +973,7 @@ private fun QuickActionsSection(themeMode: ThemeMode) {
     Div({
         style {
             backgroundColor(FlagentTheme.cardBg(themeMode))
-            borderRadius(8.px)
+            borderRadius(FlagentTheme.RadiusCard)
             padding(16.px)
             property("box-shadow", FlagentTheme.ShadowCard)
         }
@@ -1027,7 +1027,7 @@ private fun StatCard(themeMode: ThemeMode, title: String, value: String, icon: S
     Div({
         style {
             backgroundColor(FlagentTheme.cardBg(themeMode))
-            borderRadius(8.px)
+            borderRadius(FlagentTheme.RadiusCard)
             padding(16.px)
             property("box-shadow", FlagentTheme.ShadowCard)
             property("transition", "transform 0.2s, box-shadow 0.2s")
@@ -1086,12 +1086,13 @@ private fun QuickLinkCard(
     onClick: () -> Unit
 ) {
     Button({
+        classes("flagent-card-btn")
         style {
             display(DisplayStyle.Block)
             textAlign("left")
             backgroundColor(FlagentTheme.cardBg(themeMode))
             border(1.px, LineStyle.Solid, FlagentTheme.cardBorder(themeMode))
-            borderRadius(8.px)
+            borderRadius(FlagentTheme.RadiusCard)
             padding(16.px)
             property("box-shadow", FlagentTheme.ShadowCard)
             property("transition", "transform 0.2s, box-shadow 0.2s")
@@ -1165,7 +1166,7 @@ private fun QuickActionButton(themeMode: ThemeMode, label: String, icon: String,
             padding(12.px, 16.px)
             backgroundColor(FlagentTheme.inputBg(themeMode))
             border(1.px, LineStyle.Solid, FlagentTheme.cardBorder(themeMode))
-            borderRadius(6.px)
+            borderRadius(FlagentTheme.RadiusPill)
             cursor("pointer")
             fontSize(14.px)
             fontWeight("500")

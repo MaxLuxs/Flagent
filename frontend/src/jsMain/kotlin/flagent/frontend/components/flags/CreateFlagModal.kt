@@ -62,7 +62,7 @@ fun CreateFlagModal(
                 property("backdrop-filter", "blur(12px)")
                 property("-webkit-backdrop-filter", "blur(12px)")
                 padding(16.px)
-                borderRadius(12.px)
+                borderRadius(FlagentTheme.RadiusCard)
                 width(100.percent)
                 property("max-width", "520px")
                 margin(24.px)
@@ -98,7 +98,7 @@ fun CreateFlagModal(
                         property("background-color", "transparent")
                         color(FlagentTheme.textLight(themeMode))
                         border { width(0.px); style(LineStyle.None) }
-                        borderRadius(4.px)
+                        borderRadius(FlagentTheme.RadiusPill)
                         cursor("pointer")
                         fontSize(20.px)
                         property("line-height", "1")
@@ -202,7 +202,7 @@ private fun CreateFlagTypeCard(
                 style(LineStyle.Solid)
                 color(FlagentTheme.cardBorder(themeMode))
             }
-            borderRadius(8.px)
+            borderRadius(FlagentTheme.RadiusCard)
             cursor("pointer")
             property("transition", "all 0.2s")
         }

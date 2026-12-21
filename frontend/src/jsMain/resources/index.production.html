@@ -51,7 +51,9 @@
         // Open Source Features (available in both editions)
         window.ENV_FEATURE_METRICS = window.ENV_FEATURE_METRICS || "true";
         window.ENV_FEATURE_SMART_ROLLOUT = window.ENV_FEATURE_SMART_ROLLOUT || "true";
-        window.ENV_FEATURE_ANOMALY_DETECTION = window.ENV_FEATURE_ANOMALY_DETECTION || "true";
+        window.ENV_FEATURE_ANOMALY_DETECTION = window.ENV_FEATURE_ANOMALY_DETECTION || "false";
+        window.ENV_FEATURE_PROJECTS = window.ENV_FEATURE_PROJECTS || "false";
+        window.ENV_FEATURE_CRASH_ANALYTICS = window.ENV_FEATURE_CRASH_ANALYTICS || "false";
         
         // Enterprise-Only Features (automatically disabled in open_source edition)
         window.ENV_FEATURE_MULTI_TENANCY = window.ENV_FEATURE_MULTI_TENANCY || "true";
@@ -125,7 +127,13 @@
             background-color: var(--input-bg);
             border: 1px solid var(--input-border);
             color: var(--input-text);
-            border-radius: 6px;
+            border-radius: var(--flagent-radius-md, 14px);
+        }
+        button {
+            border-radius: var(--flagent-radius-pill, 999px);
+        }
+        button.flagent-card-btn {
+            border-radius: var(--flagent-radius-card, 16px);
         }
         [data-theme="dark"] code, [data-theme="dark"] pre {
             color: var(--input-text);
@@ -261,6 +269,11 @@
             }
             .app-nav-logout {
                 padding: 6px 10px !important;
+                flex-shrink: 0;
+                white-space: nowrap;
+            }
+            .app-navbar-links {
+                min-width: 0;
             }
             .flagent-flags-table {
                 display: table !important;

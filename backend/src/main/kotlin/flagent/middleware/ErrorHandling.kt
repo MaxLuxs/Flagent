@@ -1,5 +1,6 @@
 package flagent.middleware
 
+import flagent.application.resolveFrontendIndex
 import flagent.config.AppConfig
 import io.ktor.http.*
 import io.ktor.server.application.*
@@ -48,11 +49,20 @@ fun Application.configureErrorHandling() {
 
         status(HttpStatusCode.NotFound) { call, _ ->
             val path = call.request.path()
-            if (path.startsWith("/api/")) {
+            if (path.startsWith("/api/") || path == "/api") {
                 call.respond(
                     HttpStatusCode.NotFound,
                     mapOf("error" to "Not found")
                 )
+                return@status
+            }
+            val lastSegment = path.substringAfterLast('/')
+            val reserved = path.startsWith("/docs") || path.startsWith("/openapi")
+            if (!reserved && !lastSegment.contains('.')) {
+                val index = resolveFrontendIndex()
+                if (index != null) {
+                    call.respondFile(index)
+                }
             }
         }
     }

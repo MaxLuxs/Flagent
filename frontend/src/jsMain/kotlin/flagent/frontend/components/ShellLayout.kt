@@ -11,6 +11,7 @@ import flagent.frontend.config.AppConfig
 import flagent.frontend.i18n.LocalizedStrings
 import flagent.frontend.navigation.Route
 import flagent.frontend.navigation.Router
+import flagent.frontend.navigation.isFlagDetailRoute
 import flagent.frontend.components.Icon
 import flagent.frontend.state.BackendOnboardingState
 import flagent.frontend.state.LocalGlobalState
@@ -156,8 +157,6 @@ fun ShellLayout(
                 }) {
                     Div({
                         style {
-                            maxWidth(1400.px)
-                            property("margin", "0 auto")
                             property("width", "100%")
                             property("box-sizing", "border-box")
                         }
@@ -207,8 +206,7 @@ private fun TopNavbar(
                 display(DisplayStyle.Flex)
                 justifyContent(JustifyContent.SpaceBetween)
                 alignItems(AlignItems.Center)
-                maxWidth(1400.px)
-                property("margin", "0 auto")
+                property("width", "100%")
                 gap(12.px)
             }
         }) {
@@ -222,7 +220,7 @@ private fun TopNavbar(
                         backgroundColor(Color.transparent)
                         color(Color.white)
                         border(0.px)
-                        borderRadius(8.px)
+                        borderRadius(FlagentTheme.RadiusPill)
                         cursor("pointer")
                         display(DisplayStyle.Flex)
                         alignItems(AlignItems.Center)
@@ -253,7 +251,7 @@ private fun TopNavbar(
                         opacity(0.9)
                         padding(3.px, 8.px)
                         property("background", "rgba(255,255,255,0.12)")
-                        borderRadius(8.px)
+                        borderRadius(FlagentTheme.RadiusPill)
                         fontWeight("500")
                     }
                 }) { Text(version.value) }
@@ -276,7 +274,7 @@ private fun TopNavbar(
                         backgroundColor(Color.transparent)
                         color(Color("rgba(255,255,255,0.85)"))
                         border(0.px)
-                        borderRadius(8.px)
+                        borderRadius(FlagentTheme.RadiusPill)
                         cursor("pointer")
                         fontSize(13.px)
                         display(DisplayStyle.Flex)
@@ -311,7 +309,7 @@ private fun TopNavbar(
                         alignItems(AlignItems.Center)
                         gap(6.px)
                         padding(8.px, 12.px)
-                        borderRadius(8.px)
+                        borderRadius(FlagentTheme.RadiusPill)
                         property("transition", "all 0.2s ease")
                     }
                     onMouseEnter {
@@ -333,7 +331,7 @@ private fun TopNavbar(
                         backgroundColor(Color.transparent)
                         color(Color("rgba(255,255,255,0.9)"))
                         border(0.px)
-                        borderRadius(8.px)
+                        borderRadius(FlagentTheme.RadiusPill)
                         cursor("pointer")
                         fontSize(18.px)
                         display(DisplayStyle.Flex)
@@ -367,10 +365,12 @@ private fun TopNavbar(
                                 backgroundColor(Color.transparent)
                                 color(Color.white)
                                 border(1.px, LineStyle.Solid, Color("rgba(255,255,255,0.4)"))
-                                borderRadius(8.px)
+                                borderRadius(FlagentTheme.RadiusPill)
                                 cursor("pointer")
                                 fontSize(13.px)
                                 fontWeight("600")
+                                property("flex-shrink", "0")
+                                property("white-space", "nowrap")
                                 property("transition", "all 0.2s ease")
                             }
                             onMouseEnter {
@@ -394,7 +394,7 @@ private fun TopNavbar(
                                 alignItems(AlignItems.Center)
                                 gap(6.px)
                                 padding(8.px, 12.px)
-                                borderRadius(8.px)
+                                borderRadius(FlagentTheme.RadiusPill)
                                 property("transition", "all 0.2s ease")
                             }
                             onClick { e -> e.preventDefault(); Router.navigateTo(Route.Login) }
@@ -490,7 +490,7 @@ private fun NavbarLink(url: String, icon: String, label: String, external: Boole
             alignItems(AlignItems.Center)
             gap(6.px)
             padding(8.px, 12.px)
-            borderRadius(8.px)
+            borderRadius(FlagentTheme.RadiusPill)
             property("transition", "all 0.2s ease")
         }
         onMouseEnter {
@@ -531,39 +531,12 @@ private fun Sidebar(
             property("backdrop-filter", "blur(8px)")
         }
     }) {
+        val flagsActive = route is Route.FlagsList || route is Route.CreateFlag || route.isFlagDetailRoute()
         SidebarLink(themeMode, LocalizedStrings.dashboardNav, "dashboard", Route.Dashboard.PATH, route is Route.Dashboard, onNavigate)
-        SidebarLink(themeMode, LocalizedStrings.flagsNav, "flag", Route.FlagsList.PATH, route is Route.FlagsList, onNavigate)
-        SidebarLink(themeMode, LocalizedStrings.experimentsNav, "science", Route.Experiments.PATH, route is Route.Experiments, onNavigate)
+        SidebarLink(themeMode, LocalizedStrings.flagsNav, "flag", Route.FlagsList.PATH, flagsActive, onNavigate)
         SidebarLink(themeMode, LocalizedStrings.segments, "segment", Route.Segments.PATH, route is Route.Segments, onNavigate)
-        SidebarLink(themeMode, LocalizedStrings.analyticsNav, "analytics", Route.Analytics.PATH, route is Route.Analytics, onNavigate)
-        if (AppConfig.Features.enableCrashAnalytics) {
-            SidebarLink(themeMode, LocalizedStrings.crashNav, "bug_report", Route.Crash.PATH, route is Route.Crash, onNavigate)
-        }
-        if (AppConfig.Features.enableProjects) {
-            SidebarLink(themeMode, "Projects", "folder", Route.Projects.PATH, route is Route.Projects || route is Route.ProjectDetail || route is Route.ApplicationDetail, onNavigate)
-        }
-        if (AppConfig.Features.enableAnomalyDetection && anomalyViewModel != null) {
-            Div({ style { position(Position.Relative) } }) {
-                SidebarLink(themeMode, LocalizedStrings.alertsNav, "notifications", Route.Alerts.PATH, route is Route.Alerts, onNavigate)
-                if (anomalyViewModel.alerts.isNotEmpty()) {
-                    Span({
-                        style {
-                            position(Position.Absolute)
-                            property("top", "8px")
-                            property("right", "12px")
-                            backgroundColor(FlagentTheme.Error)
-                            color(Color.white)
-                            fontSize(10.px)
-                            fontWeight("bold")
-                            padding(2.px, 5.px)
-                            borderRadius(8.px)
-                            minWidth(16.px)
-                            textAlign("center")
-                        }
-                    }) { Text(anomalyViewModel.alerts.size.toString()) }
-                }
-            }
-        }
+        SidebarLink(themeMode, flagent.frontend.i18n.LocalizedStrings.debugConsole, "bug_report", "/debug", route is Route.DebugConsole, onNavigate)
+        SidebarLink(themeMode, flagent.frontend.i18n.LocalizedStrings.settingsNav, "settings", Route.Settings.PATH, route is Route.Settings, onNavigate)
         Div(attrs = {
             style {
                 property("border-top", "1px solid ${FlagentTheme.cardBorder(themeMode)}")
@@ -571,11 +544,39 @@ private fun Sidebar(
                 paddingTop(8.px)
             }
         }) {
-            SidebarLink(themeMode, flagent.frontend.i18n.LocalizedStrings.debugConsole, "bug_report", "/debug", route is Route.DebugConsole, onNavigate)
+            SidebarLink(themeMode, LocalizedStrings.experimentsNav, "science", Route.Experiments.PATH, route is Route.Experiments, onNavigate)
+            SidebarLink(themeMode, LocalizedStrings.analyticsNav, "analytics", Route.Analytics.PATH, route is Route.Analytics, onNavigate)
+            if (AppConfig.Features.enableCrashAnalytics) {
+                SidebarLink(themeMode, LocalizedStrings.crashNav, "bug_report", Route.Crash.PATH, route is Route.Crash, onNavigate)
+            }
+            if (AppConfig.Features.enableProjects) {
+                SidebarLink(themeMode, "Projects", "folder", Route.Projects.PATH, route is Route.Projects || route is Route.ProjectDetail || route is Route.ApplicationDetail, onNavigate)
+            }
+            if (AppConfig.Features.enableAnomalyDetection && anomalyViewModel != null) {
+                Div({ style { position(Position.Relative) } }) {
+                    SidebarLink(themeMode, LocalizedStrings.alertsNav, "notifications", Route.Alerts.PATH, route is Route.Alerts, onNavigate)
+                    if (anomalyViewModel.alerts.isNotEmpty()) {
+                        Span({
+                            style {
+                                position(Position.Absolute)
+                                property("top", "8px")
+                                property("right", "12px")
+                                backgroundColor(FlagentTheme.Error)
+                                color(Color.white)
+                                fontSize(10.px)
+                                fontWeight("bold")
+                                padding(2.px, 5.px)
+                                borderRadius(FlagentTheme.RadiusPill)
+                                minWidth(16.px)
+                                textAlign("center")
+                            }
+                        }) { Text(anomalyViewModel.alerts.size.toString()) }
+                    }
+                }
+            }
             if (AppConfig.Features.enableMultiTenancy) {
                 SidebarLink(themeMode, flagent.frontend.i18n.LocalizedStrings.tenantsNav, "business", Route.Tenants.PATH, route is Route.Tenants, onNavigate)
             }
-            SidebarLink(themeMode, flagent.frontend.i18n.LocalizedStrings.settingsNav, "settings", Route.Settings.PATH, route is Route.Settings, onNavigate)
         }
     }
 }
