@@ -3,7 +3,8 @@ import XCTest
 
 final class FlagentClientSmokeTests: XCTestCase {
     func testDefaultBasePath() {
-        XCTAssertEqual(FlagentClientAPI.basePath, "http://localhost:18000/api/v1")
+        // basePath is process-global and Flagent.builder() overwrites it.
+        XCTAssertEqual(FlagentClientAPI.defaultBasePath, "http://localhost:18000/api/v1")
     }
 
     func testEvalContextAndResultRoundTripFields() {
