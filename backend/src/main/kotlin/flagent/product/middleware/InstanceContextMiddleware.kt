@@ -34,7 +34,11 @@ class InstanceContextMiddleware(
                 ?.removePrefix("Bearer ")
                 ?.trim()
                 ?.takeIf { it.isNotBlank() }
-            val ctx = withContext(Dispatchers.IO) { resolve(bearer) }
+            val ctx = if (bearer.isNullOrBlank()) {
+                InstanceScope.context()
+            } else {
+                withContext(Dispatchers.IO) { resolve(bearer) }
+            }
             call.attributes.put(TenantContextKey, ctx)
         }
     }

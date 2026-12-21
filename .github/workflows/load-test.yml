@@ -71,7 +71,7 @@ jobs:
         run: chmod +x gradlew
 
       - name: Build Flagent
-        run: ./gradlew :backend:build -x test --no-daemon
+        run: ./gradlew :backend:shadowJar -x test --no-daemon
 
       - name: Start Flagent Server
         env:
@@ -80,7 +80,7 @@ jobs:
           FLAGENT_DB_DBCONNECTIONSTR: jdbc:postgresql://localhost:5432/flagent?user=flagent&password=flagent
           FLAGENT_ALLOW_INSECURE_DEFAULTS: "true"
         run: |
-          ./gradlew :backend:run --no-daemon &
+          java -jar backend/build/libs/backend-all.jar > flagent.log 2>&1 &
           echo $! > flagent.pid
 
           # Wait for server to start
@@ -94,7 +94,11 @@ jobs:
           done
 
           # Verify server is running
-          curl -f http://localhost:8000/api/v1/health || exit 1
+          if ! curl -f http://localhost:8000/api/v1/health; then
+            echo "Flagent failed to start"
+            tail -n 200 flagent.log || true
+            exit 1
+          fi
 
       - name: Setup test data
         run: |

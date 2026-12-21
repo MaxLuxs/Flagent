@@ -108,6 +108,7 @@ object ProductBootstrap {
                 Applications,
                 Instances
             )
+            ensureMetricAggregationIndex()
         }
         val tenantRepository = TenantRepository(context)
         runBlocking { InstanceScope.ensure(tenantRepository) }
@@ -164,6 +165,12 @@ object ProductBootstrap {
         routing.configureSlackRoutes(slackNotificationService)
         logger.info { "Self-hosted product routes registered" }
     }
+}
+
+internal fun ensureMetricAggregationIndex() {
+    TransactionManager.current().exec(
+        """CREATE INDEX IF NOT EXISTS metric_data_points_flag_type_timestamp ON metric_data_points (flag_id, metric_type, "timestamp")"""
+    )
 }
 
 internal fun relaxMetricTimestampIndexes() {

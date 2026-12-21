@@ -124,6 +124,7 @@ object MetricDataPoints : LongIdTable("metric_data_points") {
         // Match existing DB index names to avoid Exposed warnings
         index("metric_data_points_flag_id_timestamp", false, flagId, timestamp)
         index("metric_data_points_flag_key_timestamp", false, flagKey, timestamp)
+        index("metric_data_points_flag_type_timestamp", false, flagId, metricType, timestamp)
     }
 }
 

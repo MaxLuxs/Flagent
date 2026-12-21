@@ -67,6 +67,26 @@ class ProductMetricsAndAlertsTest {
     }
 
     @Test
+    fun saveBatchAssignsIdsAndKeepsRowsQueryable() = runBlocking {
+        val now = 1_700_000_000_100L
+        val saved = metrics.saveBatch(
+            listOf(
+                metric(variantId = 1, value = 0.91, timestamp = now),
+                metric(variantId = 2, value = 0.82, timestamp = now + 1)
+            )
+        )
+        assertEquals(2, saved.size)
+        assertTrue(saved.all { it.id > 0 })
+        assertTrue(saved[0].id != saved[1].id)
+
+        val listed = metrics.findByFlagId(1, now - 1, now + 10)
+        assertEquals(2, listed.size)
+        val agg = metrics.getAggregation(1, MetricDataPoint.MetricType.SUCCESS_RATE, now - 1, now + 10)
+        assertNotNull(agg)
+        assertEquals(2, agg.count)
+    }
+
+    @Test
     fun severalAlertsForOneFlagCanBeSavedAndResolved() = runBlocking {
         val first = alerts.saveAlert(alert("SUCCESS_RATE drop"))
         val second = alerts.saveAlert(alert("ERROR_RATE spike"))

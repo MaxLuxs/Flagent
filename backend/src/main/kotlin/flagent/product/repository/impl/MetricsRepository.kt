@@ -47,22 +47,22 @@ class MetricsRepository(
     }
 
     override suspend fun saveBatch(metrics: List<MetricDataPoint>): List<MetricDataPoint> = dbQuery {
-        metrics.map { m ->
-            val id = MetricDataPoints.insert {
-                it[flagId] = m.flagId
-                it[flagKey] = m.flagKey
-                it[segmentId] = m.segmentId
-                it[variantId] = m.variantId
-                it[variantKey] = m.variantKey
-                it[MetricDataPoints.metricType] = m.metricType.name
-                it[MetricDataPoints.metricValue] = m.metricValue.toBigDecimal()
-                it[timestamp] = m.timestamp
-                it[entityId] = m.entityId
-                it[tenantId] = m.tenantId
-                it[createdAt] = LocalDateTime.now()
-            }[MetricDataPoints.id].value
-            m.copy(id = id)
+        if (metrics.isEmpty()) return@dbQuery emptyList()
+        val now = LocalDateTime.now()
+        val rows = MetricDataPoints.batchInsert(metrics) { m ->
+            this[MetricDataPoints.flagId] = m.flagId
+            this[MetricDataPoints.flagKey] = m.flagKey
+            this[MetricDataPoints.segmentId] = m.segmentId
+            this[MetricDataPoints.variantId] = m.variantId
+            this[MetricDataPoints.variantKey] = m.variantKey
+            this[MetricDataPoints.metricType] = m.metricType.name
+            this[MetricDataPoints.metricValue] = m.metricValue.toBigDecimal()
+            this[MetricDataPoints.timestamp] = m.timestamp
+            this[MetricDataPoints.entityId] = m.entityId
+            this[MetricDataPoints.tenantId] = m.tenantId
+            this[MetricDataPoints.createdAt] = now
         }
+        metrics.mapIndexed { i, m -> m.copy(id = rows[i][MetricDataPoints.id].value) }
     }
 
     override suspend fun findByFlagId(
@@ -125,7 +125,9 @@ class MetricsRepository(
         windowEndMs: Long,
         tenantId: String?
     ): List<MetricAggregation> = dbQuery {
-        flagIds.mapNotNull { flagId -> getAggregation(flagId, metricType, windowStartMs, windowEndMs, null, tenantId) }
+        flagIds.mapNotNull { flagId ->
+            aggregateMetrics(flagId, metricType, windowStartMs, windowEndMs, null, tenantId)
+        }
     }
 
     override suspend fun deleteOlderThan(timestamp: Long, tenantId: String?): Int = dbQuery {
