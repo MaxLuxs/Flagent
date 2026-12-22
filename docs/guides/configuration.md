@@ -131,6 +131,8 @@ FLAGENT_EVAL_DEBUG_ENABLED=true
 FLAGENT_EVAL_LOGGING_ENABLED=true
 ```
 
+When `FLAGENT_JWT_AUTH_ENABLED=true`, `GET /api/v1/realtime/sse` requires a management JWT (`Authorization: Bearer` or the `access_token` cookie).
+
 ### Cache Configuration
 
 ```bash

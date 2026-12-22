@@ -85,7 +85,9 @@ class ProductJwtRbacTest {
             "/api/v1/anomaly/alerts",
             "/api/v1/slack/status",
             "/tenants/me/users",
-            "/tenants/me/sso/providers"
+            "/tenants/me/sso/providers",
+            "/realtime/sse/health",
+            "/api/v1/realtime/sse/health"
         )
         for (path in paths) {
             val response = client.get(path)
@@ -198,6 +200,11 @@ class ProductJwtRbacTest {
             header(HttpHeaders.Authorization, "Bearer $token")
         }
         assertEquals(HttpStatusCode.OK, flags.status, flags.bodyAsText())
+
+        val sseHealth = client.get("/api/v1/realtime/sse/health") {
+            header(HttpHeaders.Authorization, "Bearer $token")
+        }
+        assertEquals(HttpStatusCode.OK, sseHealth.status, sseHealth.bodyAsText())
     }
 
     @Test

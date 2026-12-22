@@ -2,6 +2,7 @@ package flagent.middleware
 
 import flagent.config.AppConfig
 import io.ktor.http.*
+import io.ktor.http.auth.HttpAuthHeader
 import io.ktor.server.application.*
 import io.ktor.server.application.pluginOrNull
 import io.ktor.server.auth.*
@@ -45,6 +46,13 @@ fun io.ktor.server.auth.AuthenticationConfig.addJwtProvider() {
     jwt("jwt") {
         realm = AppConfig.jwtAuthNoTokenRedirectURL
         verifier(JWT.require(algorithm).build())
+        // EventSource cannot set Authorization; the console sends the JWT cookie instead.
+        authHeader { call ->
+            call.request.parseAuthorizationHeader()
+                ?: call.request.cookies[AppConfig.jwtAuthCookieTokenName]
+                    ?.takeIf { it.isNotBlank() }
+                    ?.let { HttpAuthHeader.Single("Bearer", it) }
+        }
         skipWhen { call ->
             val path = call.request.path()
             isWhitelisted(
