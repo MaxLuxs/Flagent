@@ -23,17 +23,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `GET /api/v1/audit-logs/export` downloads the same filter as JSON or CSV
 - Audit log list pages through results, 50 rows at a time
 
-### Security
-- Outgoing webhooks reject loopback, private, link-local, and metadata URLs unless the host is in `FLAGENT_WEBHOOK_ALLOWED_HOSTS`
-- Android sample crash reporter sends `FLAGENT_INGEST_KEY` when the sample is built with that env var
-
 ### Changed
 - Empty Crash page tells the operator to connect `FlagentCrashReporter.install()` in the SDK
 
 ### Security
+- Outgoing webhooks reject loopback, private, link-local, and metadata URLs unless the host is in `FLAGENT_WEBHOOK_ALLOWED_HOSTS`
+- Android sample crash reporter sends `FLAGENT_INGEST_KEY` when the sample is built with that env var
 - `FLAGENT_EVAL_DEBUG_ENABLED=false` drops evaluation constraint logs even if the client sends `enableDebug=true`. Docker, Compose, Helm, and k8s default this to false
-
-### Security
 - `/docs` and `/openapi` require management auth when JWT is enabled
 
 ## [0.2.2] - 2026-12-22
