@@ -101,6 +101,10 @@ sealed class Route {
         const val PATH = "/change-requests"
     }
 
+    object Environments : Route() {
+        const val PATH = "/environments"
+    }
+
     object Projects : Route() {
         const val PATH = "/projects"
     }
@@ -219,6 +223,7 @@ object Router {
             p == Route.Settings.PATH -> Route.Settings
             p == Route.Tenants.PATH -> Route.Tenants
             p == Route.ChangeRequests.PATH -> Route.ChangeRequests
+            p == Route.Environments.PATH -> Route.Environments
             p == Route.Projects.PATH -> Route.Projects
             p.startsWith("/projects/") && !p.contains("/applications/") -> {
                 val id = p.removePrefix("/projects/").trimEnd('/').toLongOrNull()
@@ -299,6 +304,7 @@ object Router {
             is Route.Settings -> Route.Settings.PATH
             is Route.Tenants -> Route.Tenants.PATH
             is Route.ChangeRequests -> Route.ChangeRequests.PATH
+            is Route.Environments -> Route.Environments.PATH
             is Route.Projects -> Route.Projects.PATH
             is Route.ProjectDetail -> this.path()
             is Route.ApplicationDetail -> this.path()

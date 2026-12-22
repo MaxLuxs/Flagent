@@ -2031,6 +2031,47 @@ object LocalizedStrings {
         "zh" -> "暂无变更请求"
         else -> "No change requests yet"
     }
+    val environmentsNav: String get() = when (currentLocale) {
+        "ru" -> "Окружения"
+        "zh" -> "环境"
+        else -> "Environments"
+    }
+    val environmentsTitle: String get() = environmentsNav
+    val environmentsSubtitle: String get() = when (currentLocale) {
+        "ru" -> "Список окружений и переключатель для фильтра флагов."
+        "zh" -> "环境列表，以及用于过滤开关的切换器。"
+        else -> "List environments and switch which ones the flag list uses."
+    }
+    val environmentsCreate: String get() = when (currentLocale) {
+        "ru" -> "Новое окружение"
+        "zh" -> "新建环境"
+        else -> "New environment"
+    }
+    val environmentsName: String get() = when (currentLocale) {
+        "ru" -> "Имя"
+        "zh" -> "名称"
+        else -> "Name"
+    }
+    val environmentsKey: String get() = when (currentLocale) {
+        "ru" -> "Ключ"
+        "zh" -> "键"
+        else -> "Key"
+    }
+    val environmentsUnavailable: String get() = when (currentLocale) {
+        "ru" -> "Окружения недоступны"
+        "zh" -> "环境不可用"
+        else -> "Environments unavailable"
+    }
+    val environmentsSelected: String get() = when (currentLocale) {
+        "ru" -> "выбрано"
+        "zh" -> "已选"
+        else -> "selected"
+    }
+    val environmentsAll: String get() = when (currentLocale) {
+        "ru" -> "Все окружения"
+        "zh" -> "全部环境"
+        else -> "All environments"
+    }
     val alertsNav: String get() = when (currentLocale) {
         "ru" -> "Оповещения"
         "zh" -> "告警"

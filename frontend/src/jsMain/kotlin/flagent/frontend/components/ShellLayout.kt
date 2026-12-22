@@ -271,6 +271,7 @@ private fun TopNavbar(
                 if (AppConfig.Features.enableMultiTenancy && tenantViewModel != null) {
                     TenantSwitcher(viewModel = tenantViewModel)
                 }
+                flagent.frontend.components.environments.EnvironmentSwitcher()
                 Button({
                     onClick { onOpenCommandBar() }
                     style {
@@ -568,6 +569,7 @@ private fun Sidebar(
         SidebarLink(themeMode, LocalizedStrings.segments, "segment", Route.Segments.PATH, route is Route.Segments, collapsed, onNavigate)
         SidebarLink(themeMode, LocalizedStrings.debugConsole, "terminal", "/debug", route is Route.DebugConsole, collapsed, onNavigate)
         SidebarLink(themeMode, LocalizedStrings.changeRequestsNav, "rule", Route.ChangeRequests.PATH, route is Route.ChangeRequests, collapsed, onNavigate)
+        SidebarLink(themeMode, LocalizedStrings.environmentsNav, "layers", Route.Environments.PATH, route is Route.Environments, collapsed, onNavigate)
         if (AppConfig.Features.enableProjects) {
             SidebarLink(themeMode, LocalizedStrings.projectsNav, "folder", Route.Projects.PATH, route is Route.Projects || route is Route.ProjectDetail || route is Route.ApplicationDetail, collapsed, onNavigate)
         }
