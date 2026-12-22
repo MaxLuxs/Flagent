@@ -7,10 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Compose overlay `docker-compose.keycloak.yml` starts Keycloak next to Flagent for a local OIDC login
+
 ### Security
 - Document accepted risk for distroless OS CVEs that still have no Debian trixie Fixed Version
 
 ## [0.2.1] - 2026-12-22
+
 
 ### Security
 - Product management routes (audit, change requests, environments, projects, crash list, anomaly, SSO write) require management auth when JWT is enabled
