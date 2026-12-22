@@ -25,8 +25,14 @@ object EnterpriseConfig {
 
     val ssoCallbackRedirectUrl: String =
         System.getenv("FLAGENT_SSO_CALLBACK_REDIRECT_URL") ?: "/"
+    /**
+     * SSO session JWT secret. Defaults to FLAGENT_JWT_AUTH_SECRET so admin login
+     * tokens and SSO tokens share one HMAC key unless an explicit dual-secret is set.
+     */
     val ssoJwtSecret: String =
-        System.getenv("FLAGENT_SSO_JWT_SECRET") ?: "your-secret-key-at-least-32-characters-long"
+        System.getenv("FLAGENT_SSO_JWT_SECRET")
+            ?: System.getenv("FLAGENT_JWT_AUTH_SECRET")
+            ?: "your-secret-key-at-least-32-characters-long"
 
     // Public Google OAuth for SaaS (optional)
     val googleClientId: String = System.getenv("FLAGENT_GOOGLE_CLIENT_ID") ?: ""

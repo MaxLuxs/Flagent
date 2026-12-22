@@ -264,6 +264,7 @@ FLAGENT_JWT_AUTH_SECRET=at-least-32-characters-secret
 
 - **Login:** Use `FLAGENT_ADMIN_EMAIL` as the login field (email, not username).
 - **JWT secret:** Must be at least 32 characters; used to sign tokens after login.
+- **SSO JWT secret:** `FLAGENT_SSO_JWT_SECRET` is optional. When unset, SSO session tokens use `FLAGENT_JWT_AUTH_SECRET`, so the admin Bearer from `/auth/login` is accepted by product RBAC. Set `FLAGENT_SSO_JWT_SECRET` only if you need a separate SSO signing key.
 - **Flow:** Set vars → start server → open UI → log in with email/password.
 
 ## Data Recording Configuration

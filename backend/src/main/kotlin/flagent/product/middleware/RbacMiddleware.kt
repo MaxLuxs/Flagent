@@ -1,6 +1,7 @@
 package flagent.product.middleware
 
 import flagent.api.constants.ApiConstants
+import flagent.config.AppConfig
 import flagent.product.domain.entity.Permission
 import flagent.product.domain.entity.TenantRole
 import flagent.product.service.RbacService
@@ -25,8 +26,9 @@ private data class RoutePermission(
 
 /**
  * RbacMiddleware - enforces permission checks on /api/v1/... routes.
- * Runs after TenantContextMiddleware. API key auth = full access (role=null -> ADMIN).
- * JWT auth = role from TenantUser. Paths not in the map are allowed.
+ * Runs after InstanceContextMiddleware. Null role is denied when JWT management
+ * auth is on. Local jar with JWT off keeps the previous open hatch.
+ * Paths not in the map are allowed.
  */
 class RbacMiddleware(
     private val rbacService: RbacService
@@ -172,6 +174,13 @@ class RbacMiddleware(
             val tenantContext = call.tenantContextOrNull() ?: return@intercept
             val requiredPermission = resolvePermission(path, call.request.httpMethod) ?: return@intercept
             if (!rbacService.hasPermission(tenantContext, requiredPermission)) {
+                // JWT off: keep anonymous hatch for local binary / CI that never issued a role.
+                if (!AppConfig.jwtAuthEnabled &&
+                    tenantContext.role == null &&
+                    tenantContext.customRoleId == null
+                ) {
+                    return@intercept
+                }
                 logger.debug("RBAC denied: path=$path method=${call.request.httpMethod} role=${tenantContext.role} customRoleId=${tenantContext.customRoleId} permission=$requiredPermission")
                 call.respond(HttpStatusCode.Forbidden, mapOf("error" to "Insufficient permissions: $requiredPermission"))
                 return@intercept

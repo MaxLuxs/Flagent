@@ -27,11 +27,12 @@ class RbacService(
     }
 
     /**
-     * Get effective permissions for role (nullable when API key, no user).
+     * Permissions for a known role. Null role has none — callers must not treat
+     * a missing role as admin.
      */
     fun getEffectivePermissions(tenantRole: TenantRole?): Set<Permission> {
         return when (tenantRole) {
-            null -> BuiltInRoles.ADMIN.permissions // API key = full access
+            null -> emptySet()
             else -> BuiltInRoles.fromTenantRole(tenantRole).permissions
         }
     }
@@ -47,14 +48,12 @@ class RbacService(
      * Check if tenant context has permission. Uses custom role when customRoleId is set.
      */
     suspend fun hasPermission(context: TenantContext, permission: Permission): Boolean {
-        if (context.role == null) return true  // API key = full access
         val customRoleId = context.customRoleId
-        return if (customRoleId != null && roleRepository != null) {
-            val perms = roleRepository.getPermissions(customRoleId)
-            perms.contains(permission)
-        } else {
-            hasPermission(context.role, permission)
+        if (customRoleId != null && roleRepository != null) {
+            return roleRepository.getPermissions(customRoleId).contains(permission)
         }
+        if (context.role == null) return false
+        return hasPermission(context.role, permission)
     }
 
     /**
