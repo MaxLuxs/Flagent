@@ -9,12 +9,12 @@ Official client SDKs for Flagent. Use them to evaluate feature flags, run A/B te
 | SDK | Platforms | Install | Docs |
 |-----|-----------|--------|------|
 | **Kotlin** | JVM, Android, KMP | Gradle: `com.flagent:kotlin-client` | [sdk/kotlin](https://github.com/MaxLuxs/Flagent/tree/main/sdk/kotlin) · [Sample](https://github.com/MaxLuxs/Flagent/tree/main/samples/kotlin) |
-| **JavaScript/TS** | Browser, Node.js | npm: `@flagent/sdk-js` | [sdk/javascript](https://github.com/MaxLuxs/Flagent/tree/main/sdk/javascript) · [Sample](https://github.com/MaxLuxs/Flagent/tree/main/samples/javascript) |
-| **Swift** | iOS, macOS | SPM / CocoaPods | [sdk/swift](https://github.com/MaxLuxs/Flagent/tree/main/sdk/swift) · [Sample](https://github.com/MaxLuxs/Flagent/tree/main/samples/swift) |
-| **Python** | 3.8+ | pip: `flagent-sdk` | [sdk/python](https://github.com/MaxLuxs/Flagent/tree/main/sdk/python) |
-| **Go** | Go 1.18+ | `go get` | [sdk/go](https://github.com/MaxLuxs/Flagent/tree/main/sdk/go) |
-| **Java** | JVM, Android | Maven/Gradle | [sdk/java](https://github.com/MaxLuxs/Flagent/tree/main/sdk/java) |
-| **Dart** | Flutter, Web | pub.dev | [sdk/dart](https://github.com/MaxLuxs/Flagent/tree/main/sdk/dart) |
+| **JavaScript/TS** | Browser, Node.js | Build from repo (not on npm yet) | [sdk/javascript](https://github.com/MaxLuxs/Flagent/tree/main/sdk/javascript) · [Sample](https://github.com/MaxLuxs/Flagent/tree/main/samples/javascript) |
+| **Swift** | iOS, macOS | SPM from GitHub tags | [sdk/swift](https://github.com/MaxLuxs/Flagent/tree/main/sdk/swift) · [Sample](https://github.com/MaxLuxs/Flagent/tree/main/samples/swift) |
+| **Python** | 3.8+ | Install from repo (not on PyPI yet) | [sdk/python](https://github.com/MaxLuxs/Flagent/tree/main/sdk/python) |
+| **Go** | Go 1.18+ | `go get` from this module path | [sdk/go](https://github.com/MaxLuxs/Flagent/tree/main/sdk/go) |
+| **Java** | JVM, Android | GitHub Packages (token with `read:packages`) | [sdk/java](https://github.com/MaxLuxs/Flagent/tree/main/sdk/java) |
+| **Dart** | Flutter, Web | Git path (not on pub.dev yet) | [sdk/dart](https://github.com/MaxLuxs/Flagent/tree/main/sdk/dart) |
 
 ### Enhanced SDKs (caching, offline, client-side eval where available)
 

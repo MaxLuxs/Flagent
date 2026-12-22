@@ -62,7 +62,7 @@ docker run -d -p 18000:18000 \
 - For production use Docker Compose with PostgreSQL (see below).
 - Local-only: `-e FLAGENT_ALLOW_INSECURE_DEFAULTS=true` if you must boot with a weak password.
 
-#### Using Docker Compose (PostgreSQL, production-ready)
+#### Using Docker Compose (PostgreSQL)
 
 ```bash
 git clone https://github.com/MaxLuxs/Flagent.git
@@ -109,11 +109,13 @@ Open your browser and navigate to:
 http://localhost:18000
 ```
 
-**Default credentials:**
-- Email: `admin@local`
-- Password: `admin`
+Sign in with `FLAGENT_ADMIN_EMAIL` and the password you set in `FLAGENT_ADMIN_PASSWORD`. The Docker image rejects the password `admin`.
 
 After login you will see the dashboard and the flags list.
+
+![Login](../assets/screenshots/screenshot-login.png)
+
+![Dashboard](../assets/screenshots/screenshot-dashboard.png)
 
 ![Flags list](../assets/screenshots/screenshot-flags-list.png)
 
@@ -143,10 +145,11 @@ Evaluate the flag from your app. Pick your platform (anchors): [Kotlin](#kotlin)
 
 #### Kotlin
 
-**Install:**
+**Install:** JVM artifacts are on GitHub Packages (`https://maven.pkg.github.com/MaxLuxs/Flagent`) and need a token with `read:packages`. They are not on Maven Central yet.
+
 ```kotlin
 dependencies {
-    implementation("com.flagent:kotlin-enhanced:0.4.0")  // use version from VERSION or Releases
+    implementation("com.flagent:kotlin-enhanced:0.2.1")
 }
 ```
 
@@ -155,8 +158,10 @@ dependencies {
 val client = Flagent.builder()
     .baseUrl("http://localhost:18000/api/v1")
     .build()
-val result = client.evaluate(flagKey = "my_first_flag", entityID = "user123")
-if (result.variantKey == "enabled") { /* feature is on */ }
+runBlocking {
+    val result = client.evaluate(flagKey = "my_first_flag", entityID = "user123")
+    if (result.variantKey == "enabled") { /* feature is on */ }
+}
 ```
 
 **Optional: OpenFeature-like KMP client:**
@@ -188,7 +193,7 @@ for a full example of this integration.
 
 **Install:**
 ```kotlin
-implementation("com.flagent:ktor-flagent:0.4.0")
+implementation("com.flagent:ktor-flagent:0.2.1")
 ```
 
 **Minimal code:**
@@ -211,7 +216,7 @@ val result = client?.evaluate(EvaluationRequest(flagKey = "my_first_flag", entit
 
 **Install:**
 ```kotlin
-implementation("com.flagent:flagent-spring-boot-starter:0.4.0")
+implementation("com.flagent:flagent-spring-boot-starter:0.2.1")
 ```
 
 **Minimal code (e.g. in a controller):**
@@ -228,10 +233,7 @@ EvalResult r = flagentFacade.evaluate(new EvalContext().flagKey("my_first_flag")
 
 #### JavaScript
 
-**Install:**
-```bash
-npm install @flagent/client
-```
+**Install:** the npm package is not published yet. Build from `sdk/javascript` or use a release asset.
 
 **Minimal code:**
 ```javascript
@@ -249,7 +251,7 @@ if (result.variantKey === 'enabled') { /* feature is on */ }
 
 **Install:**
 ```bash
-pip install flagent-python-client
+pip install ./sdk/python  # not on PyPI yet
 ```
 
 **Minimal code (async):**
@@ -274,7 +276,7 @@ asyncio.run(main())
 
 **Install (Swift Package Manager):**
 ```swift
-.package(url: "https://github.com/MaxLuxs/Flagent.git", from: "0.4.0")
+.package(url: "https://github.com/MaxLuxs/Flagent.git", from: "0.2.1")
 ```
 
 **Minimal code:**
@@ -323,7 +325,7 @@ dependencies:
       url: https://github.com/MaxLuxs/Flagent.git
       path: sdk/flutter-enhanced
 ```
-Or base Dart client from pub.dev: `flagent_client: ^0.1.6`.
+The Dart/Flutter packages are not on pub.dev yet. Use the git path above.
 
 **Minimal code (Flutter Enhanced):**
 ```dart
@@ -559,7 +561,7 @@ Use the version from the root [`VERSION`](https://github.com/MaxLuxs/Flagent/blo
 
 ```kotlin
 dependencies {
-    implementation("com.flagent:kotlin-enhanced:0.4.0")
+    implementation("com.flagent:kotlin-enhanced:0.2.1")
 }
 ```
 
@@ -572,7 +574,7 @@ val client = Flagent.builder()
 ### Python
 
 ```bash
-pip install flagent-python-client
+pip install ./sdk/python  # not on PyPI yet
 ```
 
 ```python
@@ -583,9 +585,7 @@ client = FlagentClient(base_url="http://localhost:18000/api/v1")
 
 ### JavaScript/Node.js
 
-```bash
-npm install @flagent/client
-```
+The npm package is not published yet. Build `sdk/javascript` or use a release asset.
 
 ```javascript
 import { FlagentClient } from '@flagent/client';
@@ -599,7 +599,7 @@ const client = new FlagentClient({
 
 ```swift
 // Package.swift
-.package(url: "https://github.com/MaxLuxs/Flagent.git", from: "0.4.0")
+.package(url: "https://github.com/MaxLuxs/Flagent.git", from: "0.2.1")
 ```
 
 ```swift

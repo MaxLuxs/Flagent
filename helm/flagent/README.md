@@ -34,16 +34,17 @@ helm install flagent ./flagent -f custom-values.yaml
 
 ## Quick Start
 
-### 1. Install with Default Values
+### 1. Install with required secrets
+
+`helm install` fails unless JWT secret (32+ chars), admin password, and PostgreSQL password are set:
 
 ```bash
-helm install my-flagent ./flagent
+helm install my-flagent ./flagent \
+  --set config.auth.jwt.secret='replace-with-a-unique-secret-32chars-min' \
+  --set config.auth.admin.password='replace-with-a-strong-password' \
+  --set config.database.password='replace-with-a-db-password' \
+  --set postgresql.auth.password='replace-with-a-db-password'
 ```
-
-This installs Flagent with:
-- 3 replicas
-- Embedded PostgreSQL (for testing)
-- ClusterIP service
 
 ### 2. Port-Forward to Access
 

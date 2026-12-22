@@ -188,7 +188,7 @@ jobs:
         run: |
           VERSION="${GITHUB_REF#refs/tags/v}"
           set +e
-          out=$(./gradlew :shared:publish :ktor-flagent:publish :kotlin-client:publish :kotlin-enhanced:publish :kotlin-debug-ui:publish :java-client:publish :flagent-spring-boot-starter:publish --no-daemon -Pversion="$VERSION" 2>&1)
+          out=$(./gradlew :shared:publish :ktor-flagent:publish :kotlin-client:publish :kotlin-enhanced:publish :kotlin-debug-ui:publish :java-client:publish :flagent-spring-boot-starter:publish :flagent-openfeature:publish --no-daemon -Pversion="$VERSION" 2>&1)
           code=$?
           set -e
           if [ $code -ne 0 ] && echo "$out" | grep -q "status code 409"; then

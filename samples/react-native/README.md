@@ -24,7 +24,7 @@ This sample uses local SDK paths. To run:
 
 1. **Start Flagent backend:**
    ```bash
-   cd backend && ./gradlew run
+   ./gradlew :backend:run
    ```
 
 2. **Install dependencies:**

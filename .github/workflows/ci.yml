@@ -67,6 +67,9 @@ jobs:
         run: ./gradlew :kotlin-client:jvmTest :kotlin-enhanced:jvmTest :kotlin-debug-ui:jvmTest :flagent-koin:jvmTest --no-daemon
         # kotlin-debug-ui:jvmTest is SKIPPED here (no display); actual run in job kotlin-debug-ui with xvfb
 
+      - name: Test OpenFeature Java provider
+        run: ./gradlew :flagent-openfeature:test --no-daemon
+
       - name: Compile Kotlin SDK Android targets
         run: ./gradlew :kotlin-client:compileAndroidMain :kotlin-enhanced:compileAndroidMain --no-daemon
 
@@ -372,3 +375,13 @@ jobs:
         with:
           name: playwright-report
           path: frontend/e2e/playwright-report/
+
+  quick_start:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source code
+        uses: actions/checkout@v4
+      - name: Quick Start from empty Docker state
+        run: |
+          chmod +x scripts/ci-quick-start.sh
+          scripts/ci-quick-start.sh

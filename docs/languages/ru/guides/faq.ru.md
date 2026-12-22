@@ -14,15 +14,13 @@ Flagent — open-source платформа для feature flags и экспер�
 
 ### Чем Flagent отличается от других решений?
 
-- **Современный стек**: Kotlin/Ktor, Kotlin Coroutines, высокая производительность
-- **Нативный Kotlin SDK**: полноценная поддержка Kotlin
-- **Self-Hosted**: полный контроль над инфраструктурой и данными
-- **Production-Ready**: Clean Architecture, лучшие практики
-- **Open Source**: активная разработка
+- **Стек**: Kotlin/Ktor, API и UI в одном процессе
+- **Self-hosted**: запускаете у себя и храните данные у себя
+- **Open Source**: Apache 2.0, active development
 
 ### Чем Flagent отличается от LaunchDarkly (и других)?
 
-Flagent — **Kotlin-native**, **self-hosted** и **open source** (Apache 2.0). В отличие от LaunchDarkly, вы запускаете Flagent у себя и владеете данными. Возможности: feature flags, A/B эксперименты, постепенные раскаты, kill switches, таргетинг, client-side evaluation (Kotlin Enhanced, Go Enhanced), аналитика крашей по флагам, Smart Rollout, Anomaly Detection, OAuth/OIDC SSO и RBAC. В приватном модуле остаются мультитенантность, биллинг и облачный signup.
+Flagent — **self-hosted** и **open source** (Apache 2.0). В отличие от LaunchDarkly, вы запускаете Flagent у себя и владеете данными. Возможности: feature flags, A/B эксперименты, постепенные раскаты, kill switches, таргетинг, client-side evaluation (Kotlin Enhanced, Go Enhanced), аналитика крашей по флагам, Smart Rollout, Anomaly Detection, OAuth/OIDC SSO и RBAC. Мультитенантность, биллинг и облачный signup в этот публичный репозиторий не входят.
 
 ### Нужен ли свой сервер?
 

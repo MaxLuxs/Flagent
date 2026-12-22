@@ -6,7 +6,7 @@ Common questions about Flagent and their answers.
 
 ### What is Flagent?
 
-Flagent is a production-ready, open-source feature flag and experimentation platform built with Kotlin/Ktor. It enables teams to safely deploy features, run A/B tests, and manage dynamic configurations with fine-grained targeting and real-time analytics.
+Flagent is a self-hosted, open-source feature flag and experimentation service built with Kotlin/Ktor. The project is in active development.
 
 ### Is Flagent free?
 
@@ -14,24 +14,19 @@ Yes! Flagent is open-source and licensed under Apache 2.0. You can use it for fr
 
 ### What makes Flagent different from other feature flag solutions?
 
-- **Modern Stack**: Built with Kotlin/Ktor and Kotlin Coroutines for high performance
-- **Native Kotlin SDK**: First-class Kotlin support with modern language features
-- **Self-Hosted**: Full control over your infrastructure and data
-- **Production-Ready**: Built with Clean Architecture and best practices
-- **Open Source**: Completely open-source with active development
+- **Kotlin/Ktor**: API and admin UI in one process
+- **Self-hosted**: You run it and keep the data
+- **Open source**: Apache 2.0, active development
 
 ### What makes Flagent stand out?
 
-- **Kotlin/Ktor stack** – First Kotlin-native feature flag platform
-- **Type-safe SDKs** – Compile-time validation, IDE autocomplete
-- **Coroutines** – Native async/await, non-blocking I/O
-- **High performance** – Sub-millisecond evaluation, EvalCache, client-side evaluation (Go/Kotlin Enhanced)
-- **Clean Architecture** – DDD, testable, maintainable
-- **Open source** – Apache 2.0, self-hosted, no vendor lock-in
+- **Kotlin/Ktor stack** with Kotlin SDKs, plus clients for Java, JavaScript, Swift, Python, Go, and Dart
+- **Self-hosted** SQLite, PostgreSQL, or MySQL
+- **Open source** Apache 2.0
 
 ### How does Flagent differ from LaunchDarkly (and others)?
 
-Flagent is **Kotlin-native**, **self-hosted**, and **open source** (Apache 2.0). Unlike LaunchDarkly, you run Flagent on your infrastructure and own your data. Feature set: feature flags, A/B experiments, gradual rollouts, kill switches, targeting, client-side evaluation (Kotlin Enhanced, Go Enhanced), crash-by-flag analytics, Smart Rollout, Anomaly Detection, OAuth/OIDC SSO, and RBAC. Multi-tenancy, billing, and cloud signup stay in the private module.
+Flagent is **self-hosted** and **open source** (Apache 2.0). You run it on your infrastructure and own the data. Feature set: feature flags, A/B experiments, gradual rollouts, kill switches, targeting, client-side evaluation (Kotlin Enhanced, Go Enhanced), crash-by-flag analytics, Smart Rollout, Anomaly Detection, OAuth/OIDC SSO, and RBAC. Multi-tenancy, billing, and cloud signup are not part of this public repository.
 
 ### Do I need my own server?
 
@@ -44,12 +39,12 @@ Yes — you run Flagent yourself (Docker, Kubernetes, or from source). You need 
 The fastest way is using Docker:
 
 ```bash
-docker pull ghcr.io/maxluxs/flagent
-docker run -d -p 18000:18000 \
+docker run -d --name flagent -p 18000:18000 \
+  -v flagent-data:/data \
   -e FLAGENT_ADMIN_EMAIL=admin@local \
   -e FLAGENT_ADMIN_PASSWORD='replace-with-a-strong-password' \
   -e FLAGENT_JWT_AUTH_SECRET='replace-with-a-unique-secret-32chars-min' \
-  ghcr.io/maxluxs/flagent
+  ghcr.io/maxluxs/flagent:v0.2.1
 ```
 
 Then open `http://localhost:18000` in your browser. The image enables JWT and will not start without those secrets. See [Getting Started](getting-started.md) for more details.
@@ -74,13 +69,7 @@ Yes! Flagent is stateless and can be deployed to Kubernetes. See [Deployment Gui
 
 ### Is Flagent production-ready?
 
-Yes! Flagent is designed for production use with:
-- High performance evaluation engine
-- Horizontal scaling support
-- Database connection pooling
-- Health check endpoints
-- Prometheus metrics
-- Error handling and logging
+Flagent is in active development. The published image is `v0.2.1`. Health checks, Prometheus metrics, and PostgreSQL/MySQL are in the repo. Measure latency on your own hardware; see [Benchmarks](../performance/benchmarks.md).
 
 ## Feature Flags
 

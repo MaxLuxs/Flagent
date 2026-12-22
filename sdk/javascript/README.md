@@ -35,13 +35,7 @@ First build the package then run `npm publish`
 
 navigate to the folder of your consuming project and run one of the following commands.
 
-_published:_
-
-```
-npm install @flagent/client@0.4.0 --save
-```
-
-_unPublished (not recommended):_
+This package is not on npm yet. Install from a local build:
 
 ```
 npm install PATH_TO_GENERATED_PACKAGE --save

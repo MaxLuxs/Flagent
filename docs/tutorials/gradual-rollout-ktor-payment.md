@@ -20,7 +20,7 @@ We're adding a new payment flow. We will:
 
 ## Step 1: Create the Flag in the UI
 
-1. Open Flagent UI: [http://localhost:18000](http://localhost:18000). Log in (default: `admin@local` / `admin` if you used the golden path or standard Docker setup).
+1. Open Flagent UI: [http://localhost:18000](http://localhost:18000). Log in with `FLAGENT_ADMIN_EMAIL` and the password you set. The Docker image rejects the password `admin`.
 2. Click **Create Flag**.
 3. Fill in:
    - **Key:** `new_payment_flow`

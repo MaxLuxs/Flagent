@@ -154,8 +154,8 @@ Flagent UI at `http://localhost:18000`, Ktor sample at `http://localhost:8080`. 
 # From repo root: start Flagent (Docker)
 docker compose up -d
 
-# Or from backend dir: run from source
-cd backend && ./gradlew run
+# Or from the repo root: run from source
+./gradlew :backend:run
 ```
 
 The server will start on `http://localhost:18000` by default.

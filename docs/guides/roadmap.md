@@ -2,7 +2,7 @@
 
 **This document is the single source of truth for product development.** Use it for planning, prioritisation, and alignment. See also PRD (internal/private docs) for vision, positioning, and monetisation directions. All “Done” items are verified against the codebase; “Planned” is ordered by priority.
 
-**Flagent** is the first Kotlin-native feature flag platform. Below: what is **done** (Phase 1, Q1 2026) and what is **planned** by priority.
+**Flagent** is a self-hosted feature flag service on Kotlin/Ktor. Below: what is **done** (Phase 1, Q1 2026) and what is **planned** by priority.
 
 ---
 
