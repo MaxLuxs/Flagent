@@ -1,6 +1,7 @@
 package flagent.route
 
 import flagent.config.AppConfig
+import flagent.middleware.LoginLockout
 import flagent.service.UserService
 import flagent.util.JwtUtils
 import io.ktor.http.HttpStatusCode
@@ -48,6 +49,10 @@ fun Routing.configureAuthRoutes(userService: UserService) {
             )
             return@post
         }
+        if (LoginLockout.isLocked(reqEmail)) {
+            call.respond(HttpStatusCode.TooManyRequests, mapOf("error" to "Too many login attempts"))
+            return@post
+        }
         val secret = AppConfig.jwtAuthSecret
         if (secret.isEmpty()) {
             call.respond(
@@ -69,6 +74,7 @@ fun Routing.configureAuthRoutes(userService: UserService) {
                 return@post
             }
             val name = dbUser.name ?: reqEmail.substringBefore("@")
+            LoginLockout.recordSuccess(reqEmail)
             call.respond(
                 HttpStatusCode.Created, LoginResponse(
                     token = token,
@@ -85,10 +91,12 @@ fun Routing.configureAuthRoutes(userService: UserService) {
         val password = AppConfig.adminPassword
         val passwordHash = AppConfig.adminPasswordHash
         if (email.isBlank() || (password.isBlank() && passwordHash.isBlank())) {
+            LoginLockout.recordFailure(reqEmail)
             call.respond(HttpStatusCode.Unauthorized, mapOf("error" to "Invalid email or password"))
             return@post
         }
         if (reqEmail != email) {
+            LoginLockout.recordFailure(reqEmail)
             call.respond(HttpStatusCode.Unauthorized, mapOf("error" to "Invalid email or password"))
             return@post
         }
@@ -98,6 +106,7 @@ fun Routing.configureAuthRoutes(userService: UserService) {
             reqPassword == password
         }
         if (!passwordValid) {
+            LoginLockout.recordFailure(reqEmail)
             call.respond(HttpStatusCode.Unauthorized, mapOf("error" to "Invalid email or password"))
             return@post
         }
@@ -112,6 +121,7 @@ fun Routing.configureAuthRoutes(userService: UserService) {
             return@post
         }
         val name = reqEmail.substringBefore("@")
+        LoginLockout.recordSuccess(reqEmail)
         call.respond(
             HttpStatusCode.Created, LoginResponse(
                 token = token,
