@@ -19,6 +19,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Environment freeze blocks flag writes until unfrozen; freeze and unfreeze require a reason written to the audit log
 - `POST /api/v1/flags/{id}/kill` disables a flag with a required reason, including during freeze and without a prod change request
 - Bank security checklist records present, partial, and missing controls without claiming a CIS pass
+- Settings → Audit lists management events and filters by actor, action, resource, and time
+- `GET /api/v1/audit-logs/export` downloads the same filter as JSON or CSV
+- Audit log list pages through results, 50 rows at a time
 
 ### Security
 - Outgoing webhooks reject loopback, private, link-local, and metadata URLs unless the host is in `FLAGENT_WEBHOOK_ALLOWED_HOSTS`
