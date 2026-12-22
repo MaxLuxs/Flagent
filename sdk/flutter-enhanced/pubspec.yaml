@@ -1,6 +1,6 @@
 name: flagent_enhanced
 description: Enhanced Flutter/Dart client for Flagent API with caching and convenient API
-version: 0.2.0
+version: 0.2.1
 homepage: https://github.com/MaxLuxs/Flagent
 repository: https://github.com/MaxLuxs/Flagent
 publish_to: none
