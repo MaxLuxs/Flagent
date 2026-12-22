@@ -8,7 +8,7 @@ Version: see root [VERSION](https://github.com/MaxLuxs/Flagent/blob/main/VERSION
 
 ```kotlin
 dependencies {
-    implementation("com.flagent:flagent-koin:0.2.2")
+    implementation("com.flagent:flagent-koin:0.4.0")
     implementation("io.insert-koin:koin-android:4.0.0")  // for Android
     implementation("io.insert-koin:koin-androidx-compose:4.0.0")  // for Compose ViewModel
 }
@@ -37,7 +37,7 @@ class MyApplication : Application() {
 // In ViewModel or Composable
 class MyViewModel : ViewModel() {
     private val provider: FlagentManagerProvider by inject()
-    private val manager = provider.getManager("http://10.0.2.2:18000")
+    private val manager = provider.getManager("http://10.0.4.0:18000")
 }
 ```
 

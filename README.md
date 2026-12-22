@@ -372,15 +372,15 @@ repositories {
 
 dependencies {
     // Ktor plugin (server)
-    implementation("com.flagent:ktor-flagent:0.2.2")
+    implementation("com.flagent:ktor-flagent:0.4.0")
     // Kotlin client
-    implementation("com.flagent:kotlin-client:0.2.2")
+    implementation("com.flagent:kotlin-client:0.4.0")
     // Kotlin Enhanced (offline eval, SSE)
-    implementation("com.flagent:kotlin-enhanced:0.2.2")
+    implementation("com.flagent:kotlin-enhanced:0.4.0")
     // Kotlin Debug UI
-    implementation("com.flagent:kotlin-debug-ui:0.2.2")
+    implementation("com.flagent:kotlin-debug-ui:0.4.0")
     // Shared (KMP; pulled transitively by ktor-flagent, or use for multi-platform)
-    implementation("com.flagent:shared:0.2.2")
+    implementation("com.flagent:shared:0.4.0")
 }
 ```
 

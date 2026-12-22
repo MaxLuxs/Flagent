@@ -46,7 +46,7 @@ fun createFlagentMcpServer(
     val server = Server(
         serverInfo = Implementation(
             name = "flagent",
-            version = "0.2.2"
+            version = "0.4.0"
         ),
         options = ServerOptions(
             capabilities = ServerCapabilities(
