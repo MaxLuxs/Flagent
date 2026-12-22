@@ -70,6 +70,7 @@ class ProductJwtRbacTest {
     fun tearDown() {
         unmockkObject(AppConfig)
         flagent.api.ProdEnableGate.blocksDirectToggle = null
+        flagent.api.ProdWriteGate.blocksWrite = null
     }
 
     @Test
@@ -344,6 +345,66 @@ class ProductJwtRbacTest {
         }
         assertEquals(HttpStatusCode.OK, got.status, got.bodyAsText())
         assertTrue(got.bodyAsText().contains("\"enabled\":true") || got.bodyAsText().contains("\"enabled\": true"), got.bodyAsText())
+    }
+
+    @Test
+    fun `editor cannot write flags in prod`() = testApplication {
+        mockJwtAppConfig()
+        application { module() }
+
+        val admin = JwtUtils.createAdminToken("admin@local", secret, "sub")
+        val stage = client.post("/api/v1/environments") {
+            header(HttpHeaders.Authorization, "Bearer $admin")
+            header(HttpHeaders.ContentType, ContentType.Application.Json.toString())
+            setBody("""{"key":"stage","name":"Stage"}""")
+        }
+        assertEquals(HttpStatusCode.Created, stage.status, stage.bodyAsText())
+        val stageId = stage.bodyAsText().substringAfter("\"id\":").substringBefore(",").trim()
+
+        val prod = client.post("/api/v1/environments") {
+            header(HttpHeaders.Authorization, "Bearer $admin")
+            header(HttpHeaders.ContentType, ContentType.Application.Json.toString())
+            setBody("""{"key":"prod","name":"Production"}""")
+        }
+        assertEquals(HttpStatusCode.Created, prod.status, prod.bodyAsText())
+        val prodId = prod.bodyAsText().substringAfter("\"id\":").substringBefore(",").trim()
+
+        val editorUser = client.post("/tenants/me/users") {
+            header(HttpHeaders.Authorization, "Bearer $admin")
+            header(HttpHeaders.ContentType, ContentType.Application.Json.toString())
+            setBody("""{"email":"editor@local","role":"MEMBER"}""")
+        }
+        assertEquals(HttpStatusCode.Created, editorUser.status, editorUser.bodyAsText())
+        val editor = JwtUtils.createAdminToken("editor@local", secret, "sub")
+
+        val stageFlag = client.post("/api/v1/flags") {
+            header(HttpHeaders.Authorization, "Bearer $editor")
+            header(HttpHeaders.ContentType, ContentType.Application.Json.toString())
+            setBody("""{"key":"stage-editor-flag","description":"stage write","environmentId":$stageId}""")
+        }
+        assertEquals(HttpStatusCode.OK, stageFlag.status, stageFlag.bodyAsText())
+
+        val prodFlag = client.post("/api/v1/flags") {
+            header(HttpHeaders.Authorization, "Bearer $editor")
+            header(HttpHeaders.ContentType, ContentType.Application.Json.toString())
+            setBody("""{"key":"prod-editor-flag","description":"prod write","environmentId":$prodId}""")
+        }
+        assertEquals(HttpStatusCode.Forbidden, prodFlag.status, prodFlag.bodyAsText())
+
+        val adminProdFlag = client.post("/api/v1/flags") {
+            header(HttpHeaders.Authorization, "Bearer $admin")
+            header(HttpHeaders.ContentType, ContentType.Application.Json.toString())
+            setBody("""{"key":"prod-admin-flag","description":"admin prod","environmentId":$prodId}""")
+        }
+        assertEquals(HttpStatusCode.OK, adminProdFlag.status, adminProdFlag.bodyAsText())
+        val flagId = adminProdFlag.bodyAsText().substringAfter("\"id\":").substringBefore(",").trim()
+
+        val editorPut = client.put("/api/v1/flags/$flagId") {
+            header(HttpHeaders.Authorization, "Bearer $editor")
+            header(HttpHeaders.ContentType, ContentType.Application.Json.toString())
+            setBody("""{"description":"editor prod edit"}""")
+        }
+        assertEquals(HttpStatusCode.Forbidden, editorPut.status, editorPut.bodyAsText())
     }
 
     @Test
