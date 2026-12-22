@@ -22,6 +22,7 @@ class EvaluationServiceTest {
 
     @BeforeTest
     fun setup() {
+        unmockkObject(AppConfig)
         evalCache = mockk()
         dataRecordingService = mockk(relaxed = true)
         evaluationService = EvaluationService(evalCache, evaluateFlagUseCase, dataRecordingService)
@@ -531,6 +532,59 @@ class EvaluationServiceTest {
         
         unmockkObject(AppConfig)
     }
+
+    @Test
+    fun testEvaluateFlag_OmitsDebugLog_WhenEvalDebugDisabled() {
+        val variant = Variant(
+            id = 1,
+            flagId = 1,
+            key = "variant1"
+        )
+
+        val distribution = Distribution(
+            id = 1,
+            segmentId = 1,
+            variantId = 1,
+            percent = 100
+        )
+
+        val segment = Segment(
+            id = 1,
+            flagId = 1,
+            description = "Test segment",
+            rank = 1,
+            rolloutPercent = 100,
+            constraints = emptyList(),
+            distributions = listOf(distribution)
+        )
+
+        val flag = Flag(
+            id = 1,
+            key = "test_flag",
+            description = "Test flag",
+            enabled = true,
+            segments = listOf(segment),
+            variants = listOf(variant)
+        )
+
+        every { evalCache.getByFlagKeyOrID(1) } returns flag
+
+        mockkObject(AppConfig)
+        every { AppConfig.evalDebugEnabled } returns false
+
+        val result = runBlocking { evaluationService.evaluateFlag(
+            flagID = 1,
+            flagKey = null,
+            entityID = "user123",
+            entityType = "user",
+            entityContext = null,
+            enableDebug = true
+        )
+        }
+
+        assertNull(result.evalDebugLog)
+        unmockkObject(AppConfig)
+    }
     
     @Test
     fun testEvaluateFlag_RecordsData_WhenRecordingEnabled() {
@@ -572,6 +626,7 @@ class EvaluationServiceTest {
         mockkObject(AppConfig)
         every { AppConfig.recorderEnabled } returns true
         every { AppConfig.evalLoggingEnabled } returns true
+        every { AppConfig.evalDebugEnabled } returns true
         
         val result = runBlocking { evaluationService.evaluateFlag(
             flagID = 1,
@@ -609,6 +664,7 @@ class EvaluationServiceTest {
 
         mockkObject(AppConfig)
         every { AppConfig.firebaseAnalyticsEnabled } returns true
+        every { AppConfig.evalDebugEnabled } returns true
 
         runBlocking {
             serviceWithFirebase.evaluateFlag(
@@ -934,6 +990,9 @@ class EvaluationServiceTest {
         )
         
         every { evalCache.getByFlagKeyOrID(1) } returns flag
+
+        mockkObject(AppConfig)
+        every { AppConfig.evalDebugEnabled } returns true
         
         val result = runBlocking { evaluationService.evaluateFlag(
             flagID = 1, flagKey = null, entityID = "user123", entityType = "user",
@@ -944,6 +1003,7 @@ class EvaluationServiceTest {
         assertNotNull(result.evalDebugLog)
         assertNotNull(result.evalDebugLog!!.segmentDebugLogs)
         assertTrue(result.evalDebugLog!!.segmentDebugLogs.isNotEmpty())
+        unmockkObject(AppConfig)
     }
     
     @Test

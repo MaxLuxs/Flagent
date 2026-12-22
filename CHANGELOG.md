@@ -30,6 +30,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - Empty Crash page tells the operator to connect `FlagentCrashReporter.install()` in the SDK
 
+### Security
+- `FLAGENT_EVAL_DEBUG_ENABLED=false` drops evaluation constraint logs even if the client sends `enableDebug=true`. Docker, Compose, Helm, and k8s default this to false
+
 ## [0.2.2] - 2026-12-22
 
 ### Security
