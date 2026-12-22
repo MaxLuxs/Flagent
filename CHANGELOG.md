@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Change requests list pages through the queue, 50 rows at a time
 - Authors cannot approve their own change request (`409`); the Approve button is hidden for that row
 - Direct enable/disable of a flag in the `prod` environment returns `409`; apply an approved change request instead
+- Editors cannot create or mutate flags in the `prod` environment; owners and admins still can
 
 ### Security
 - Document accepted risk for distroless OS CVEs that still have no Debian trixie Fixed Version

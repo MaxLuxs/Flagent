@@ -12,6 +12,8 @@ import flagent.service.command.PutDistributionsCommand
 import flagent.service.command.PutFlagCommand
 import flagent.api.ProdDirectToggleException
 import flagent.api.ProdEnableGate
+import flagent.api.ProdWriteDeniedException
+import flagent.api.ProdWriteGate
 import java.security.SecureRandom
 
 /**
@@ -120,7 +122,14 @@ class FlagService(
         return flagRepository.findById(id)
     }
 
+    private suspend fun assertProdWritable(environmentId: Long?) {
+        if (ProdWriteGate.requiresAdmin(environmentId)) {
+            throw ProdWriteDeniedException()
+        }
+    }
+
     suspend fun createFlag(command: CreateFlagCommand, updatedBy: String? = null): Flag {
+        assertProdWritable(command.environmentId)
         val key = createFlagKey(command.key)
         val dependsOn = command.dependsOn?.filter { it.isNotBlank() }?.distinct() ?: emptyList()
         if (dependsOn.any { it == key }) {
@@ -210,6 +219,8 @@ class FlagService(
     suspend fun updateFlag(flagId: Int, command: PutFlagCommand, updatedBy: String? = null): Flag {
         val existingFlag = flagRepository.findById(flagId)
             ?: throw IllegalArgumentException("Flag not found: $flagId")
+        assertProdWritable(existingFlag.environmentId)
+        assertProdWritable(command.environmentId ?: existingFlag.environmentId)
 
         val key = if ((command.key ?: existingFlag.key).isNotEmpty()) {
             validateKey(command.key ?: existingFlag.key)
@@ -259,6 +270,9 @@ class FlagService(
 
     suspend fun deleteFlag(id: Int) {
         val flag = flagRepository.findById(id)
+        if (ProdWriteGate.blocksWrite != null) {
+            assertProdWritable(flag?.environmentId)
+        }
         flagRepository.delete(id)
         flag?.let {
             eventBus?.publishFlagDeleted(it.id.toLong(), it.key)
@@ -268,6 +282,10 @@ class FlagService(
     }
 
     suspend fun restoreFlag(id: Int): Flag? {
+        if (ProdWriteGate.blocksWrite != null) {
+            val existing = flagRepository.findByIdIncludeDeleted(id)
+            assertProdWritable(existing?.environmentId)
+        }
         val restored = flagRepository.restore(id)
         if (restored != null) {
             evalCache?.refresh()
@@ -281,6 +299,9 @@ class FlagService(
     /** Permanently removes the flag (and cascade). Prefer archive (deleteFlag) then permanent delete. */
     suspend fun permanentDeleteFlag(id: Int) {
         val flag = flagRepository.findByIdIncludeDeleted(id)
+        if (ProdWriteGate.blocksWrite != null) {
+            assertProdWritable(flag?.environmentId)
+        }
         flagRepository.permanentDelete(id)
         flag?.let {
             eventBus?.publishFlagDeleted(it.id.toLong(), it.key)
@@ -291,6 +312,7 @@ class FlagService(
 
     suspend fun setFlagEnabled(id: Int, enabled: Boolean, updatedBy: String? = null): Flag? {
         val flag = flagRepository.findById(id) ?: return null
+        assertProdWritable(flag.environmentId)
         if (ProdEnableGate.requiresChangeRequest(flag.environmentId)) {
             throw ProdDirectToggleException()
         }
@@ -316,6 +338,7 @@ class FlagService(
         if (ProdEnableGate.blocksDirectToggle != null) {
             for (id in ids) {
                 val flag = flagRepository.findById(id) ?: continue
+                assertProdWritable(flag.environmentId)
                 if (ProdEnableGate.requiresChangeRequest(flag.environmentId)) {
                     throw ProdDirectToggleException()
                 }
