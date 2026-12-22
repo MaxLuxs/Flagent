@@ -4,7 +4,7 @@
 image:
   repository: ghcr.io/maxluxs/flagent
   pullPolicy: IfNotPresent
-  tag: "0.2.0"
+  tag: "v0.2.1"
 
 ## Number of replicas
 replicaCount: 3

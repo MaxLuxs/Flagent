@@ -207,7 +207,7 @@ spec:
     spec:
       containers:
       - name: flagent
-        image: ghcr.io/maxluxs/flagent:0.2.0
+        image: ghcr.io/maxluxs/flagent:v0.2.1
         ports:
         - containerPort: 18000
         env:
@@ -371,7 +371,7 @@ Flagent без состояния и может быть масштабиров�
 version: '3.8'
 services:
   flagent:
-    image: ghcr.io/maxluxs/flagent:0.2.0
+    image: ghcr.io/maxluxs/flagent:v0.2.1
     deploy:
       replicas: 3
     ports:

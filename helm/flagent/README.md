@@ -99,7 +99,7 @@ helm install flagent ./flagent -f production-values.yaml
 |-----------|-------------|---------|
 | `replicaCount` | Number of Flagent pods | `3` |
 | `image.repository` | Flagent image repository | `ghcr.io/maxluxs/flagent` |
-| `image.tag` | Flagent image tag | `0.2.0` |
+| `image.tag` | Flagent image tag | `v0.2.1` |
 | `image.pullPolicy` | Image pull policy | `IfNotPresent` |
 
 ### Service Configuration
