@@ -7,11 +7,11 @@ import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import java.io.File
 
-actual fun createPersistentStorage(path: String): SnapshotStorage =
+internal actual fun createPersistentStorage(path: String): SnapshotStorage =
     if (path.isBlank()) InMemorySnapshotStorage()
     else FileSnapshotStorage(File(path))
 
-actual fun defaultStoragePath(): String = ""
+internal actual fun defaultStoragePath(): String = ""
 
 private class FileSnapshotStorage(private val storageDir: File) : SnapshotStorage {
     private val json = Json {

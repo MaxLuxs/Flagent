@@ -1,13 +1,13 @@
 import Foundation
 import FlagentClient
 
-public struct CacheKey: Hashable {
-    public let flagKey: String?
-    public let flagID: Int64?
-    public let entityID: String?
-    public let entityType: String?
+struct CacheKey: Hashable {
+    let flagKey: String?
+    let flagID: Int64?
+    let entityID: String?
+    let entityType: String?
     
-    public init(flagKey: String? = nil, flagID: Int64? = nil, entityID: String? = nil, entityType: String? = nil) {
+    init(flagKey: String? = nil, flagID: Int64? = nil, entityID: String? = nil, entityType: String? = nil) {
         self.flagKey = flagKey
         self.flagID = flagID
         self.entityID = entityID
@@ -28,23 +28,23 @@ private struct CachedEntry {
     }
 }
 
-public protocol EvaluationCache {
+protocol EvaluationCache {
     func get(key: CacheKey) -> EvalResult?
     func put(key: CacheKey, result: EvalResult)
     func clear()
     func evictExpired()
 }
 
-public class InMemoryEvaluationCache: EvaluationCache {
+class InMemoryEvaluationCache: EvaluationCache {
     private var cache: [String: CachedEntry] = [:]
     private let ttl: TimeInterval
     private let queue = DispatchQueue(label: "com.flagent.cache", attributes: .concurrent)
     
-    public init(ttl: TimeInterval) {
+    init(ttl: TimeInterval) {
         self.ttl = ttl
     }
     
-    public func get(key: CacheKey) -> EvalResult? {
+    func get(key: CacheKey) -> EvalResult? {
         return queue.sync {
             guard let entry = cache[key.toKeyString()],
                   !entry.isExpired(ttl: ttl, currentTime: Date()) else {
@@ -55,19 +55,19 @@ public class InMemoryEvaluationCache: EvaluationCache {
         }
     }
     
-    public func put(key: CacheKey, result: EvalResult) {
+    func put(key: CacheKey, result: EvalResult) {
         queue.async(flags: .barrier) {
             self.cache[key.toKeyString()] = CachedEntry(result: result, timestamp: Date())
         }
     }
     
-    public func clear() {
+    func clear() {
         queue.async(flags: .barrier) {
             self.cache.removeAll()
         }
     }
     
-    public func evictExpired() {
+    func evictExpired() {
         queue.async(flags: .barrier) {
             let currentTime = Date()
             let keysToRemove = self.cache.filter { $0.value.isExpired(ttl: self.ttl, currentTime: currentTime) }.map { $0.key }

@@ -21,7 +21,7 @@ import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 
 @Suppress("UNCHECKED_CAST")
-class DefaultSnapshotFetcher(
+internal class DefaultSnapshotFetcher(
     private val exportApi: ExportApi,
     private val flagApi: FlagApi
 ) : SnapshotFetcher {

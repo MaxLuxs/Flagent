@@ -24,7 +24,7 @@ import kotlinx.serialization.json.jsonPrimitive
  * JVM implementation of [SnapshotFetcher] using kotlin-client ExportApi/FlagApi.
  */
 @Suppress("UNCHECKED_CAST")
-class DefaultSnapshotFetcher(
+internal class DefaultSnapshotFetcher(
     private val exportApi: ExportApi,
     private val flagApi: FlagApi
 ) : SnapshotFetcher {

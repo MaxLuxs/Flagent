@@ -61,7 +61,7 @@ object Flagent {
 /**
  * Platform-specific creation of offline client (ExportApi + FlagApi + OfflineFlagentManager).
  */
-expect fun createOfflineFlagentClient(
+internal expect fun createOfflineFlagentClient(
     baseUrl: String,
     config: OfflineFlagentConfig,
     httpClientEngine: HttpClientEngine?,

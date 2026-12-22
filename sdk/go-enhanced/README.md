@@ -314,11 +314,9 @@ func (c *MyCache) EvictExpired() {
 }
 
 // Use custom cache
-manager := &enhanced.Manager{
-    client: client,
-    config: config,
-    cache:  &MyCache{},
-}
+config := enhanced.DefaultConfig()
+config.Cache = &MyCache{}
+manager := enhanced.NewManager(client, config)
 ```
 
 ### Auto-Refresh with Background Updates

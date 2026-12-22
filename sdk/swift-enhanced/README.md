@@ -62,7 +62,7 @@ let results = try await client.evaluateBatch(
 
 > **Note:** The builder configures the global Flagent API (base path, headers). Only one base URL is effective at a time.
 >
-> **Offline mode:** Use `.mode(.offline)` for client-side evaluation. The client fetches a snapshot (Export API or FlagAPI fallback) on first `evaluate` or after `bootstrap()`. You can call `(client as? FlagentManagerAdapter) …` and access the underlying `OfflineFlagentManager` to call `bootstrap()` explicitly before use.
+> **Offline mode:** Use `.mode(.offline)` for client-side evaluation. The client fetches a snapshot (Export API or FlagAPI fallback) on first `evaluate` or after `bootstrap()`. Call `try await client.bootstrap()` to load the snapshot before the first evaluation.
 
 ## Offline (client-side) mode
 
@@ -78,7 +78,7 @@ let client = Flagent.builder()
 let enabled = try await client.isEnabled(flagKey: "feature_x", entityID: "user1")
 ```
 
-Offline client fetches a snapshot once from `GET /export/eval_cache/json` (or falls back to `GET /flags?preload=true`), then evaluates flags locally (constraints + rollout). Same API: `evaluate`, `isEnabled`, `evaluateBatch`. To bootstrap explicitly before any call, create `OfflineFlagentManager` directly and call `bootstrap()` (see advanced usage).
+Offline client fetches a snapshot once from `GET /export/eval_cache/json` (or falls back to `GET /flags?preload=true`), then evaluates flags locally (constraints + rollout). Same API: `evaluate`, `isEnabled`, `evaluateBatch`. Call `try await client.bootstrap()` before the first evaluation when you want the snapshot loaded up front.
 
 ## Advanced: direct FlagentManager
 
@@ -101,7 +101,7 @@ let result = try await manager.evaluate(
 )
 ```
 
-For a unified API including `isEnabled`, wrap the manager in `FlagentManagerAdapter(manager:)` to get a `FlagentClient`.
+For the unified client API, use `Flagent.builder()`. `FlagentManager` stays available for cache control.
 
 ## Features
 

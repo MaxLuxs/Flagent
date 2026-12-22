@@ -6,7 +6,7 @@ import com.flagent.enhanced.model.LocalEvaluationResult
 /**
  * Converts local (offline) evaluation result to the shared [EvalResult] type.
  */
-fun LocalEvaluationResult.toEvalResult(): EvalResult = EvalResult(
+internal fun LocalEvaluationResult.toEvalResult(): EvalResult = EvalResult(
     flagID = flagID,
     flagKey = flagKey,
     flagSnapshotID = null,

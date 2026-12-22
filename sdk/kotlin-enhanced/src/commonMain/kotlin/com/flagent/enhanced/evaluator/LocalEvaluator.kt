@@ -4,7 +4,7 @@ import com.flagent.enhanced.model.*
 import com.flagent.enhanced.evaluator.toEvaluable
 import flagent.evaluator.FlagEvaluator
 
-class LocalEvaluator(
+internal class LocalEvaluator(
     private val flagEvaluator: FlagEvaluator = FlagEvaluator()
 ) {
     fun evaluate(
@@ -83,7 +83,7 @@ class LocalEvaluator(
     }
 }
 
-data class BatchEvaluationRequest(
+internal data class BatchEvaluationRequest(
     val flagKey: String? = null,
     val flagID: Long? = null,
     val entityID: String,

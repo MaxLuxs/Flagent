@@ -109,7 +109,7 @@ export const DISABLED_VARIANT_KEY = 'control';
  * Single entry point for the Flagent Enhanced SDK.
  *
  * Create a client with Flagent.create(options), then use evaluate / isEnabled / evaluateBatch.
- * Internal APIs (EvaluationApi, FlagentManager) stay hidden.
+ * EvaluationApi stays behind this client. FlagentManager remains available for cache control.
  *
  * @example
  * ```ts

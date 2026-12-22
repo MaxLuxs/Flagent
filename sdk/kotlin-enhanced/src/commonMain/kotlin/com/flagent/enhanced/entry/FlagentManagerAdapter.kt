@@ -7,7 +7,7 @@ import com.flagent.enhanced.manager.FlagentManager
 /**
  * Adapts [FlagentManager] (server-side) to [FlagentClient].
  */
-class FlagentManagerAdapter(
+internal class FlagentManagerAdapter(
     private val manager: FlagentManager
 ) : FlagentClient {
 

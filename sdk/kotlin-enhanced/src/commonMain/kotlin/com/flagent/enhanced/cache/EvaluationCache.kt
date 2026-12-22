@@ -11,7 +11,7 @@ data class CacheKey(
     val entityID: String?,
     val entityType: String?
 ) {
-    fun toKeyString(): String = "${flagID ?: flagKey}_${entityID}_${entityType}"
+    internal fun toKeyString(): String = "${flagID ?: flagKey}_${entityID}_${entityType}"
 }
 
 private data class CachedEntry(

@@ -4,8 +4,8 @@ import FlagentClient
 import AnyCodable
 
 // Helper extension to convert Combine publishers to async/await
-extension AnyPublisher {
-    func async() async throws -> Output {
+public extension AnyPublisher {
+    public func async() async throws -> Output {
         return try await withCheckedThrowingContinuation { continuation in
             var cancellable: AnyCancellable?
             cancellable = self

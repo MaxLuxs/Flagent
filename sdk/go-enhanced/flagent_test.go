@@ -165,7 +165,7 @@ func TestNewFlagent_OfflineMode(t *testing.T) {
 }
 
 func TestNewFlagent_OfflineMode_BootstrapFromCache(t *testing.T) {
-	storage := NewInMemorySnapshotStorage()
+	storage := newInMemorySnapshotStorage()
 	storage.Save(makeOfflineSnapshot())
 
 	callCount := 0

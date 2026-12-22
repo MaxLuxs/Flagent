@@ -16,6 +16,9 @@ type Config struct {
 	// SnapshotRefreshInterval is the interval for automatic snapshot refresh
 	// Set to 0 to disable auto-refresh
 	SnapshotRefreshInterval time.Duration
+
+	// Cache, when set, replaces the default in-memory cache.
+	Cache EvaluationCache
 }
 
 // DefaultConfig returns the default configuration

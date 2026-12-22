@@ -1,6 +1,6 @@
 # Flagent Koin Module
 
-Koin DI module for Flagent Kotlin client. Auto-configures `HttpClient`, `EvaluationApi`, and `FlagentManager`.
+Koin DI module for Flagent Kotlin client. Auto-configures `FlagentManagerProvider`.
 
 ## Installation
 
@@ -19,7 +19,7 @@ dependencies {
 ### Android
 
 ```kotlin
-import com.flagent.koin.flagentClientModule
+import com.flagent.koin.flagentManagerProviderModule
 import io.ktor.client.engine.android.Android
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.context.startKoin
@@ -29,51 +29,34 @@ class MyApplication : Application() {
         super.onCreate()
         startKoin {
             androidContext(this@MyApplication)
-            modules(flagentClientModule(
-                baseUrl = "http://10.0.2.2:18000",
-                httpClientEngine = Android.create()
-            ))
+            modules(flagentManagerProviderModule(httpClientEngine = Android.create()))
         }
     }
 }
 
 // In ViewModel or Composable
 class MyViewModel : ViewModel() {
-    private val manager: FlagentManager by inject()
-    // ...
+    private val provider: FlagentManagerProvider by inject()
+    private val manager = provider.getManager("http://10.0.2.2:18000")
 }
 ```
 
 ### JVM / Ktor / Desktop
 
 ```kotlin
-import com.flagent.koin.flagentClientModule
+import com.flagent.koin.flagentManagerProviderModule
 import org.koin.core.context.startKoin
 
 startKoin {
-    modules(flagentClientModule(baseUrl = "http://localhost:18000"))
+    modules(flagentManagerProviderModule())
 }
 
-// Inject
-val manager: FlagentManager by inject()
-```
-
-### Ktor Server
-
-```kotlin
-import com.flagent.koin.flagentKtorModule
-
-startKoin {
-    modules(flagentKtorModule {
-        flagentBaseUrl = "http://localhost:18000"
-        enableCache = true
-    })
-}
+val provider: FlagentManagerProvider by inject()
+val manager = provider.getManager("http://localhost:18000")
 ```
 
 ## Configuration
 
-- `baseUrl` — Flagent API base URL
-- `config` — `FlagentConfig` (cache TTL, etc.)
-- `useEnhanced` — if true, registers `FlagentManager`; else only `EvaluationApi`
-- `httpClientEngine` — pass `Android.create()` for Android; `null` for CIO (JVM)
+- `httpClientEngine` — pass `Android.create()` for Android; `null` uses the platform default engine
+- `defaultConfig` — `FlagentConfig` (cache TTL, etc.)
+- `FlagentManagerProvider.getManager(baseUrl)` / `getEvaluationApi(baseUrl)` / `getFlagApi(baseUrl)`

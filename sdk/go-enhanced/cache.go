@@ -7,14 +7,14 @@ import (
 	flagent "github.com/MaxLuxs/Flagent/sdk/go"
 )
 
-// CacheEntry represents a cached evaluation result
-type CacheEntry struct {
+// cacheEntry represents a cached evaluation result
+type cacheEntry struct {
 	Result    *flagent.EvaluationResult
 	ExpiresAt time.Time
 }
 
 // IsExpired checks if the cache entry is expired
-func (e *CacheEntry) IsExpired() bool {
+func (e *cacheEntry) IsExpired() bool {
 	return time.Now().After(e.ExpiresAt)
 }
 
@@ -39,13 +39,13 @@ type EvaluationCache interface {
 // InMemoryCache is a thread-safe in-memory cache implementation
 type InMemoryCache struct {
 	mu      sync.RWMutex
-	entries map[string]*CacheEntry
+	entries map[string]*cacheEntry
 }
 
 // NewInMemoryCache creates a new in-memory cache
 func NewInMemoryCache() *InMemoryCache {
 	return &InMemoryCache{
-		entries: make(map[string]*CacheEntry),
+		entries: make(map[string]*cacheEntry),
 	}
 }
 
@@ -71,7 +71,7 @@ func (c *InMemoryCache) Set(key string, result *flagent.EvaluationResult, ttl ti
 	c.mu.Lock()
 	defer c.mu.Unlock()
 
-	c.entries[key] = &CacheEntry{
+	c.entries[key] = &cacheEntry{
 		Result:    result,
 		ExpiresAt: time.Now().Add(ttl),
 	}
@@ -90,7 +90,7 @@ func (c *InMemoryCache) Clear() {
 	c.mu.Lock()
 	defer c.mu.Unlock()
 
-	c.entries = make(map[string]*CacheEntry)
+	c.entries = make(map[string]*cacheEntry)
 }
 
 // EvictExpired removes all expired entries
