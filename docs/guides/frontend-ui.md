@@ -7,7 +7,7 @@ The Flagent admin UI is a Compose for Web application that runs alongside the ba
 - **When using Docker:** Open `http://localhost:18000` — the UI is served by the same server.
 - **When running locally:** Backend serves UI at port 18000; for frontend dev with hot reload, the frontend can run on port 8080 (`./gradlew run`).
 
-Default credentials (when auth is enabled): `admin@local` / `admin`.
+Sign in with the admin email and password you set (`FLAGENT_ADMIN_EMAIL`, `FLAGENT_ADMIN_PASSWORD`). The Docker image rejects the password `admin`.
 
 ## Main Sections
 

@@ -4,7 +4,7 @@ Enhanced Kotlin client library for Flagent API with caching, management, and con
 
 ## Features
 
-- **Client-Side Evaluation**: Local evaluation without API calls (< 1ms latency) ⭐ **NEW**
+- **Client-Side Evaluation**: Local evaluation from a cached snapshot
 - **Offline Support**: Works without network connection ⭐ **NEW**
 - **Caching**: In-memory cache for evaluation results with configurable TTL
 - **Convenient API**: High-level API for flag evaluation
@@ -14,11 +14,21 @@ Enhanced Kotlin client library for Flagent API with caching, management, and con
 
 ## Installation
 
-Version: see root [VERSION](https://github.com/MaxLuxs/Flagent/blob/main/VERSION) or [Releases](https://github.com/MaxLuxs/Flagent/releases).
+Published JVM artifacts are on GitHub Packages and need a GitHub token with `read:packages`. They are not on Maven Central yet. Use the version from the [latest release](https://github.com/MaxLuxs/Flagent/releases) (`0.2.1` at the time of writing).
 
 ```kotlin
+repositories {
+    maven {
+        url = uri("https://maven.pkg.github.com/MaxLuxs/Flagent")
+        credentials {
+            username = providers.gradleProperty("gpr.user").orNull ?: System.getenv("GITHUB_ACTOR")
+            password = providers.gradleProperty("gpr.token").orNull ?: System.getenv("GITHUB_TOKEN")
+        }
+    }
+}
+
 dependencies {
-    implementation("com.flagent:kotlin-enhanced:0.4.0")
+    implementation("com.flagent:kotlin-enhanced:0.2.1")
 }
 ```
 

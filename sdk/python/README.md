@@ -14,8 +14,10 @@ The base API layer (`flagent._generated`) is generated from the OpenAPI specific
 
 ## Installation
 
+The PyPI package is not published yet. Install from this repository:
+
 ```bash
-pip install flagent-python-client
+pip install ./sdk/python
 ```
 
 ## Quick Start
@@ -492,4 +494,4 @@ Apache 2.0
 
 - **Documentation**: https://maxluxs.github.io/Flagent
 - **GitHub**: https://github.com/MaxLuxs/Flagent
-- **PyPI**: https://pypi.org/project/flagent-python-client
+- **PyPI**: not published yet

@@ -30,21 +30,14 @@ Version: see root [VERSION](https://github.com/MaxLuxs/Flagent/blob/main/VERSION
 
 ## Installation & Usage
 
-### pub.dev
-To use the package from [pub.dev](https://pub.dev), please include the following in pubspec.yaml
-```yaml
-dependencies:
-  flagent_client: 0.4.0
-```
+This package is not on pub.dev yet. Depend on the git path:
 
-### Github
-If this Dart package is published to Github, please include the following in pubspec.yaml
 ```yaml
 dependencies:
   flagent_client:
     git:
-      url: https://github.com/GIT_USER_ID/GIT_REPO_ID.git
-      #ref: main
+      url: https://github.com/MaxLuxs/Flagent.git
+      path: sdk/dart
 ```
 
 ### Local development

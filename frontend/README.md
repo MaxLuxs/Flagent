@@ -4,16 +4,11 @@ Modern feature flags management frontend built with **Kotlin Multiplatform** and
 
 ## Features
 
-- 🚀 **Modern Architecture** - Clean architecture with ViewModels, State Management, and separation of concerns
-- 🎨 **Beautiful UI** - Responsive design with smooth animations and transitions
-- 📊 **Metrics & Analytics** - Real-time metrics visualization with charts
-- 🤖 **AI-Powered Features** - Smart rollouts and anomaly detection
-- 🔄 **Real-time Updates** - Server-Sent Events (SSE) for live updates
-- 🔐 **Authentication** - JWT and SSO/SAML support
-- 🏢 **Multi-tenancy** - Full tenant management and isolation
-- 💳 **Billing** - Stripe integration for subscription management
-- ♿ **Accessibility** - ARIA attributes and keyboard navigation
-- 🌍 **Localization** - Multi-language support
+- Flags, segments, experiments, analytics, and debug console
+- JWT admin login; OAuth/OIDC SSO in the self-hosted build
+- Smart Rollout and anomaly alerts
+- SSE updates where the backend exposes them
+- English, Russian, and Chinese UI strings
 
 ## Architecture
 
@@ -30,8 +25,6 @@ frontend/
 │   ├── rollout/   # Smart rollout
 │   ├── anomaly/   # Anomaly detection
 │   ├── auth/      # Authentication
-│   ├── tenants/   # Multi-tenancy
-│   ├── billing/   # Billing
 │   └── realtime/  # Real-time updates
 ├── navigation/    # Routing
 ├── state/         # Global state
@@ -83,19 +76,11 @@ window.ENV_API_BASE_URL = "http://localhost:18000";
 window.ENV_DEBUG_MODE = "true";
 window.ENV_API_TIMEOUT = "30000";
 
-// Edition: "open_source" (default) or "enterprise"
-window.ENV_EDITION = "open_source";
-
-// Feature flags. Multi-tenancy and billing stay off unless ENV_EDITION=enterprise
 window.ENV_FEATURE_AUTH = "true";
 window.ENV_FEATURE_REALTIME = "true";
 window.ENV_FEATURE_METRICS = "true";
-window.ENV_FEATURE_MULTI_TENANCY = "true";
 window.ENV_FEATURE_SSO = "true";
-window.ENV_FEATURE_BILLING = "true";
 ```
-
-See [EDITION_GUIDE.md](EDITION_GUIDE.md) for Open Source vs Enterprise and all env vars.
 
 ## Development
 

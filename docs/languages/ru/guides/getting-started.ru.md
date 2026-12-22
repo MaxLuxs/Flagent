@@ -76,17 +76,19 @@ export PORT=18000
 http://localhost:18000
 ```
 
-**Данные по умолчанию:**
-- Email: `admin@local`
-- Пароль: `admin`
+Войдите с `FLAGENT_ADMIN_EMAIL` и паролем из `FLAGENT_ADMIN_PASSWORD`. Docker-образ не принимает пароль `admin`.
 
 После входа вы увидите дашборд и список флагов.
 
-![Список флагов](../assets/screenshots/screenshot-flags-list.png)
+![Вход](../../../assets/screenshots/screenshot-login.png)
+
+![Дашборд](../../../assets/screenshots/screenshot-dashboard.png)
+
+![Список флагов](../../../assets/screenshots/screenshot-flags-list.png)
 
 ### 3. Создать первый флаг
 
-![Создание флага](../assets/screenshots/screenshot-create-flag.png)
+![Создание флага](../../../assets/screenshots/screenshot-create-flag.png)
 
 1. Нажмите кнопку **"Создать флаг"**
 2. Введите данные флага:
@@ -113,7 +115,7 @@ http://localhost:18000
 **Установка:**
 ```kotlin
 dependencies {
-    implementation("com.flagent:kotlin-enhanced:0.4.0")  // версия из VERSION или Releases
+    implementation("com.flagent:kotlin-enhanced:0.2.1")  // GitHub Packages, нужен token с read:packages
 }
 ```
 
@@ -134,7 +136,7 @@ if (result.variantKey == "enabled") { /* функция включена */ }
 
 **Установка:**
 ```kotlin
-implementation("com.flagent:ktor-flagent:0.1.6")
+implementation("com.flagent:ktor-flagent:0.2.1")
 ```
 
 **Минимальный код:**
@@ -157,7 +159,7 @@ val result = client?.evaluate(EvaluationRequest(flagKey = "my_first_flag", entit
 
 **Установка:**
 ```kotlin
-implementation("com.flagent:flagent-spring-boot-starter:0.1.6")
+implementation("com.flagent:flagent-spring-boot-starter:0.2.1")
 ```
 
 **Минимальный код (например в контроллере):**
@@ -173,10 +175,7 @@ EvalResult r = flagentFacade.evaluate(new EvalContext().flagKey("my_first_flag")
 
 #### JavaScript
 
-**Установка:**
-```bash
-npm install @flagent/client
-```
+**Установка:** пакет в npm пока не опубликован. Соберите из `sdk/javascript` или возьмите asset релиза.
 
 **Минимальный код:**
 ```javascript
@@ -194,7 +193,7 @@ if (result.variantKey === 'enabled') { /* функция включена */ }
 
 **Установка:**
 ```bash
-pip install flagent-python-client
+pip install ./sdk/python  # пока нет на PyPI
 ```
 
 **Минимальный код (async):**
@@ -219,7 +218,7 @@ asyncio.run(main())
 
 **Установка (Swift Package Manager):**
 ```swift
-.package(url: "https://github.com/MaxLuxs/Flagent.git", from: "0.4.0")
+.package(url: "https://github.com/MaxLuxs/Flagent.git", from: "0.2.1")
 ```
 
 **Минимальный код:**
@@ -268,7 +267,7 @@ dependencies:
       url: https://github.com/MaxLuxs/Flagent.git
       path: sdk/flutter-enhanced
 ```
-Либо базовый Dart-клиент с pub.dev: `flagent_client: ^0.1.6`.
+Пакеты Dart/Flutter пока не на pub.dev. Используйте git path выше.
 
 **Минимальный код (Flutter Enhanced):**
 ```dart
@@ -504,7 +503,7 @@ println(result.debugLogs) // Посмотреть, почему флаг сов�
 
 ```kotlin
 dependencies {
-    implementation("com.flagent:kotlin-enhanced:0.4.0")
+    implementation("com.flagent:kotlin-enhanced:0.2.1")
 }
 ```
 
@@ -517,7 +516,7 @@ val client = Flagent.builder()
 ### Python
 
 ```bash
-pip install flagent-python-client
+pip install ./sdk/python  # пока нет на PyPI
 ```
 
 ```python
@@ -529,7 +528,7 @@ client = FlagentClient(base_url="http://localhost:18000/api/v1")
 ### JavaScript/Node.js
 
 ```bash
-npm install @flagent/client
+# пакет @flagent/client пока не опубликован в npm; соберите sdk/javascript
 ```
 
 ```javascript
@@ -544,7 +543,7 @@ const client = new FlagentClient({
 
 ```swift
 // Package.swift
-.package(url: "https://github.com/MaxLuxs/Flagent.git", from: "0.4.0")
+.package(url: "https://github.com/MaxLuxs/Flagent.git", from: "0.2.1")
 ```
 
 ```swift
