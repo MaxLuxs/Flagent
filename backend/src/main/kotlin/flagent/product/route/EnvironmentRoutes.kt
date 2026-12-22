@@ -1,6 +1,7 @@
 package flagent.product.route
 
 import flagent.api.constants.ApiConstants
+import flagent.middleware.withManagementAuth
 import flagent.product.domain.entity.Environment
 import flagent.product.domain.repository.ITenantRepository
 import flagent.product.middleware.tenantContext
@@ -21,6 +22,7 @@ data class CreateEnvironmentRequest(val key: String, val name: String)
 
 fun Route.configureEnvironmentRoutes(tenantRepository: ITenantRepository) {
     route(ApiConstants.API_BASE_PATH) {
+      withManagementAuth {
         get("/environments") {
             val ctx = call.tenantContext()
             val list = tenantRepository.listEnvironments(ctx.tenantId)
@@ -43,5 +45,6 @@ fun Route.configureEnvironmentRoutes(tenantRepository: ITenantRepository) {
             )
             call.respond(HttpStatusCode.Created, EnvironmentResponse(created.id, created.key, created.name))
         }
+      }
     }
 }

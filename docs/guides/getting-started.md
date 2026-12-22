@@ -72,7 +72,7 @@ export FLAGENT_JWT_AUTH_SECRET='replace-with-a-unique-secret-32chars-min'
 docker compose up -d
 ```
 
-Compose requires those env vars and enables JWT. The compose file still pins `ghcr.io/maxluxs/flagent:0.1.7` until the 0.2.0 image is published; override with `FLAGENT_IMAGE`.
+Compose requires those env vars and enables JWT. The compose file pins `ghcr.io/maxluxs/flagent:0.2.0`; override with `FLAGENT_IMAGE`.
 
 #### Build from Source
 
@@ -144,13 +144,15 @@ Evaluate the flag from your app. Pick your platform (anchors): [Kotlin](#kotlin)
 **Install:**
 ```kotlin
 dependencies {
-    implementation("com.flagent:kotlin-client:0.2.0")  // use version from VERSION or Releases
+    implementation("com.flagent:kotlin-enhanced:0.2.0")  // use version from VERSION or Releases
 }
 ```
 
 **Minimal code (init + evaluate):**
 ```kotlin
-val client = FlagentClient.create(baseUrl = "http://localhost:18000/api/v1")
+val client = Flagent.builder()
+    .baseUrl("http://localhost:18000/api/v1")
+    .build()
 val result = client.evaluate(flagKey = "my_first_flag", entityID = "user123")
 if (result.variantKey == "enabled") { /* feature is on */ }
 ```
@@ -555,14 +557,14 @@ Use the version from the root [`VERSION`](https://github.com/MaxLuxs/Flagent/blo
 
 ```kotlin
 dependencies {
-    implementation("com.flagent:kotlin-client:0.2.0")
+    implementation("com.flagent:kotlin-enhanced:0.2.0")
 }
 ```
 
 ```kotlin
-val client = FlagentClient.create(
-    baseUrl = "http://localhost:18000/api/v1"
-)
+val client = Flagent.builder()
+    .baseUrl("http://localhost:18000/api/v1")
+    .build()
 ```
 
 ### Python

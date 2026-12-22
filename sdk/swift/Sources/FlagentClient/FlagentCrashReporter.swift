@@ -65,7 +65,10 @@ public class FlagentCrashReporter {
         var request = URLRequest(url: URL(string: "\(baseUrl)/api/v1/crashes")!)
         request.httpMethod = "POST"
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        if let key = apiKey { request.setValue(key, forHTTPHeaderField: "X-API-Key") }
+        if let key = apiKey {
+            request.setValue(key, forHTTPHeaderField: "X-API-Key")
+            request.setValue(key, forHTTPHeaderField: "X-Flagent-Ingest-Key")
+        }
         request.httpBody = data
         URLSession.shared.dataTask(with: request) { _, _, _ in }.resume()
     }

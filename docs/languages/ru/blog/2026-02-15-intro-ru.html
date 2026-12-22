@@ -102,11 +102,11 @@
                     <p>Самый быстрый вариант — Docker. Нужно передать логин/пароль админа и JWT-секрет, иначе в UI не зайти (это мы недавно в доках поправили). Минимально так:</p>
                     <pre><code>docker run -d -p 18000:18000 \
   -e FLAGENT_ADMIN_EMAIL=admin@local \
-  -e FLAGENT_ADMIN_PASSWORD=admin \
-  -e FLAGENT_JWT_AUTH_SECRET=любой-секрет-не-короче-32-символов \
+  -e FLAGENT_ADMIN_PASSWORD='replace-with-a-strong-password' \
+  -e FLAGENT_JWT_AUTH_SECRET='replace-with-a-unique-secret-32chars-min' \
   -v flagent-data:/data \
   ghcr.io/maxluxs/flagent</code></pre>
-                    <p>Дальше открываешь <code>http://localhost:18000</code>, логинишься (<code>admin@local</code> / <code>admin</code>) и создаёшь флаг. В приложении ставишь SDK и делаешь проверку:</p>
+                    <p>Дальше открываешь <code>http://localhost:18000</code>, логинишься как <code>admin@local</code> с паролем, который задал и создаёшь флаг. В приложении ставишь SDK и делаешь проверку:</p>
                     <pre><code>if (client.isEnabled("my-feature")) {
     // новое поведение
 } else {

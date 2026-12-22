@@ -1,0 +1,211 @@
+package flagent.product
+
+import flagent.application.module
+import flagent.config.AppConfig
+import flagent.test.PostgresTestcontainerExtension
+import flagent.util.JwtUtils
+import io.ktor.client.request.get
+import io.ktor.client.request.header
+import io.ktor.client.request.post
+import io.ktor.client.request.setBody
+import io.ktor.client.statement.bodyAsText
+import io.ktor.http.ContentType
+import io.ktor.http.HttpHeaders
+import io.ktor.http.HttpStatusCode
+import io.ktor.server.testing.testApplication
+import io.mockk.every
+import io.mockk.mockkObject
+import io.mockk.unmockkObject
+import org.junit.jupiter.api.extension.ExtendWith
+import kotlin.test.AfterTest
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
+
+@ExtendWith(PostgresTestcontainerExtension::class)
+class ProductJwtRbacTest {
+
+    private val secret = "test-secret-at-least-32-characters!!"
+
+    private fun mockJwtAppConfig() {
+        mockkObject(AppConfig)
+        every { AppConfig.host } returns "0.0.0.0"
+        every { AppConfig.port } returns 0
+        every { AppConfig.workerPoolSize } returns 1
+        every { AppConfig.corsEnabled } returns false
+        every { AppConfig.evalOnlyMode } returns false
+        every { AppConfig.jwtAuthEnabled } returns true
+        every { AppConfig.jwtAuthSecret } returns secret
+        every { AppConfig.jwtAuthSigningMethod } returns "HS256"
+        every { AppConfig.jwtAuthUserClaim } returns "sub"
+        every { AppConfig.jwtAuthCookieTokenName } returns "access_token"
+        every { AppConfig.jwtAuthNoTokenRedirectURL } returns ""
+        every { AppConfig.jwtAuthNoTokenStatusCode } returns 401
+        every { AppConfig.jwtAuthPrefixWhitelistPaths } returns listOf(
+            "/api/v1/health",
+            "/api/v1/evaluation"
+        )
+        every { AppConfig.jwtAuthExactWhitelistPaths } returns listOf("", "/")
+        every { AppConfig.cookieAuthEnabled } returns false
+        every { AppConfig.basicAuthEnabled } returns false
+        every { AppConfig.headerAuthEnabled } returns false
+        every { AppConfig.adminAuthEnabled } returns true
+        every { AppConfig.adminApiKey } returns ""
+        every { AppConfig.ingestKey } returns ""
+        every { AppConfig.allowInsecureDefaults } returns true
+        every { AppConfig.webPrefix } returns ""
+        every { AppConfig.mcpEnabled } returns false
+        every { AppConfig.dbDriver } returns "sqlite3"
+        every { AppConfig.firebaseRcSyncEnabled } returns false
+        every { AppConfig.firebaseRcProjectId } returns ""
+        every { AppConfig.firebaseAnalyticsEnabled } returns false
+        every { AppConfig.firebaseAnalyticsApiSecret } returns ""
+        every { AppConfig.firebaseAnalyticsMeasurementId } returns ""
+        every { AppConfig.recorderType } returns "noop"
+    }
+
+    @AfterTest
+    fun tearDown() {
+        unmockkObject(AppConfig)
+    }
+
+    @Test
+    fun `anonymous product routes are 401 when jwt is enabled`() = testApplication {
+        mockJwtAppConfig()
+        application { module() }
+
+        val paths = listOf(
+            "/api/v1/roles",
+            "/api/v1/audit-logs",
+            "/api/v1/change-requests",
+            "/api/v1/environments",
+            "/api/v1/projects",
+            "/api/v1/crashes",
+            "/api/v1/anomaly/alerts",
+            "/api/v1/slack/status",
+            "/tenants/me/users",
+            "/tenants/me/sso/providers"
+        )
+        for (path in paths) {
+            val response = client.get(path)
+            assertEquals(HttpStatusCode.Unauthorized, response.status, "$path: ${response.bodyAsText()}")
+        }
+
+        val createSso = client.post("/sso/providers") {
+            header(HttpHeaders.ContentType, ContentType.Application.Json.toString())
+            setBody("{}")
+        }
+        assertEquals(HttpStatusCode.Unauthorized, createSso.status, createSso.bodyAsText())
+    }
+
+    @Test
+    fun `crash ingest and public sso login list stay open without a token`() = testApplication {
+        mockJwtAppConfig()
+        application { module() }
+
+        val ingest = client.post("/api/v1/crashes") {
+            header(HttpHeaders.ContentType, ContentType.Application.Json.toString())
+            setBody(
+                """{"stackTrace":"at app.Main","message":"NPE","platform":"android"}"""
+            )
+        }
+        assertEquals(HttpStatusCode.Unauthorized, ingest.status, ingest.bodyAsText())
+
+        every { AppConfig.ingestKey } returns "client-ingest-key-for-tests"
+        val keyed = client.post("/api/v1/crashes") {
+            header(HttpHeaders.ContentType, ContentType.Application.Json.toString())
+            header("X-Flagent-Ingest-Key", "client-ingest-key-for-tests")
+            setBody(
+                """{"stackTrace":"at app.Main","message":"NPE","platform":"android"}"""
+            )
+        }
+        assertEquals(HttpStatusCode.Created, keyed.status, keyed.bodyAsText())
+
+        val snapshot = client.get("/api/v1/export/eval_cache/json")
+        assertEquals(HttpStatusCode.OK, snapshot.status, snapshot.bodyAsText())
+
+        val publicSso = client.get("/sso/providers")
+        assertEquals(HttpStatusCode.OK, publicSso.status, publicSso.bodyAsText())
+    }
+
+    @Test
+    fun `public sso list omits client id issuer and metadata`() = testApplication {
+        mockJwtAppConfig()
+        application { module() }
+
+        val token = JwtUtils.createAdminToken("admin@local", secret, "sub")
+        val created = client.post("/tenants/me/sso/providers") {
+            header(HttpHeaders.Authorization, "Bearer $token")
+            header(HttpHeaders.ContentType, ContentType.Application.Json.toString())
+            setBody(
+                """
+                {"name":"Keycloak","type":"OIDC","enabled":true,"metadata":"{\"issuer\":\"https://idp.example/realms/bank\",\"clientId\":\"flagent-console\",\"clientSecret\":\"super-secret\"}"}
+                """.trimIndent()
+            )
+        }
+        assertEquals(HttpStatusCode.Created, created.status, created.bodyAsText())
+        assertTrue(created.bodyAsText().contains("***REDACTED***"), created.bodyAsText())
+
+        val publicSso = client.get("/sso/providers")
+        val body = publicSso.bodyAsText()
+        assertEquals(HttpStatusCode.OK, publicSso.status, body)
+        assertTrue(body.contains("Keycloak"), body)
+        assertTrue(body.contains("OIDC"), body)
+        assertFalse(body.contains("clientId"), body)
+        assertFalse(body.contains("issuer"), body)
+        assertFalse(body.contains("metadata"), body)
+        assertFalse(body.contains("flagent-console"), body)
+        assertFalse(body.contains("idp.example"), body)
+        assertFalse(body.contains("super-secret"), body)
+
+        val settings = client.get("/tenants/me/sso/providers") {
+            header(HttpHeaders.Authorization, "Bearer $token")
+        }
+        assertEquals(HttpStatusCode.OK, settings.status, settings.bodyAsText())
+        assertTrue(settings.bodyAsText().contains("flagent-console"), settings.bodyAsText())
+        assertFalse(settings.bodyAsText().contains("super-secret"), settings.bodyAsText())
+    }
+
+    @Test
+    fun `admin bearer after login passes product rbac`() = testApplication {
+        mockJwtAppConfig()
+        application { module() }
+
+        val token = JwtUtils.createAdminToken("admin@local", secret, "sub")
+        val roles = client.get("/api/v1/roles") {
+            header(HttpHeaders.Authorization, "Bearer $token")
+        }
+        assertEquals(HttpStatusCode.OK, roles.status, roles.bodyAsText())
+        assertTrue(roles.bodyAsText().contains("ADMIN") || roles.bodyAsText().contains("roles"))
+
+        val audit = client.get("/api/v1/audit-logs") {
+            header(HttpHeaders.Authorization, "Bearer $token")
+        }
+        assertEquals(HttpStatusCode.OK, audit.status, audit.bodyAsText())
+
+        val crashes = client.get("/api/v1/crashes") {
+            header(HttpHeaders.Authorization, "Bearer $token")
+        }
+        assertEquals(HttpStatusCode.OK, crashes.status, crashes.bodyAsText())
+
+        val environments = client.get("/api/v1/environments") {
+            header(HttpHeaders.Authorization, "Bearer $token")
+        }
+        assertEquals(HttpStatusCode.OK, environments.status, environments.bodyAsText())
+
+        val flags = client.get("/api/v1/flags") {
+            header(HttpHeaders.Authorization, "Bearer $token")
+        }
+        assertEquals(HttpStatusCode.OK, flags.status, flags.bodyAsText())
+    }
+
+    @Test
+    fun `anonymous flags stay 401 when jwt is enabled`() = testApplication {
+        mockJwtAppConfig()
+        application { module() }
+
+        val flags = client.get("/api/v1/flags")
+        assertEquals(HttpStatusCode.Unauthorized, flags.status, flags.bodyAsText())
+    }
+}

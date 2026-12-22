@@ -1,6 +1,7 @@
 package flagent.product.route
 
 import flagent.api.constants.ApiConstants
+import flagent.middleware.withManagementAuth
 import flagent.product.domain.entity.Application
 import flagent.product.domain.entity.Instance
 import flagent.product.domain.entity.Project
@@ -33,6 +34,7 @@ data class InstanceResponse(val id: Long, val applicationId: Long, val environme
 
 fun Routing.configureProjectRoutes(projectService: ProjectService) {
     route(ApiConstants.API_BASE_PATH) {
+      withManagementAuth {
         get("/projects") {
             val ctx = call.tenantContextOrNull() ?: run {
                 call.respond(HttpStatusCode.Unauthorized, mapOf("error" to "Tenant context required"))
@@ -131,5 +133,6 @@ fun Routing.configureProjectRoutes(projectService: ProjectService) {
                 }
             call.respond(HttpStatusCode.OK, InstanceResponse(instance.id, instance.applicationId, instance.environmentId, instance.name))
         }
+      }
     }
 }

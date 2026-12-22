@@ -21,29 +21,9 @@ import kotlinx.serialization.json.Json
  * Export API endpoints
  */
 fun Routing.configureExportRoutes(evalCache: EvalCache, exportService: ExportService) {
-    withManagementAuth {
     route(ApiConstants.API_BASE_PATH) {
         route("/export") {
-            // GET /api/v1/export/gitops - export GitOps format (YAML/JSON) for import round-trip
-            route("/gitops") {
-                get {
-                    try {
-                        val format = call.request.queryParameters["format"]?.lowercase() ?: "json"
-                        val content = exportService.exportGitOps(format)
-                        val contentType = when (format) {
-                            "yaml", "yml" -> ContentType.parse("text/yaml; charset=utf-8")
-                            else -> ContentType.Application.Json
-                        }
-                        call.respondText(content, contentType, HttpStatusCode.OK)
-                    } catch (e: Exception) {
-                        call.respond(
-                            HttpStatusCode.InternalServerError,
-                            e.message ?: "Internal server error"
-                        )
-                    }
-                }
-            }
-            // GET /api/v1/export/eval_cache/json - export eval cache as JSON
+            // Client-readable snapshot for offline SDKs. Other export routes stay behind management auth.
             route("/eval_cache/json") {
                 get {
                     try {
@@ -66,7 +46,26 @@ fun Routing.configureExportRoutes(evalCache: EvalCache, exportService: ExportSer
                     }
                 }
             }
-
+          withManagementAuth {
+            // GET /api/v1/export/gitops - export GitOps format (YAML/JSON) for import round-trip
+            route("/gitops") {
+                get {
+                    try {
+                        val format = call.request.queryParameters["format"]?.lowercase() ?: "json"
+                        val content = exportService.exportGitOps(format)
+                        val contentType = when (format) {
+                            "yaml", "yml" -> ContentType.parse("text/yaml; charset=utf-8")
+                            else -> ContentType.Application.Json
+                        }
+                        call.respondText(content, contentType, HttpStatusCode.OK)
+                    } catch (e: Exception) {
+                        call.respond(
+                            HttpStatusCode.InternalServerError,
+                            e.message ?: "Internal server error"
+                        )
+                    }
+                }
+            }
             // GET /api/v1/export/sqlite - export database as SQLite file
             route("/sqlite") {
                 get {
@@ -92,7 +91,7 @@ fun Routing.configureExportRoutes(evalCache: EvalCache, exportService: ExportSer
                     }
                 }
             }
+          }
         }
-    }
     }
 }

@@ -221,7 +221,7 @@ spec:
     spec:
       containers:
       - name: flagent
-        image: ghcr.io/maxluxs/flagent:latest
+        image: ghcr.io/maxluxs/flagent:0.2.0
         ports:
         - containerPort: 18000
         env:
@@ -385,7 +385,7 @@ Flagent is stateless and can be scaled horizontally:
 version: '3.8'
 services:
   flagent:
-    image: ghcr.io/maxluxs/flagent:latest
+    image: ghcr.io/maxluxs/flagent:0.2.0
     deploy:
       replicas: 3
     ports:

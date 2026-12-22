@@ -1,5 +1,6 @@
 package flagent.product.route
 
+import flagent.middleware.withManagementAuth
 import flagent.product.domain.entity.SmartRolloutConfig
 import flagent.product.middleware.tenantContextOrNull
 import flagent.product.service.SmartRolloutService
@@ -17,6 +18,7 @@ private val logger = LoggerFactory.getLogger("SmartRolloutRoutes")
  */
 fun Route.configureSmartRolloutRoutes(smartRolloutService: SmartRolloutService) {
     route("/flags/{flagId}/smart-rollout") {
+      withManagementAuth {
         get("/configs") {
             try {
                 val flagId = call.parameters["flagId"]?.toIntOrNull()
@@ -106,5 +108,6 @@ fun Route.configureSmartRolloutRoutes(smartRolloutService: SmartRolloutService) 
                 call.respond(HttpStatusCode.InternalServerError, mapOf("error" to "Get history failed"))
             }
         }
+      }
     }
 }

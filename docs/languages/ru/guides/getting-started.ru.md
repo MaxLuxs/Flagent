@@ -113,13 +113,15 @@ http://localhost:18000
 **Установка:**
 ```kotlin
 dependencies {
-    implementation("com.flagent:kotlin-client:0.1.6")  // версия из VERSION или Releases
+    implementation("com.flagent:kotlin-enhanced:0.2.0")  // версия из VERSION или Releases
 }
 ```
 
 **Минимальный код (инициализация + оценка):**
 ```kotlin
-val client = FlagentClient.create(baseUrl = "http://localhost:18000/api/v1")
+val client = Flagent.builder()
+    .baseUrl("http://localhost:18000/api/v1")
+    .build()
 val result = client.evaluate(flagKey = "my_first_flag", entityID = "user123")
 if (result.variantKey == "enabled") { /* функция включена */ }
 ```
@@ -502,14 +504,14 @@ println(result.debugLogs) // Посмотреть, почему флаг сов�
 
 ```kotlin
 dependencies {
-    implementation("com.flagent:kotlin-client:0.1.6")
+    implementation("com.flagent:kotlin-enhanced:0.2.0")
 }
 ```
 
 ```kotlin
-val client = FlagentClient.create(
-    baseUrl = "http://localhost:18000/api/v1"
-)
+val client = Flagent.builder()
+    .baseUrl("http://localhost:18000/api/v1")
+    .build()
 ```
 
 ### Python

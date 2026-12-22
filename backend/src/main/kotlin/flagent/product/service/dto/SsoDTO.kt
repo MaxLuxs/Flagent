@@ -30,6 +30,15 @@ data class SsoProviderDTO(
     val updatedAt: String
 )
 
+/** Login page list: no tenant, metadata, clientId, issuer, or secret. */
+@Serializable
+data class SsoProviderPublicDTO(
+    val id: Long,
+    val name: String,
+    val type: String,
+    val enabled: Boolean
+)
+
 @Serializable
 data class SsoSessionDTO(
     val id: Long,
@@ -65,6 +74,10 @@ data class SsoLoginAttemptDTO(
 fun SsoProvider.toDTO() = SsoProviderDTO(
     id = id, tenantId = tenantId, name = name, type = type.name, enabled = enabled,
     metadata = serializeMetadataForDTO(metadata), createdAt = createdAt.toString(), updatedAt = updatedAt.toString()
+)
+
+fun SsoProvider.toPublicDTO() = SsoProviderPublicDTO(
+    id = id, name = name, type = type.name, enabled = enabled
 )
 
 fun SsoSession.toDTO() = SsoSessionDTO(

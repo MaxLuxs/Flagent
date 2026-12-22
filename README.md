@@ -409,10 +409,14 @@ See [Getting Started](https://maxluxs.github.io/Flagent/guides/getting-started.m
 
 ```bash
 docker pull ghcr.io/maxluxs/flagent
-docker run -d -p 18000:18000 ghcr.io/maxluxs/flagent
+docker run -d -p 18000:18000 \
+  -e FLAGENT_ADMIN_EMAIL="admin@local" \
+  -e FLAGENT_ADMIN_PASSWORD="replace-with-a-strong-password" \
+  -e FLAGENT_JWT_AUTH_SECRET="replace-with-a-unique-secret-32chars-min" \
+  ghcr.io/maxluxs/flagent
 ```
 
-Without env vars the backend uses SQLite file `flagent.sqlite` inside the container (data lost on restart). For persistent data use a volume — see [Quick Start → Option 2](#option-2-docker-with-persistent-sqlite) above.
+The image enables JWT and refuses to start without those secrets. Without a volume the backend uses SQLite file `flagent.sqlite` inside the container (data lost on restart). For persistent data use a volume — see [Quick Start → Option 2](#option-2-docker-with-persistent-sqlite) above.
 
 ### Docker Compose (with PostgreSQL)
 

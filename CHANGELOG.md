@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+- Product management routes (audit, change requests, environments, projects, crash list, anomaly, SSO write) require management auth when JWT is enabled
+- Admin login JWT and SSO JWT share `FLAGENT_JWT_AUTH_SECRET` unless `FLAGENT_SSO_JWT_SECRET` is set; a missing role is no longer full access
+- Public `GET /sso/providers` returns only id, name, type, and enabled
+- Helm and k8s enable JWT, pin `0.2.0`, and require secrets instead of `changeme` / `latest`
+- Client ingest requires `FLAGENT_INGEST_KEY` or management auth when JWT is on
+- `GET /api/v1/export/eval_cache/json` is readable without an admin cookie so offline SDKs can bootstrap
+
+### Changed
+- Compose pins `ghcr.io/maxluxs/flagent:0.2.0`
+- Crash, Projects, and Alerts are on unless the matching `ENV_FEATURE_*` is false
+- Compose `FeatureFlag` shows fallback when the flag is missing or disabled
+- Getting-started snippets use `Flagent.builder()`
+
 ## [0.2.0] - 2026-12-21
 
 ### Added
@@ -17,7 +31,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - Console content uses the full available width; controls use pill/card radii from design tokens
 - Sidebar order is Dashboard, Flags, Segments, Debug Console, Settings, then Experiments and Analytics
-- Crash, Projects, and Alerts stay off unless the matching `ENV_FEATURE_*` is enabled; direct URLs show an empty state
+- Crash, Projects, and Alerts are on unless the matching `ENV_FEATURE_*` is false; disabled sections still show an empty state on direct URLs
 - SPA routes such as `/flags` and `/dashboard` serve `index.html` instead of a JSON 404
 - Docker image enables JWT and no longer ships default admin password or JWT secret; missing or placeholder secrets fail startup
 - Cookie auth protects management CRUD when enabled

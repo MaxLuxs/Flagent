@@ -51,7 +51,10 @@ class FlagentCrashReporter(
                     try {
                         client.post("$baseUrl/api/v1/crashes") {
                             contentType(ContentType.Application.Json)
-                            apiKey?.let { header("X-API-Key", it) }
+                            apiKey?.let {
+                                header("X-API-Key", it)
+                                header("X-Flagent-Ingest-Key", it)
+                            }
                             setBody(Json.encodeToString(CrashReportRequest.serializer(), payload))
                         }
                     } catch (_: Exception) { /* best-effort */ }

@@ -333,6 +333,9 @@ object AppConfig {
     val adminPasswordHash: String = System.getenv("FLAGENT_ADMIN_PASSWORD_HASH") ?: ""
     val adminApiKey: String = System.getenv("FLAGENT_ADMIN_API_KEY") ?: ""
 
+    /** Optional client ingest key for POST /crashes, /metrics, /analytics/events when JWT is on. */
+    val ingestKey: String = System.getenv("FLAGENT_INGEST_KEY") ?: ""
+
     // Local-only escape hatch for empty or default admin password / placeholder JWT secrets.
     val allowInsecureDefaults: Boolean =
         System.getenv("FLAGENT_ALLOW_INSECURE_DEFAULTS")?.toBoolean() ?: false

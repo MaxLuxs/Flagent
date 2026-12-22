@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "flagent.fullname" . }}-config
+  labels:
+    {{- include "flagent.labels" . | nindent 4 }}
+data:
+  HOST: {{ .Values.config.host | quote }}
+  PORT: {{ .Values.config.port | quote }}
+  FLAGENT_DB_HOST: {{ .Values.config.database.host | quote }}
+  FLAGENT_DB_PORT: {{ .Values.config.database.port | quote }}
+  FLAGENT_DB_DATABASE: {{ .Values.config.database.name | quote }}
+  FLAGENT_DB_DBDRIVER: {{ .Values.config.database.driver | quote }}
+  FLAGENT_EVALCACHE_REFRESHINTERVAL: {{ .Values.config.evalCache.refreshInterval | quote }}
+  FLAGENT_JWT_AUTH_ENABLED: {{ .Values.config.auth.jwt.enabled | quote }}
+  FLAGENT_CORS_ENABLED: {{ .Values.config.cors.enabled | quote }}
+  FLAGENT_CORS_ALLOWED_ORIGINS: {{ join "," .Values.config.cors.allowedOrigins | quote }}
+  FLAGENT_ADMIN_EMAIL: {{ .Values.config.auth.admin.email | quote }}

@@ -1,6 +1,7 @@
 package flagent.product.route
 
 import flagent.api.constants.ApiConstants
+import flagent.middleware.withManagementAuth
 import flagent.product.config.EnterpriseConfig
 import flagent.product.service.SlackNotificationService
 import io.ktor.http.*
@@ -27,6 +28,7 @@ data class SlackTestResponse(
 
 fun Routing.configureSlackRoutes(slackNotificationService: SlackNotificationService?) {
     route(ApiConstants.API_BASE_PATH) {
+      withManagementAuth {
         get("/slack/status") {
             val enabled = EnterpriseConfig.slackEnabled
             val configured = EnterpriseConfig.slackWebhookUrl.isNotBlank()
@@ -50,5 +52,6 @@ fun Routing.configureSlackRoutes(slackNotificationService: SlackNotificationServ
                 call.respond(HttpStatusCode.OK, SlackTestResponse(success = false, error = e.message ?: "Failed to send"))
             }
         }
+      }
     }
 }

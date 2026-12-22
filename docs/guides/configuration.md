@@ -208,12 +208,24 @@ Health check endpoint is always available at: `http://localhost:18000/api/v1/hea
 
 ### JWT Authentication
 
+The process default is `FLAGENT_JWT_AUTH_ENABLED=false` so a local jar, CI, and load-test can run without secrets. The Docker image sets `FLAGENT_JWT_AUTH_ENABLED=true` and refuses to start without a real secret. For any non-local jar, set JWT on and supply secrets; `FLAGENT_ALLOW_INSECURE_DEFAULTS=true` is a local hatch only.
+
 ```bash
 FLAGENT_JWT_AUTH_ENABLED=true
-FLAGENT_JWT_AUTH_SECRET=your-secret-key
+FLAGENT_JWT_AUTH_SECRET=your-secret-key-at-least-32-characters
 # FLAGENT_JWT_AUTH_USER_CLAIM=sub
 # FLAGENT_JWT_AUTH_COOKIE_TOKEN_NAME=access_token
 ```
+
+### Client ingest
+
+When JWT is on, `POST /api/v1/crashes`, `/metrics`, `/metrics/single`, and `/analytics/events` need either a management Bearer/cookie or `FLAGENT_INGEST_KEY`. Send the key as `X-Flagent-Ingest-Key` (or `X-API-Key`). Local jar with JWT off keeps anonymous ingest.
+
+```bash
+FLAGENT_INGEST_KEY=replace-with-a-client-ingest-key
+```
+
+Offline SDKs read `GET /api/v1/export/eval_cache/json` without an admin cookie. GitOps and SQLite export stay behind management auth.
 
 ### Basic Authentication
 
@@ -264,6 +276,7 @@ FLAGENT_JWT_AUTH_SECRET=at-least-32-characters-secret
 
 - **Login:** Use `FLAGENT_ADMIN_EMAIL` as the login field (email, not username).
 - **JWT secret:** Must be at least 32 characters; used to sign tokens after login.
+- **SSO JWT secret:** `FLAGENT_SSO_JWT_SECRET` is optional. When unset, SSO session tokens use `FLAGENT_JWT_AUTH_SECRET`, so the admin Bearer from `/auth/login` is accepted by product RBAC. Set `FLAGENT_SSO_JWT_SECRET` only if you need a separate SSO signing key.
 - **Flow:** Set vars → start server → open UI → log in with email/password.
 
 ## Data Recording Configuration

@@ -30,6 +30,11 @@ class ApplicationModuleTest {
         every { AppConfig.corsEnabled } returns false
         every { AppConfig.evalOnlyMode } returns false
         every { AppConfig.jwtAuthEnabled } returns false
+        every { AppConfig.jwtAuthCookieTokenName } returns "access_token"
+        every { AppConfig.jwtAuthUserClaim } returns "sub"
+        every { AppConfig.jwtAuthSecret } returns ""
+        every { AppConfig.jwtAuthSigningMethod } returns "HS256"
+        every { AppConfig.adminApiKey } returns ""
         every { AppConfig.cookieAuthEnabled } returns false
         every { AppConfig.adminAuthEnabled } returns true
         every { AppConfig.allowInsecureDefaults } returns true
@@ -70,6 +75,11 @@ class ApplicationModuleTest {
         every { AppConfig.corsEnabled } returns false
         every { AppConfig.evalOnlyMode } returns false
         every { AppConfig.jwtAuthEnabled } returns false
+        every { AppConfig.jwtAuthCookieTokenName } returns "access_token"
+        every { AppConfig.jwtAuthUserClaim } returns "sub"
+        every { AppConfig.jwtAuthSecret } returns ""
+        every { AppConfig.jwtAuthSigningMethod } returns "HS256"
+        every { AppConfig.adminApiKey } returns ""
         every { AppConfig.cookieAuthEnabled } returns false
         every { AppConfig.adminAuthEnabled } returns true
         every { AppConfig.allowInsecureDefaults } returns true

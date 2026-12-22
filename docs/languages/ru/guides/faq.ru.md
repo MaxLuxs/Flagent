@@ -34,10 +34,14 @@ Flagent — **Kotlin-native**, **self-hosted** и **open source** (Apache 2.0). 
 
 ```bash
 docker pull ghcr.io/maxluxs/flagent
-docker run -d -p 18000:18000 ghcr.io/maxluxs/flagent
+docker run -d -p 18000:18000 \
+  -e FLAGENT_ADMIN_EMAIL=admin@local \
+  -e FLAGENT_ADMIN_PASSWORD='replace-with-a-strong-password' \
+  -e FLAGENT_JWT_AUTH_SECRET='replace-with-a-unique-secret-32chars-min' \
+  ghcr.io/maxluxs/flagent
 ```
 
-Откройте `http://localhost:18000`. Подробнее: [Getting Started](getting-started.md).
+Откройте `http://localhost:18000`. Образ включает JWT и не стартует без этих секретов. Подробнее: [Getting Started](getting-started.md).
 
 ### Какие БД поддерживаются?
 
@@ -63,7 +67,7 @@ PostgreSQL (рекомендуется для production), MySQL, SQLite (тол
 
 ### Как проверить, включён ли флаг?
 
-Через Kotlin SDK: `FlagentClient.create(...).isEnabled("my-feature")`. См. примеры в [Getting Started](getting-started.md).
+Через Kotlin SDK: `Flagent.builder().baseUrl(...).build().isEnabled("my-feature")`. См. примеры в [Getting Started](getting-started.md).
 
 ### Как делать постепенный rollout?
 

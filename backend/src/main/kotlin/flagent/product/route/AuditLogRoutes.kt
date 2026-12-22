@@ -1,6 +1,7 @@
 package flagent.product.route
 
 import flagent.api.constants.ApiConstants
+import flagent.middleware.withManagementAuth
 import flagent.product.middleware.tenantContextOrNull
 import flagent.product.service.AuditLogService
 import io.ktor.http.*
@@ -27,6 +28,7 @@ data class AuditLogsResponse(val logs: List<AuditLogEntryResponse>, val total: I
 
 fun Routing.configureAuditLogRoutes(auditLogService: AuditLogService) {
     route(ApiConstants.API_BASE_PATH) {
+      withManagementAuth {
         get("/audit-logs") {
             val tenantContext = call.tenantContextOrNull() ?: run {
                 call.respond(HttpStatusCode.Unauthorized, mapOf("error" to "Tenant context required"))
@@ -64,5 +66,6 @@ fun Routing.configureAuditLogRoutes(auditLogService: AuditLogService) {
             }
             call.respond(AuditLogsResponse(entries, total))
         }
+      }
     }
 }

@@ -66,7 +66,7 @@
                 <div class="hero-stats">
                     <div class="stat-item"><span class="stat-number">:18000</span><span class="stat-label">Default HTTP port</span></div>
                     <div class="stat-item"><span class="stat-number">SQLite</span><span class="stat-label">Postgres and MySQL too</span></div>
-                    <div class="stat-item"><span class="stat-number">0.1.x</span><span class="stat-label">Current docs line</span></div>
+                    <div class="stat-item"><span class="stat-number">0.2.0</span><span class="stat-label">Current docs line</span></div>
                 </div>
             </div>
             <figure class="hero-visual">
@@ -133,9 +133,13 @@
             </div>
             <div class="quickstart-inline">
                 <div class="cta-code quickstart-code-block">
-                    <pre><code>docker run -p 18000:18000 ghcr.io/maxluxs/flagent</code></pre>
+                    <pre><code>docker run -p 18000:18000 \
+  -e FLAGENT_ADMIN_EMAIL=admin@local \
+  -e FLAGENT_ADMIN_PASSWORD='replace-with-a-strong-password' \
+  -e FLAGENT_JWT_AUTH_SECRET='replace-with-a-unique-secret-32chars-min' \
+  ghcr.io/maxluxs/flagent:0.2.0</code></pre>
                 </div>
-                <p class="quickstart-note">Open <a href="http://localhost:18000">http://localhost:18000</a>. Local admin defaults are documented in Quick Start: <code>admin@local</code> / <code>admin</code>.</p>
+                <p class="quickstart-note">Open <a href="http://localhost:18000">http://localhost:18000</a>. Set a non-default admin password and a JWT secret of at least 32 characters.</p>
                 <p class="quickstart-note quickstart-note-last">From source: <code>./gradlew run</code> (backend 18000, frontend 8080).</p>
                 <div class="hero-buttons">
                     <a href="../quickstart.html" class="btn-primary-large">Full Quick Start</a>

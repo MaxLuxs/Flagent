@@ -4,7 +4,7 @@
 image:
   repository: ghcr.io/maxluxs/flagent
   pullPolicy: IfNotPresent
-  tag: "latest"
+  tag: "0.2.0"
 
 ## Number of replicas
 replicaCount: 3
@@ -98,7 +98,7 @@ config:
     port: 5432
     name: "flagent"
     user: "flagent"
-    password: "changeme"
+    password: ""
     maxPoolSize: 10
     
   ## Eval cache configuration
@@ -108,28 +108,31 @@ config:
   ## CORS configuration
   cors:
     enabled: true
-    allowedOrigins: ["*"]
+    allowedOrigins: ["http://localhost:18000", "http://127.0.0.1:18000"]
     allowedMethods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"]
     allowedHeaders: ["*"]
     
-  ## Authentication (optional)
+  ## Authentication. JWT is on. Secrets have no defaults.
   auth:
     jwt:
-      enabled: false
+      enabled: true
       secret: ""
       issuer: "flagent"
       audience: "flagent"
+    admin:
+      email: "admin@local"
+      password: ""
     basic:
       enabled: false
       username: "admin"
-      password: "changeme"
+      password: ""
 
 ## PostgreSQL dependency (subchart)
 postgresql:
   enabled: true
   auth:
     username: flagent
-    password: changeme
+    password: ""
     database: flagent
   primary:
     persistence:
