@@ -72,7 +72,7 @@ export FLAGENT_JWT_AUTH_SECRET='replace-with-a-unique-secret-32chars-min'
 docker compose up -d
 ```
 
-Compose requires those env vars and enables JWT. The compose file pins `ghcr.io/maxluxs/flagent:0.2.0`; override with `FLAGENT_IMAGE`. For a local Keycloak OIDC login, see [keycloak-demo.md](keycloak-demo.md).
+Compose requires those env vars and enables JWT. The compose file pins `ghcr.io/maxluxs/flagent:v0.2.1`; override with `FLAGENT_IMAGE`. For a local Keycloak OIDC login, see [keycloak-demo.md](keycloak-demo.md).
 
 #### Build from Source
 
