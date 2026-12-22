@@ -215,6 +215,7 @@ The process default is `FLAGENT_JWT_AUTH_ENABLED=false` so a local jar, CI, and 
 ```bash
 FLAGENT_JWT_AUTH_ENABLED=true
 FLAGENT_JWT_AUTH_SECRET=your-secret-key-at-least-32-characters
+# When JWT is on, GET /docs and GET /openapi require a management JWT.
 # FLAGENT_JWT_AUTH_USER_CLAIM=sub
 # FLAGENT_JWT_AUTH_COOKIE_TOKEN_NAME=access_token
 ```
