@@ -1,6 +1,6 @@
 {
   "name": "@flagent/client",
-  "version": "0.2.2",
+  "version": "0.4.0",
   "description": "OpenAPI client for @flagent/client",
   "author": "OpenAPI-Generator Contributors",
   "repository": {

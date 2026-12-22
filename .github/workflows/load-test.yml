@@ -113,14 +113,6 @@ jobs:
 
           echo "Test data created"
 
-      - name: Warm evaluation path
-        run: |
-          # JIT + Hikari + route caches; 2k was still flaky around the 50ms p95 gate
-          seq 1 10000 | xargs -P 64 -I{} curl -s -o /dev/null -X POST http://localhost:8000/api/v1/evaluation \
-            -H "Content-Type: application/json" \
-            -d '{"flagID":1,"entityID":"warmup","entityType":"user","enableDebug":false}'
-          echo "Evaluation warmup complete"
-
       - name: Install K6
         run: |
           # apt on current ubuntu-latest ignores keyrings written by gpg --recv-keys
@@ -128,6 +120,16 @@ jobs:
           echo "deb [signed-by=/usr/share/keyrings/k6-archive-keyring.gpg] https://dl.k6.io/deb stable main" | sudo tee /etc/apt/sources.list.d/k6.list
           sudo apt-get update
           sudo apt-get install -y k6
+
+      - name: Warm evaluation path
+        run: |
+          # Measured run is 200 k6 VUs. curl -P 64 left the first seconds cold, and those
+          # samples pushed eval p95 over the 50ms gate while the rest of the window stayed under it.
+          k6 run infrastructure/load-tests/evaluation-load-test.js \
+            -e EVAL_VUS=200 -e EVAL_DURATION=15s \
+            -e BASE_URL=http://localhost:8000 \
+            --no-thresholds
+          echo "Evaluation warmup complete"
 
       - name: Run Evaluation Load Test
         if: ${{ github.event.inputs.scenario == 'evaluation' || github.event.inputs.scenario == 'all' || github.event.inputs.scenario == '' }}

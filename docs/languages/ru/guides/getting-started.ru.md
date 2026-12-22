@@ -113,7 +113,7 @@ http://localhost:18000
 **Установка:**
 ```kotlin
 dependencies {
-    implementation("com.flagent:kotlin-enhanced:0.2.2")  // версия из VERSION или Releases
+    implementation("com.flagent:kotlin-enhanced:0.4.0")  // версия из VERSION или Releases
 }
 ```
 
@@ -219,7 +219,7 @@ asyncio.run(main())
 
 **Установка (Swift Package Manager):**
 ```swift
-.package(url: "https://github.com/MaxLuxs/Flagent.git", from: "0.2.2")
+.package(url: "https://github.com/MaxLuxs/Flagent.git", from: "0.4.0")
 ```
 
 **Минимальный код:**
@@ -504,7 +504,7 @@ println(result.debugLogs) // Посмотреть, почему флаг сов�
 
 ```kotlin
 dependencies {
-    implementation("com.flagent:kotlin-enhanced:0.2.2")
+    implementation("com.flagent:kotlin-enhanced:0.4.0")
 }
 ```
 
@@ -544,7 +544,7 @@ const client = new FlagentClient({
 
 ```swift
 // Package.swift
-.package(url: "https://github.com/MaxLuxs/Flagent.git", from: "0.2.2")
+.package(url: "https://github.com/MaxLuxs/Flagent.git", from: "0.4.0")
 ```
 
 ```swift
