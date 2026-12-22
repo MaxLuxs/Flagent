@@ -3,33 +3,33 @@ import FlagentClient
 import AnyCodable
 
 /// Snapshot of flags for local evaluation.
-public struct OfflineFlagSnapshot {
-    public let flags: [Int64: OfflineLocalFlag]
-    public let revision: String?
-    public let fetchedAtMs: Int64
-    public let ttlMs: Int64
+struct OfflineFlagSnapshot {
+    let flags: [Int64: OfflineLocalFlag]
+    let revision: String?
+    let fetchedAtMs: Int64
+    let ttlMs: Int64
 
-    public init(flags: [Int64: OfflineLocalFlag], revision: String? = nil, fetchedAtMs: Int64, ttlMs: Int64) {
+    init(flags: [Int64: OfflineLocalFlag], revision: String? = nil, fetchedAtMs: Int64, ttlMs: Int64) {
         self.flags = flags
         self.revision = revision
         self.fetchedAtMs = fetchedAtMs
         self.ttlMs = ttlMs
     }
 
-    public func isExpired(nowMs: Int64? = nil) -> Bool {
+    func isExpired(nowMs: Int64? = nil) -> Bool {
         let now = nowMs ?? Int64(Date().timeIntervalSince1970 * 1000)
         return now - fetchedAtMs > ttlMs
     }
 }
 
-public struct OfflineLocalFlag {
-    public let id: Int64
-    public let key: String
-    public let enabled: Bool
-    public let segments: [OfflineLocalSegment]
-    public let variants: [OfflineLocalVariant]
+struct OfflineLocalFlag {
+    let id: Int64
+    let key: String
+    let enabled: Bool
+    let segments: [OfflineLocalSegment]
+    let variants: [OfflineLocalVariant]
 
-    public init(id: Int64, key: String, enabled: Bool, segments: [OfflineLocalSegment], variants: [OfflineLocalVariant]) {
+    init(id: Int64, key: String, enabled: Bool, segments: [OfflineLocalSegment], variants: [OfflineLocalVariant]) {
         self.id = id
         self.key = key
         self.enabled = enabled
@@ -38,14 +38,14 @@ public struct OfflineLocalFlag {
     }
 }
 
-public struct OfflineLocalSegment {
-    public let id: Int64
-    public let rank: Int
-    public let rolloutPercent: Int
-    public let constraints: [OfflineLocalConstraint]
-    public let distributions: [OfflineLocalDistribution]
+struct OfflineLocalSegment {
+    let id: Int64
+    let rank: Int
+    let rolloutPercent: Int
+    let constraints: [OfflineLocalConstraint]
+    let distributions: [OfflineLocalDistribution]
 
-    public init(id: Int64, rank: Int, rolloutPercent: Int, constraints: [OfflineLocalConstraint], distributions: [OfflineLocalDistribution]) {
+    init(id: Int64, rank: Int, rolloutPercent: Int, constraints: [OfflineLocalConstraint], distributions: [OfflineLocalDistribution]) {
         self.id = id
         self.rank = rank
         self.rolloutPercent = rolloutPercent
@@ -54,25 +54,25 @@ public struct OfflineLocalSegment {
     }
 }
 
-public struct OfflineLocalVariant {
-    public let id: Int64
-    public let key: String
-    public let attachment: [String: AnyCodable]?
+struct OfflineLocalVariant {
+    let id: Int64
+    let key: String
+    let attachment: [String: AnyCodable]?
 
-    public init(id: Int64, key: String, attachment: [String: AnyCodable]? = nil) {
+    init(id: Int64, key: String, attachment: [String: AnyCodable]? = nil) {
         self.id = id
         self.key = key
         self.attachment = attachment
     }
 }
 
-public struct OfflineLocalConstraint {
-    public let id: Int64
-    public let property: String
-    public let operator_: String
-    public let value: String
+struct OfflineLocalConstraint {
+    let id: Int64
+    let property: String
+    let operator_: String
+    let value: String
 
-    public init(id: Int64, property: String, operator_: String, value: String) {
+    init(id: Int64, property: String, operator_: String, value: String) {
         self.id = id
         self.property = property
         self.operator_ = operator_
@@ -80,12 +80,12 @@ public struct OfflineLocalConstraint {
     }
 }
 
-public struct OfflineLocalDistribution {
-    public let id: Int64
-    public let variantID: Int64
-    public let percent: Int
+struct OfflineLocalDistribution {
+    let id: Int64
+    let variantID: Int64
+    let percent: Int
 
-    public init(id: Int64, variantID: Int64, percent: Int) {
+    init(id: Int64, variantID: Int64, percent: Int) {
         self.id = id
         self.variantID = variantID
         self.percent = percent

@@ -29,7 +29,9 @@ func NewManager(client *flagent.Client, config *Config) *Manager {
 	}
 
 	var cache EvaluationCache
-	if config.EnableCache {
+	if config.Cache != nil {
+		cache = config.Cache
+	} else if config.EnableCache {
 		cache = NewInMemoryCache()
 	}
 

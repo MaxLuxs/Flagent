@@ -2,7 +2,7 @@ package com.flagent.enhanced.storage
 
 import com.flagent.enhanced.model.FlagSnapshot
 
-class InMemorySnapshotStorage : SnapshotStorage {
+internal class InMemorySnapshotStorage : SnapshotStorage {
     private var cachedSnapshot: FlagSnapshot? = null
 
     override suspend fun save(snapshot: FlagSnapshot) {

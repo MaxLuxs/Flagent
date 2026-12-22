@@ -1,0 +1,7 @@
+# Publish compiled output only.
+*
+!dist/
+!dist/**
+!README.md
+!LICENSE
+!package.json

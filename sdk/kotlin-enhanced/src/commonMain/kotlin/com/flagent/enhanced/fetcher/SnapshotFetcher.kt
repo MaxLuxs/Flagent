@@ -6,7 +6,7 @@ import com.flagent.enhanced.model.FlagSnapshot
  * Fetches flag snapshots from server. Platform-specific implementations
  * (e.g. JVM with kotlin-client, iOS with Ktor) implement this interface.
  */
-interface SnapshotFetcher {
+internal interface SnapshotFetcher {
     /**
      * Fetch complete flag snapshot.
      * @param ttlMs TTL for the snapshot in milliseconds

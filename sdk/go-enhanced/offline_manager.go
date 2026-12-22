@@ -17,19 +17,19 @@ import (
 type OfflineManager struct {
 	client    *flagent.Client
 	config    *OfflineConfig
-	evaluator *LocalEvaluator
-	fetcher   *SnapshotFetcher
-	storage   SnapshotStorage
+	evaluator *localEvaluator
+	fetcher   *snapshotFetcher
+	storage   snapshotStorage
 
-	snapshot        *FlagSnapshot
+	snapshot        *flagSnapshot
 	snapshotMutex   sync.RWMutex
 	isBootstrapped  bool
 	stopRefresh     chan struct{}
 	refreshStopOnce sync.Once
 
 	// Real-time updates
-	sseClient       *SSEClient
-	sseStopOnce     sync.Once
+	sseClient   *SSEClient
+	sseStopOnce sync.Once
 }
 
 // NewOfflineManager creates a new offline manager
@@ -39,7 +39,7 @@ func NewOfflineManager(client *flagent.Client, config *OfflineConfig) *OfflineMa
 	}
 
 	// Create storage
-	var storage SnapshotStorage
+	var storage snapshotStorage
 	if config.EnablePersistence {
 		storageDir := config.StorageDir
 		if storageDir == "" {
@@ -47,16 +47,16 @@ func NewOfflineManager(client *flagent.Client, config *OfflineConfig) *OfflineMa
 			home, _ := os.UserHomeDir()
 			storageDir = filepath.Join(home, ".flagent")
 		}
-		storage = NewFileSnapshotStorage(storageDir)
+		storage = newFileSnapshotStorage(storageDir)
 	} else {
-		storage = NewInMemorySnapshotStorage()
+		storage = newInMemorySnapshotStorage()
 	}
 
 	return &OfflineManager{
 		client:      client,
 		config:      config,
-		evaluator:   NewLocalEvaluator(),
-		fetcher:     NewSnapshotFetcher(client),
+		evaluator:   newLocalEvaluator(),
+		fetcher:     newSnapshotFetcher(client),
 		storage:     storage,
 		stopRefresh: make(chan struct{}),
 	}
@@ -314,7 +314,7 @@ func (m *OfflineManager) Close() {
 }
 
 // getSnapshot returns the current snapshot, checking for expiration
-func (m *OfflineManager) getSnapshot() (*FlagSnapshot, error) {
+func (m *OfflineManager) getSnapshot() (*flagSnapshot, error) {
 	m.snapshotMutex.RLock()
 	snapshot := m.snapshot
 	m.snapshotMutex.RUnlock()

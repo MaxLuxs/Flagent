@@ -7,7 +7,7 @@ import com.flagent.enhanced.model.LocalEvaluationResult
  * Backend for offline client: evaluate and evaluateBatch using local snapshot.
  * Implemented per platform (JVM/Android/iOS) with [OfflineFlagentManager].
  */
-interface OfflineFlagentManagerDelegate {
+internal interface OfflineFlagentManagerDelegate {
 
     suspend fun bootstrap(forceRefresh: Boolean = false) {}
 

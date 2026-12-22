@@ -8,31 +8,31 @@ import (
 	"sync"
 )
 
-// SnapshotStorage is an interface for storing and loading snapshots
-type SnapshotStorage interface {
+// snapshotStorage is an interface for storing and loading snapshots
+type snapshotStorage interface {
 	// Save saves a snapshot to storage
-	Save(snapshot *FlagSnapshot) error
+	Save(snapshot *flagSnapshot) error
 
 	// Load loads a snapshot from storage
-	Load() (*FlagSnapshot, error)
+	Load() (*flagSnapshot, error)
 
 	// Clear removes all stored snapshots
 	Clear() error
 }
 
-// InMemorySnapshotStorage is an in-memory snapshot storage
-type InMemorySnapshotStorage struct {
+// inMemorySnapshotStorage is an in-memory snapshot storage
+type inMemorySnapshotStorage struct {
 	mu       sync.RWMutex
-	snapshot *FlagSnapshot
+	snapshot *flagSnapshot
 }
 
-// NewInMemorySnapshotStorage creates a new in-memory snapshot storage
-func NewInMemorySnapshotStorage() *InMemorySnapshotStorage {
-	return &InMemorySnapshotStorage{}
+// newInMemorySnapshotStorage creates a new in-memory snapshot storage
+func newInMemorySnapshotStorage() *inMemorySnapshotStorage {
+	return &inMemorySnapshotStorage{}
 }
 
 // Save saves a snapshot to memory
-func (s *InMemorySnapshotStorage) Save(snapshot *FlagSnapshot) error {
+func (s *inMemorySnapshotStorage) Save(snapshot *flagSnapshot) error {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 
@@ -41,7 +41,7 @@ func (s *InMemorySnapshotStorage) Save(snapshot *FlagSnapshot) error {
 }
 
 // Load loads a snapshot from memory
-func (s *InMemorySnapshotStorage) Load() (*FlagSnapshot, error) {
+func (s *inMemorySnapshotStorage) Load() (*flagSnapshot, error) {
 	s.mu.RLock()
 	defer s.mu.RUnlock()
 
@@ -53,7 +53,7 @@ func (s *InMemorySnapshotStorage) Load() (*FlagSnapshot, error) {
 }
 
 // Clear removes the stored snapshot
-func (s *InMemorySnapshotStorage) Clear() error {
+func (s *inMemorySnapshotStorage) Clear() error {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 
@@ -61,23 +61,23 @@ func (s *InMemorySnapshotStorage) Clear() error {
 	return nil
 }
 
-// FileSnapshotStorage is a file-based snapshot storage
-type FileSnapshotStorage struct {
-	mu      sync.RWMutex
-	dirPath string
+// fileSnapshotStorage is a file-based snapshot storage
+type fileSnapshotStorage struct {
+	mu       sync.RWMutex
+	dirPath  string
 	filename string
 }
 
-// NewFileSnapshotStorage creates a new file-based snapshot storage
-func NewFileSnapshotStorage(dirPath string) *FileSnapshotStorage {
-	return &FileSnapshotStorage{
+// newFileSnapshotStorage creates a new file-based snapshot storage
+func newFileSnapshotStorage(dirPath string) *fileSnapshotStorage {
+	return &fileSnapshotStorage{
 		dirPath:  dirPath,
 		filename: "snapshot.json",
 	}
 }
 
 // Save saves a snapshot to file
-func (s *FileSnapshotStorage) Save(snapshot *FlagSnapshot) error {
+func (s *fileSnapshotStorage) Save(snapshot *flagSnapshot) error {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 
@@ -102,7 +102,7 @@ func (s *FileSnapshotStorage) Save(snapshot *FlagSnapshot) error {
 }
 
 // Load loads a snapshot from file
-func (s *FileSnapshotStorage) Load() (*FlagSnapshot, error) {
+func (s *fileSnapshotStorage) Load() (*flagSnapshot, error) {
 	s.mu.RLock()
 	defer s.mu.RUnlock()
 
@@ -120,7 +120,7 @@ func (s *FileSnapshotStorage) Load() (*FlagSnapshot, error) {
 	}
 
 	// Deserialize snapshot
-	var snapshot FlagSnapshot
+	var snapshot flagSnapshot
 	if err := json.Unmarshal(data, &snapshot); err != nil {
 		return nil, fmt.Errorf("failed to unmarshal snapshot: %w", err)
 	}
@@ -129,7 +129,7 @@ func (s *FileSnapshotStorage) Load() (*FlagSnapshot, error) {
 }
 
 // Clear removes the snapshot file
-func (s *FileSnapshotStorage) Clear() error {
+func (s *fileSnapshotStorage) Clear() error {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 

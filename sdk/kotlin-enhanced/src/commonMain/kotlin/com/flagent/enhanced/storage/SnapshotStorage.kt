@@ -2,7 +2,7 @@ package com.flagent.enhanced.storage
 
 import com.flagent.enhanced.model.FlagSnapshot
 
-interface SnapshotStorage {
+internal interface SnapshotStorage {
     suspend fun save(snapshot: FlagSnapshot)
     suspend fun load(): FlagSnapshot?
     suspend fun clear()

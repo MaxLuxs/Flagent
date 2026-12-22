@@ -60,7 +60,7 @@ class OfflineFlagentManager(
         enableDebug = enableDebug
     )
 
-    suspend fun evaluateBatch(requests: List<BatchEvaluationRequest>) = core.evaluateBatch(requests)
+    internal suspend fun evaluateBatch(requests: List<BatchEvaluationRequest>) = core.evaluateBatch(requests)
 
     suspend fun refresh() = core.refresh()
 

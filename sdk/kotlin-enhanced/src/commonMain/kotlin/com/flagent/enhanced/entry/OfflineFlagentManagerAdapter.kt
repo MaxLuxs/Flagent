@@ -11,7 +11,7 @@ import kotlinx.serialization.json.jsonArray
  * Adapts offline backend ([OfflineFlagentManagerDelegate]) to [FlagentClient].
  * Converts [LocalEvaluationResult] to [EvalResult] and builds batch requests from entities × flags.
  */
-class OfflineFlagentManagerAdapter(
+internal class OfflineFlagentManagerAdapter(
     private val delegate: OfflineFlagentManagerDelegate
 ) : FlagentClient {
 

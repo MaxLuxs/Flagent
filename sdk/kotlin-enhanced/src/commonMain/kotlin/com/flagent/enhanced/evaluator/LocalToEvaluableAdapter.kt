@@ -3,7 +3,7 @@ package com.flagent.enhanced.evaluator
 import com.flagent.enhanced.model.*
 import flagent.evaluator.FlagEvaluator
 
-fun LocalFlag.toEvaluable(): FlagEvaluator.EvaluableFlag =
+internal fun LocalFlag.toEvaluable(): FlagEvaluator.EvaluableFlag =
     FlagEvaluator.EvaluableFlag(
         id = id.toInt(),
         key = key,
