@@ -98,11 +98,11 @@
   -e FLAGENT_DB_DBDRIVER=sqlite3 \
   -e FLAGENT_DB_DBCONNECTIONSTR=/data/flagent.sqlite \
   -e FLAGENT_ADMIN_EMAIL=admin@local \
-  -e FLAGENT_ADMIN_PASSWORD=admin \
-  -e FLAGENT_JWT_AUTH_SECRET=dev-secret-at-least-32-characters-long \
+  -e FLAGENT_ADMIN_PASSWORD='replace-with-a-strong-password' \
+  -e FLAGENT_JWT_AUTH_SECRET='replace-with-a-unique-secret-32chars-min' \
   -v flagent-db:/data \
   ghcr.io/maxluxs/flagent</code></pre>
-                    <p>Open <code>http://localhost:18000</code>, log in with <code>admin@local</code> / <code>admin</code>. Create a flag (e.g. key <code>new_payment_flow</code>) in the UI. For production-like setup with PostgreSQL, use Docker Compose:</p>
+                    <p>Open <code>http://localhost:18000</code>, log in with <code>admin@local</code> and the password you set. Create a flag (e.g. key <code>new_payment_flow</code>) in the UI. For production-like setup with PostgreSQL, use Docker Compose:</p>
                     <pre><code>git clone https://github.com/MaxLuxs/Flagent.git && cd Flagent
 docker compose up -d</code></pre>
                     <p>Same UI and API; data persists in PostgreSQL.</p>

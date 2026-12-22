@@ -52,7 +52,11 @@
 ```bash
 # Через Docker (Рекомендуется)
 docker pull ghcr.io/maxluxs/flagent
-docker run -d -p 18000:18000 ghcr.io/maxluxs/flagent
+docker run -d -p 18000:18000 \
+  -e FLAGENT_ADMIN_EMAIL="admin@local" \
+  -e FLAGENT_ADMIN_PASSWORD="replace-with-a-strong-password" \
+  -e FLAGENT_JWT_AUTH_SECRET="replace-with-a-unique-secret-32chars-min" \
+  ghcr.io/maxluxs/flagent
 
 # Открыть Flagent UI
 open http://localhost:18000
@@ -150,10 +154,14 @@ flagent/
 
 ```bash
 docker pull ghcr.io/maxluxs/flagent
-docker run -d -p 18000:18000 ghcr.io/maxluxs/flagent
+docker run -d -p 18000:18000 \
+  -e FLAGENT_ADMIN_EMAIL="admin@local" \
+  -e FLAGENT_ADMIN_PASSWORD="replace-with-a-strong-password" \
+  -e FLAGENT_JWT_AUTH_SECRET="replace-with-a-unique-secret-32chars-min" \
+  ghcr.io/maxluxs/flagent
 ```
 
-Без переменных окружения используется SQLite-файл в контейнере (данные теряются при перезапуске). Для сохранения данных используйте volume (см. [README.md](README.md#option-2-docker-with-persistent-sqlite)).
+Образ включает JWT и не стартует без этих секретов. Без тома используется SQLite-файл в контейнере (данные теряются при перезапуске). Для сохранения данных используйте volume (см. [README.md](README.md#option-2-docker-with-persistent-sqlite)).
 
 ### Docker Compose (с PostgreSQL)
 

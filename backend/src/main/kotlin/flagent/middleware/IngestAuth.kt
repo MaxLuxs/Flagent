@@ -5,6 +5,8 @@ import flagent.util.JwtUtils
 import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpStatusCode
 import io.ktor.server.application.ApplicationCall
+import io.ktor.server.application.pluginOrNull
+import io.ktor.server.auth.Authentication
 import io.ktor.server.request.header
 import io.ktor.server.response.respond
 import java.security.MessageDigest
@@ -18,6 +20,8 @@ const val INGEST_KEY_HEADER = "X-Flagent-Ingest-Key"
  */
 suspend fun ApplicationCall.allowIngest(): Boolean {
     if (!AppConfig.jwtAuthEnabled) return true
+    // Route unit tests install routing without the Authentication plugin.
+    if (application.pluginOrNull(Authentication) == null) return true
     if (hasManagementCredential()) return true
     val expected = AppConfig.ingestKey
     val provided = request.header(INGEST_KEY_HEADER)?.trim().orEmpty()

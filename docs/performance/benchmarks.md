@@ -24,7 +24,11 @@ Performance benchmarks for the evaluation API (`POST /api/v1/evaluation`).
 ./gradlew :backend:run
 
 # Or with Docker
-docker run -d -p 18000:18000 ghcr.io/maxluxs/flagent
+docker run -d -p 18000:18000 \
+  -e FLAGENT_ADMIN_EMAIL=admin@local \
+  -e FLAGENT_ADMIN_PASSWORD='replace-with-a-strong-password' \
+  -e FLAGENT_JWT_AUTH_SECRET='replace-with-a-unique-secret-32chars-min' \
+  ghcr.io/maxluxs/flagent
 ```
 
 2. **k6** installed:

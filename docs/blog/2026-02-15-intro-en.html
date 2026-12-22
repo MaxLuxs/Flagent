@@ -103,11 +103,11 @@
                     <p>Fastest way is Docker. You need to pass admin credentials and a JWT secret or you won't get into the UI (we fixed that in the docs recently). Minimal run:</p>
                     <pre><code>docker run -d -p 18000:18000 \
   -e FLAGENT_ADMIN_EMAIL=admin@local \
-  -e FLAGENT_ADMIN_PASSWORD=admin \
-  -e FLAGENT_JWT_AUTH_SECRET=any-secret-at-least-32-chars \
+  -e FLAGENT_ADMIN_PASSWORD='replace-with-a-strong-password' \
+  -e FLAGENT_JWT_AUTH_SECRET='replace-with-a-unique-secret-32chars-min' \
   -v flagent-data:/data \
   ghcr.io/maxluxs/flagent</code></pre>
-                    <p>Then open <code>http://localhost:18000</code>, log in (<code>admin@local</code> / <code>admin</code>), and create a flag. In your app you add the SDK and check:</p>
+                    <p>Then open <code>http://localhost:18000</code>, log in with <code>admin@local</code> and the password you set, and create a flag. In your app you add the SDK and check:</p>
                     <pre><code>if (client.isEnabled("my-feature")) {
     // new behaviour
 } else {

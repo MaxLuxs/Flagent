@@ -88,8 +88,8 @@
                     <div class="code-block">
                         <pre><code>docker run -d -p 18000:18000 \
   -e FLAGENT_ADMIN_EMAIL=admin@local \
-  -e FLAGENT_ADMIN_PASSWORD=admin \
-  -e FLAGENT_JWT_AUTH_SECRET=change-me-min-32-chars-for-dev-only \
+  -e FLAGENT_ADMIN_PASSWORD='replace-with-a-strong-password' \
+  -e FLAGENT_JWT_AUTH_SECRET='replace-with-a-unique-secret-32chars-min' \
   -v flagent-data:/data \
   ghcr.io/maxluxs/flagent</code></pre>
                         <button class="copy-btn" onclick="copyCode(this)">Copy</button>
@@ -384,7 +384,11 @@ export PORT=18000</code></pre>
                         </p>
                         <div class="code-block">
                             <pre><code>export PORT=18001
-docker run -it -p 18001:18001 -e PORT=18001 ghcr.io/maxluxs/flagent</code></pre>
+docker run -it -p 18001:18001 -e PORT=18001 \
+  -e FLAGENT_ADMIN_EMAIL=admin@local \
+  -e FLAGENT_ADMIN_PASSWORD='replace-with-a-strong-password' \
+  -e FLAGENT_JWT_AUTH_SECRET='replace-with-a-unique-secret-32chars-min' \
+  ghcr.io/maxluxs/flagent</code></pre>
                             <button class="copy-btn" onclick="copyCode(this)">Copy</button>
                         </div>
                     </div>
