@@ -19,6 +19,7 @@ class RouterTest {
         assertEquals("/", Route.Home.PATH)
         assertEquals("/flags", Route.FlagsList.PATH)
         assertEquals("/flags/new", Route.CreateFlag.PATH)
+        assertEquals("/change-requests", Route.ChangeRequests.PATH)
         assertEquals("/profile", Route.Profile.PATH)
         
         val flagDetail = Route.FlagDetail(123)
