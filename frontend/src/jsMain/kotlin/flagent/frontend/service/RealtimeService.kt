@@ -4,6 +4,7 @@ import flagent.frontend.config.AppConfig
 import flagent.frontend.util.AppLogger
 import kotlinx.browser.window
 import org.w3c.dom.EventSource
+import org.w3c.dom.EventSourceInit
 import org.w3c.dom.MessageEvent
 
 /**
@@ -36,7 +37,7 @@ class RealtimeService(
         
         AppLogger.info(TAG, "Connecting to SSE: $url")
         
-        eventSource = EventSource(url).apply {
+        eventSource = EventSource(url, EventSourceInit(withCredentials = true)).apply {
             onopen = {
                 AppLogger.info(TAG, "SSE connected")
                 reconnectAttempts = 0

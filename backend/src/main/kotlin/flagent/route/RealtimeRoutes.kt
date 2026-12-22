@@ -1,5 +1,7 @@
 package flagent.route
 
+import flagent.api.constants.ApiConstants
+import flagent.middleware.withManagementAuth
 import flagent.service.FlagService
 import io.ktor.http.HttpStatusCode
 import io.ktor.server.response.respond
@@ -28,6 +30,15 @@ fun Route.realtimeRoutes(
     flagService: FlagService,
     eventBus: RealtimeEventBus
 ) {
+    withManagementAuth {
+        route(ApiConstants.API_BASE_PATH) {
+            realtimeEndpoints(eventBus)
+        }
+        realtimeEndpoints(eventBus)
+    }
+}
+
+private fun Route.realtimeEndpoints(eventBus: RealtimeEventBus) {
     route("/realtime") {
         // SSE endpoint for real-time updates
         sse("/sse") {

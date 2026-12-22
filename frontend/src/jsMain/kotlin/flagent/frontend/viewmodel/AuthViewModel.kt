@@ -6,6 +6,7 @@ import flagent.frontend.api.LoginResponse
 import flagent.frontend.state.User
 import flagent.frontend.util.AppLogger
 import flagent.frontend.util.ErrorHandler
+import kotlinx.browser.document
 import kotlinx.browser.localStorage
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -44,6 +45,7 @@ class AuthViewModel {
     private fun loadAuthState() {
         val token = localStorage.getItem(TOKEN_KEY)
         if (token != null) {
+            writeAuthCookie(token)
             isAuthenticated = true
             val userJson = localStorage.getItem(USER_KEY)
             if (userJson != null) {
@@ -69,6 +71,7 @@ class AuthViewModel {
                         name = response.user.name
                     )
                     localStorage.setItem(TOKEN_KEY, response.token)
+                    writeAuthCookie(response.token)
                     localStorage.setItem(USER_KEY, Json.encodeToString(User.serializer(), user))
                     currentUser = user
                     isAuthenticated = true
@@ -90,6 +93,7 @@ class AuthViewModel {
     fun logout() {
         localStorage.removeItem(TOKEN_KEY)
         localStorage.removeItem(USER_KEY)
+        clearAuthCookie()
         currentUser = null
         isAuthenticated = false
         AppLogger.info(TAG, "User logged out")
@@ -97,6 +101,7 @@ class AuthViewModel {
 
     fun setAuthenticated(token: String, user: User) {
         localStorage.setItem(TOKEN_KEY, token)
+        writeAuthCookie(token)
         localStorage.setItem(USER_KEY, Json.encodeToString(User.serializer(), user))
         currentUser = user
         isAuthenticated = true
@@ -106,6 +111,14 @@ class AuthViewModel {
     
     fun getAuthToken(): String? {
         return localStorage.getItem(TOKEN_KEY)
+    }
+
+    private fun writeAuthCookie(token: String) {
+        document.cookie = "access_token=$token; Path=/; SameSite=Lax"
+    }
+
+    private fun clearAuthCookie() {
+        document.cookie = "access_token=; Path=/; Max-Age=0; SameSite=Lax"
     }
     
     fun clearError() {
