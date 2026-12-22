@@ -10,6 +10,7 @@ import flagent.frontend.api.ApiClient
 import flagent.frontend.api.EnvironmentResponse
 import flagent.frontend.i18n.LocalizedStrings
 import flagent.frontend.state.SelectedEnvironment
+import flagent.frontend.theme.FlagentTheme
 import org.jetbrains.compose.web.css.Color
 import org.jetbrains.compose.web.css.backgroundColor
 import org.jetbrains.compose.web.css.border
@@ -39,7 +40,7 @@ fun EnvironmentSwitcher() {
             padding(6.px, 10.px)
             borderRadius(6.px)
             border(0.px)
-            backgroundColor(Color("rgba(255,255,255,0.15)"))
+            backgroundColor(FlagentTheme.Overlay)
             color(Color.white)
             fontSize(13.px)
         }
