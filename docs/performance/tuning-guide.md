@@ -271,23 +271,7 @@ transaction {
 
 ### Automated Cleanup
 
-`AiRolloutScheduler` automatically cleans up old data:
-
-```kotlin
-// In AiRolloutScheduler
-private suspend fun cleanupOldData() {
-    val retentionDays = 90 // 90 days retention
-    val cutoffTime = System.currentTimeMillis() - (retentionDays * 24 * 60 * 60 * 1000L)
-    
-    metricsCollectionService.cleanupOldMetrics(cutoffTime)
-}
-```
-
-**Retention configuration:**
-```bash
-export METRIC_RETENTION_DAYS=90  # Default: 90 days
-export ANOMALY_RETENTION_DAYS=180 # Default: 180 days
-```
+The server starts `AiRolloutScheduler` unless `FLAGENT_AI_ROLLOUT_SCHEDULER=false`. Once a day it deletes metrics, anomaly alerts, and smart-rollout history older than 30 days.
 
 ### Manual Cleanup
 

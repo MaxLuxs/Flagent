@@ -3,6 +3,7 @@ package flagent.service
 import flagent.api.model.FlagResponse
 import flagent.domain.entity.Webhook
 import flagent.domain.entity.WebhookEvents
+import flagent.product.domain.entity.ChangeRequest
 import flagent.domain.repository.IFlagRepository
 import flagent.domain.repository.IWebhookRepository
 import flagent.route.mapper.ResponseMappers.mapFlagToResponse
@@ -23,6 +24,8 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import kotlinx.serialization.EncodeDefault
+import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import mu.KotlinLogging
@@ -104,6 +107,21 @@ class WebhookService(
         } catch (e: Exception) {
             logger.warn(e) { "Webhook dispatch failed for event=$event" }
         }
+    }
+
+    fun dispatchChangeRequestPending(cr: ChangeRequest) {
+        dispatch(
+            WebhookEvents.CHANGE_REQUEST_PENDING,
+            WebhookPayload(
+                event = WebhookEvents.CHANGE_REQUEST_PENDING,
+                changeRequestData = WebhookChangeRequestData(
+                    id = cr.id,
+                    flagId = cr.flagId,
+                    createdBy = cr.createdBy,
+                    status = cr.status.name
+                )
+            )
+        )
     }
 
     /**
@@ -206,12 +224,15 @@ class WebhookService(
     }
 }
 
+@OptIn(ExperimentalSerializationApi::class)
 @Serializable
 data class WebhookPayload(
     val event: String,
     val timestamp: Long = System.currentTimeMillis(),
     val flagData: FlagResponse? = null,
-    val flagDeletedData: WebhookFlagDeletedData? = null
+    val flagDeletedData: WebhookFlagDeletedData? = null,
+    @EncodeDefault(EncodeDefault.Mode.NEVER)
+    val changeRequestData: WebhookChangeRequestData? = null
 ) {
     constructor(event: String, flagData: FlagResponse) : this(
         event,
@@ -227,6 +248,14 @@ data class WebhookPayload(
         flagDeletedData
     )
 }
+
+@Serializable
+data class WebhookChangeRequestData(
+    val id: Long,
+    val flagId: Int,
+    val createdBy: String,
+    val status: String
+)
 
 @Serializable
 data class WebhookFlagDeletedData(

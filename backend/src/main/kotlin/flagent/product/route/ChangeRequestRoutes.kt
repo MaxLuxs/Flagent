@@ -5,6 +5,7 @@ import flagent.middleware.withManagementAuth
 import flagent.product.domain.entity.ChangeRequestStatus
 import flagent.product.middleware.tenantContextOrNull
 import flagent.api.EnvironmentFrozenException
+import flagent.product.service.ChangeRequestExpiredException
 import flagent.product.service.ChangeRequestService
 import flagent.product.service.SelfApprovalException
 import io.ktor.http.*
@@ -39,7 +40,8 @@ data class ChangeRequestResponse(
     val changes: String,
     val approvedBy: String?,
     val approvedAt: Long?,
-    val createdAt: Long
+    val createdAt: Long,
+    val expired: Boolean = false
 )
 
 @Serializable
@@ -62,7 +64,7 @@ fun Routing.configureChangeRequestRoutes(changeRequestService: ChangeRequestServ
             val offset = call.request.queryParameters["offset"]?.toIntOrNull() ?: 0
             val (list, total) = changeRequestService.list(ctx.tenantId, status, flagId, limit.coerceIn(1, 200), offset)
             call.respond(ChangeRequestsListResponse(
-                changeRequests = list.map { toResponse(it) },
+                changeRequests = list.map { toResponse(it, changeRequestService.isExpired(it)) },
                 total = total
             ))
         }
@@ -76,7 +78,7 @@ fun Routing.configureChangeRequestRoutes(changeRequestService: ChangeRequestServ
             val createdBy = ctx.userEmail ?: "api"
             val changesJson = kotlinx.serialization.json.Json.encodeToString(ListSerializer(ChangeItemRequest.serializer()), req.changes)
             val cr = changeRequestService.create(ctx.tenantId, req.flagId, createdBy, changesJson, status)
-            call.respond(HttpStatusCode.OK, toResponse(cr))
+            call.respond(HttpStatusCode.OK, toResponse(cr, changeRequestService.isExpired(cr)))
         }
         get("/change-requests/{id}") {
             val ctx = call.tenantContextOrNull() ?: run {
@@ -91,7 +93,7 @@ fun Routing.configureChangeRequestRoutes(changeRequestService: ChangeRequestServ
                 call.respond(HttpStatusCode.NotFound, mapOf("error" to "Change request not found"))
                 return@get
             }
-            call.respond(toResponse(cr))
+            call.respond(toResponse(cr, changeRequestService.isExpired(cr)))
         }
         post("/change-requests/{id}/approve") {
             val ctx = call.tenantContextOrNull() ?: run {
@@ -108,12 +110,15 @@ fun Routing.configureChangeRequestRoutes(changeRequestService: ChangeRequestServ
             } catch (e: SelfApprovalException) {
                 call.respond(HttpStatusCode.Conflict, mapOf("error" to (e.message ?: "Cannot approve own change request")))
                 return@post
+            } catch (e: ChangeRequestExpiredException) {
+                call.respond(HttpStatusCode.Conflict, mapOf("error" to (e.message ?: "Change request expired")))
+                return@post
             }
             if (updated == null) {
                 call.respond(HttpStatusCode.NotFound, mapOf("error" to "Change request not found or not pending"))
                 return@post
             }
-            call.respond(HttpStatusCode.OK, toResponse(updated))
+            call.respond(HttpStatusCode.OK, toResponse(updated, changeRequestService.isExpired(updated)))
         }
         post("/change-requests/{id}/reject") {
             val ctx = call.tenantContextOrNull() ?: run {
@@ -130,7 +135,7 @@ fun Routing.configureChangeRequestRoutes(changeRequestService: ChangeRequestServ
                 call.respond(HttpStatusCode.NotFound, mapOf("error" to "Change request not found or not pending"))
                 return@post
             }
-            call.respond(HttpStatusCode.OK, toResponse(updated))
+            call.respond(HttpStatusCode.OK, toResponse(updated, changeRequestService.isExpired(updated)))
         }
         post("/change-requests/{id}/apply") {
             val ctx = call.tenantContextOrNull() ?: run {
@@ -145,8 +150,8 @@ fun Routing.configureChangeRequestRoutes(changeRequestService: ChangeRequestServ
             result.fold(
                 onSuccess = { call.respond(HttpStatusCode.OK, mapOf("message" to "Changes applied")) },
                 onFailure = { e ->
-                    if (e is EnvironmentFrozenException) {
-                        call.respond(HttpStatusCode.Conflict, mapOf("error" to (e.message ?: "Environment is frozen")))
+                    if (e is EnvironmentFrozenException || e is ChangeRequestExpiredException) {
+                        call.respond(HttpStatusCode.Conflict, mapOf("error" to (e.message ?: "Apply failed")))
                     } else {
                         call.respond(HttpStatusCode.BadRequest, mapOf("error" to (e.message ?: "Apply failed")))
                     }
@@ -157,7 +162,7 @@ fun Routing.configureChangeRequestRoutes(changeRequestService: ChangeRequestServ
     }
 }
 
-private fun toResponse(cr: flagent.product.domain.entity.ChangeRequest): ChangeRequestResponse =
+private fun toResponse(cr: flagent.product.domain.entity.ChangeRequest, expired: Boolean): ChangeRequestResponse =
     ChangeRequestResponse(
         id = cr.id,
         tenantId = cr.tenantId,
@@ -167,5 +172,6 @@ private fun toResponse(cr: flagent.product.domain.entity.ChangeRequest): ChangeR
         changes = cr.changesJson,
         approvedBy = cr.approvedBy,
         approvedAt = cr.approvedAt,
-        createdAt = cr.createdAt
+        createdAt = cr.createdAt,
+        expired = expired
     )

@@ -37,7 +37,7 @@ Status values:
 | Editor cannot write prod flags | Present | MEMBER/EDITOR prod mutations return 403. OWNER/ADMIN can write; enable still needs a CR. |
 | Freeze window | Present | `PUT /api/v1/environments/{id}/freeze` requires a reason. Flag writes return 409 while frozen. Reason is in the audit log. |
 | Kill switch with reason | Present | `POST /api/v1/flags/{id}/kill` requires a reason, writes `flag.killed`, works during freeze, and still denies editor prod writes. |
-| Pending CR expiry | Missing | An old approved CR can still be applied. |
+| Pending CR expiry | Present | Pending and approved change requests older than `FLAGENT_CHANGE_REQUEST_TTL_HOURS` (default 168) cannot be approved or applied. |
 | Environments UI | Missing | API exists. Environments screens are on a separate open PR, not this branch. |
 | Audit log UI and JSON/CSV export | Missing | `GET /api/v1/audit-logs` exists. Settings Audit UI and `/audit-logs/export` are on a separate open PR. |
 

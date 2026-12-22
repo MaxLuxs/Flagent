@@ -22,7 +22,8 @@ private val WEBHOOK_EVENTS = listOf(
     "flag.deleted",
     "flag.enabled",
     "flag.disabled",
-    "anomaly.detected"
+    "anomaly.detected",
+    "change_request.pending"
 )
 
 @Composable

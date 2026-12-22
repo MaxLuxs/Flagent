@@ -291,7 +291,7 @@ fun Application.module() {
                 if (EnterprisePresence.enterpriseEnabled) {
                     enterpriseConfigurator.configureRoutes(this, backendContext)
                 } else {
-                    flagent.product.ProductBootstrap.configureRoutes(this, backendContext)
+                    flagent.product.ProductBootstrap.configureRoutes(this, backendContext, services.webhookService)
                 }
             } else {
                 logger.info { "Running in EvalOnlyMode - CRUD and Export routes are disabled" }
@@ -354,6 +354,7 @@ fun Application.module() {
     }
 
     environment.monitor.subscribe(ApplicationStopped) {
+        flagent.product.ProductBootstrap.stop()
         cacheAndSync.evalCache.stop()
         cacheAndSync.firebaseRcSyncService?.stop()
         recordingAndMetrics.firebaseAnalyticsReporter?.close()

@@ -2094,6 +2094,11 @@ object LocalizedStrings {
         "zh" -> "应用"
         else -> "Apply"
     }
+    val changeRequestsExpired: String get() = when (currentLocale) {
+        "ru" -> "Истекла"
+        "zh" -> "已过期"
+        else -> "Expired"
+    }
     val changeRequestsEmpty: String get() = when (currentLocale) {
         "ru" -> "Заявок пока нет"
         "zh" -> "暂无变更请求"

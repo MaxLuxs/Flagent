@@ -7,8 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Pending change requests notify Slack and webhooks subscribed to `change_request.pending`
+- The server starts `AiRolloutScheduler` for anomaly detection, smart rollout, and 30-day cleanup
+
 ### Changed
 - Compose, Helm, k8s, and install docs pin the published `ghcr.io/maxluxs/flagent:v0.4.0` image
+- Pending and approved change requests expire after `FLAGENT_CHANGE_REQUEST_TTL_HOURS` (default 168) and cannot be approved or applied
 
 ## [0.4.0] - 2026-12-22
 
