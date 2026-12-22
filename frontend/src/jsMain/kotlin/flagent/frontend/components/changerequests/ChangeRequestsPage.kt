@@ -56,6 +56,7 @@ fun ChangeRequestsPage() {
     var flagId by remember { mutableStateOf("") }
     var enabledValue by remember { mutableStateOf("true") }
     var canWrite by remember { mutableStateOf(false) }
+    var currentEmail by remember { mutableStateOf<String?>(null) }
     var page by remember { mutableStateOf(1) }
     val pageSize = 50
     val scope = rememberCoroutineScope()
@@ -68,6 +69,7 @@ fun ChangeRequestsPage() {
                 block = {
                     val me = ApiClient.getMe()
                     canWrite = me.permissions.contains("FLAGS_WRITE")
+                    currentEmail = me.email
                     val response = ApiClient.getChangeRequests(
                         limit = pageSize,
                         offset = (page - 1) * pageSize
@@ -218,8 +220,12 @@ fun ChangeRequestsPage() {
                                 }
                             }) {
                                 if (cr.status == "PENDING") {
-                                    ActionButton(LocalizedStrings.changeRequestsApprove) {
-                                        act { ApiClient.approveChangeRequest(cr.id) }
+                                    val ownRequest = currentEmail != null &&
+                                        cr.createdBy.equals(currentEmail, ignoreCase = true)
+                                    if (!ownRequest) {
+                                        ActionButton(LocalizedStrings.changeRequestsApprove) {
+                                            act { ApiClient.approveChangeRequest(cr.id) }
+                                        }
                                     }
                                     ActionButton(LocalizedStrings.changeRequestsReject) {
                                         act { ApiClient.rejectChangeRequest(cr.id) }

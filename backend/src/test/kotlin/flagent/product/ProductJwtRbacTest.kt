@@ -242,6 +242,48 @@ class ProductJwtRbacTest {
     }
 
     @Test
+    fun `author cannot approve own change request`() = testApplication {
+        mockJwtAppConfig()
+        application { module() }
+
+        val admin = JwtUtils.createAdminToken("admin@local", secret, "sub")
+        val flag = client.post("/api/v1/flags") {
+            header(HttpHeaders.Authorization, "Bearer $admin")
+            header(HttpHeaders.ContentType, ContentType.Application.Json.toString())
+            setBody("""{"key":"self-approve-flag","description":"self approve"}""")
+        }
+        assertEquals(HttpStatusCode.OK, flag.status, flag.bodyAsText())
+        val flagId = flag.bodyAsText().substringAfter("\"id\":").substringBefore(",").trim()
+
+        val created = client.post("/api/v1/change-requests") {
+            header(HttpHeaders.Authorization, "Bearer $admin")
+            header(HttpHeaders.ContentType, ContentType.Application.Json.toString())
+            setBody("""{"flagId":$flagId,"changes":[{"field":"enabled","value":true}]}""")
+        }
+        assertEquals(HttpStatusCode.OK, created.status, created.bodyAsText())
+        val crId = created.bodyAsText().substringAfter("\"id\":").substringBefore(",").trim()
+
+        val selfApprove = client.post("/api/v1/change-requests/$crId/approve") {
+            header(HttpHeaders.Authorization, "Bearer $admin")
+        }
+        assertEquals(HttpStatusCode.Conflict, selfApprove.status, selfApprove.bodyAsText())
+
+        val reviewerUser = client.post("/tenants/me/users") {
+            header(HttpHeaders.Authorization, "Bearer $admin")
+            header(HttpHeaders.ContentType, ContentType.Application.Json.toString())
+            setBody("""{"email":"reviewer@local","role":"MEMBER"}""")
+        }
+        assertEquals(HttpStatusCode.Created, reviewerUser.status, reviewerUser.bodyAsText())
+
+        val reviewer = JwtUtils.createAdminToken("reviewer@local", secret, "sub")
+        val approved = client.post("/api/v1/change-requests/$crId/approve") {
+            header(HttpHeaders.Authorization, "Bearer $reviewer")
+        }
+        assertEquals(HttpStatusCode.OK, approved.status, approved.bodyAsText())
+        assertTrue(approved.bodyAsText().contains("APPROVED"), approved.bodyAsText())
+    }
+
+    @Test
     fun `anonymous flags stay 401 when jwt is enabled`() = testApplication {
         mockJwtAppConfig()
         application { module() }

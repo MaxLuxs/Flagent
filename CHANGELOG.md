@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Change requests page lists the queue and lets an operator create, approve, reject, and apply a flag change
 - `GET /api/v1/me` returns the signed-in role and permissions; viewers do not see change-request write actions
 - Change requests list pages through the queue, 50 rows at a time
+- Authors cannot approve their own change request (`409`); the Approve button is hidden for that row
 
 ### Security
 - Document accepted risk for distroless OS CVEs that still have no Debian trixie Fixed Version

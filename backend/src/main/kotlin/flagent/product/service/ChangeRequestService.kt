@@ -40,6 +40,9 @@ class ChangeRequestService(
     suspend fun approve(id: Long, tenantId: Long?, approvedBy: String): ChangeRequest? {
         val cr = repository.findById(id, tenantId) ?: return null
         if (cr.status != ChangeRequestStatus.PENDING) return null
+        if (isSelfApproval(cr.createdBy, approvedBy)) {
+            throw SelfApprovalException()
+        }
         val ok = repository.updateStatus(id, tenantId, ChangeRequestStatus.APPROVED, approvedBy, System.currentTimeMillis())
         return if (ok) cr.copy(status = ChangeRequestStatus.APPROVED, approvedBy = approvedBy, approvedAt = System.currentTimeMillis()) else null
     }
@@ -99,7 +102,14 @@ class ChangeRequestService(
             emptyList()
         }
     }
+
+    private fun isSelfApproval(createdBy: String, approvedBy: String): Boolean {
+        if (approvedBy == "api" || createdBy == "api") return false
+        return createdBy.equals(approvedBy, ignoreCase = true)
+    }
 }
+
+class SelfApprovalException : IllegalArgumentException("Cannot approve own change request")
 
 private data class ParsedChange(
     val field: String,
