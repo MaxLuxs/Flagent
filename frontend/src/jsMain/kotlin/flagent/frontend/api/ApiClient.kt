@@ -506,6 +506,15 @@ object ApiClient {
         client.post(getApiPath("/change-requests/$id/apply"))
     }
 
+    suspend fun getEnvironments(): List<EnvironmentResponse> =
+        client.get(getApiPath("/environments")).body()
+
+    suspend fun createEnvironment(key: String, name: String): EnvironmentResponse =
+        client.post(getApiPath("/environments")) {
+            contentType(ContentType.Application.Json)
+            setBody(CreateEnvironmentRequest(key = key, name = name))
+        }.body()
+
     // ========== Projects / Applications / Instances (Enterprise) ==========
     
     suspend fun getProjects(): List<ProjectResponse> =

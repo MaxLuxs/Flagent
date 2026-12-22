@@ -523,7 +523,8 @@ private fun CreateFlagForm() {
                                 CreateFlagRequest(
                                     description = description.value,
                                     key = key.value.takeIf { it.isNotEmpty() },
-                                    template = "simple_boolean_flag"
+                                    template = "simple_boolean_flag",
+                                    environmentId = flagent.frontend.state.SelectedEnvironment.id
                                 )
                             )
                             Router.navigateTo(Route.FlagDetail(newFlag.id))

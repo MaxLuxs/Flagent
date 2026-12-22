@@ -67,7 +67,7 @@ fun App() {
         val routeNeedsTenant = route is Route.Dashboard || route is Route.FlagsList || route is Route.Experiments ||
             route is Route.Segments || route is Route.Analytics || route is Route.CreateFlag || route is Route.FlagDetail || route is Route.DebugConsole ||
             route is Route.FlagHistory || route is Route.FlagMetrics || route is Route.FlagRollout || route is Route.FlagAnomalies ||
-            route is Route.Alerts || route is Route.Crash || route is Route.ChangeRequests || route is Route.Projects || route is Route.ProjectDetail || route is Route.ApplicationDetail
+            route is Route.Alerts || route is Route.Crash || route is Route.ChangeRequests || route is Route.Environments || route is Route.Projects || route is Route.ProjectDetail || route is Route.ApplicationDetail
         if (!routeNeedsTenant) return@LaunchedEffect
         val token = localStorage.getItem(AUTH_TOKEN_KEY)?.takeIf { it.isNotBlank() }
         val apiKeyFromStorage = localStorage.getItem(API_KEY_STORAGE_KEY)?.takeIf { it.isNotBlank() }
@@ -115,6 +115,7 @@ fun App() {
             is Route.Profile -> Route.Profile.PATH
             is Route.Tenants -> Route.Tenants.PATH
             is Route.ChangeRequests -> Route.ChangeRequests.PATH
+            is Route.Environments -> Route.Environments.PATH
             is Route.Projects -> Route.Projects.PATH
             is Route.ProjectDetail -> route.path()
             is Route.ApplicationDetail -> route.path()
@@ -248,6 +249,7 @@ private fun AppShell(
                 is Route.Profile -> ProfilePage(authViewModel)
                 is Route.Tenants -> flagent.frontend.components.tenants.TenantsList(tenantViewModel = vm)
                 is Route.ChangeRequests -> flagent.frontend.components.changerequests.ChangeRequestsPage()
+                is Route.Environments -> flagent.frontend.components.environments.EnvironmentsPage()
                 is Route.Projects, is Route.ProjectDetail, is Route.ApplicationDetail -> if (AppConfig.Features.enableProjects) {
                     flagent.frontend.components.projects.ProjectsPage()
                 } else {

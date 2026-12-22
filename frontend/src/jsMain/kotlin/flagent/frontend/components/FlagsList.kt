@@ -27,6 +27,7 @@ import flagent.frontend.navigation.Router
 import flagent.frontend.service.RealtimeService
 import flagent.frontend.state.LocalGlobalState
 import flagent.frontend.state.LocalThemeMode
+import flagent.frontend.state.SelectedEnvironment
 import flagent.frontend.state.ThemeMode
 import flagent.frontend.state.Notification
 import flagent.frontend.state.NotificationType
@@ -359,7 +360,7 @@ fun FlagsList() {
             loading.value = true
             error.value = null
             val needsPreload = quickFilterExperiments.value || quickFilterWithSegments.value
-            val filterKey = "${statusFilter.value}|${searchQuery.value}|${keyFilter.value}|${selectedTags.joinToString(",")}|${quickFilterExperiments.value}|${quickFilterWithSegments.value}"
+            val filterKey = "${statusFilter.value}|${searchQuery.value}|${keyFilter.value}|${selectedTags.joinToString(",")}|${quickFilterExperiments.value}|${quickFilterWithSegments.value}|${SelectedEnvironment.id}"
             ErrorHandler.withErrorHandling(
                 block = {
                     if (needsPreload) {
@@ -376,7 +377,8 @@ fun FlagsList() {
                                 descriptionLike = searchQuery.value.takeIf { it.isNotBlank() },
                                 key = keyFilter.value.takeIf { it.isNotBlank() },
                                 tags = selectedTags.takeIf { it.isNotEmpty() }?.joinToString(","),
-                                preload = true
+                                preload = true,
+                                environmentId = SelectedEnvironment.id
                             )
                             var filtered = fetchedFlags
                             if (quickFilterExperiments.value) {
@@ -403,7 +405,8 @@ fun FlagsList() {
                             enabled = statusFilter.value,
                             descriptionLike = searchQuery.value.takeIf { it.isNotBlank() },
                             key = keyFilter.value.takeIf { it.isNotBlank() },
-                            tags = selectedTags.takeIf { it.isNotEmpty() }?.joinToString(",")
+                            tags = selectedTags.takeIf { it.isNotEmpty() }?.joinToString(","),
+                            environmentId = SelectedEnvironment.id
                         )
                         flags.clear()
                         flags.addAll(fetchedFlags)
@@ -602,7 +605,8 @@ fun FlagsList() {
                 val newFlag = ApiClient.createFlag(
                     CreateFlagRequest(
                         description = newFlagDescription.value,
-                        template = template
+                        template = template,
+                        environmentId = SelectedEnvironment.id
                     )
                 )
                 newFlagDescription.value = ""
@@ -714,7 +718,8 @@ fun FlagsList() {
         selectedTags.joinToString(","),
         quickFilterExperiments.value,
         quickFilterWithSegments.value,
-        realtimeRefreshTrigger.value
+        realtimeRefreshTrigger.value,
+        SelectedEnvironment.id
     ) {
         loadFlags()
     }

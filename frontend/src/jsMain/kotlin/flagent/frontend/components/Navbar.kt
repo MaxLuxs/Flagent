@@ -127,6 +127,8 @@ fun Navbar(authViewModel: AuthViewModel? = null, tenantViewModel: TenantViewMode
                 NavLink(LocalizedStrings.experimentsNav, "science", Route.Experiments.PATH)
                 NavLink(LocalizedStrings.segments, "segment", Route.Segments.PATH)
                 NavLink(LocalizedStrings.analyticsNav, "analytics", Route.Analytics.PATH)
+                NavLink(LocalizedStrings.environmentsNav, "layers", Route.Environments.PATH)
+                flagent.frontend.components.environments.EnvironmentSwitcher()
                 if (AppConfig.Features.enableProjects) {
                     NavLink("Projects", "folder", Route.Projects.PATH)
                 }
