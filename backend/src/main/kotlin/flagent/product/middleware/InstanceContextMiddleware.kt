@@ -1,5 +1,6 @@
 package flagent.product.middleware
 
+import flagent.api.RequestRoleElement
 import flagent.config.AppConfig
 import flagent.product.InstanceScope
 import flagent.product.config.EnterpriseConfig
@@ -49,6 +50,9 @@ class InstanceContextMiddleware(
                 else -> withContext(Dispatchers.IO) { resolve(bearer) }
             }
             call.attributes.put(TenantContextKey, ctx)
+            withContext(RequestRoleElement(ctx.role?.name)) {
+                proceed()
+            }
         }
     }
 
