@@ -33,6 +33,13 @@ test.describe('Settings Page @oss', () => {
     ).toBeVisible({ timeout: 5000 });
   });
 
+  test('has Audit tab', async ({ page }) => {
+    await page.waitForLoadState('domcontentloaded');
+    await expect(
+      page.getByRole('button', { name: /Audit|Аудит|审计/i }).first()
+    ).toBeVisible({ timeout: 10000 });
+  });
+
   test('Export section visible when present', async ({ page }) => {
     await page.waitForLoadState('domcontentloaded');
     const exportHeading = page.getByText(/Export|Экспорт|Export data|Экспорт данных/i).first();

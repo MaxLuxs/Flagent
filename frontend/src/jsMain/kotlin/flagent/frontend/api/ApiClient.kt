@@ -672,6 +672,28 @@ object ApiClient {
         return client.post(getApiPath("/slack/test")).body()
     }
 
+    // ========== Audit logs ==========
+
+    suspend fun getAuditLogs(
+        resource: String? = null,
+        action: String? = null,
+        actor: String? = null,
+        startMs: Long? = null,
+        endMs: Long? = null,
+        limit: Int = 50,
+        offset: Int = 0
+    ): AuditLogsResponse {
+        return client.get(getApiPath("/audit-logs")) {
+            resource?.takeIf { it.isNotBlank() }?.let { parameter("resource", it) }
+            action?.takeIf { it.isNotBlank() }?.let { parameter("action", it) }
+            actor?.takeIf { it.isNotBlank() }?.let { parameter("actor", it) }
+            startMs?.let { parameter("start", it) }
+            endMs?.let { parameter("end", it) }
+            parameter("limit", limit)
+            parameter("offset", offset)
+        }.body()
+    }
+
     // ========== Webhooks ==========
 
     suspend fun getWebhooks(): List<WebhookResponse> {
@@ -1006,4 +1028,20 @@ data class FirebaseAnalyticsStatusResponse(
 data class FirebaseStatusResponse(
     val firebaseRc: FirebaseRcStatusResponse,
     val firebaseAnalytics: FirebaseAnalyticsStatusResponse
+)
+
+@Serializable
+data class AuditLogEntryResponse(
+    val id: Long,
+    val timestamp: Long,
+    val actor: String,
+    val action: String,
+    val resource: String,
+    val details: kotlinx.serialization.json.JsonObject = kotlinx.serialization.json.buildJsonObject { }
+)
+
+@Serializable
+data class AuditLogsResponse(
+    val logs: List<AuditLogEntryResponse>,
+    val total: Int
 )
