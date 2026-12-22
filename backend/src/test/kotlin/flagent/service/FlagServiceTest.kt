@@ -20,6 +20,7 @@ class FlagServiceTest {
     @BeforeTest
     fun setup() {
         flagent.api.ProdEnableGate.blocksDirectToggle = null
+        flagent.api.ProdWriteGate.blocksWrite = null
         flagRepository = mockk()
         flagSnapshotService = mockk()
         segmentService = mockk()
