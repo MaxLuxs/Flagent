@@ -1,0 +1,44 @@
+{
+  "realm": "flagent",
+  "enabled": true,
+  "sslRequired": "none",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "clients": [
+    {
+      "clientId": "flagent-console",
+      "name": "Flagent console",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "secret": "flagent-console-demo",
+      "redirectUris": [
+        "http://localhost:18000/sso/oauth/callback*",
+        "http://127.0.0.1:18000/sso/oauth/callback*"
+      ],
+      "webOrigins": ["http://localhost:18000", "http://127.0.0.1:18000"],
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "attributes": {
+        "pkce.code.challenge.method": ""
+      }
+    }
+  ],
+  "users": [
+    {
+      "username": "sso-user",
+      "enabled": true,
+      "email": "sso-user@local",
+      "emailVerified": true,
+      "firstName": "SSO",
+      "lastName": "User",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "sso-user-demo",
+          "temporary": false
+        }
+      ]
+    }
+  ]
+}

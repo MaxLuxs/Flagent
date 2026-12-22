@@ -1,0 +1,52 @@
+# Overlay: docker compose -f docker-compose.yml -f docker-compose.keycloak.yml up
+# Browser and discovery URLs use localhost:8081. The backend cannot open the
+# host's localhost, so a socat sidecar in the backend network namespace
+# forwards 8081 to the Keycloak service.
+
+services:
+  postgres:
+    container_name: flagent-keycloak-demo-postgres
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.0
+    container_name: flagent-keycloak-demo-keycloak
+    restart: unless-stopped
+    command: ["start-dev", "--import-realm", "--http-port=8080"]
+    environment:
+      KC_HOSTNAME: localhost
+      KC_HOSTNAME_PORT: "8081"
+      KC_HTTP_ENABLED: "true"
+      KC_HOSTNAME_STRICT: "false"
+      KEYCLOAK_ADMIN: ${KEYCLOAK_ADMIN:-admin}
+      KEYCLOAK_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:?set KEYCLOAK_ADMIN_PASSWORD}
+    ports:
+      - "8081:8080"
+    volumes:
+      - ./infrastructure/keycloak/realm-flagent.json:/opt/keycloak/data/import/realm-flagent.json:ro
+    networks:
+      - flagent-network
+    healthcheck:
+      test: ["CMD-SHELL", "exec 3<>/dev/tcp/127.0.0.1/8080"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  backend:
+    container_name: flagent-keycloak-demo-backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+      keycloak:
+        condition: service_healthy
+
+  keycloak-backend-proxy:
+    image: alpine/socat:1.8.0.0
+    container_name: flagent-keycloak-demo-proxy
+    restart: unless-stopped
+    network_mode: "service:backend"
+    depends_on:
+      backend:
+        condition: service_started
+      keycloak:
+        condition: service_healthy
+    command: ["TCP-LISTEN:8081,fork,reuseaddr", "TCP:keycloak:8080"]
