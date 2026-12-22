@@ -231,6 +231,8 @@ When JWT is on, `POST /api/v1/crashes`, `/metrics`, `/metrics/single`, and `/ana
 FLAGENT_INGEST_KEY=replace-with-a-client-ingest-key
 ```
 
+The Android sample reads the same `FLAGENT_INGEST_KEY` at build time and sends it on crash POST.
+
 Offline SDKs read `GET /api/v1/export/eval_cache/json` without an admin cookie. GitOps and SQLite export stay behind management auth.
 
 ### Basic Authentication

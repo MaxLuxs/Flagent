@@ -20,7 +20,7 @@ class FlagentSampleApplication : Application() {
             .removeSuffix("/")
         FlagentCrashReporter(
             baseUrl = baseUrl,
-            apiKey = null,
+            apiKey = BuildConfig.DEFAULT_INGEST_KEY.takeIf { it.isNotBlank() },
             platform = "android",
             appVersion = BuildConfig.VERSION_NAME,
             deviceInfo = "Android ${android.os.Build.VERSION.SDK_INT}, ${android.os.Build.MODEL}"

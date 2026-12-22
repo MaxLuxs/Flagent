@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 - Outgoing webhooks reject loopback, private, link-local, and metadata URLs unless the host is in `FLAGENT_WEBHOOK_ALLOWED_HOSTS`
+- Android sample crash reporter sends `FLAGENT_INGEST_KEY` when the sample is built with that env var
 
 ## [0.2.2] - 2026-12-22
 
