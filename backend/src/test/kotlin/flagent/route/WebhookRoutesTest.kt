@@ -58,6 +58,21 @@ class WebhookRoutesTest {
     }
 
     @Test
+    fun `POST webhooks with loopback URL returns 400`() = testApplication {
+        val webhookService = mockk<WebhookService>(relaxed = true)
+        application {
+            install(ContentNegotiation) { json(Json { ignoreUnknownKeys = true; encodeDefaults = true }) }
+            routing { configureWebhookRoutes(webhookService) }
+        }
+        val response = client.post(basePath) {
+            contentType(ContentType.Application.Json)
+            setBody("""{"url":"http://127.0.0.1/hook","events":["flag.created"]}""")
+        }
+        assertEquals(HttpStatusCode.BadRequest, response.status)
+        assertTrue(response.bodyAsText().contains("Webhook URL is not allowed"))
+    }
+
+    @Test
     fun `POST webhooks with invalid events returns 400`() = testApplication {
         val webhookService = mockk<WebhookService>(relaxed = true)
         application {

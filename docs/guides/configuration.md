@@ -221,6 +221,8 @@ FLAGENT_JWT_AUTH_SECRET=your-secret-key-at-least-32-characters
 
 `POST /auth/login` locks an email after `FLAGENT_LOGIN_MAX_FAILURES` (default 5) failures for `FLAGENT_LOGIN_LOCKOUT_SECONDS` (default 900). A successful login clears the counter.
 
+Outgoing webhook URLs cannot target loopback, private, link-local, or metadata addresses. Allow a host with `FLAGENT_WEBHOOK_ALLOWED_HOSTS=hooks.internal,localhost`.
+
 ### Client ingest
 
 When JWT is on, `POST /api/v1/crashes`, `/metrics`, `/metrics/single`, and `/analytics/events` need either a management Bearer/cookie or `FLAGENT_INGEST_KEY`. Send the key as `X-Flagent-Ingest-Key` (or `X-API-Key`). Local jar with JWT off keeps anonymous ingest.

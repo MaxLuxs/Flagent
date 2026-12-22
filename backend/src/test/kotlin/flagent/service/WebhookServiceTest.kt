@@ -204,4 +204,31 @@ class WebhookServiceTest {
 
         assertEquals(3, callCount)
     }
+
+    @Test
+    fun dispatchSync_skipsLoopbackUrl() = runTest {
+        var callCount = 0
+        val engine = MockEngine { _ ->
+            callCount++
+            respond(
+                content = ByteReadChannel("""{"ok":true}"""),
+                status = HttpStatusCode.OK
+            )
+        }
+        val repo = mockk<IWebhookRepository>()
+        coEvery { repo.findByEvent(WebhookEvents.FLAG_CREATED, null) } returns listOf(
+            Webhook(id = 1, url = "http://127.0.0.1/hook", events = listOf(WebhookEvents.FLAG_CREATED))
+        )
+        val service = WebhookService(
+            webhookRepository = repo,
+            flagRepository = null,
+            tenantId = null,
+            httpClient = HttpClient(engine)
+        )
+        service.dispatchSync(
+            WebhookEvents.FLAG_CREATED,
+            WebhookPayload(event = WebhookEvents.FLAG_CREATED, flagDeletedData = null, flagData = null)
+        )
+        assertEquals(0, callCount)
+    }
 }
