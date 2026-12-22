@@ -1,6 +1,7 @@
 package flagent.product.route
 
 import flagent.api.constants.ApiConstants
+import flagent.middleware.withManagementAuth
 import flagent.product.domain.entity.AnomalyAlert
 import flagent.product.domain.entity.AnomalyDetectionConfig
 import flagent.product.middleware.tenantContextOrNull
@@ -20,6 +21,7 @@ private val logger = LoggerFactory.getLogger("AnomalyRoutes")
  */
 fun Route.configureAnomalyRoutes(anomalyDetectionService: AnomalyDetectionService) {
     route(ApiConstants.API_BASE_PATH) {
+    withManagementAuth {
     route("/flags/{flagId}/anomaly") {
         post("/detect") {
             try {
@@ -173,6 +175,7 @@ fun Route.configureAnomalyRoutes(anomalyDetectionService: AnomalyDetectionServic
                 call.respond(HttpStatusCode.InternalServerError, mapOf("error" to "Resolve failed"))
             }
         }
+    }
     }
     }
 }

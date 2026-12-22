@@ -1,6 +1,7 @@
 package flagent.route
 
 import flagent.api.constants.ApiConstants
+import flagent.middleware.withManagementAuth
 import flagent.service.CoreMetricsService
 import flagent.service.FlagService
 import io.ktor.http.HttpStatusCode
@@ -17,6 +18,7 @@ fun Routing.configureCoreMetricsRoutes(
     flagService: FlagService? = null
 ) {
     route(ApiConstants.API_BASE_PATH) {
+      withManagementAuth {
         get("/metrics/overview") {
             val start = call.request.queryParameters["start"]?.toLongOrNull()
                 ?: run {
@@ -84,5 +86,6 @@ fun Routing.configureCoreMetricsRoutes(
             val usage = coreMetricsService.getFlagUsage(flagId, start, end)
             call.respond(HttpStatusCode.OK, usage)
         }
+      }
     }
 }

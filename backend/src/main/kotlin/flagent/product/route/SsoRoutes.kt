@@ -1,5 +1,6 @@
 package flagent.product.route
 
+import flagent.middleware.withManagementAuth
 import flagent.product.domain.entity.SsoProvider
 import flagent.product.domain.entity.SsoProviderMetadata
 import flagent.product.domain.entity.SsoProviderType
@@ -232,22 +233,24 @@ fun Route.ssoRoutes(ssoService: SsoService) {
     }
 
     route("/tenants/me/sso/providers") {
-        get {
-            try {
-                call.respondProviders()
-            } catch (e: Exception) {
-                logger.error("List SSO providers failed", e)
-                call.respond(HttpStatusCode.InternalServerError, mapOf("error" to "List providers failed"))
+        withManagementAuth {
+            get {
+                try {
+                    call.respondProviders()
+                } catch (e: Exception) {
+                    logger.error("List SSO providers failed", e)
+                    call.respond(HttpStatusCode.InternalServerError, mapOf("error" to "List providers failed"))
+                }
             }
-        }
-        post {
-            try {
-                call.createProviderFromBody()
-            } catch (e: SsoException) {
-                call.respond(HttpStatusCode.BadRequest, mapOf("error" to (e.message ?: "Create failed")))
-            } catch (e: Exception) {
-                logger.error("Create SSO provider failed", e)
-                call.respond(HttpStatusCode.InternalServerError, mapOf("error" to "Create provider failed"))
+            post {
+                try {
+                    call.createProviderFromBody()
+                } catch (e: SsoException) {
+                    call.respond(HttpStatusCode.BadRequest, mapOf("error" to (e.message ?: "Create failed")))
+                } catch (e: Exception) {
+                    logger.error("Create SSO provider failed", e)
+                    call.respond(HttpStatusCode.InternalServerError, mapOf("error" to "Create provider failed"))
+                }
             }
         }
     }
@@ -261,14 +264,16 @@ fun Route.ssoRoutes(ssoService: SsoService) {
                 call.respond(HttpStatusCode.InternalServerError, mapOf("error" to "List providers failed"))
             }
         }
-        post {
-            try {
-                call.createProviderFromBody()
-            } catch (e: SsoException) {
-                call.respond(HttpStatusCode.BadRequest, mapOf("error" to (e.message ?: "Create failed")))
-            } catch (e: Exception) {
-                logger.error("Create SSO provider failed", e)
-                call.respond(HttpStatusCode.InternalServerError, mapOf("error" to "Create provider failed"))
+        withManagementAuth {
+            post {
+                try {
+                    call.createProviderFromBody()
+                } catch (e: SsoException) {
+                    call.respond(HttpStatusCode.BadRequest, mapOf("error" to (e.message ?: "Create failed")))
+                } catch (e: Exception) {
+                    logger.error("Create SSO provider failed", e)
+                    call.respond(HttpStatusCode.InternalServerError, mapOf("error" to "Create provider failed"))
+                }
             }
         }
     }

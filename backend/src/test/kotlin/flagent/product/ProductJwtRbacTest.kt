@@ -6,7 +6,10 @@ import flagent.test.PostgresTestcontainerExtension
 import flagent.util.JwtUtils
 import io.ktor.client.request.get
 import io.ktor.client.request.header
+import io.ktor.client.request.post
+import io.ktor.client.request.setBody
 import io.ktor.client.statement.bodyAsText
+import io.ktor.http.ContentType
 import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpStatusCode
 import io.ktor.server.testing.testApplication
@@ -66,15 +69,49 @@ class ProductJwtRbacTest {
     }
 
     @Test
-    fun `anonymous product rbac is denied when jwt is enabled`() = testApplication {
+    fun `anonymous product routes are 401 when jwt is enabled`() = testApplication {
         mockJwtAppConfig()
         application { module() }
 
-        val roles = client.get("/api/v1/roles")
-        assertEquals(HttpStatusCode.Forbidden, roles.status, roles.bodyAsText())
+        val paths = listOf(
+            "/api/v1/roles",
+            "/api/v1/audit-logs",
+            "/api/v1/change-requests",
+            "/api/v1/environments",
+            "/api/v1/projects",
+            "/api/v1/crashes",
+            "/api/v1/anomaly/alerts",
+            "/api/v1/slack/status",
+            "/tenants/me/users",
+            "/tenants/me/sso/providers"
+        )
+        for (path in paths) {
+            val response = client.get(path)
+            assertEquals(HttpStatusCode.Unauthorized, response.status, "$path: ${response.bodyAsText()}")
+        }
 
-        val audit = client.get("/api/v1/audit-logs")
-        assertEquals(HttpStatusCode.Forbidden, audit.status, audit.bodyAsText())
+        val createSso = client.post("/sso/providers") {
+            header(HttpHeaders.ContentType, ContentType.Application.Json.toString())
+            setBody("{}")
+        }
+        assertEquals(HttpStatusCode.Unauthorized, createSso.status, createSso.bodyAsText())
+    }
+
+    @Test
+    fun `crash ingest and public sso login list stay open without a token`() = testApplication {
+        mockJwtAppConfig()
+        application { module() }
+
+        val ingest = client.post("/api/v1/crashes") {
+            header(HttpHeaders.ContentType, ContentType.Application.Json.toString())
+            setBody(
+                """{"stackTrace":"at app.Main","message":"NPE","platform":"android"}"""
+            )
+        }
+        assertEquals(HttpStatusCode.Created, ingest.status, ingest.bodyAsText())
+
+        val publicSso = client.get("/sso/providers")
+        assertEquals(HttpStatusCode.OK, publicSso.status, publicSso.bodyAsText())
     }
 
     @Test
@@ -93,5 +130,29 @@ class ProductJwtRbacTest {
             header(HttpHeaders.Authorization, "Bearer $token")
         }
         assertEquals(HttpStatusCode.OK, audit.status, audit.bodyAsText())
+
+        val crashes = client.get("/api/v1/crashes") {
+            header(HttpHeaders.Authorization, "Bearer $token")
+        }
+        assertEquals(HttpStatusCode.OK, crashes.status, crashes.bodyAsText())
+
+        val environments = client.get("/api/v1/environments") {
+            header(HttpHeaders.Authorization, "Bearer $token")
+        }
+        assertEquals(HttpStatusCode.OK, environments.status, environments.bodyAsText())
+
+        val flags = client.get("/api/v1/flags") {
+            header(HttpHeaders.Authorization, "Bearer $token")
+        }
+        assertEquals(HttpStatusCode.OK, flags.status, flags.bodyAsText())
+    }
+
+    @Test
+    fun `anonymous flags stay 401 when jwt is enabled`() = testApplication {
+        mockJwtAppConfig()
+        application { module() }
+
+        val flags = client.get("/api/v1/flags")
+        assertEquals(HttpStatusCode.Unauthorized, flags.status, flags.bodyAsText())
     }
 }

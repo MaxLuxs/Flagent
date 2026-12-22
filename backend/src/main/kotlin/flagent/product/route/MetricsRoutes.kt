@@ -1,6 +1,7 @@
 package flagent.product.route
 
 import flagent.api.constants.ApiConstants
+import flagent.middleware.withManagementAuth
 import flagent.product.domain.entity.MetricDataPoint
 import flagent.product.middleware.tenantContextOrNull
 import flagent.product.service.ExperimentInsightsService
@@ -63,6 +64,7 @@ fun Route.configureMetricsRoutes(
             call.respond(HttpStatusCode.InternalServerError, mapOf("error" to "Collect failed"))
         }
     }
+    withManagementAuth {
     get("/flags/{flagId}/metrics") {
         try {
             val flagId = call.parameters["flagId"]?.toIntOrNull()
@@ -148,6 +150,7 @@ fun Route.configureMetricsRoutes(
             logger.error("Get aggregation failed", e)
             call.respond(HttpStatusCode.InternalServerError, mapOf("error" to "Get aggregation failed"))
         }
+    }
     }
     }
 }

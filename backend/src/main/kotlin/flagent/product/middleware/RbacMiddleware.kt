@@ -174,11 +174,16 @@ class RbacMiddleware(
             val tenantContext = call.tenantContextOrNull() ?: return@intercept
             val requiredPermission = resolvePermission(path, call.request.httpMethod) ?: return@intercept
             if (!rbacService.hasPermission(tenantContext, requiredPermission)) {
+                val noRole = tenantContext.role == null && tenantContext.customRoleId == null
+                val anonymous = noRole &&
+                    tenantContext.userId == null &&
+                    tenantContext.userEmail.isNullOrBlank()
                 // JWT off: keep anonymous hatch for local binary / CI that never issued a role.
-                if (!AppConfig.jwtAuthEnabled &&
-                    tenantContext.role == null &&
-                    tenantContext.customRoleId == null
-                ) {
+                if (!AppConfig.jwtAuthEnabled && noRole) {
+                    return@intercept
+                }
+                // JWT on: let withManagementAuth answer 401. RBAC 403 is for a known principal.
+                if (AppConfig.jwtAuthEnabled && anonymous) {
                     return@intercept
                 }
                 logger.debug("RBAC denied: path=$path method=${call.request.httpMethod} role=${tenantContext.role} customRoleId=${tenantContext.customRoleId} permission=$requiredPermission")

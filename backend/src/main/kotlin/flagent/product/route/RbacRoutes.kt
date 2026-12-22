@@ -1,5 +1,6 @@
 package flagent.product.route
 
+import flagent.middleware.withManagementAuth
 import flagent.product.domain.entity.Permission
 import flagent.product.domain.entity.CustomRole
 import flagent.product.middleware.tenantContext
@@ -24,6 +25,7 @@ data class RolesResponse(val roles: List<RoleResponse>)
 
 fun Routing.configureRbacRoutes(rbacService: RbacService) {
     route("/api/v1") {
+      withManagementAuth {
         get("/roles") {
             val ctx = call.tenantContext()
             val roles = rbacService.listRolesForApi(ctx.tenantId).map { (role, id) ->
@@ -44,8 +46,10 @@ fun Routing.configureRbacRoutes(rbacService: RbacService) {
             val role = rbacService.createCustomRole(ctx.tenantId, req.key, req.name, perms)
             call.respond(HttpStatusCode.Created, RoleResponse(role.key, role.name, role.permissions.map { it.name }, false, role.id))
         }
+      }
     }
     route("/tenants/me") {
+      withManagementAuth {
         put("/users/{id}/roles") {
             val ctx = call.tenantContext()
             val userId = call.parameters["id"]?.toLongOrNull()
@@ -54,5 +58,6 @@ fun Routing.configureRbacRoutes(rbacService: RbacService) {
             rbacService.assignUserRole(ctx.tenantId, userId, req.roleKey, req.customRoleId)
             call.respond(HttpStatusCode.NoContent)
         }
+      }
     }
 }

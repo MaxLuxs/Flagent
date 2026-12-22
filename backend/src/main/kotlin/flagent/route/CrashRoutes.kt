@@ -2,6 +2,7 @@ package flagent.route
 
 import flagent.api.constants.ApiConstants
 import flagent.domain.entity.CrashReport
+import flagent.middleware.withManagementAuth
 import flagent.service.CrashReportService
 import io.ktor.http.HttpStatusCode
 import io.ktor.server.request.receive
@@ -120,6 +121,7 @@ fun Routing.configureCrashRoutes(crashReportService: CrashReportService) {
             }
         }
 
+        withManagementAuth {
         get("/crashes") {
             try {
                 val startTime = call.request.queryParameters["start"]?.toLongOrNull()
@@ -166,6 +168,7 @@ fun Routing.configureCrashRoutes(crashReportService: CrashReportService) {
                     mapOf("error" to "Failed to get crash overview")
                 )
             }
+        }
         }
     }
 }

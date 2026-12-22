@@ -1,5 +1,6 @@
 package flagent.product.route
 
+import flagent.middleware.withManagementAuth
 import flagent.product.domain.entity.TenantRole
 import flagent.product.domain.entity.TenantUser
 import flagent.product.domain.repository.ITenantRepository
@@ -20,6 +21,7 @@ import io.ktor.server.routing.route
  */
 fun Route.configureInstanceUserRoutes(tenantRepository: ITenantRepository) {
     route("/tenants/me") {
+      withManagementAuth {
         get("/users") {
             val ctx = call.tenantContext()
             val users = tenantRepository.listUsers(ctx.tenantId)
@@ -48,5 +50,6 @@ fun Route.configureInstanceUserRoutes(tenantRepository: ITenantRepository) {
             )
             call.respond(HttpStatusCode.Created, user.toDTO())
         }
+      }
     }
 }
