@@ -456,8 +456,8 @@ fun CrashDashboard() {
                     if (ov.totalCrashes == 0L) {
                         EmptyState(
                             icon = "bug_report",
-                            title = "No crashes in this period",
-                            description = "Crash overview will show time series and breakdown by platform and app version."
+                            title = LocalizedStrings.crashEmptyTitle,
+                            description = LocalizedStrings.crashEmptyDescription
                         )
                     }
                 }
@@ -513,8 +513,8 @@ fun CrashDashboard() {
             } else if (crashReports.isEmpty()) {
                 EmptyState(
                     icon = "bug_report",
-                    title = "No crash reports",
-                    description = "Crash reports from SDK will appear here. Use FlagentCrashReporter.install() in your app."
+                    title = LocalizedStrings.crashEmptyTitle,
+                    description = LocalizedStrings.crashEmptyDescription
                 )
             } else {
                 Div({

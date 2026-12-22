@@ -25,6 +25,9 @@ test.describe('Crash Page @enterprise', () => {
       await expect(
         page.getByRole('heading', { name: /Crash Analytics/i })
       ).toBeVisible({ timeout: 10000 });
+      await expect(
+        page.getByText(/FlagentCrashReporter|Подключите reporter|接入 reporter/i).first()
+      ).toBeVisible({ timeout: 10000 });
     }
     // If redirected to home (OSS, feature disabled), test passes
   });

@@ -2420,6 +2420,16 @@ object LocalizedStrings {
         "ru" -> "Отчёты о крашах из SDK и частота крашей по флагам. Интеграция с обнаружением аномалий и Smart Rollout."
         else -> "Track crash reports from SDK and crash rate per flag. Integrates with Anomaly Detection and Smart Rollout."
     }
+    val crashEmptyTitle: String get() = when (currentLocale) {
+        "ru" -> "Крашей пока нет"
+        "zh" -> "暂无崩溃"
+        else -> "No crashes yet"
+    }
+    val crashEmptyDescription: String get() = when (currentLocale) {
+        "ru" -> "Подключите reporter в SDK: создайте FlagentCrashReporter и вызовите install() при старте приложения. Если на сервере включён JWT, передайте FLAGENT_INGEST_KEY."
+        "zh" -> "在 SDK 中接入 reporter：创建 FlagentCrashReporter 并在应用启动时调用 install()。若服务器启用了 JWT，请传入 FLAGENT_INGEST_KEY。"
+        else -> "Connect the reporter in the SDK: create FlagentCrashReporter and call install() at app startup. If JWT is on, pass FLAGENT_INGEST_KEY."
+    }
     val crashReports: String get() = when (currentLocale) {
         "ru" -> "Отчёты о крашах"
         else -> "Crash reports"

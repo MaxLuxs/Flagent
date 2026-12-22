@@ -14,6 +14,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.2.2] - 2026-12-22
 
+### Changed
+- Empty Crash page tells the operator to connect `FlagentCrashReporter.install()` in the SDK
+
 ### Security
 - Document accepted risk for distroless OS CVEs that still have no Debian trixie Fixed Version
 - SSE `/realtime/sse` and `/api/v1/realtime/sse` require management auth when JWT is enabled. JWT also accepts the `access_token` cookie so the console EventSource can connect
