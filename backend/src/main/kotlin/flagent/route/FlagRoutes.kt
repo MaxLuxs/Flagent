@@ -10,6 +10,7 @@ import flagent.route.mapper.ResponseMappers.mapFlagToResponse
 import flagent.service.FlagService
 import flagent.service.command.CreateFlagCommand
 import flagent.middleware.withManagementAuth
+import flagent.api.ProdDirectToggleException
 import flagent.service.command.PutFlagCommand
 import flagent.util.getSubject
 import io.ktor.http.HttpStatusCode
@@ -83,8 +84,20 @@ fun Routing.configureFlagRoutes(flagService: FlagService) {
                             mapOf("error" to "ids cannot be empty")
                         )
                     }
-                    val updated =
+                    val updated = try {
                         flagService.batchSetEnabled(request.ids, request.enabled, updatedBy)
+                    } catch (e: ProdDirectToggleException) {
+                        AuditLoggerRegistry.logger?.log(
+                            call,
+                            "flag.enable_blocked",
+                            "flag:batch",
+                            mapOf("ids" to request.ids.joinToString(","))
+                        )
+                        return@put call.respond(
+                            HttpStatusCode.Conflict,
+                            mapOf("error" to (e.message ?: "Prod enable/disable requires an approved change request"))
+                        )
+                    }
                     request.ids.forEach { id ->
                         AuditLoggerRegistry.logger?.log(
                             call,
@@ -197,8 +210,20 @@ fun Routing.configureFlagRoutes(flagService: FlagService) {
                     val request = call.receive<SetFlagEnabledRequest>()
                     val updatedBy = call.getSubject()
 
-                    val flag = flagService.setFlagEnabled(flagId, request.enabled, updatedBy)
-                        ?: return@put call.respond(HttpStatusCode.NotFound, "Flag not found")
+                    val flag = try {
+                        flagService.setFlagEnabled(flagId, request.enabled, updatedBy)
+                    } catch (e: ProdDirectToggleException) {
+                        AuditLoggerRegistry.logger?.log(
+                            call,
+                            "flag.enable_blocked",
+                            "flag:$flagId",
+                            mapOf("id" to flagId)
+                        )
+                        return@put call.respond(
+                            HttpStatusCode.Conflict,
+                            mapOf("error" to (e.message ?: "Prod enable/disable requires an approved change request"))
+                        )
+                    } ?: return@put call.respond(HttpStatusCode.NotFound, "Flag not found")
                     AuditLoggerRegistry.logger?.log(
                         call,
                         if (request.enabled) "flag.enabled" else "flag.disabled",

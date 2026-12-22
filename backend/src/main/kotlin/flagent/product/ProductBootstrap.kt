@@ -1,6 +1,7 @@
 package flagent.product
 
 import flagent.api.AuditLoggerRegistry
+import flagent.api.ProdEnableGate
 import flagent.api.EnterpriseBackendContext
 import flagent.api.EvalEnvironmentProvider
 import flagent.product.config.EnterpriseConfig
@@ -158,6 +159,10 @@ object ProductBootstrap {
         routing.configureEnvironmentRoutes(tenantRepository)
         routing.configureInstanceUserRoutes(tenantRepository)
         AuditLoggerRegistry.logger = AuditLoggerAdapter(auditLogService)
+        ProdEnableGate.blocksDirectToggle = { environmentId ->
+            environmentId != null &&
+                tenantRepository.findEnvironmentById(environmentId)?.key.equals("prod", ignoreCase = true)
+        }
         routing.configureRbacRoutes(rbacService)
         routing.configureAuditLogRoutes(auditLogService)
         routing.ssoRoutes(ssoService)

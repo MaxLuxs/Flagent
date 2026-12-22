@@ -10,6 +10,8 @@ import flagent.service.command.CreateVariantCommand
 import flagent.service.command.DistributionItemCommand
 import flagent.service.command.PutDistributionsCommand
 import flagent.service.command.PutFlagCommand
+import flagent.api.ProdDirectToggleException
+import flagent.api.ProdEnableGate
 import java.security.SecureRandom
 
 /**
@@ -289,6 +291,9 @@ class FlagService(
 
     suspend fun setFlagEnabled(id: Int, enabled: Boolean, updatedBy: String? = null): Flag? {
         val flag = flagRepository.findById(id) ?: return null
+        if (ProdEnableGate.requiresChangeRequest(flag.environmentId)) {
+            throw ProdDirectToggleException()
+        }
         val updated = flagRepository.update(flag.copy(enabled = enabled, updatedBy = updatedBy))
 
         // Save flag snapshot after enabling/disabling
@@ -308,6 +313,14 @@ class FlagService(
         updatedBy: String? = null
     ): List<Flag> {
         if (ids.isEmpty()) return emptyList()
+        if (ProdEnableGate.blocksDirectToggle != null) {
+            for (id in ids) {
+                val flag = flagRepository.findById(id) ?: continue
+                if (ProdEnableGate.requiresChangeRequest(flag.environmentId)) {
+                    throw ProdDirectToggleException()
+                }
+            }
+        }
         val updatedFlags = flagRepository.batchSetEnabled(ids, enabled, updatedBy)
 
         // Preserve side effects (snapshots, events, webhooks) for each updated flag,
