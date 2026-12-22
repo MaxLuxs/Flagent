@@ -20,6 +20,7 @@ import org.junit.jupiter.api.extension.ExtendWith
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 @ExtendWith(PostgresTestcontainerExtension::class)
@@ -112,6 +113,44 @@ class ProductJwtRbacTest {
 
         val publicSso = client.get("/sso/providers")
         assertEquals(HttpStatusCode.OK, publicSso.status, publicSso.bodyAsText())
+    }
+
+    @Test
+    fun `public sso list omits client id issuer and metadata`() = testApplication {
+        mockJwtAppConfig()
+        application { module() }
+
+        val token = JwtUtils.createAdminToken("admin@local", secret, "sub")
+        val created = client.post("/tenants/me/sso/providers") {
+            header(HttpHeaders.Authorization, "Bearer $token")
+            header(HttpHeaders.ContentType, ContentType.Application.Json.toString())
+            setBody(
+                """
+                {"name":"Keycloak","type":"OIDC","enabled":true,"metadata":"{\"issuer\":\"https://idp.example/realms/bank\",\"clientId\":\"flagent-console\",\"clientSecret\":\"super-secret\"}"}
+                """.trimIndent()
+            )
+        }
+        assertEquals(HttpStatusCode.Created, created.status, created.bodyAsText())
+        assertTrue(created.bodyAsText().contains("***REDACTED***"), created.bodyAsText())
+
+        val publicSso = client.get("/sso/providers")
+        val body = publicSso.bodyAsText()
+        assertEquals(HttpStatusCode.OK, publicSso.status, body)
+        assertTrue(body.contains("Keycloak"), body)
+        assertTrue(body.contains("OIDC"), body)
+        assertFalse(body.contains("clientId"), body)
+        assertFalse(body.contains("issuer"), body)
+        assertFalse(body.contains("metadata"), body)
+        assertFalse(body.contains("flagent-console"), body)
+        assertFalse(body.contains("idp.example"), body)
+        assertFalse(body.contains("super-secret"), body)
+
+        val settings = client.get("/tenants/me/sso/providers") {
+            header(HttpHeaders.Authorization, "Bearer $token")
+        }
+        assertEquals(HttpStatusCode.OK, settings.status, settings.bodyAsText())
+        assertTrue(settings.bodyAsText().contains("flagent-console"), settings.bodyAsText())
+        assertFalse(settings.bodyAsText().contains("super-secret"), settings.bodyAsText())
     }
 
     @Test

@@ -607,7 +607,7 @@ object ApiClient {
         return client.get(getSsoProvidersListPath()).body()
     }
 
-    /** Public list for the login page. Secrets in metadata are already redacted by the server. */
+    /** Public list for the login page: id, name, type, enabled. */
     suspend fun listSsoLoginProviders(): List<SsoProviderResponse> {
         return client.get(getSsoAuthPath("/providers")).body()
     }

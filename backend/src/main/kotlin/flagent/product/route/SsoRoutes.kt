@@ -11,6 +11,7 @@ import flagent.product.service.SsoService
 import flagent.product.service.dto.CreateSsoProviderRequest
 import flagent.product.service.dto.ValidateTokenRequest
 import flagent.product.service.dto.toDTO
+import flagent.product.service.dto.toPublicDTO
 import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpStatusCode
 import io.ktor.server.application.ApplicationCall
@@ -192,10 +193,14 @@ fun Route.ssoRoutes(ssoService: SsoService) {
         }
     }
 
-    suspend fun ApplicationCall.respondProviders() {
+    suspend fun ApplicationCall.respondProviders(publicList: Boolean = false) {
         val tenantContext = tenantContext()
         val providers = ssoService.listProviders(tenantContext.tenantId)
-        respond(HttpStatusCode.OK, providers.map { it.toDTO() })
+        if (publicList) {
+            respond(HttpStatusCode.OK, providers.map { it.toPublicDTO() })
+        } else {
+            respond(HttpStatusCode.OK, providers.map { it.toDTO() })
+        }
     }
 
     suspend fun ApplicationCall.createProviderFromBody() {
@@ -258,7 +263,7 @@ fun Route.ssoRoutes(ssoService: SsoService) {
     route("/sso/providers") {
         get {
             try {
-                call.respondProviders()
+                call.respondProviders(publicList = true)
             } catch (e: Exception) {
                 logger.error("List SSO providers failed", e)
                 call.respond(HttpStatusCode.InternalServerError, mapOf("error" to "List providers failed"))
