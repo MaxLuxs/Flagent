@@ -333,6 +333,11 @@ object AppConfig {
     val adminPasswordHash: String = System.getenv("FLAGENT_ADMIN_PASSWORD_HASH") ?: ""
     val adminApiKey: String = System.getenv("FLAGENT_ADMIN_API_KEY") ?: ""
 
+    val loginMaxFailures: Int =
+        System.getenv("FLAGENT_LOGIN_MAX_FAILURES")?.toIntOrNull() ?: 5
+    val loginLockoutMs: Long =
+        (System.getenv("FLAGENT_LOGIN_LOCKOUT_SECONDS")?.toLongOrNull() ?: 900L) * 1000L
+
     /** Optional client ingest key for POST /crashes, /metrics, /analytics/events when JWT is on. */
     val ingestKey: String = System.getenv("FLAGENT_INGEST_KEY") ?: ""
 

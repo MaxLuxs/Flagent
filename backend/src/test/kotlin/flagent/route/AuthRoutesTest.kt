@@ -14,10 +14,16 @@ import io.ktor.server.testing.*
 import kotlinx.serialization.json.Json
 import kotlin.test.*
 import org.mindrot.jbcrypt.BCrypt
+import flagent.middleware.LoginLockout
 import io.mockk.coEvery
 import io.mockk.mockk
 
 class AuthRoutesTest {
+
+    @kotlin.test.BeforeTest
+    fun resetLockout() {
+        LoginLockout.reset()
+    }
 
     private fun createUserServiceReturningNullFromValidate(): UserService {
         val repo = mockk<IUserRepository>()
@@ -123,6 +129,39 @@ class AuthRoutesTest {
         }
         assertEquals(HttpStatusCode.Unauthorized, response.status)
         assertTrue(response.bodyAsText().contains("Invalid email or password"))
+    }
+
+    @Test
+    fun `POST auth login returns 429 after repeated failures and still allows a later success`() = testApplication {
+        if (!AppConfig.adminAuthEnabled) return@testApplication
+        application {
+            install(ContentNegotiation) {
+                json(Json { ignoreUnknownKeys = true; encodeDefaults = true })
+            }
+            routing {
+                configureAuthRoutes(createUserServiceReturningNullFromValidate())
+            }
+        }
+        repeat(AppConfig.loginMaxFailures) {
+            val failed = client.post("/auth/login") {
+                contentType(ContentType.Application.Json)
+                setBody("""{"email":"lockout@test.com","password":"wrong"}""")
+            }
+            assertEquals(HttpStatusCode.Unauthorized, failed.status)
+        }
+        val locked = client.post("/auth/login") {
+            contentType(ContentType.Application.Json)
+            setBody("""{"email":"lockout@test.com","password":"wrong"}""")
+        }
+        assertEquals(HttpStatusCode.TooManyRequests, locked.status)
+        assertTrue(locked.bodyAsText().contains("Too many login attempts"))
+
+        val success = client.post("/auth/login") {
+            contentType(ContentType.Application.Json)
+            setBody("""{"email":"admin@test.com","password":"secret123"}""")
+        }
+        assertEquals(HttpStatusCode.Created, success.status)
+        assertTrue(success.bodyAsText().contains("token"))
     }
 
     @Test
