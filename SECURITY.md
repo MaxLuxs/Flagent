@@ -47,6 +47,8 @@ The published Docker image enables JWT (`FLAGENT_JWT_AUTH_ENABLED=true`) and doe
 
 GitHub webhooks require `FLAGENT_GITHUB_WEBHOOK_SECRET`; unsigned deliveries are rejected with 401. Auto-create of flags from pull requests defaults to off.
 
+Bank review: [docs/guides/security-cis-bank.md](docs/guides/security-cis-bank.md) lists what this tree actually does. It is not a CIS certification.
+
 ## Distroless OS CVEs
 
 The runtime image is `gcr.io/distroless/java25-debian13:nonroot` (index `sha256:1824306a43ade0e23658a606e8b6bd4422778a5e5d437cfc7c4035dce32396ca`). Distroless has no apt. A Trivy finding with an empty Fixed Version cannot be patched in this repo until Debian trixie ships a fixed package and Google rebuilds the base image.

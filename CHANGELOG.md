@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Editors cannot create or mutate flags in the `prod` environment; owners and admins still can
 - Environment freeze blocks flag writes until unfrozen; freeze and unfreeze require a reason written to the audit log
 - `POST /api/v1/flags/{id}/kill` disables a flag with a required reason, including during freeze and without a prod change request
+- Bank security checklist records present, partial, and missing controls without claiming a CIS pass
 
 ## [0.2.2] - 2026-12-22
 
