@@ -15,6 +15,7 @@ import io.ktor.server.testing.testApplication
 import io.mockk.every
 import io.mockk.mockkObject
 import org.junit.jupiter.api.extension.ExtendWith
+import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotEquals
@@ -48,6 +49,13 @@ class ProductRoutesRegistrationTest {
         every { AppConfig.firebaseAnalyticsApiSecret } returns ""
         every { AppConfig.firebaseAnalyticsMeasurementId } returns ""
         every { AppConfig.recorderType } returns "noop"
+    }
+
+    @AfterTest
+    fun tearDown() {
+        flagent.api.ProdEnableGate.blocksDirectToggle = null
+        flagent.api.ProdWriteGate.blocksWrite = null
+        flagent.api.EnvironmentFreezeGate.isFrozen = null
     }
 
     @Test

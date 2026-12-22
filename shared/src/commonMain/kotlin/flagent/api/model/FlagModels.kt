@@ -100,6 +100,11 @@ data class SetFlagEnabledRequest(
 )
 
 @Serializable
+data class KillFlagRequest(
+    val reason: String
+)
+
+@Serializable
 data class BatchFlagEnabledRequest(
     val ids: List<Int>,
     val enabled: Boolean

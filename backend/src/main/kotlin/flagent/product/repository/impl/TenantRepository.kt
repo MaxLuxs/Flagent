@@ -95,6 +95,8 @@ class TenantRepository(
             it[tenantId] = environment.tenantId
             it[key] = environment.key
             it[name] = environment.name
+            it[frozen] = environment.frozen
+            it[freezeReason] = environment.freezeReason
         }[Environments.id].value
         environment.copy(id = id)
     }
@@ -111,6 +113,15 @@ class TenantRepository(
     override suspend fun listEnvironments(tenantId: Long): List<Environment> = dbQuery {
         Environments.selectAll().where { Environments.tenantId eq tenantId }
             .map { it.toEnvironment() }
+    }
+
+    override suspend fun setEnvironmentFreeze(id: Long, frozen: Boolean, reason: String): Environment? = dbQuery {
+        val updated = Environments.update({ Environments.id eq id }) {
+            it[Environments.frozen] = frozen
+            it[freezeReason] = reason
+        }
+        if (updated == 0) return@dbQuery null
+        Environments.selectAll().where { Environments.id eq id }.map { it.toEnvironment() }.singleOrNull()
     }
 
     override suspend fun createApiKey(apiKey: TenantApiKey): TenantApiKey = dbQuery {
@@ -292,7 +303,9 @@ class TenantRepository(
         id = this[Environments.id].value,
         tenantId = this[Environments.tenantId],
         key = this[Environments.key],
-        name = this[Environments.name]
+        name = this[Environments.name],
+        frozen = this[Environments.frozen],
+        freezeReason = this[Environments.freezeReason]
     )
 
     private fun ResultRow.toTenantApiKey() = TenantApiKey(

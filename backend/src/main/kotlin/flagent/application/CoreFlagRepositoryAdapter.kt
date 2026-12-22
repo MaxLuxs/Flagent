@@ -12,7 +12,7 @@ class CoreFlagRepositoryAdapter(
 ) : CoreFlagRepository {
     override suspend fun findById(id: Int): FlagInfo? {
         return flagRepository.findById(id)?.let {
-            FlagInfo(id = it.id, key = it.key, enabled = it.enabled)
+            FlagInfo(id = it.id, key = it.key, enabled = it.enabled, environmentId = it.environmentId)
         }
     }
 

@@ -8,5 +8,7 @@ data class Environment(
     val id: Long = 0,
     val tenantId: Long,
     val key: String,
-    val name: String
+    val name: String,
+    val frozen: Boolean = false,
+    val freezeReason: String? = null
 )

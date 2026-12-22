@@ -6,6 +6,7 @@ import flagent.api.constants.ApiConstants
 import flagent.api.model.BatchFlagEnabledRequest
 import flagent.api.model.CreateFlagRequest
 import flagent.api.model.PutFlagRequest
+import flagent.api.model.KillFlagRequest
 import flagent.api.model.SetFlagEnabledRequest
 import flagent.route.mapper.ResponseMappers.mapFlagToResponse
 import flagent.service.FlagService
@@ -259,6 +260,31 @@ fun Routing.configureFlagRoutes(flagService: FlagService) {
                         if (request.enabled) "flag.enabled" else "flag.disabled",
                         "flag:${flag.key}",
                         mapOf("id" to flagId)
+                    )
+                    call.respond(mapFlagToResponse(flag))
+                }
+            }
+
+            route("/{flagId}/kill") {
+                post {
+                    val flagId = call.parameters["flagId"]?.toIntOrNull()
+                        ?: return@post call.respond(HttpStatusCode.BadRequest, "Invalid flag ID")
+                    val request = call.receive<KillFlagRequest>()
+                    val reason = request.reason.trim()
+                    if (reason.isEmpty()) {
+                        return@post call.respond(
+                            HttpStatusCode.BadRequest,
+                            mapOf("error" to "reason is required")
+                        )
+                    }
+                    val updatedBy = call.getSubject()
+                    val flag = flagService.killFlag(flagId, updatedBy)
+                        ?: return@post call.respond(HttpStatusCode.NotFound, "Flag not found")
+                    AuditLoggerRegistry.logger?.log(
+                        call,
+                        "flag.killed",
+                        "flag:${flag.key}",
+                        mapOf("id" to flagId, "reason" to reason)
                     )
                     call.respond(mapFlagToResponse(flag))
                 }
