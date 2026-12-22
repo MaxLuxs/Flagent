@@ -7,6 +7,7 @@ import flagent.util.JwtUtils
 import io.ktor.client.request.get
 import io.ktor.client.request.header
 import io.ktor.client.request.post
+import io.ktor.client.request.put
 import io.ktor.client.request.setBody
 import io.ktor.client.statement.bodyAsText
 import io.ktor.http.ContentType
@@ -68,6 +69,7 @@ class ProductJwtRbacTest {
     @AfterTest
     fun tearDown() {
         unmockkObject(AppConfig)
+        flagent.api.ProdEnableGate.blocksDirectToggle = null
     }
 
     @Test
@@ -274,6 +276,67 @@ class ProductJwtRbacTest {
         }
         assertEquals(HttpStatusCode.OK, approved.status, approved.bodyAsText())
         assertTrue(approved.bodyAsText().contains("APPROVED"), approved.bodyAsText())
+    }
+
+    @Test
+    fun `prod flag enable requires an approved change request`() = testApplication {
+        mockJwtAppConfig()
+        application { module() }
+
+        val admin = JwtUtils.createAdminToken("admin@local", secret, "sub")
+        val env = client.post("/api/v1/environments") {
+            header(HttpHeaders.Authorization, "Bearer $admin")
+            header(HttpHeaders.ContentType, ContentType.Application.Json.toString())
+            setBody("""{"key":"prod","name":"Production"}""")
+        }
+        assertEquals(HttpStatusCode.Created, env.status, env.bodyAsText())
+        val envId = env.bodyAsText().substringAfter("\"id\":").substringBefore(",").trim()
+
+        val flag = client.post("/api/v1/flags") {
+            header(HttpHeaders.Authorization, "Bearer $admin")
+            header(HttpHeaders.ContentType, ContentType.Application.Json.toString())
+            setBody("""{"key":"prod-gate-flag","description":"prod gate","environmentId":$envId}""")
+        }
+        assertEquals(HttpStatusCode.OK, flag.status, flag.bodyAsText())
+        val flagId = flag.bodyAsText().substringAfter("\"id\":").substringBefore(",").trim()
+
+        val blocked = client.put("/api/v1/flags/$flagId/enabled") {
+            header(HttpHeaders.Authorization, "Bearer $admin")
+            header(HttpHeaders.ContentType, ContentType.Application.Json.toString())
+            setBody("""{"enabled":true}""")
+        }
+        assertEquals(HttpStatusCode.Conflict, blocked.status, blocked.bodyAsText())
+
+        val created = client.post("/api/v1/change-requests") {
+            header(HttpHeaders.Authorization, "Bearer $admin")
+            header(HttpHeaders.ContentType, ContentType.Application.Json.toString())
+            setBody("""{"flagId":$flagId,"changes":[{"field":"enabled","value":true}]}""")
+        }
+        assertEquals(HttpStatusCode.OK, created.status, created.bodyAsText())
+        val crId = created.bodyAsText().substringAfter("\"id\":").substringBefore(",").trim()
+
+        val reviewerUser = client.post("/tenants/me/users") {
+            header(HttpHeaders.Authorization, "Bearer $admin")
+            header(HttpHeaders.ContentType, ContentType.Application.Json.toString())
+            setBody("""{"email":"prod-reviewer@local","role":"MEMBER"}""")
+        }
+        assertEquals(HttpStatusCode.Created, reviewerUser.status, reviewerUser.bodyAsText())
+        val reviewer = JwtUtils.createAdminToken("prod-reviewer@local", secret, "sub")
+        val approved = client.post("/api/v1/change-requests/$crId/approve") {
+            header(HttpHeaders.Authorization, "Bearer $reviewer")
+        }
+        assertEquals(HttpStatusCode.OK, approved.status, approved.bodyAsText())
+
+        val applied = client.post("/api/v1/change-requests/$crId/apply") {
+            header(HttpHeaders.Authorization, "Bearer $reviewer")
+        }
+        assertEquals(HttpStatusCode.OK, applied.status, applied.bodyAsText())
+
+        val got = client.get("/api/v1/flags/$flagId") {
+            header(HttpHeaders.Authorization, "Bearer $admin")
+        }
+        assertEquals(HttpStatusCode.OK, got.status, got.bodyAsText())
+        assertTrue(got.bodyAsText().contains("\"enabled\":true") || got.bodyAsText().contains("\"enabled\": true"), got.bodyAsText())
     }
 
     @Test
