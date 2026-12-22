@@ -1,5 +1,6 @@
 package flagent.middleware
 
+import flagent.api.ProdWriteDeniedException
 import flagent.application.resolveFrontendIndex
 import flagent.config.AppConfig
 import io.ktor.http.*
@@ -17,6 +18,13 @@ private val logger = KotlinLogging.logger {}
  */
 fun Application.configureErrorHandling() {
     install(StatusPages) {
+        exception<ProdWriteDeniedException> { call, cause ->
+            call.respond(
+                HttpStatusCode.Forbidden,
+                mapOf("error" to (cause.message ?: "Editors cannot write flags in the prod environment"))
+            )
+        }
+
         exception<IllegalArgumentException> { call, cause ->
             logger.warn(cause) { "Bad request: ${cause.message}" }
             call.respond(
