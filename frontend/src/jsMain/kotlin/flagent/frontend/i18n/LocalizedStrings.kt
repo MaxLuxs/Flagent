@@ -1980,6 +1980,57 @@ object LocalizedStrings {
         "zh" -> "项目"
         else -> "Projects"
     }
+    val changeRequestsNav: String get() = when (currentLocale) {
+        "ru" -> "Заявки"
+        "zh" -> "变更请求"
+        else -> "Change requests"
+    }
+    val changeRequestsTitle: String get() = changeRequestsNav
+    val changeRequestsSubtitle: String get() = when (currentLocale) {
+        "ru" -> "Очередь изменений флага: создать, одобрить, отклонить, применить."
+        "zh" -> "开关变更队列：创建、批准、拒绝、应用。"
+        else -> "Queue of flag changes: create, approve, reject, apply."
+    }
+    val changeRequestsCreate: String get() = when (currentLocale) {
+        "ru" -> "Создать заявку"
+        "zh" -> "创建请求"
+        else -> "Create request"
+    }
+    val changeRequestsFlagId: String get() = when (currentLocale) {
+        "ru" -> "ID флага"
+        "zh" -> "开关 ID"
+        else -> "Flag ID"
+    }
+    val changeRequestsEnable: String get() = when (currentLocale) {
+        "ru" -> "Включить"
+        "zh" -> "启用"
+        else -> "Enable"
+    }
+    val changeRequestsDisable: String get() = when (currentLocale) {
+        "ru" -> "Выключить"
+        "zh" -> "禁用"
+        else -> "Disable"
+    }
+    val changeRequestsApprove: String get() = when (currentLocale) {
+        "ru" -> "Одобрить"
+        "zh" -> "批准"
+        else -> "Approve"
+    }
+    val changeRequestsReject: String get() = when (currentLocale) {
+        "ru" -> "Отклонить"
+        "zh" -> "拒绝"
+        else -> "Reject"
+    }
+    val changeRequestsApply: String get() = when (currentLocale) {
+        "ru" -> "Применить"
+        "zh" -> "应用"
+        else -> "Apply"
+    }
+    val changeRequestsEmpty: String get() = when (currentLocale) {
+        "ru" -> "Заявок пока нет"
+        "zh" -> "暂无变更请求"
+        else -> "No change requests yet"
+    }
     val alertsNav: String get() = when (currentLocale) {
         "ru" -> "Оповещения"
         "zh" -> "告警"

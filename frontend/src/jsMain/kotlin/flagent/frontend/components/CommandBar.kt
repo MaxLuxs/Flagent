@@ -73,6 +73,7 @@ fun CommandBar(
         buildList {
             add(CommandBarItem.Nav(LocalizedStrings.dashboardNav, "dashboard", Route.Dashboard))
             add(CommandBarItem.Nav(LocalizedStrings.flagsNav, "flag", Route.FlagsList))
+            add(CommandBarItem.Nav(LocalizedStrings.changeRequestsNav, "rule", Route.ChangeRequests))
             add(CommandBarItem.Nav(LocalizedStrings.segmentsTitle, "segment", Route.Segments))
             add(CommandBarItem.Nav(LocalizedStrings.debugConsole, "terminal", Route.DebugConsole()))
             add(CommandBarItem.Nav(LocalizedStrings.settingsNav, "settings", Route.Settings))

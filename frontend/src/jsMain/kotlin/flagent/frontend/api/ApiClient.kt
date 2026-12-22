@@ -485,6 +485,27 @@ object ApiClient {
         }.body()
     }
 
+    suspend fun getChangeRequests(status: String? = null): ChangeRequestsListResponse =
+        client.get(getApiPath("/change-requests")) {
+            status?.takeIf { it.isNotBlank() }?.let { parameter("status", it) }
+        }.body()
+
+    suspend fun createChangeRequest(flagId: Int, changes: List<ChangeItemRequest>): ChangeRequestResponse =
+        client.post(getApiPath("/change-requests")) {
+            contentType(ContentType.Application.Json)
+            setBody(CreateChangeRequestRequest(flagId = flagId, changes = changes))
+        }.body()
+
+    suspend fun approveChangeRequest(id: Long): ChangeRequestResponse =
+        client.post(getApiPath("/change-requests/$id/approve")).body()
+
+    suspend fun rejectChangeRequest(id: Long): ChangeRequestResponse =
+        client.post(getApiPath("/change-requests/$id/reject")).body()
+
+    suspend fun applyChangeRequest(id: Long) {
+        client.post(getApiPath("/change-requests/$id/apply"))
+    }
+
     // ========== Projects / Applications / Instances (Enterprise) ==========
     
     suspend fun getProjects(): List<ProjectResponse> =

@@ -567,6 +567,7 @@ private fun Sidebar(
         SidebarLink(themeMode, LocalizedStrings.flagsNav, "flag", Route.FlagsList.PATH, flagsActive, collapsed, onNavigate)
         SidebarLink(themeMode, LocalizedStrings.segments, "segment", Route.Segments.PATH, route is Route.Segments, collapsed, onNavigate)
         SidebarLink(themeMode, LocalizedStrings.debugConsole, "terminal", "/debug", route is Route.DebugConsole, collapsed, onNavigate)
+        SidebarLink(themeMode, LocalizedStrings.changeRequestsNav, "rule", Route.ChangeRequests.PATH, route is Route.ChangeRequests, collapsed, onNavigate)
         if (AppConfig.Features.enableProjects) {
             SidebarLink(themeMode, LocalizedStrings.projectsNav, "folder", Route.Projects.PATH, route is Route.Projects || route is Route.ProjectDetail || route is Route.ApplicationDetail, collapsed, onNavigate)
         }
