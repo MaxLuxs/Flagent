@@ -8,7 +8,7 @@ Version: see root [VERSION](https://github.com/MaxLuxs/Flagent/blob/main/VERSION
 
 ```kotlin
 dependencies {
-    implementation("com.flagent:flagent-koin:0.2.0")
+    implementation("com.flagent:flagent-koin:0.2.1")
     implementation("io.insert-koin:koin-android:4.0.0")  // for Android
     implementation("io.insert-koin:koin-androidx-compose:4.0.0")  // for Compose ViewModel
 }

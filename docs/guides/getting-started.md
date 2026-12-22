@@ -144,7 +144,7 @@ Evaluate the flag from your app. Pick your platform (anchors): [Kotlin](#kotlin)
 **Install:**
 ```kotlin
 dependencies {
-    implementation("com.flagent:kotlin-enhanced:0.2.0")  // use version from VERSION or Releases
+    implementation("com.flagent:kotlin-enhanced:0.2.1")  // use version from VERSION or Releases
 }
 ```
 
@@ -186,7 +186,7 @@ for a full example of this integration.
 
 **Install:**
 ```kotlin
-implementation("com.flagent:ktor-flagent:0.2.0")
+implementation("com.flagent:ktor-flagent:0.2.1")
 ```
 
 **Minimal code:**
@@ -209,7 +209,7 @@ val result = client?.evaluate(EvaluationRequest(flagKey = "my_first_flag", entit
 
 **Install:**
 ```kotlin
-implementation("com.flagent:flagent-spring-boot-starter:0.2.0")
+implementation("com.flagent:flagent-spring-boot-starter:0.2.1")
 ```
 
 **Minimal code (e.g. in a controller):**
@@ -272,7 +272,7 @@ asyncio.run(main())
 
 **Install (Swift Package Manager):**
 ```swift
-.package(url: "https://github.com/MaxLuxs/Flagent.git", from: "0.2.0")
+.package(url: "https://github.com/MaxLuxs/Flagent.git", from: "0.2.1")
 ```
 
 **Minimal code:**
@@ -557,7 +557,7 @@ Use the version from the root [`VERSION`](https://github.com/MaxLuxs/Flagent/blo
 
 ```kotlin
 dependencies {
-    implementation("com.flagent:kotlin-enhanced:0.2.0")
+    implementation("com.flagent:kotlin-enhanced:0.2.1")
 }
 ```
 
@@ -597,7 +597,7 @@ const client = new FlagentClient({
 
 ```swift
 // Package.swift
-.package(url: "https://github.com/MaxLuxs/Flagent.git", from: "0.2.0")
+.package(url: "https://github.com/MaxLuxs/Flagent.git", from: "0.2.1")
 ```
 
 ```swift

@@ -18,7 +18,7 @@ Version: see root [VERSION](https://github.com/MaxLuxs/Flagent/blob/main/VERSION
 
 ```kotlin
 dependencies {
-    implementation("com.flagent:kotlin-enhanced:0.2.0")
+    implementation("com.flagent:kotlin-enhanced:0.2.1")
 }
 ```
 
