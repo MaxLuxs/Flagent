@@ -1,5 +1,9 @@
 package flagent.service
 
+import flagent.api.EnvironmentFreezeGate
+import flagent.api.EnvironmentFrozenException
+import flagent.api.ProdWriteDeniedException
+import flagent.api.ProdWriteGate
 import flagent.domain.entity.Segment
 import flagent.domain.repository.IFlagRepository
 import flagent.domain.repository.ISegmentRepository
@@ -28,7 +32,18 @@ class SegmentService(
         return segmentRepository.findById(id)
     }
 
+    private suspend fun assertFlagWritable(flagId: Int) {
+        val environmentId = flagRepository?.findById(flagId)?.environmentId
+        if (ProdWriteGate.requiresAdmin(environmentId)) {
+            throw ProdWriteDeniedException()
+        }
+        if (EnvironmentFreezeGate.blocksMutation(environmentId)) {
+            throw EnvironmentFrozenException()
+        }
+    }
+
     suspend fun createSegment(command: CreateSegmentCommand, updatedBy: String? = null): Segment {
+        assertFlagWritable(command.flagId)
         val segment = Segment(
             flagId = command.flagId,
             description = command.description,
@@ -53,6 +68,7 @@ class SegmentService(
     ): Segment {
         val existingSegment = segmentRepository.findById(segmentId)
             ?: throw IllegalArgumentException("error finding segmentID $segmentId")
+        assertFlagWritable(existingSegment.flagId)
 
         val updatedSegment = existingSegment.copy(
             description = command.description,
@@ -77,6 +93,7 @@ class SegmentService(
         // Get segment to know flagId before deletion
         val segment = segmentRepository.findById(id)
             ?: throw IllegalArgumentException("error finding segmentID $id")
+        assertFlagWritable(segment.flagId)
 
         val flagId = segment.flagId
         flagRepository?.findById(flagId)?.let { flag ->
@@ -89,6 +106,7 @@ class SegmentService(
     }
 
     suspend fun reorderSegments(flagId: Int, segmentIds: List<Int>, updatedBy: String? = null) {
+        assertFlagWritable(flagId)
         segmentRepository.reorder(flagId, segmentIds)
         flagRepository?.findById(flagId)?.let { flag ->
             segmentIds.firstOrNull()?.let { firstId ->

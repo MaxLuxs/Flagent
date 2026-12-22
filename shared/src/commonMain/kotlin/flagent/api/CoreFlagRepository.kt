@@ -12,5 +12,6 @@ interface CoreFlagRepository {
 data class FlagInfo(
     val id: Int,
     val key: String,
-    val enabled: Boolean
+    val enabled: Boolean,
+    val environmentId: Long? = null
 )

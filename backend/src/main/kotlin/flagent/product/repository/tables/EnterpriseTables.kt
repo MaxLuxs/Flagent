@@ -48,6 +48,8 @@ object Environments : LongIdTable("environments") {
     val tenantId = long("tenant_id").references(Tenants.id, onDelete = ReferenceOption.CASCADE).index("idx_env_tenant")
     val key = varchar("key", 64)
     val name = varchar("name", 255)
+    val frozen = bool("frozen").default(false)
+    val freezeReason = varchar("freeze_reason", 1024).nullable()
     init { uniqueIndex("idx_env_tenant_key", tenantId, key) }
 }
 

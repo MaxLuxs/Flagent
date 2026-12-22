@@ -58,6 +58,14 @@ data class RolesResponse(
 )
 
 @Serializable
+data class MeResponse(
+    val email: String? = null,
+    val role: String? = null,
+    val customRoleId: Long? = null,
+    val permissions: List<String> = emptyList()
+)
+
+@Serializable
 data class AssignRoleRequest(
     val roleKey: String? = null,
     val customRoleId: Long? = null

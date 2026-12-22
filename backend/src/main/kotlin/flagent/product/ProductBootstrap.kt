@@ -1,6 +1,11 @@
 package flagent.product
 
 import flagent.api.AuditLoggerRegistry
+import flagent.api.EnvironmentFreezeGate
+import flagent.api.ProdEnableGate
+import flagent.api.ProdWriteGate
+import flagent.api.RequestRoleElement
+import kotlin.coroutines.coroutineContext
 import flagent.api.EnterpriseBackendContext
 import flagent.api.EvalEnvironmentProvider
 import flagent.product.config.EnterpriseConfig
@@ -158,6 +163,19 @@ object ProductBootstrap {
         routing.configureEnvironmentRoutes(tenantRepository)
         routing.configureInstanceUserRoutes(tenantRepository)
         AuditLoggerRegistry.logger = AuditLoggerAdapter(auditLogService)
+        ProdEnableGate.blocksDirectToggle = { environmentId ->
+            environmentId != null &&
+                tenantRepository.findEnvironmentById(environmentId)?.key.equals("prod", ignoreCase = true)
+        }
+        ProdWriteGate.blocksWrite = { environmentId ->
+            val prod = environmentId != null &&
+                tenantRepository.findEnvironmentById(environmentId)?.key.equals("prod", ignoreCase = true)
+            val role = coroutineContext[RequestRoleElement]?.role
+            prod && role != null && role != "OWNER" && role != "ADMIN"
+        }
+        EnvironmentFreezeGate.isFrozen = { environmentId ->
+            environmentId != null && tenantRepository.findEnvironmentById(environmentId)?.frozen == true
+        }
         routing.configureRbacRoutes(rbacService)
         routing.configureAuditLogRoutes(auditLogService)
         routing.ssoRoutes(ssoService)

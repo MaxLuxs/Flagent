@@ -48,12 +48,15 @@ class RbacService(
      * Check if tenant context has permission. Uses custom role when customRoleId is set.
      */
     suspend fun hasPermission(context: TenantContext, permission: Permission): Boolean {
+        return getPermissions(context).contains(permission)
+    }
+
+    suspend fun getPermissions(context: TenantContext): Set<Permission> {
         val customRoleId = context.customRoleId
         if (customRoleId != null && roleRepository != null) {
-            return roleRepository.getPermissions(customRoleId).contains(permission)
+            return roleRepository.getPermissions(customRoleId)
         }
-        if (context.role == null) return false
-        return hasPermission(context.role, permission)
+        return getEffectivePermissions(context.role)
     }
 
     /**

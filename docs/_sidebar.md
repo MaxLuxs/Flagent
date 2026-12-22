@@ -20,6 +20,7 @@
   * [VS Code Extension](guides/vscode-extension.md)
   * [Publishing](guides/publishing.md)
   * [Frontend UI](guides/frontend-ui.md)
+  * [Bank security checklist](guides/security-cis-bank.md)
   * [Roadmap](guides/roadmap.md)
   * [Contributing](guides/contributing.md)
   * [Testing](guides/testing.md)

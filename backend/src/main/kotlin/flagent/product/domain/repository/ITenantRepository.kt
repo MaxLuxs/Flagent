@@ -20,6 +20,7 @@ interface ITenantRepository {
     suspend fun findEnvironmentById(id: Long): Environment?
     suspend fun findDefaultEnvironmentByTenantId(tenantId: Long): Environment?
     suspend fun listEnvironments(tenantId: Long): List<Environment>
+    suspend fun setEnvironmentFreeze(id: Long, frozen: Boolean, reason: String): Environment?
 
     suspend fun createApiKey(apiKey: TenantApiKey): TenantApiKey
     suspend fun findApiKeyByHash(keyHash: String): TenantApiKey?

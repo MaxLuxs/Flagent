@@ -15,6 +15,7 @@ import io.ktor.server.testing.testApplication
 import io.mockk.every
 import io.mockk.mockkObject
 import org.junit.jupiter.api.extension.ExtendWith
+import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotEquals
@@ -50,6 +51,13 @@ class ProductRoutesRegistrationTest {
         every { AppConfig.recorderType } returns "noop"
     }
 
+    @AfterTest
+    fun tearDown() {
+        flagent.api.ProdEnableGate.blocksDirectToggle = null
+        flagent.api.ProdWriteGate.blocksWrite = null
+        flagent.api.EnvironmentFreezeGate.isFrozen = null
+    }
+
     @Test
     fun `self-hosted product routes register without enterprise jar`() = testApplication {
         mockAppConfig()
@@ -58,6 +66,10 @@ class ProductRoutesRegistrationTest {
         val roles = client.get("/api/v1/roles")
         assertEquals(HttpStatusCode.OK, roles.status, roles.bodyAsText())
         assertTrue(roles.bodyAsText().contains("ADMIN") || roles.bodyAsText().contains("roles"))
+
+        val me = client.get("/api/v1/me")
+        assertEquals(HttpStatusCode.OK, me.status, me.bodyAsText())
+        assertTrue(me.bodyAsText().contains("FLAGS_WRITE"), me.bodyAsText())
 
         val slack = client.get("/api/v1/slack/status")
         assertEquals(HttpStatusCode.OK, slack.status, slack.bodyAsText())

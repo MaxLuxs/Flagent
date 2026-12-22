@@ -11,6 +11,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Compose overlay `docker-compose.keycloak.yml` starts Keycloak next to Flagent for a local OIDC login
 - Change requests page lists the queue and lets an operator create, approve, reject, and apply a flag change
 - Environments page lists and creates environments; the navbar switcher filters flags by the selected environment
+- `GET /api/v1/me` returns the signed-in role and permissions; viewers do not see change-request write actions
+- Change requests list pages through the queue, 50 rows at a time
+- Authors cannot approve their own change request (`409`); the Approve button is hidden for that row
+- Direct enable/disable of a flag in the `prod` environment returns `409`; apply an approved change request instead
+- Editors cannot create or mutate flags in the `prod` environment; owners and admins still can
+- Environment freeze blocks flag writes until unfrozen; freeze and unfreeze require a reason written to the audit log
+- `POST /api/v1/flags/{id}/kill` disables a flag with a required reason, including during freeze and without a prod change request
+- Bank security checklist records present, partial, and missing controls without claiming a CIS pass
 
 ## [0.2.2] - 2026-12-22
 

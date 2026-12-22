@@ -10,6 +10,12 @@ import flagent.service.command.CreateVariantCommand
 import flagent.service.command.DistributionItemCommand
 import flagent.service.command.PutDistributionsCommand
 import flagent.service.command.PutFlagCommand
+import flagent.api.EnvironmentFreezeGate
+import flagent.api.EnvironmentFrozenException
+import flagent.api.ProdDirectToggleException
+import flagent.api.ProdEnableGate
+import flagent.api.ProdWriteDeniedException
+import flagent.api.ProdWriteGate
 import java.security.SecureRandom
 
 /**
@@ -118,7 +124,21 @@ class FlagService(
         return flagRepository.findById(id)
     }
 
+    private fun gatesNeedFlagLookup(): Boolean {
+        return ProdWriteGate.blocksWrite != null || EnvironmentFreezeGate.isFrozen != null
+    }
+
+    private suspend fun assertProdWritable(environmentId: Long?) {
+        if (ProdWriteGate.requiresAdmin(environmentId)) {
+            throw ProdWriteDeniedException()
+        }
+        if (EnvironmentFreezeGate.blocksMutation(environmentId)) {
+            throw EnvironmentFrozenException()
+        }
+    }
+
     suspend fun createFlag(command: CreateFlagCommand, updatedBy: String? = null): Flag {
+        assertProdWritable(command.environmentId)
         val key = createFlagKey(command.key)
         val dependsOn = command.dependsOn?.filter { it.isNotBlank() }?.distinct() ?: emptyList()
         if (dependsOn.any { it == key }) {
@@ -208,6 +228,8 @@ class FlagService(
     suspend fun updateFlag(flagId: Int, command: PutFlagCommand, updatedBy: String? = null): Flag {
         val existingFlag = flagRepository.findById(flagId)
             ?: throw IllegalArgumentException("Flag not found: $flagId")
+        assertProdWritable(existingFlag.environmentId)
+        assertProdWritable(command.environmentId ?: existingFlag.environmentId)
 
         val key = if ((command.key ?: existingFlag.key).isNotEmpty()) {
             validateKey(command.key ?: existingFlag.key)
@@ -257,6 +279,9 @@ class FlagService(
 
     suspend fun deleteFlag(id: Int) {
         val flag = flagRepository.findById(id)
+        if (gatesNeedFlagLookup()) {
+            assertProdWritable(flag?.environmentId)
+        }
         flagRepository.delete(id)
         flag?.let {
             eventBus?.publishFlagDeleted(it.id.toLong(), it.key)
@@ -266,6 +291,10 @@ class FlagService(
     }
 
     suspend fun restoreFlag(id: Int): Flag? {
+        if (gatesNeedFlagLookup()) {
+            val existing = flagRepository.findByIdIncludeDeleted(id)
+            assertProdWritable(existing?.environmentId)
+        }
         val restored = flagRepository.restore(id)
         if (restored != null) {
             evalCache?.refresh()
@@ -279,6 +308,9 @@ class FlagService(
     /** Permanently removes the flag (and cascade). Prefer archive (deleteFlag) then permanent delete. */
     suspend fun permanentDeleteFlag(id: Int) {
         val flag = flagRepository.findByIdIncludeDeleted(id)
+        if (gatesNeedFlagLookup()) {
+            assertProdWritable(flag?.environmentId)
+        }
         flagRepository.permanentDelete(id)
         flag?.let {
             eventBus?.publishFlagDeleted(it.id.toLong(), it.key)
@@ -289,6 +321,10 @@ class FlagService(
 
     suspend fun setFlagEnabled(id: Int, enabled: Boolean, updatedBy: String? = null): Flag? {
         val flag = flagRepository.findById(id) ?: return null
+        assertProdWritable(flag.environmentId)
+        if (ProdEnableGate.requiresChangeRequest(flag.environmentId)) {
+            throw ProdDirectToggleException()
+        }
         val updated = flagRepository.update(flag.copy(enabled = enabled, updatedBy = updatedBy))
 
         // Save flag snapshot after enabling/disabling
@@ -302,12 +338,40 @@ class FlagService(
         return updated
     }
 
+    /**
+     * Emergency disable. Bypasses prod CR gate and environment freeze.
+     * Reason is required by the route; prod editor writes still fail.
+     */
+    suspend fun killFlag(id: Int, updatedBy: String? = null): Flag? {
+        val flag = flagRepository.findById(id) ?: return null
+        if (ProdWriteGate.requiresAdmin(flag.environmentId)) {
+            throw ProdWriteDeniedException()
+        }
+        val updated = flagRepository.update(flag.copy(enabled = false, updatedBy = updatedBy))
+        flagSnapshotService?.saveFlagSnapshot(updated.id, updatedBy)
+        eventBus?.publishFlagToggled(updated.id.toLong(), updated.key, false)
+        webhookService?.dispatchFlagToggled(updated.id, false)
+        if (flagSnapshotService == null) {
+            evalCache?.refresh()
+        }
+        return updated
+    }
+
     suspend fun batchSetEnabled(
         ids: List<Int>,
         enabled: Boolean,
         updatedBy: String? = null
     ): List<Flag> {
         if (ids.isEmpty()) return emptyList()
+        if (ProdEnableGate.blocksDirectToggle != null || gatesNeedFlagLookup()) {
+            for (id in ids) {
+                val flag = flagRepository.findById(id) ?: continue
+                assertProdWritable(flag.environmentId)
+                if (ProdEnableGate.requiresChangeRequest(flag.environmentId)) {
+                    throw ProdDirectToggleException()
+                }
+            }
+        }
         val updatedFlags = flagRepository.batchSetEnabled(ids, enabled, updatedBy)
 
         // Preserve side effects (snapshots, events, webhooks) for each updated flag,
