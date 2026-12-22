@@ -30,7 +30,7 @@ cd backend
 ./gradlew run
 ```
 
-The server will start on `http://localhost:18000` by default. Docker enables JWT: pass the crash reporter `apiKey` as `FLAGENT_INGEST_KEY` (`X-Flagent-Ingest-Key`). Local `./gradlew :backend:run` with JWT off still accepts anonymous crash POST.
+The server will start on `http://localhost:18000` by default. Docker enables JWT: set the same `FLAGENT_INGEST_KEY` on the server and when building the sample (`./gradlew :app:assembleDebug`). The crash reporter then sends `X-Flagent-Ingest-Key`. Local `./gradlew :backend:run` with JWT off still accepts anonymous crash POST.
 
 ### 2. Configure Android Emulator
 

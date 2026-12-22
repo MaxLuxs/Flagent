@@ -40,6 +40,7 @@ class WebhookService(
     private val flagRepository: IFlagRepository? = null,
     private val tenantId: String? = null,
     private val httpClient: HttpClient = HttpClient(CIO) {
+        followRedirects = false
         install(ContentNegotiation) {
             json(
                 Json {
@@ -53,12 +54,22 @@ class WebhookService(
 ) {
     private val json = Json { ignoreUnknownKeys = true; encodeDefaults = true }
 
-    suspend fun create(webhook: Webhook): Webhook =
-        webhookRepository.create(webhook.copy(tenantId = webhook.tenantId ?: tenantId))
+    suspend fun create(webhook: Webhook): Webhook {
+        requireAllowedUrl(webhook.url)
+        return webhookRepository.create(webhook.copy(tenantId = webhook.tenantId ?: tenantId))
+    }
 
     suspend fun findById(id: Int): Webhook? = webhookRepository.findById(id, tenantId)
     suspend fun findAll(): List<Webhook> = webhookRepository.findAll(tenantId)
-    suspend fun update(webhook: Webhook): Webhook = webhookRepository.update(webhook)
+    suspend fun update(webhook: Webhook): Webhook {
+        requireAllowedUrl(webhook.url)
+        return webhookRepository.update(webhook)
+    }
+
+    private fun requireAllowedUrl(url: String) {
+        val reason = WebhookUrlGuard.blockedReason(url, resolveDns = false)
+        require(reason == null) { reason ?: "Webhook URL is not allowed" }
+    }
     suspend fun delete(id: Int): Boolean = webhookRepository.delete(id, tenantId)
 
     /**
@@ -163,6 +174,10 @@ class WebhookService(
         event: String,
         payload: WebhookPayload
     ) {
+        if (WebhookUrlGuard.blockedReason(webhook.url, resolveDns = true) != null) {
+            logger.warn { "Webhook URL blocked: ${webhook.url}" }
+            return
+        }
         val body = json.encodeToString(payload)
         val retryDelays = listOf(1000L, 5000L, 30000L)
         for ((attempt, delayMs) in retryDelays.withIndex()) {
