@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - Compose overlay `docker-compose.keycloak.yml` starts Keycloak next to Flagent for a local OIDC login
 - Settings → Audit lists management events and filters by actor, action, resource, and time
+- `GET /api/v1/audit-logs/export` downloads the same filter as JSON or CSV
 
 ### Security
 - Document accepted risk for distroless OS CVEs that still have no Debian trixie Fixed Version

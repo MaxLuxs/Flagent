@@ -78,6 +78,7 @@ class ProductJwtRbacTest {
         val paths = listOf(
             "/api/v1/roles",
             "/api/v1/audit-logs",
+            "/api/v1/audit-logs/export",
             "/api/v1/change-requests",
             "/api/v1/environments",
             "/api/v1/projects",
@@ -183,6 +184,11 @@ class ProductJwtRbacTest {
             header(HttpHeaders.Authorization, "Bearer $token")
         }
         assertEquals(HttpStatusCode.OK, audit.status, audit.bodyAsText())
+
+        val auditExport = client.get("/api/v1/audit-logs/export?format=csv") {
+            header(HttpHeaders.Authorization, "Bearer $token")
+        }
+        assertEquals(HttpStatusCode.OK, auditExport.status, auditExport.bodyAsText())
 
         val crashes = client.get("/api/v1/crashes") {
             header(HttpHeaders.Authorization, "Bearer $token")

@@ -72,6 +72,12 @@ class ProductRoutesRegistrationTest {
         val audit = client.get("/api/v1/audit-logs")
         assertEquals(HttpStatusCode.OK, audit.status, audit.bodyAsText())
 
+        val auditExport = client.get("/api/v1/audit-logs/export?format=json")
+        assertEquals(HttpStatusCode.OK, auditExport.status, auditExport.bodyAsText())
+        val auditCsv = client.get("/api/v1/audit-logs/export?format=csv")
+        assertEquals(HttpStatusCode.OK, auditCsv.status, auditCsv.bodyAsText())
+        assertTrue(auditCsv.bodyAsText().startsWith("id,timestamp,actor,action,resource,details"))
+
         val sso = client.get("/tenants/me/sso/providers")
         assertEquals(HttpStatusCode.OK, sso.status, sso.bodyAsText())
 

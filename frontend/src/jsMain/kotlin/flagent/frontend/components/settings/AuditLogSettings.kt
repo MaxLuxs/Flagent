@@ -12,6 +12,7 @@ import flagent.frontend.i18n.LocalizedStrings
 import flagent.frontend.state.ThemeMode
 import flagent.frontend.theme.FlagentTheme
 import flagent.frontend.util.ErrorHandler
+import flagent.frontend.util.triggerDownloadFromString
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -91,6 +92,30 @@ fun AuditLogSettings(themeMode: ThemeMode) {
         }
     }
 
+    fun downloadExport(format: String) {
+        scope.launch {
+            error = null
+            ErrorHandler.withErrorHandling(
+                block = {
+                    val body = ApiClient.exportAuditLogs(
+                        format = format,
+                        resource = resource,
+                        action = action,
+                        actor = actor,
+                        startMs = datetimeLocalToEpochMs(startLocal),
+                        endMs = datetimeLocalToEpochMs(endLocal)
+                    )
+                    triggerDownloadFromString(
+                        body,
+                        "audit-logs.$format",
+                        if (format == "csv") "text/csv;charset=utf-8" else "application/json"
+                    )
+                },
+                onError = { err -> error = ErrorHandler.getUserMessage(err) }
+            )
+        }
+    }
+
     LaunchedEffect(Unit) { load() }
 
     Div({
@@ -144,6 +169,30 @@ fun AuditLogSettings(themeMode: ThemeMode) {
                 }
                 onClick { load() }
             }) { Text(LocalizedStrings.auditApplyFilters) }
+            Button({
+                style {
+                    padding(8.px, 14.px)
+                    backgroundColor(FlagentTheme.inputBg(themeMode))
+                    color(FlagentTheme.text(themeMode))
+                    border(1.px, org.jetbrains.compose.web.css.LineStyle.Solid, FlagentTheme.inputBorder(themeMode))
+                    borderRadius(6.px)
+                    cursor("pointer")
+                    fontSize(13.px)
+                }
+                onClick { downloadExport("json") }
+            }) { Text(LocalizedStrings.auditExportJson) }
+            Button({
+                style {
+                    padding(8.px, 14.px)
+                    backgroundColor(FlagentTheme.inputBg(themeMode))
+                    color(FlagentTheme.text(themeMode))
+                    border(1.px, org.jetbrains.compose.web.css.LineStyle.Solid, FlagentTheme.inputBorder(themeMode))
+                    borderRadius(6.px)
+                    cursor("pointer")
+                    fontSize(13.px)
+                }
+                onClick { downloadExport("csv") }
+            }) { Text(LocalizedStrings.auditExportCsv) }
         }
 
         if (error != null) {

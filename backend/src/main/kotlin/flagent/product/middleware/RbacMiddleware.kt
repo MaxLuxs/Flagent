@@ -97,6 +97,7 @@ class RbacMiddleware(
         add(RoutePermission(Regex("^$base/slack/status\$"), HttpMethod.Get, Permission.SETTINGS_READ))
         add(RoutePermission(Regex("^$base/slack/test\$"), HttpMethod.Post, Permission.SETTINGS_WRITE))
         add(RoutePermission(Regex("^$base/audit-logs\$"), HttpMethod.Get, Permission.SETTINGS_READ))
+        add(RoutePermission(Regex("^$base/audit-logs/export\$"), HttpMethod.Get, Permission.SETTINGS_READ))
         // Enterprise: roles, tenants, metrics, billing, smart rollout, anomaly
         add(RoutePermission(Regex("^$base/roles\$"), HttpMethod.Get, Permission.SETTINGS_READ))
         add(RoutePermission(Regex("^$base/roles\$"), HttpMethod.Post, Permission.SETTINGS_WRITE))
