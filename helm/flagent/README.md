@@ -99,7 +99,7 @@ helm install flagent ./flagent -f production-values.yaml
 |-----------|-------------|---------|
 | `replicaCount` | Number of Flagent pods | `3` |
 | `image.repository` | Flagent image repository | `ghcr.io/maxluxs/flagent` |
-| `image.tag` | Flagent image tag | `latest` |
+| `image.tag` | Flagent image tag | `0.2.0` |
 | `image.pullPolicy` | Image pull policy | `IfNotPresent` |
 
 ### Service Configuration
@@ -128,7 +128,7 @@ helm install flagent ./flagent -f production-values.yaml
 | `config.database.port` | Database port | `5432` |
 | `config.database.name` | Database name | `flagent` |
 | `config.database.user` | Database user | `flagent` |
-| `config.database.password` | Database password | `changeme` |
+| `config.database.password` | Database password | required, no default |
 
 ### PostgreSQL Subchart
 
@@ -136,7 +136,7 @@ helm install flagent ./flagent -f production-values.yaml
 |-----------|-------------|---------|
 | `postgresql.enabled` | Enable PostgreSQL subchart | `true` |
 | `postgresql.auth.username` | PostgreSQL username | `flagent` |
-| `postgresql.auth.password` | PostgreSQL password | `changeme` |
+| `postgresql.auth.password` | PostgreSQL password | required, no default |
 | `postgresql.auth.database` | PostgreSQL database | `flagent` |
 | `postgresql.primary.persistence.size` | PVC size | `10Gi` |
 

@@ -46,7 +46,7 @@ The executable lives in `samples/swift/app` so SwiftPM identity does not collide
 - `../../../sdk/swift` — generated client
 - `../../../sdk/swift-enhanced` — evaluation API used by the sample
 
-There is no root `Package.swift` in the Flagent repo. Depend on those subdirectory paths.
+The repo root has `Package.swift`. Local sample builds still use the subdirectory packages above.
 
 ## License
 

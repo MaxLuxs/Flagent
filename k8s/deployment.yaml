@@ -19,7 +19,7 @@ spec:
     spec:
       containers:
       - name: flagent
-        image: ghcr.io/maxluxs/flagent:latest
+        image: ghcr.io/maxluxs/flagent:0.2.0
         ports:
         - containerPort: 18000
           name: http
@@ -57,6 +57,23 @@ spec:
           value: "jdbc:postgresql://$(FLAGENT_DB_HOST):$(FLAGENT_DB_PORT)/$(FLAGENT_DB_DATABASE)?user=$(FLAGENT_DB_USER)&password=$(FLAGENT_DB_PASSWORD)&sslmode=disable"
         - name: FLAGENT_EVALCACHE_REFRESHINTERVAL
           value: "60000"
+        - name: FLAGENT_JWT_AUTH_ENABLED
+          value: "true"
+        - name: FLAGENT_JWT_AUTH_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: flagent-secrets
+              key: jwt-secret
+        - name: FLAGENT_ADMIN_EMAIL
+          valueFrom:
+            secretKeyRef:
+              name: flagent-secrets
+              key: admin-email
+        - name: FLAGENT_ADMIN_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: flagent-secrets
+              key: admin-password
         resources:
           requests:
             memory: "512Mi"
@@ -107,4 +124,7 @@ stringData:
   db-host: "postgres-service"
   db-name: "flagent"
   db-user: "flagent"
-  db-password: "changeme"
+  db-password: ""
+  jwt-secret: ""
+  admin-email: "admin@local"
+  admin-password: ""

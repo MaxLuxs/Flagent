@@ -45,10 +45,14 @@ The fastest way is using Docker:
 
 ```bash
 docker pull ghcr.io/maxluxs/flagent
-docker run -d -p 18000:18000 ghcr.io/maxluxs/flagent
+docker run -d -p 18000:18000 \
+  -e FLAGENT_ADMIN_EMAIL=admin@local \
+  -e FLAGENT_ADMIN_PASSWORD='replace-with-a-strong-password' \
+  -e FLAGENT_JWT_AUTH_SECRET='replace-with-a-unique-secret-32chars-min' \
+  ghcr.io/maxluxs/flagent
 ```
 
-Then open `http://localhost:18000` in your browser. See [Getting Started](getting-started.md) for more details.
+Then open `http://localhost:18000` in your browser. The image enables JWT and will not start without those secrets. See [Getting Started](getting-started.md) for more details.
 
 ### What databases does Flagent support?
 
@@ -92,7 +96,7 @@ You can create feature flags using:
 Using Kotlin SDK:
 
 ```kotlin
-val client = FlagentClient.create(baseUrl = "http://localhost:18000/api/v1")
+val client = Flagent.builder().baseUrl("http://localhost:18000/api/v1").build()
 val enabled = client.isEnabled("my-feature")
 if (enabled) {
     // Feature is enabled

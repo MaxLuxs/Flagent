@@ -60,7 +60,8 @@ fun FeatureFlag(
                     entityType = entityType,
                     entityContext = entityContext
                 )
-                result.variantKey != "disabled"
+                val variant = result.variantKey
+                result.flagID != null && !variant.isNullOrBlank() && variant != "disabled"
             } catch (_: Exception) {
                 false
             }

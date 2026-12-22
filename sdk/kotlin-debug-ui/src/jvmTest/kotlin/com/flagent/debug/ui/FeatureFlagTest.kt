@@ -45,7 +45,7 @@ class FeatureFlagTest {
                 entityType = any(),
                 entityContext = any()
             )
-        } returns EvalResult(flagKey = "test_flag", variantKey = "control")
+        } returns EvalResult(flagID = 1, flagKey = "test_flag", variantKey = "control")
 
         rule.setContent {
             FeatureFlag(
@@ -70,7 +70,7 @@ class FeatureFlagTest {
                 entityType = any(),
                 entityContext = any()
             )
-        } returns EvalResult(flagKey = "test_flag", variantKey = "disabled")
+        } returns EvalResult(flagID = 1, flagKey = "test_flag", variantKey = "disabled")
 
         rule.setContent {
             FeatureFlag(
@@ -111,6 +111,31 @@ class FeatureFlagTest {
     }
 
     @Test
+    fun `FeatureFlag shows fallback when flag is missing`() {
+        val manager = mockk<FlagentManager>()
+        coEvery {
+            manager.evaluate(
+                flagKey = any(),
+                entityID = any(),
+                entityType = any(),
+                entityContext = any()
+            )
+        } returns EvalResult(flagKey = "missing_flag")
+
+        rule.setContent {
+            FeatureFlag(
+                key = "missing_flag",
+                manager = manager,
+                content = { Text("Enabled", modifier = Modifier.testTag("content")) },
+                fallback = { Text("Disabled", modifier = Modifier.testTag("fallback")) }
+            )
+        }
+
+        rule.waitForIdle()
+        rule.onNodeWithTag("fallback").assertTextEquals("Disabled")
+    }
+
+    @Test
     fun `FeatureFlag shows content when variantKey is not disabled`() {
         val manager = mockk<FlagentManager>()
         coEvery {
@@ -120,7 +145,7 @@ class FeatureFlagTest {
                 entityType = any(),
                 entityContext = any()
             )
-        } returns EvalResult(flagKey = "test_flag", variantKey = "variant_a")
+        } returns EvalResult(flagID = 1, flagKey = "test_flag", variantKey = "variant_a")
 
         rule.setContent {
             FeatureFlag(

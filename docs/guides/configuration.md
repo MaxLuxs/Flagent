@@ -208,9 +208,11 @@ Health check endpoint is always available at: `http://localhost:18000/api/v1/hea
 
 ### JWT Authentication
 
+The process default is `FLAGENT_JWT_AUTH_ENABLED=false` so a local jar, CI, and load-test can run without secrets. The Docker image sets `FLAGENT_JWT_AUTH_ENABLED=true` and refuses to start without a real secret. For any non-local jar, set JWT on and supply secrets; `FLAGENT_ALLOW_INSECURE_DEFAULTS=true` is a local hatch only.
+
 ```bash
 FLAGENT_JWT_AUTH_ENABLED=true
-FLAGENT_JWT_AUTH_SECRET=your-secret-key
+FLAGENT_JWT_AUTH_SECRET=your-secret-key-at-least-32-characters
 # FLAGENT_JWT_AUTH_USER_CLAIM=sub
 # FLAGENT_JWT_AUTH_COOKIE_TOKEN_NAME=access_token
 ```

@@ -59,6 +59,24 @@ spec:
           value: "jdbc:postgresql://$(FLAGENT_DB_HOST):$(FLAGENT_DB_PORT)/$(FLAGENT_DB_DATABASE)?user=$(FLAGENT_DB_USER)&password=$(FLAGENT_DB_PASSWORD)&sslmode=disable"
         - name: FLAGENT_EVALCACHE_REFRESHINTERVAL
           value: {{ .Values.config.evalCache.refreshInterval | quote }}
+        - name: FLAGENT_JWT_AUTH_ENABLED
+          value: {{ .Values.config.auth.jwt.enabled | quote }}
+        - name: FLAGENT_JWT_AUTH_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: {{ include "flagent.fullname" . }}-secret
+              key: jwt-secret
+        - name: FLAGENT_ADMIN_EMAIL
+          value: {{ .Values.config.auth.admin.email | quote }}
+        - name: FLAGENT_ADMIN_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: {{ include "flagent.fullname" . }}-secret
+              key: admin-password
+        - name: FLAGENT_CORS_ENABLED
+          value: {{ .Values.config.cors.enabled | quote }}
+        - name: FLAGENT_CORS_ALLOWED_ORIGINS
+          value: {{ join "," .Values.config.cors.allowedOrigins | quote }}
         resources:
           {{- toYaml .Values.resources | nindent 12 }}
         livenessProbe:
