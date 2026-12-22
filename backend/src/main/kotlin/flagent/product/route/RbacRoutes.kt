@@ -1,8 +1,9 @@
 package flagent.product.route
 
+import flagent.config.AppConfig
 import flagent.middleware.withManagementAuth
 import flagent.product.domain.entity.Permission
-import flagent.product.domain.entity.CustomRole
+import flagent.product.domain.entity.TenantRole
 import flagent.product.middleware.tenantContext
 import flagent.product.service.RbacService
 import io.ktor.http.*
@@ -23,9 +24,35 @@ data class RoleResponse(val key: String, val name: String, val permissions: List
 @kotlinx.serialization.Serializable
 data class RolesResponse(val roles: List<RoleResponse>)
 
+@kotlinx.serialization.Serializable
+data class MeResponse(
+    val email: String? = null,
+    val role: String? = null,
+    val customRoleId: Long? = null,
+    val permissions: List<String>
+)
+
 fun Routing.configureRbacRoutes(rbacService: RbacService) {
     route("/api/v1") {
       withManagementAuth {
+        get("/me") {
+            val ctx = call.tenantContext()
+            // JWT-off local jar keeps the open hatch: missing role is treated as owner.
+            val effective = if (ctx.role == null && ctx.customRoleId == null && !AppConfig.jwtAuthEnabled) {
+                ctx.copy(role = TenantRole.OWNER)
+            } else {
+                ctx
+            }
+            val permissions = rbacService.getPermissions(effective).map { it.name }.sorted()
+            call.respond(
+                MeResponse(
+                    email = ctx.userEmail,
+                    role = effective.role?.name,
+                    customRoleId = ctx.customRoleId,
+                    permissions = permissions
+                )
+            )
+        }
         get("/roles") {
             val ctx = call.tenantContext()
             val roles = rbacService.listRolesForApi(ctx.tenantId).map { (role, id) ->

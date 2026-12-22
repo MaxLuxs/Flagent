@@ -12,6 +12,7 @@ import flagent.frontend.api.ChangeItemRequest
 import flagent.frontend.api.ChangeRequestResponse
 import flagent.frontend.components.common.EmptyState
 import flagent.frontend.components.common.PageHeader
+import flagent.frontend.components.common.Pagination
 import flagent.frontend.i18n.LocalizedStrings
 import flagent.frontend.state.LocalThemeMode
 import flagent.frontend.theme.FlagentTheme
@@ -49,10 +50,14 @@ import org.jetbrains.compose.web.dom.Text
 fun ChangeRequestsPage() {
     val themeMode = LocalThemeMode.current
     var items by remember { mutableStateOf<List<ChangeRequestResponse>>(emptyList()) }
+    var total by remember { mutableStateOf(0) }
     var loading by remember { mutableStateOf(true) }
     var error by remember { mutableStateOf<String?>(null) }
     var flagId by remember { mutableStateOf("") }
     var enabledValue by remember { mutableStateOf("true") }
+    var canWrite by remember { mutableStateOf(false) }
+    var page by remember { mutableStateOf(1) }
+    val pageSize = 50
     val scope = rememberCoroutineScope()
 
     fun reload() {
@@ -60,7 +65,16 @@ fun ChangeRequestsPage() {
             loading = true
             error = null
             ErrorHandler.withErrorHandling(
-                block = { items = ApiClient.getChangeRequests().changeRequests },
+                block = {
+                    val me = ApiClient.getMe()
+                    canWrite = me.permissions.contains("FLAGS_WRITE")
+                    val response = ApiClient.getChangeRequests(
+                        limit = pageSize,
+                        offset = (page - 1) * pageSize
+                    )
+                    items = response.changeRequests
+                    total = response.total
+                },
                 onError = { err -> error = ErrorHandler.getUserMessage(err) }
             )
             loading = false
@@ -73,79 +87,86 @@ fun ChangeRequestsPage() {
             ErrorHandler.withErrorHandling(
                 block = {
                     block()
-                    items = ApiClient.getChangeRequests().changeRequests
+                    val response = ApiClient.getChangeRequests(
+                        limit = pageSize,
+                        offset = (page - 1) * pageSize
+                    )
+                    items = response.changeRequests
+                    total = response.total
                 },
                 onError = { err -> error = ErrorHandler.getUserMessage(err) }
             )
         }
     }
 
-    LaunchedEffect(Unit) { reload() }
+    LaunchedEffect(page) { reload() }
 
     Div {
         PageHeader(
             title = LocalizedStrings.changeRequestsTitle,
             subtitle = LocalizedStrings.changeRequestsSubtitle
         )
-        Div({
-            style {
-                display(DisplayStyle.Flex)
-                flexWrap(FlexWrap.Wrap)
-                gap(8.px)
-                marginBottom(16.px)
-            }
-        }) {
-            Input(InputType.Text) {
-                value(flagId)
-                onInput { flagId = it.value }
-                attr("placeholder", LocalizedStrings.changeRequestsFlagId)
+        if (canWrite) {
+            Div({
                 style {
-                    padding(8.px, 10.px)
-                    borderRadius(6.px)
-                    border(1.px, LineStyle.Solid, FlagentTheme.inputBorder(themeMode))
-                    backgroundColor(FlagentTheme.inputBg(themeMode))
-                    color(FlagentTheme.text(themeMode))
-                    width(120.px)
-                }
-            }
-            Select({
-                attr("value", enabledValue)
-                onChange { enabledValue = it.target.value }
-                style {
-                    padding(8.px, 10.px)
-                    borderRadius(6.px)
-                    border(1.px, LineStyle.Solid, FlagentTheme.inputBorder(themeMode))
-                    backgroundColor(FlagentTheme.inputBg(themeMode))
-                    color(FlagentTheme.text(themeMode))
+                    display(DisplayStyle.Flex)
+                    flexWrap(FlexWrap.Wrap)
+                    gap(8.px)
+                    marginBottom(16.px)
                 }
             }) {
-                Option("true") { Text(LocalizedStrings.changeRequestsEnable) }
-                Option("false") { Text(LocalizedStrings.changeRequestsDisable) }
-            }
-            Button({
-                style {
-                    padding(8.px, 14.px)
-                    backgroundColor(FlagentTheme.Primary)
-                    color(Color.white)
-                    border(0.px)
-                    borderRadius(6.px)
-                    cursor("pointer")
-                }
-                onClick {
-                    val id = flagId.trim().toIntOrNull() ?: return@onClick
-                    act {
-                        ApiClient.createChangeRequest(
-                            flagId = id,
-                            changes = listOf(
-                                ChangeItemRequest(
-                                    field = "enabled",
-                                    value = JsonPrimitive(enabledValue == "true")
-                                )
-                            )
-                        )
+                Input(InputType.Text) {
+                    value(flagId)
+                    onInput { flagId = it.value }
+                    attr("placeholder", LocalizedStrings.changeRequestsFlagId)
+                    style {
+                        padding(8.px, 10.px)
+                        borderRadius(6.px)
+                        border(1.px, LineStyle.Solid, FlagentTheme.inputBorder(themeMode))
+                        backgroundColor(FlagentTheme.inputBg(themeMode))
+                        color(FlagentTheme.text(themeMode))
+                        width(120.px)
                     }
                 }
-            }) { Text(LocalizedStrings.changeRequestsCreate) }
+                Select({
+                    attr("value", enabledValue)
+                    onChange { enabledValue = it.target.value }
+                    style {
+                        padding(8.px, 10.px)
+                        borderRadius(6.px)
+                        border(1.px, LineStyle.Solid, FlagentTheme.inputBorder(themeMode))
+                        backgroundColor(FlagentTheme.inputBg(themeMode))
+                        color(FlagentTheme.text(themeMode))
+                    }
+                }) {
+                    Option("true") { Text(LocalizedStrings.changeRequestsEnable) }
+                    Option("false") { Text(LocalizedStrings.changeRequestsDisable) }
+                }
+                Button({
+                    style {
+                        padding(8.px, 14.px)
+                        backgroundColor(FlagentTheme.Primary)
+                        color(Color.white)
+                        border(0.px)
+                        borderRadius(6.px)
+                        cursor("pointer")
+                    }
+                    onClick {
+                        val id = flagId.trim().toIntOrNull() ?: return@onClick
+                        act {
+                            ApiClient.createChangeRequest(
+                                flagId = id,
+                                changes = listOf(
+                                    ChangeItemRequest(
+                                        field = "enabled",
+                                        value = JsonPrimitive(enabledValue == "true")
+                                    )
+                                )
+                            )
+                        }
+                    }
+                }) { Text(LocalizedStrings.changeRequestsCreate) }
+            }
         }
 
         if (error != null) {
@@ -167,48 +188,57 @@ fun ChangeRequestsPage() {
                 title = LocalizedStrings.changeRequestsEmpty,
                 description = LocalizedStrings.changeRequestsSubtitle
             )
-            else -> items.forEach { cr ->
-                Div({
-                    style {
-                        padding(12.px, 16.px)
-                        marginBottom(8.px)
-                        backgroundColor(FlagentTheme.cardBg(themeMode))
-                        borderRadius(8.px)
-                        border(1.px, LineStyle.Solid, FlagentTheme.cardBorder(themeMode))
-                    }
-                }) {
-                    Span({ style { fontSize(14.px); color(FlagentTheme.text(themeMode)) } }) {
-                        Text("#${cr.id} · flag ${cr.flagId} · ${cr.status} · ${cr.createdBy}")
-                    }
+            else -> {
+                items.forEach { cr ->
                     Div({
                         style {
-                            marginTop(6.px)
-                            fontSize(13.px)
-                            color(FlagentTheme.textLight(themeMode))
-                        }
-                    }) { Text(cr.changes) }
-                    Div({
-                        style {
-                            display(DisplayStyle.Flex)
-                            gap(8.px)
-                            marginTop(8.px)
+                            padding(12.px, 16.px)
+                            marginBottom(8.px)
+                            backgroundColor(FlagentTheme.cardBg(themeMode))
+                            borderRadius(8.px)
+                            border(1.px, LineStyle.Solid, FlagentTheme.cardBorder(themeMode))
                         }
                     }) {
-                        if (cr.status == "PENDING") {
-                            ActionButton(LocalizedStrings.changeRequestsApprove) {
-                                act { ApiClient.approveChangeRequest(cr.id) }
-                            }
-                            ActionButton(LocalizedStrings.changeRequestsReject) {
-                                act { ApiClient.rejectChangeRequest(cr.id) }
-                            }
+                        Span({ style { fontSize(14.px); color(FlagentTheme.text(themeMode)) } }) {
+                            Text("#${cr.id} · flag ${cr.flagId} · ${cr.status} · ${cr.createdBy}")
                         }
-                        if (cr.status == "APPROVED") {
-                            ActionButton(LocalizedStrings.changeRequestsApply) {
-                                act { ApiClient.applyChangeRequest(cr.id) }
+                        Div({
+                            style {
+                                marginTop(6.px)
+                                fontSize(13.px)
+                                color(FlagentTheme.textLight(themeMode))
+                            }
+                        }) { Text(cr.changes) }
+                        if (canWrite) {
+                            Div({
+                                style {
+                                    display(DisplayStyle.Flex)
+                                    gap(8.px)
+                                    marginTop(8.px)
+                                }
+                            }) {
+                                if (cr.status == "PENDING") {
+                                    ActionButton(LocalizedStrings.changeRequestsApprove) {
+                                        act { ApiClient.approveChangeRequest(cr.id) }
+                                    }
+                                    ActionButton(LocalizedStrings.changeRequestsReject) {
+                                        act { ApiClient.rejectChangeRequest(cr.id) }
+                                    }
+                                }
+                                if (cr.status == "APPROVED") {
+                                    ActionButton(LocalizedStrings.changeRequestsApply) {
+                                        act { ApiClient.applyChangeRequest(cr.id) }
+                                    }
+                                }
                             }
                         }
                     }
                 }
+                Pagination(
+                    currentPage = page,
+                    totalPages = ((total + pageSize - 1) / pageSize).coerceAtLeast(1),
+                    onPageChange = { page = it }
+                )
             }
         }
     }

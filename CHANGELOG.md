@@ -11,6 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Compose overlay `docker-compose.keycloak.yml` starts Keycloak next to Flagent for a local OIDC login
 - Change requests page lists the queue and lets an operator create, approve, reject, and apply a flag change
 - Environments page lists and creates environments; the navbar switcher filters flags by the selected environment
+- `GET /api/v1/me` returns the signed-in role and permissions; viewers do not see change-request write actions
+- Change requests list pages through the queue, 50 rows at a time
 
 ## [0.2.2] - 2026-12-22
 
