@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Environments page lists and creates environments; the navbar switcher filters flags by the selected environment
 - Settings → Audit lists management events and filters by actor, action, resource, and time
 - `GET /api/v1/audit-logs/export` downloads the same filter as JSON or CSV
+- Audit log list pages through results, 50 rows at a time
 
 ## [0.2.2] - 2026-12-22
 

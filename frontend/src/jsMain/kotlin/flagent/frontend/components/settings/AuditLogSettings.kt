@@ -8,6 +8,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import flagent.frontend.api.ApiClient
 import flagent.frontend.api.AuditLogEntryResponse
+import flagent.frontend.components.common.Pagination
 import flagent.frontend.i18n.LocalizedStrings
 import flagent.frontend.state.ThemeMode
 import flagent.frontend.theme.FlagentTheme
@@ -66,6 +67,8 @@ fun AuditLogSettings(themeMode: ThemeMode) {
     var resource by remember { mutableStateOf("") }
     var startLocal by remember { mutableStateOf("") }
     var endLocal by remember { mutableStateOf("") }
+    var page by remember { mutableStateOf(1) }
+    val pageSize = 50
     val scope = remember { CoroutineScope(Dispatchers.Main) }
 
     fun load() {
@@ -80,8 +83,8 @@ fun AuditLogSettings(themeMode: ThemeMode) {
                         actor = actor,
                         startMs = datetimeLocalToEpochMs(startLocal),
                         endMs = datetimeLocalToEpochMs(endLocal),
-                        limit = 50,
-                        offset = 0
+                        limit = pageSize,
+                        offset = (page - 1) * pageSize
                     )
                     logs = response.logs
                     total = response.total
@@ -116,7 +119,7 @@ fun AuditLogSettings(themeMode: ThemeMode) {
         }
     }
 
-    LaunchedEffect(Unit) { load() }
+    LaunchedEffect(page) { load() }
 
     Div({
         style {
@@ -167,7 +170,9 @@ fun AuditLogSettings(themeMode: ThemeMode) {
                     fontSize(13.px)
                     fontWeight("500")
                 }
-                onClick { load() }
+                onClick {
+                    if (page == 1) load() else page = 1
+                }
             }) { Text(LocalizedStrings.auditApplyFilters) }
             Button({
                 style {
@@ -265,6 +270,11 @@ fun AuditLogSettings(themeMode: ThemeMode) {
                         }
                     }
                 }
+                Pagination(
+                    currentPage = page,
+                    totalPages = ((total + pageSize - 1) / pageSize).coerceAtLeast(1),
+                    onPageChange = { page = it }
+                )
             }
         }
     }
