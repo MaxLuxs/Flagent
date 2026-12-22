@@ -59,6 +59,8 @@ spec:
           value: "60000"
         - name: FLAGENT_JWT_AUTH_ENABLED
           value: "true"
+        - name: FLAGENT_EVAL_DEBUG_ENABLED
+          value: "false"
         - name: FLAGENT_JWT_AUTH_SECRET
           valueFrom:
             secretKeyRef:

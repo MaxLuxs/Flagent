@@ -61,6 +61,8 @@ spec:
           value: {{ .Values.config.evalCache.refreshInterval | quote }}
         - name: FLAGENT_JWT_AUTH_ENABLED
           value: {{ .Values.config.auth.jwt.enabled | quote }}
+        - name: FLAGENT_EVAL_DEBUG_ENABLED
+          value: {{ .Values.config.evalDebug.enabled | quote }}
         - name: FLAGENT_JWT_AUTH_SECRET
           valueFrom:
             secretKeyRef:

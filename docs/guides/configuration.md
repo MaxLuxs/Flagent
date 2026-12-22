@@ -124,7 +124,9 @@ FLAGENT_RATELIMITER_PERFLAG_PERSECOND_CONSOLE_LOGGING=100
 ### Debug Mode
 
 ```bash
-# Enable debug mode for evaluations (default: true)
+# Enable debug mode for evaluations.
+# Process default: true. Docker image, Compose, Helm, and k8s set false.
+# When false, POST /evaluation ignores enableDebug=true and omits constraint logs.
 FLAGENT_EVAL_DEBUG_ENABLED=true
 
 # Enable evaluation logging (default: true)

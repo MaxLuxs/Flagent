@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Document accepted risk for distroless OS CVEs that still have no Debian trixie Fixed Version
 - SSE `/realtime/sse` and `/api/v1/realtime/sse` require management auth when JWT is enabled. JWT also accepts the `access_token` cookie so the console EventSource can connect
 - `POST /auth/login` returns 429 after repeated failures for the same email
+- `FLAGENT_EVAL_DEBUG_ENABLED=false` drops evaluation constraint logs even if the client sends `enableDebug=true`. Docker, Compose, Helm, and k8s default this to false
 
 ## [0.2.1] - 2026-12-22
 

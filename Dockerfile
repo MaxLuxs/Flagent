@@ -72,6 +72,7 @@ ENV FLAGENT_DB_DBDRIVER=sqlite3
 ENV FLAGENT_DB_DBCONNECTIONSTR=/data/flagent.sqlite
 ENV FLAGENT_STATIC_DIR=/app/static
 ENV FLAGENT_JWT_AUTH_ENABLED=true
+ENV FLAGENT_EVAL_DEBUG_ENABLED=false
 
 # Expose port (health: use HTTP GET from orchestrator, e.g. k8s readinessProbe to /api/v1/health)
 EXPOSE 18000
