@@ -77,6 +77,7 @@ class ProductJwtRbacTest {
 
         val paths = listOf(
             "/api/v1/roles",
+            "/api/v1/me",
             "/api/v1/audit-logs",
             "/api/v1/change-requests",
             "/api/v1/environments",
@@ -179,6 +180,12 @@ class ProductJwtRbacTest {
         assertEquals(HttpStatusCode.OK, roles.status, roles.bodyAsText())
         assertTrue(roles.bodyAsText().contains("ADMIN") || roles.bodyAsText().contains("roles"))
 
+        val me = client.get("/api/v1/me") {
+            header(HttpHeaders.Authorization, "Bearer $token")
+        }
+        assertEquals(HttpStatusCode.OK, me.status, me.bodyAsText())
+        assertTrue(me.bodyAsText().contains("FLAGS_WRITE"), me.bodyAsText())
+
         val audit = client.get("/api/v1/audit-logs") {
             header(HttpHeaders.Authorization, "Bearer $token")
         }
@@ -198,6 +205,33 @@ class ProductJwtRbacTest {
             header(HttpHeaders.Authorization, "Bearer $token")
         }
         assertEquals(HttpStatusCode.OK, flags.status, flags.bodyAsText())
+    }
+
+    @Test
+    fun `viewer cannot approve change requests`() = testApplication {
+        mockJwtAppConfig()
+        application { module() }
+
+        val admin = JwtUtils.createAdminToken("admin@local", secret, "sub")
+        val created = client.post("/tenants/me/users") {
+            header(HttpHeaders.Authorization, "Bearer $admin")
+            header(HttpHeaders.ContentType, ContentType.Application.Json.toString())
+            setBody("""{"email":"viewer@local","role":"VIEWER"}""")
+        }
+        assertEquals(HttpStatusCode.Created, created.status, created.bodyAsText())
+
+        val viewer = JwtUtils.createAdminToken("viewer@local", secret, "sub")
+        val me = client.get("/api/v1/me") {
+            header(HttpHeaders.Authorization, "Bearer $viewer")
+        }
+        assertEquals(HttpStatusCode.OK, me.status, me.bodyAsText())
+        assertTrue(me.bodyAsText().contains("FLAGS_READ"), me.bodyAsText())
+        assertFalse(me.bodyAsText().contains("FLAGS_WRITE"), me.bodyAsText())
+
+        val approve = client.post("/api/v1/change-requests/1/approve") {
+            header(HttpHeaders.Authorization, "Bearer $viewer")
+        }
+        assertEquals(HttpStatusCode.Forbidden, approve.status, approve.bodyAsText())
     }
 
     @Test
