@@ -485,9 +485,15 @@ object ApiClient {
         }.body()
     }
 
-    suspend fun getChangeRequests(status: String? = null): ChangeRequestsListResponse =
+    suspend fun getChangeRequests(
+        status: String? = null,
+        limit: Int = 50,
+        offset: Int = 0
+    ): ChangeRequestsListResponse =
         client.get(getApiPath("/change-requests")) {
             status?.takeIf { it.isNotBlank() }?.let { parameter("status", it) }
+            parameter("limit", limit)
+            parameter("offset", offset)
         }.body()
 
     suspend fun createChangeRequest(flagId: Int, changes: List<ChangeItemRequest>): ChangeRequestResponse =
@@ -691,6 +697,10 @@ object ApiClient {
 
     suspend fun getRoles(): RolesResponse {
         return client.get(getApiPath("/roles")).body()
+    }
+
+    suspend fun getMe(): MeResponse {
+        return client.get(getApiPath("/me")).body()
     }
 
     suspend fun createRole(key: String, name: String, permissions: List<String>) {
