@@ -185,7 +185,7 @@ private fun TopNavbar(
 ) {
     val scope = rememberCoroutineScope()
     val themeMode = LocalThemeMode.current
-    val version = remember { mutableStateOf("v0.2.1") }
+    val version = remember { mutableStateOf("v0.2.2") }
     LaunchedEffect(Unit) {
         try {
             val info = ApiClient.getInfo()
@@ -426,7 +426,7 @@ private fun TopNavbar(
 @Composable
 private fun ShellFooter() {
     val themeMode = LocalThemeMode.current
-    val version = remember { mutableStateOf("v0.2.1") }
+    val version = remember { mutableStateOf("v0.2.2") }
     LaunchedEffect(Unit) {
         try {
             val info = ApiClient.getInfo()
