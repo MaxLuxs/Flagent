@@ -1,6 +1,7 @@
 package flagent.product
 
 import flagent.api.AuditLoggerRegistry
+import flagent.api.EnvironmentFreezeGate
 import flagent.api.ProdEnableGate
 import flagent.api.ProdWriteGate
 import flagent.api.RequestRoleElement
@@ -171,6 +172,9 @@ object ProductBootstrap {
                 tenantRepository.findEnvironmentById(environmentId)?.key.equals("prod", ignoreCase = true)
             val role = coroutineContext[RequestRoleElement]?.role
             prod && role != null && role != "OWNER" && role != "ADMIN"
+        }
+        EnvironmentFreezeGate.isFrozen = { environmentId ->
+            environmentId != null && tenantRepository.findEnvironmentById(environmentId)?.frozen == true
         }
         routing.configureRbacRoutes(rbacService)
         routing.configureAuditLogRoutes(auditLogService)

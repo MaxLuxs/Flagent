@@ -4,6 +4,7 @@ import flagent.api.constants.ApiConstants
 import flagent.middleware.withManagementAuth
 import flagent.product.domain.entity.ChangeRequestStatus
 import flagent.product.middleware.tenantContextOrNull
+import flagent.api.EnvironmentFrozenException
 import flagent.product.service.ChangeRequestService
 import flagent.product.service.SelfApprovalException
 import io.ktor.http.*
@@ -144,7 +145,11 @@ fun Routing.configureChangeRequestRoutes(changeRequestService: ChangeRequestServ
             result.fold(
                 onSuccess = { call.respond(HttpStatusCode.OK, mapOf("message" to "Changes applied")) },
                 onFailure = { e ->
-                    call.respond(HttpStatusCode.BadRequest, mapOf("error" to (e.message ?: "Apply failed")))
+                    if (e is EnvironmentFrozenException) {
+                        call.respond(HttpStatusCode.Conflict, mapOf("error" to (e.message ?: "Environment is frozen")))
+                    } else {
+                        call.respond(HttpStatusCode.BadRequest, mapOf("error" to (e.message ?: "Apply failed")))
+                    }
                 }
             )
         }

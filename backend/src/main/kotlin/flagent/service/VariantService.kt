@@ -1,5 +1,7 @@
 package flagent.service
 
+import flagent.api.EnvironmentFreezeGate
+import flagent.api.EnvironmentFrozenException
 import flagent.api.ProdWriteDeniedException
 import flagent.api.ProdWriteGate
 import flagent.domain.entity.Variant
@@ -31,6 +33,9 @@ class VariantService(
         if (ProdWriteGate.requiresAdmin(flag.environmentId)) {
             throw ProdWriteDeniedException()
         }
+        if (EnvironmentFreezeGate.blocksMutation(flag.environmentId)) {
+            throw EnvironmentFrozenException()
+        }
 
         // Validate variant key
         validateVariantKey(command.key)
@@ -57,6 +62,9 @@ class VariantService(
             ?: throw IllegalArgumentException("error finding flagID ${command.flagId}")
         if (ProdWriteGate.requiresAdmin(flag.environmentId)) {
             throw ProdWriteDeniedException()
+        }
+        if (EnvironmentFreezeGate.blocksMutation(flag.environmentId)) {
+            throw EnvironmentFrozenException()
         }
 
         // Validate variant exists
@@ -95,6 +103,9 @@ class VariantService(
             ?: throw IllegalArgumentException("error finding flagID $flagId")
         if (ProdWriteGate.requiresAdmin(flag.environmentId)) {
             throw ProdWriteDeniedException()
+        }
+        if (EnvironmentFreezeGate.blocksMutation(flag.environmentId)) {
+            throw EnvironmentFrozenException()
         }
 
         // Validate variant exists

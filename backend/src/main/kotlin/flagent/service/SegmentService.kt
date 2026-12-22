@@ -1,5 +1,7 @@
 package flagent.service
 
+import flagent.api.EnvironmentFreezeGate
+import flagent.api.EnvironmentFrozenException
 import flagent.api.ProdWriteDeniedException
 import flagent.api.ProdWriteGate
 import flagent.domain.entity.Segment
@@ -34,6 +36,9 @@ class SegmentService(
         val environmentId = flagRepository?.findById(flagId)?.environmentId
         if (ProdWriteGate.requiresAdmin(environmentId)) {
             throw ProdWriteDeniedException()
+        }
+        if (EnvironmentFreezeGate.blocksMutation(environmentId)) {
+            throw EnvironmentFrozenException()
         }
     }
 

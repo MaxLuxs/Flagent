@@ -71,6 +71,7 @@ class ProductJwtRbacTest {
         unmockkObject(AppConfig)
         flagent.api.ProdEnableGate.blocksDirectToggle = null
         flagent.api.ProdWriteGate.blocksWrite = null
+        flagent.api.EnvironmentFreezeGate.isFrozen = null
     }
 
     @Test
@@ -405,6 +406,90 @@ class ProductJwtRbacTest {
             setBody("""{"description":"editor prod edit"}""")
         }
         assertEquals(HttpStatusCode.Forbidden, editorPut.status, editorPut.bodyAsText())
+    }
+
+    @Test
+    fun `freeze and kill switch require a reason and write audit`() = testApplication {
+        mockJwtAppConfig()
+        application { module() }
+
+        val admin = JwtUtils.createAdminToken("admin@local", secret, "sub")
+        val env = client.post("/api/v1/environments") {
+            header(HttpHeaders.Authorization, "Bearer $admin")
+            header(HttpHeaders.ContentType, ContentType.Application.Json.toString())
+            setBody("""{"key":"stage-freeze","name":"Stage freeze"}""")
+        }
+        assertEquals(HttpStatusCode.Created, env.status, env.bodyAsText())
+        val envId = env.bodyAsText().substringAfter("\"id\":").substringBefore(",").trim()
+
+        val flag = client.post("/api/v1/flags") {
+            header(HttpHeaders.Authorization, "Bearer $admin")
+            header(HttpHeaders.ContentType, ContentType.Application.Json.toString())
+            setBody("""{"key":"freeze-kill-flag","description":"freeze","environmentId":$envId}""")
+        }
+        assertEquals(HttpStatusCode.OK, flag.status, flag.bodyAsText())
+        val flagId = flag.bodyAsText().substringAfter("\"id\":").substringBefore(",").trim()
+
+        val freezeNoReason = client.put("/api/v1/environments/$envId/freeze") {
+            header(HttpHeaders.Authorization, "Bearer $admin")
+            header(HttpHeaders.ContentType, ContentType.Application.Json.toString())
+            setBody("""{"frozen":true,"reason":"  "}""")
+        }
+        assertEquals(HttpStatusCode.BadRequest, freezeNoReason.status, freezeNoReason.bodyAsText())
+
+        val frozen = client.put("/api/v1/environments/$envId/freeze") {
+            header(HttpHeaders.Authorization, "Bearer $admin")
+            header(HttpHeaders.ContentType, ContentType.Application.Json.toString())
+            setBody("""{"frozen":true,"reason":"blackout window"}""")
+        }
+        assertEquals(HttpStatusCode.OK, frozen.status, frozen.bodyAsText())
+        assertTrue(frozen.bodyAsText().contains("\"frozen\":true") || frozen.bodyAsText().contains("\"frozen\": true"), frozen.bodyAsText())
+
+        val blocked = client.put("/api/v1/flags/$flagId") {
+            header(HttpHeaders.Authorization, "Bearer $admin")
+            header(HttpHeaders.ContentType, ContentType.Application.Json.toString())
+            setBody("""{"description":"should fail"}""")
+        }
+        assertEquals(HttpStatusCode.Conflict, blocked.status, blocked.bodyAsText())
+
+        val killNoReason = client.post("/api/v1/flags/$flagId/kill") {
+            header(HttpHeaders.Authorization, "Bearer $admin")
+            header(HttpHeaders.ContentType, ContentType.Application.Json.toString())
+            setBody("""{"reason":""}""")
+        }
+        assertEquals(HttpStatusCode.BadRequest, killNoReason.status, killNoReason.bodyAsText())
+
+        val killed = client.post("/api/v1/flags/$flagId/kill") {
+            header(HttpHeaders.Authorization, "Bearer $admin")
+            header(HttpHeaders.ContentType, ContentType.Application.Json.toString())
+            setBody("""{"reason":"incident 4412"}""")
+        }
+        assertEquals(HttpStatusCode.OK, killed.status, killed.bodyAsText())
+        assertTrue(killed.bodyAsText().contains("\"enabled\":false") || killed.bodyAsText().contains("\"enabled\": false"), killed.bodyAsText())
+
+        val audit = client.get("/api/v1/audit-logs") {
+            header(HttpHeaders.Authorization, "Bearer $admin")
+        }
+        assertEquals(HttpStatusCode.OK, audit.status, audit.bodyAsText())
+        val auditBody = audit.bodyAsText()
+        assertTrue(auditBody.contains("environment.frozen"), auditBody)
+        assertTrue(auditBody.contains("blackout window"), auditBody)
+        assertTrue(auditBody.contains("flag.killed"), auditBody)
+        assertTrue(auditBody.contains("incident 4412"), auditBody)
+
+        val thawed = client.put("/api/v1/environments/$envId/freeze") {
+            header(HttpHeaders.Authorization, "Bearer $admin")
+            header(HttpHeaders.ContentType, ContentType.Application.Json.toString())
+            setBody("""{"frozen":false,"reason":"window closed"}""")
+        }
+        assertEquals(HttpStatusCode.OK, thawed.status, thawed.bodyAsText())
+
+        val after = client.put("/api/v1/flags/$flagId") {
+            header(HttpHeaders.Authorization, "Bearer $admin")
+            header(HttpHeaders.ContentType, ContentType.Application.Json.toString())
+            setBody("""{"description":"after thaw"}""")
+        }
+        assertEquals(HttpStatusCode.OK, after.status, after.bodyAsText())
     }
 
     @Test

@@ -1,5 +1,6 @@
 package flagent.middleware
 
+import flagent.api.EnvironmentFrozenException
 import flagent.api.ProdWriteDeniedException
 import flagent.application.resolveFrontendIndex
 import flagent.config.AppConfig
@@ -22,6 +23,13 @@ fun Application.configureErrorHandling() {
             call.respond(
                 HttpStatusCode.Forbidden,
                 mapOf("error" to (cause.message ?: "Editors cannot write flags in the prod environment"))
+            )
+        }
+
+        exception<EnvironmentFrozenException> { call, cause ->
+            call.respond(
+                HttpStatusCode.Conflict,
+                mapOf("error" to (cause.message ?: "Environment is frozen"))
             )
         }
 

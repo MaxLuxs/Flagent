@@ -1,0 +1,2 @@
+ALTER TABLE environments ADD COLUMN frozen BOOLEAN NOT NULL DEFAULT FALSE;
+ALTER TABLE environments ADD COLUMN freeze_reason VARCHAR(1024);
