@@ -1,6 +1,7 @@
 package flagent.route
 
 import flagent.api.constants.ApiConstants
+import flagent.middleware.allowIngest
 import flagent.middleware.withManagementAuth
 import flagent.repository.impl.AnalyticsEventRecord
 import flagent.service.AnalyticsEventsService
@@ -47,6 +48,7 @@ fun Routing.configureAnalyticsEventsRoutes(
 ) {
     route(ApiConstants.API_BASE_PATH) {
         post("/analytics/events") {
+            if (!call.allowIngest()) return@post
             try {
                 val tenantId = tenantIdProvider(call)
                 val body = call.receive<AnalyticsEventsBatchRequest>()

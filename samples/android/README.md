@@ -30,7 +30,7 @@ cd backend
 ./gradlew run
 ```
 
-The server will start on `http://localhost:18000` by default.
+The server will start on `http://localhost:18000` by default. Docker enables JWT: pass the crash reporter `apiKey` as `FLAGENT_INGEST_KEY` (`X-Flagent-Ingest-Key`). Local `./gradlew :backend:run` with JWT off still accepts anonymous crash POST.
 
 ### 2. Configure Android Emulator
 

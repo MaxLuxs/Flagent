@@ -1,6 +1,7 @@
 package flagent.product.route
 
 import flagent.api.constants.ApiConstants
+import flagent.middleware.allowIngest
 import flagent.middleware.withManagementAuth
 import flagent.product.domain.entity.MetricDataPoint
 import flagent.product.middleware.tenantContextOrNull
@@ -40,6 +41,7 @@ fun Route.configureMetricsRoutes(
 ) {
     route(ApiConstants.API_BASE_PATH) {
     post("/metrics") {
+        if (!call.allowIngest()) return@post
         try {
             val tenantId = call.tenantContextOrNull()?.tenantKey
             val body = call.receive<List<MetricDataPoint>>()
@@ -51,6 +53,7 @@ fun Route.configureMetricsRoutes(
         }
     }
     post("/metrics/single") {
+        if (!call.allowIngest()) return@post
         try {
             val tenantId = call.tenantContextOrNull()?.tenantKey
             val body = call.receive<MetricDataPoint>()

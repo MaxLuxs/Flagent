@@ -2,6 +2,7 @@ package flagent.route
 
 import flagent.api.constants.ApiConstants
 import flagent.domain.entity.CrashReport
+import flagent.middleware.allowIngest
 import flagent.middleware.withManagementAuth
 import flagent.service.CrashReportService
 import io.ktor.http.HttpStatusCode
@@ -54,6 +55,7 @@ data class CrashListResponse(
 fun Routing.configureCrashRoutes(crashReportService: CrashReportService) {
     route(ApiConstants.API_BASE_PATH) {
         post("/crashes") {
+            if (!call.allowIngest()) return@post
             try {
                 val body = call.receive<CrashReportRequest>()
                 val timestamp = body.timestamp ?: System.currentTimeMillis()
@@ -87,6 +89,7 @@ fun Routing.configureCrashRoutes(crashReportService: CrashReportService) {
         }
 
         post("/crashes/batch") {
+            if (!call.allowIngest()) return@post
             try {
                 val body = call.receive<List<CrashReportRequest>>()
                 val timestamp = System.currentTimeMillis()

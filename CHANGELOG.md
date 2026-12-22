@@ -12,6 +12,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Admin login JWT and SSO JWT share `FLAGENT_JWT_AUTH_SECRET` unless `FLAGENT_SSO_JWT_SECRET` is set; a missing role is no longer full access
 - Public `GET /sso/providers` returns only id, name, type, and enabled
 - Helm and k8s enable JWT, pin `0.2.0`, and require secrets instead of `changeme` / `latest`
+- Client ingest requires `FLAGENT_INGEST_KEY` or management auth when JWT is on
+- `GET /api/v1/export/eval_cache/json` is readable without an admin cookie so offline SDKs can bootstrap
 
 ### Changed
 - Compose pins `ghcr.io/maxluxs/flagent:0.2.0`

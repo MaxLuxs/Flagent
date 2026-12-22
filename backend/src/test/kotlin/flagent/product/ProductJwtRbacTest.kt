@@ -52,6 +52,7 @@ class ProductJwtRbacTest {
         every { AppConfig.headerAuthEnabled } returns false
         every { AppConfig.adminAuthEnabled } returns true
         every { AppConfig.adminApiKey } returns ""
+        every { AppConfig.ingestKey } returns ""
         every { AppConfig.allowInsecureDefaults } returns true
         every { AppConfig.webPrefix } returns ""
         every { AppConfig.mcpEnabled } returns false
@@ -109,7 +110,20 @@ class ProductJwtRbacTest {
                 """{"stackTrace":"at app.Main","message":"NPE","platform":"android"}"""
             )
         }
-        assertEquals(HttpStatusCode.Created, ingest.status, ingest.bodyAsText())
+        assertEquals(HttpStatusCode.Unauthorized, ingest.status, ingest.bodyAsText())
+
+        every { AppConfig.ingestKey } returns "client-ingest-key-for-tests"
+        val keyed = client.post("/api/v1/crashes") {
+            header(HttpHeaders.ContentType, ContentType.Application.Json.toString())
+            header("X-Flagent-Ingest-Key", "client-ingest-key-for-tests")
+            setBody(
+                """{"stackTrace":"at app.Main","message":"NPE","platform":"android"}"""
+            )
+        }
+        assertEquals(HttpStatusCode.Created, keyed.status, keyed.bodyAsText())
+
+        val snapshot = client.get("/api/v1/export/eval_cache/json")
+        assertEquals(HttpStatusCode.OK, snapshot.status, snapshot.bodyAsText())
 
         val publicSso = client.get("/sso/providers")
         assertEquals(HttpStatusCode.OK, publicSso.status, publicSso.bodyAsText())

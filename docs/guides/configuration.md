@@ -217,6 +217,16 @@ FLAGENT_JWT_AUTH_SECRET=your-secret-key-at-least-32-characters
 # FLAGENT_JWT_AUTH_COOKIE_TOKEN_NAME=access_token
 ```
 
+### Client ingest
+
+When JWT is on, `POST /api/v1/crashes`, `/metrics`, `/metrics/single`, and `/analytics/events` need either a management Bearer/cookie or `FLAGENT_INGEST_KEY`. Send the key as `X-Flagent-Ingest-Key` (or `X-API-Key`). Local jar with JWT off keeps anonymous ingest.
+
+```bash
+FLAGENT_INGEST_KEY=replace-with-a-client-ingest-key
+```
+
+Offline SDKs read `GET /api/v1/export/eval_cache/json` without an admin cookie. GitOps and SQLite export stay behind management auth.
+
 ### Basic Authentication
 
 ```bash
