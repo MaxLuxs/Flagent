@@ -19,6 +19,8 @@ class SettingsPageTest {
         assertTrue(tabs.contains("import"), "Settings should have Import tab")
         assertTrue(tabs.contains("audit"), "Settings should have Audit tab")
         assertTrue(LocalizedStrings.auditLogsTab.isNotBlank())
+        assertTrue(LocalizedStrings.auditExportJson.isNotBlank())
+        assertTrue(LocalizedStrings.auditExportCsv.isNotBlank())
     }
 
     @Test

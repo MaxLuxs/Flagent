@@ -1423,6 +1423,14 @@ object LocalizedStrings {
         "zh" -> "显示 $shown / $total"
         else -> "Showing $shown of $total"
     }
+    val auditExportJson: String get() = when (currentLocale) {
+        "ru" -> "JSON"
+        else -> "JSON"
+    }
+    val auditExportCsv: String get() = when (currentLocale) {
+        "ru" -> "CSV"
+        else -> "CSV"
+    }
     val firebaseTab: String get() = when (currentLocale) {
         "ru" -> "Firebase"
         else -> "Firebase"

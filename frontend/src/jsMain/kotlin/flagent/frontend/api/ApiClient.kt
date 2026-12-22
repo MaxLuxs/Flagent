@@ -694,6 +694,24 @@ object ApiClient {
         }.body()
     }
 
+    suspend fun exportAuditLogs(
+        format: String,
+        resource: String? = null,
+        action: String? = null,
+        actor: String? = null,
+        startMs: Long? = null,
+        endMs: Long? = null
+    ): String {
+        return client.get(getApiPath("/audit-logs/export")) {
+            parameter("format", format)
+            resource?.takeIf { it.isNotBlank() }?.let { parameter("resource", it) }
+            action?.takeIf { it.isNotBlank() }?.let { parameter("action", it) }
+            actor?.takeIf { it.isNotBlank() }?.let { parameter("actor", it) }
+            startMs?.let { parameter("start", it) }
+            endMs?.let { parameter("end", it) }
+        }.bodyAsText()
+    }
+
     // ========== Webhooks ==========
 
     suspend fun getWebhooks(): List<WebhookResponse> {
