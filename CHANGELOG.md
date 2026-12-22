@@ -12,10 +12,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Change requests page lists the queue and lets an operator create, approve, reject, and apply a flag change
 - Environments page lists and creates environments; the navbar switcher filters flags by the selected environment
 
-## [0.2.2] - 2026-12-22
-
 ### Changed
 - Empty Crash page tells the operator to connect `FlagentCrashReporter.install()` in the SDK
+
+## [0.2.2] - 2026-12-22
 
 ### Security
 - Document accepted risk for distroless OS CVEs that still have no Debian trixie Fixed Version
