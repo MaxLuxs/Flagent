@@ -1,6 +1,7 @@
 package flagent.route
 
 import flagent.api.AuditLoggerRegistry
+import flagent.api.ProdWriteDeniedException
 import flagent.api.constants.ApiConstants
 import flagent.api.model.BatchFlagEnabledRequest
 import flagent.api.model.CreateFlagRequest
@@ -86,6 +87,11 @@ fun Routing.configureFlagRoutes(flagService: FlagService) {
                     }
                     val updated = try {
                         flagService.batchSetEnabled(request.ids, request.enabled, updatedBy)
+                    } catch (e: ProdWriteDeniedException) {
+                        return@put call.respond(
+                            HttpStatusCode.Forbidden,
+                            mapOf("error" to (e.message ?: "Editors cannot write flags in the prod environment"))
+                        )
                     } catch (e: ProdDirectToggleException) {
                         AuditLoggerRegistry.logger?.log(
                             call,
@@ -131,6 +137,11 @@ fun Routing.configureFlagRoutes(flagService: FlagService) {
                         mapOf("id" to flag.id, "key" to flag.key)
                     )
                     call.respond(HttpStatusCode.OK, mapFlagToResponse(flag))
+                } catch (e: ProdWriteDeniedException) {
+                    call.respond(
+                        HttpStatusCode.Forbidden,
+                        mapOf("error" to (e.message ?: "Editors cannot write flags in the prod environment"))
+                    )
                 } catch (e: IllegalArgumentException) {
                     call.respond(
                         HttpStatusCode.BadRequest,
@@ -176,7 +187,14 @@ fun Routing.configureFlagRoutes(flagService: FlagService) {
                         projectId = request.projectId,
                         dependsOn = request.dependsOn
                     )
-                    val updatedFlag = flagService.updateFlag(flagId, command, updatedBy)
+                    val updatedFlag = try {
+                        flagService.updateFlag(flagId, command, updatedBy)
+                    } catch (e: ProdWriteDeniedException) {
+                        return@put call.respond(
+                            HttpStatusCode.Forbidden,
+                            mapOf("error" to (e.message ?: "Editors cannot write flags in the prod environment"))
+                        )
+                    }
                     AuditLoggerRegistry.logger?.log(
                         call,
                         "flag.updated",
@@ -191,7 +209,14 @@ fun Routing.configureFlagRoutes(flagService: FlagService) {
                         ?: return@delete call.respond(HttpStatusCode.BadRequest, "Invalid flag ID")
 
                     val deleted = flagService.getFlag(flagId)
-                    flagService.deleteFlag(flagId)
+                    try {
+                        flagService.deleteFlag(flagId)
+                    } catch (e: ProdWriteDeniedException) {
+                        return@delete call.respond(
+                            HttpStatusCode.Forbidden,
+                            mapOf("error" to (e.message ?: "Editors cannot write flags in the prod environment"))
+                        )
+                    }
                     AuditLoggerRegistry.logger?.log(
                         call,
                         "flag.deleted",
@@ -212,6 +237,11 @@ fun Routing.configureFlagRoutes(flagService: FlagService) {
 
                     val flag = try {
                         flagService.setFlagEnabled(flagId, request.enabled, updatedBy)
+                    } catch (e: ProdWriteDeniedException) {
+                        return@put call.respond(
+                            HttpStatusCode.Forbidden,
+                            mapOf("error" to (e.message ?: "Editors cannot write flags in the prod environment"))
+                        )
                     } catch (e: ProdDirectToggleException) {
                         AuditLoggerRegistry.logger?.log(
                             call,
@@ -239,8 +269,14 @@ fun Routing.configureFlagRoutes(flagService: FlagService) {
                     val flagId = call.parameters["flagId"]?.toIntOrNull()
                         ?: return@put call.respond(HttpStatusCode.BadRequest, "Invalid flag ID")
 
-                    val flag = flagService.restoreFlag(flagId)
-                        ?: return@put call.respond(HttpStatusCode.NotFound, "Flag not found")
+                    val flag = try {
+                        flagService.restoreFlag(flagId)
+                    } catch (e: ProdWriteDeniedException) {
+                        return@put call.respond(
+                            HttpStatusCode.Forbidden,
+                            mapOf("error" to (e.message ?: "Editors cannot write flags in the prod environment"))
+                        )
+                    } ?: return@put call.respond(HttpStatusCode.NotFound, "Flag not found")
 
                     call.respond(mapFlagToResponse(flag))
                 }
@@ -253,7 +289,14 @@ fun Routing.configureFlagRoutes(flagService: FlagService) {
 
                     val flag = flagService.getFlagIncludeDeleted(flagId)
                         ?: return@delete call.respond(HttpStatusCode.NotFound, "Flag not found")
-                    flagService.permanentDeleteFlag(flagId)
+                    try {
+                        flagService.permanentDeleteFlag(flagId)
+                    } catch (e: ProdWriteDeniedException) {
+                        return@delete call.respond(
+                            HttpStatusCode.Forbidden,
+                            mapOf("error" to (e.message ?: "Editors cannot write flags in the prod environment"))
+                        )
+                    }
                     AuditLoggerRegistry.logger?.log(
                         call,
                         "flag.permanently_deleted",
