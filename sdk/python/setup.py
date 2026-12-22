@@ -12,7 +12,7 @@ setup(
     long_description=long_description,
     long_description_content_type="text/markdown",
     url="https://github.com/MaxLuxs/Flagent",
-    packages=find_packages(where="src"),
+    packages=find_packages(where="src", exclude=["flagent._generated.test", "flagent._generated.test.*"]),
     package_dir={"": "src"},
     classifiers=[
         "Development Status :: 4 - Beta",

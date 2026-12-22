@@ -338,6 +338,13 @@ object AppConfig {
     val loginLockoutMs: Long =
         (System.getenv("FLAGENT_LOGIN_LOCKOUT_SECONDS")?.toLongOrNull() ?: 900L) * 1000L
 
+    val webhookAllowedHosts: List<String> =
+        System.getenv("FLAGENT_WEBHOOK_ALLOWED_HOSTS")
+            ?.split(",")
+            ?.map { it.trim().lowercase() }
+            ?.filter { it.isNotEmpty() }
+            ?: emptyList()
+
     /** Optional client ingest key for POST /crashes, /metrics, /analytics/events when JWT is on. */
     val ingestKey: String = System.getenv("FLAGENT_INGEST_KEY") ?: ""
 

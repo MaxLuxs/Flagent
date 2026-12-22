@@ -485,9 +485,15 @@ object ApiClient {
         }.body()
     }
 
-    suspend fun getChangeRequests(status: String? = null): ChangeRequestsListResponse =
+    suspend fun getChangeRequests(
+        status: String? = null,
+        limit: Int = 50,
+        offset: Int = 0
+    ): ChangeRequestsListResponse =
         client.get(getApiPath("/change-requests")) {
             status?.takeIf { it.isNotBlank() }?.let { parameter("status", it) }
+            parameter("limit", limit)
+            parameter("offset", offset)
         }.body()
 
     suspend fun createChangeRequest(flagId: Int, changes: List<ChangeItemRequest>): ChangeRequestResponse =
@@ -672,6 +678,46 @@ object ApiClient {
         return client.post(getApiPath("/slack/test")).body()
     }
 
+    // ========== Audit logs ==========
+
+    suspend fun getAuditLogs(
+        resource: String? = null,
+        action: String? = null,
+        actor: String? = null,
+        startMs: Long? = null,
+        endMs: Long? = null,
+        limit: Int = 50,
+        offset: Int = 0
+    ): AuditLogsResponse {
+        return client.get(getApiPath("/audit-logs")) {
+            resource?.takeIf { it.isNotBlank() }?.let { parameter("resource", it) }
+            action?.takeIf { it.isNotBlank() }?.let { parameter("action", it) }
+            actor?.takeIf { it.isNotBlank() }?.let { parameter("actor", it) }
+            startMs?.let { parameter("start", it) }
+            endMs?.let { parameter("end", it) }
+            parameter("limit", limit)
+            parameter("offset", offset)
+        }.body()
+    }
+
+    suspend fun exportAuditLogs(
+        format: String,
+        resource: String? = null,
+        action: String? = null,
+        actor: String? = null,
+        startMs: Long? = null,
+        endMs: Long? = null
+    ): String {
+        return client.get(getApiPath("/audit-logs/export")) {
+            parameter("format", format)
+            resource?.takeIf { it.isNotBlank() }?.let { parameter("resource", it) }
+            action?.takeIf { it.isNotBlank() }?.let { parameter("action", it) }
+            actor?.takeIf { it.isNotBlank() }?.let { parameter("actor", it) }
+            startMs?.let { parameter("start", it) }
+            endMs?.let { parameter("end", it) }
+        }.bodyAsText()
+    }
+
     // ========== Webhooks ==========
 
     suspend fun getWebhooks(): List<WebhookResponse> {
@@ -700,6 +746,10 @@ object ApiClient {
 
     suspend fun getRoles(): RolesResponse {
         return client.get(getApiPath("/roles")).body()
+    }
+
+    suspend fun getMe(): MeResponse {
+        return client.get(getApiPath("/me")).body()
     }
 
     suspend fun createRole(key: String, name: String, permissions: List<String>) {
@@ -1006,4 +1056,20 @@ data class FirebaseAnalyticsStatusResponse(
 data class FirebaseStatusResponse(
     val firebaseRc: FirebaseRcStatusResponse,
     val firebaseAnalytics: FirebaseAnalyticsStatusResponse
+)
+
+@Serializable
+data class AuditLogEntryResponse(
+    val id: Long,
+    val timestamp: Long,
+    val actor: String,
+    val action: String,
+    val resource: String,
+    val details: kotlinx.serialization.json.JsonObject = kotlinx.serialization.json.buildJsonObject { }
+)
+
+@Serializable
+data class AuditLogsResponse(
+    val logs: List<AuditLogEntryResponse>,
+    val total: Int
 )

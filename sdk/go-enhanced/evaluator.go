@@ -14,18 +14,18 @@ const (
 	percentMultiplier = 10
 )
 
-// LocalEvaluator evaluates flags locally without API calls
-type LocalEvaluator struct{}
+// localEvaluator evaluates flags locally without API calls
+type localEvaluator struct{}
 
-// NewLocalEvaluator creates a new local evaluator
-func NewLocalEvaluator() *LocalEvaluator {
-	return &LocalEvaluator{}
+// newLocalEvaluator creates a new local evaluator
+func newLocalEvaluator() *localEvaluator {
+	return &localEvaluator{}
 }
 
 // Evaluate evaluates a flag using local snapshot
-func (e *LocalEvaluator) Evaluate(req *OfflineEvaluationRequest, snapshot *FlagSnapshot) *LocalEvaluationResult {
+func (e *localEvaluator) Evaluate(req *OfflineEvaluationRequest, snapshot *flagSnapshot) *LocalEvaluationResult {
 	// Find flag by key or ID
-	var flag *LocalFlag
+	var flag *localFlag
 	if req.FlagKey != nil {
 		flag = snapshot.GetFlagByKey(*req.FlagKey)
 	} else if req.FlagID != nil {
@@ -67,7 +67,7 @@ func (e *LocalEvaluator) Evaluate(req *OfflineEvaluationRequest, snapshot *FlagS
 	debugLogs := []string{}
 
 	// Sort segments by rank
-	sortedSegments := make([]*LocalSegment, len(flag.Segments))
+	sortedSegments := make([]*localSegment, len(flag.Segments))
 	copy(sortedSegments, flag.Segments)
 	sort.Slice(sortedSegments, func(i, j int) bool {
 		return sortedSegments[i].Rank < sortedSegments[j].Rank
@@ -102,7 +102,7 @@ func (e *LocalEvaluator) Evaluate(req *OfflineEvaluationRequest, snapshot *FlagS
 		}
 
 		// Find variant
-		var variant *LocalVariant
+		var variant *localVariant
 		for _, v := range flag.Variants {
 			if v.ID == variantID {
 				variant = v
@@ -111,13 +111,13 @@ func (e *LocalEvaluator) Evaluate(req *OfflineEvaluationRequest, snapshot *FlagS
 		}
 
 		result := &LocalEvaluationResult{
-			FlagID:     &flag.ID,
-			FlagKey:    &flag.Key,
-			VariantID:  &variantID,
-			SegmentID:  &segment.ID,
-			Reason:     "MATCH",
-			DebugLogs:  debugLogs,
-			EntityID:   &req.EntityID,
+			FlagID:    &flag.ID,
+			FlagKey:   &flag.Key,
+			VariantID: &variantID,
+			SegmentID: &segment.ID,
+			Reason:    "MATCH",
+			DebugLogs: debugLogs,
+			EntityID:  &req.EntityID,
 		}
 
 		if variant != nil {
@@ -143,7 +143,7 @@ func (e *LocalEvaluator) Evaluate(req *OfflineEvaluationRequest, snapshot *FlagS
 }
 
 // EvaluateBatch evaluates multiple flags
-func (e *LocalEvaluator) EvaluateBatch(requests []*OfflineEvaluationRequest, snapshot *FlagSnapshot) []*LocalEvaluationResult {
+func (e *localEvaluator) EvaluateBatch(requests []*OfflineEvaluationRequest, snapshot *flagSnapshot) []*LocalEvaluationResult {
 	results := make([]*LocalEvaluationResult, len(requests))
 	for i, req := range requests {
 		results[i] = e.Evaluate(req, snapshot)
@@ -152,7 +152,7 @@ func (e *LocalEvaluator) EvaluateBatch(requests []*OfflineEvaluationRequest, sna
 }
 
 // evaluateConstraints checks if all constraints match (AND logic)
-func (e *LocalEvaluator) evaluateConstraints(constraints []*LocalConstraint, context map[string]interface{}) bool {
+func (e *localEvaluator) evaluateConstraints(constraints []*localConstraint, context map[string]interface{}) bool {
 	if len(constraints) == 0 {
 		return true
 	}
@@ -166,7 +166,7 @@ func (e *LocalEvaluator) evaluateConstraints(constraints []*LocalConstraint, con
 }
 
 // evaluateConstraint evaluates a single constraint
-func (e *LocalEvaluator) evaluateConstraint(constraint *LocalConstraint, context map[string]interface{}) bool {
+func (e *localEvaluator) evaluateConstraint(constraint *localConstraint, context map[string]interface{}) bool {
 	contextValue := ""
 	if val, ok := context[constraint.Property]; ok {
 		contextValue = fmt.Sprintf("%v", val)
@@ -227,7 +227,7 @@ func (e *LocalEvaluator) evaluateConstraint(constraint *LocalConstraint, context
 
 // selectVariant selects a variant based on rollout and distribution.
 // EVALUATION_SPEC: hashInput = salt + entityID (no separator)
-func (e *LocalEvaluator) selectVariant(segment *LocalSegment, entityID string, flagID int64) (int64, bool) {
+func (e *localEvaluator) selectVariant(segment *localSegment, entityID string, flagID int64) (int64, bool) {
 	salt := fmt.Sprintf("%d", flagID)
 	hashInput := salt + entityID
 	bucket := int(crc32.ChecksumIEEE([]byte(hashInput)) % uint32(totalBucketNum))
@@ -243,7 +243,7 @@ func (e *LocalEvaluator) selectVariant(segment *LocalSegment, entityID string, f
 		return 0, true
 	}
 
-	sortedDist := make([]*LocalDistribution, len(segment.Distributions))
+	sortedDist := make([]*localDistribution, len(segment.Distributions))
 	copy(sortedDist, segment.Distributions)
 	sort.Slice(sortedDist, func(i, j int) bool {
 		return sortedDist[i].Percent < sortedDist[j].Percent

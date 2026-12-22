@@ -43,7 +43,7 @@ interface IOfflineFlagentManager {
  * Offline-first feature flag manager (KMP common).
  * JVM exposes [com.flagent.enhanced.manager.OfflineFlagentManager] with same API; iOS uses this type via factory.
  */
-class OfflineFlagentManagerCore(
+internal class OfflineFlagentManagerCore(
     private val fetcher: SnapshotFetcher,
     private val storage: SnapshotStorage,
     private val config: OfflineFlagentConfig = OfflineFlagentConfig(),
@@ -120,7 +120,7 @@ class OfflineFlagentManagerCore(
         )
     }
 
-    suspend fun evaluateBatch(requests: List<BatchEvaluationRequest>): List<LocalEvaluationResult> {
+    internal suspend fun evaluateBatch(requests: List<BatchEvaluationRequest>): List<LocalEvaluationResult> {
         val snapshot = getSnapshot()
         return evaluator.evaluateBatch(requests, snapshot)
     }

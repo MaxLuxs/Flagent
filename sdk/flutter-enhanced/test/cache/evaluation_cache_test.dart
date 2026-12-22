@@ -1,4 +1,5 @@
-import 'package:flagent_enhanced/flagent_enhanced.dart';
+import 'package:flagent_client/flagent_client.dart';
+import 'package:flagent_enhanced/src/cache/evaluation_cache.dart';
 import 'package:test/test.dart';
 
 void main() {

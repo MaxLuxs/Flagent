@@ -10,7 +10,7 @@ import com.flagent.enhanced.manager.OfflineFlagentManager
 import com.flagent.enhanced.model.LocalEvaluationResult
 import io.ktor.client.engine.HttpClientEngine
 
-actual fun createOfflineFlagentClient(
+internal actual fun createOfflineFlagentClient(
     baseUrl: String,
     config: OfflineFlagentConfig,
     httpClientEngine: HttpClientEngine?,

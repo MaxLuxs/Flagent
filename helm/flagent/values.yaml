@@ -104,6 +104,10 @@ config:
   ## Eval cache configuration
   evalCache:
     refreshInterval: 60000  # 60 seconds
+
+  ## Evaluation debug logs. Off in the chart; the local jar default stays true.
+  evalDebug:
+    enabled: false
     
   ## CORS configuration
   cors:

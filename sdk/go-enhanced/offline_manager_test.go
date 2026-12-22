@@ -8,33 +8,33 @@ import (
 	"testing"
 	"time"
 
-	"github.com/MaxLuxs/Flagent/sdk/go/api"
 	flagent "github.com/MaxLuxs/Flagent/sdk/go"
+	"github.com/MaxLuxs/Flagent/sdk/go/api"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
 
-func makeOfflineSnapshot() *FlagSnapshot {
-	return &FlagSnapshot{
+func makeOfflineSnapshot() *flagSnapshot {
+	return &flagSnapshot{
 		FetchedAt: time.Now().UnixMilli(),
 		TTLMs:     300000,
-		Flags: map[int64]*LocalFlag{
+		Flags: map[int64]*localFlag{
 			1: {
 				ID:      1,
 				Key:     "test_flag",
 				Enabled: true,
-				Segments: []*LocalSegment{
+				Segments: []*localSegment{
 					{
 						ID:             1,
 						FlagID:         1,
 						Rank:           1,
 						RolloutPercent: 100,
-						Distributions: []*LocalDistribution{
+						Distributions: []*localDistribution{
 							{ID: 1, VariantID: 1, VariantKey: "control", Percent: 100},
 						},
 					},
 				},
-				Variants: []*LocalVariant{
+				Variants: []*localVariant{
 					{ID: 1, FlagID: 1, Key: "control"},
 				},
 			},
@@ -109,7 +109,7 @@ func TestOfflineManager_BootstrapAndEvaluate(t *testing.T) {
 }
 
 func TestOfflineManager_GetSnapshotAge(t *testing.T) {
-	storage := NewInMemorySnapshotStorage()
+	storage := newInMemorySnapshotStorage()
 	snap := makeOfflineSnapshot()
 	snap.FetchedAt = 1000
 	storage.Save(snap)
@@ -132,7 +132,7 @@ func TestOfflineManager_GetSnapshotAge(t *testing.T) {
 }
 
 func TestOfflineManager_IsSnapshotExpired(t *testing.T) {
-	storage := NewInMemorySnapshotStorage()
+	storage := newInMemorySnapshotStorage()
 	snap := makeOfflineSnapshot()
 	snap.TTLMs = 1
 	snap.FetchedAt = 0
@@ -153,7 +153,7 @@ func TestOfflineManager_IsSnapshotExpired(t *testing.T) {
 }
 
 func TestOfflineManager_ClearCache(t *testing.T) {
-	storage := NewInMemorySnapshotStorage()
+	storage := newInMemorySnapshotStorage()
 	storage.Save(makeOfflineSnapshot())
 
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { w.WriteHeader(200) }))
@@ -172,7 +172,7 @@ func TestOfflineManager_ClearCache(t *testing.T) {
 }
 
 func TestOfflineManager_BootstrapFromCache(t *testing.T) {
-	storage := NewInMemorySnapshotStorage()
+	storage := newInMemorySnapshotStorage()
 	storage.Save(makeOfflineSnapshot())
 
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -230,7 +230,7 @@ func TestOfflineManager_Close(t *testing.T) {
 }
 
 func TestOfflineManager_EvaluateBatch(t *testing.T) {
-	storage := NewInMemorySnapshotStorage()
+	storage := newInMemorySnapshotStorage()
 	storage.Save(makeOfflineSnapshot())
 
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { w.WriteHeader(200) }))

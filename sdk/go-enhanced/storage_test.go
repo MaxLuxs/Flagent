@@ -12,11 +12,11 @@ import (
 
 func TestInMemorySnapshotStorage(t *testing.T) {
 	t.Run("Save and Load", func(t *testing.T) {
-		s := NewInMemorySnapshotStorage()
-		snap := &FlagSnapshot{
-			Flags:    map[int64]*LocalFlag{1: {ID: 1, Key: "f1"}},
+		s := newInMemorySnapshotStorage()
+		snap := &flagSnapshot{
+			Flags:     map[int64]*localFlag{1: {ID: 1, Key: "f1"}},
 			FetchedAt: time.Now().UnixMilli(),
-			TTLMs:    60000,
+			TTLMs:     60000,
 		}
 
 		err := s.Save(snap)
@@ -29,15 +29,15 @@ func TestInMemorySnapshotStorage(t *testing.T) {
 	})
 
 	t.Run("Load when empty returns nil", func(t *testing.T) {
-		s := NewInMemorySnapshotStorage()
+		s := newInMemorySnapshotStorage()
 		loaded, err := s.Load()
 		require.NoError(t, err)
 		assert.Nil(t, loaded)
 	})
 
 	t.Run("Clear", func(t *testing.T) {
-		s := NewInMemorySnapshotStorage()
-		s.Save(&FlagSnapshot{Flags: map[int64]*LocalFlag{1: {ID: 1}}})
+		s := newInMemorySnapshotStorage()
+		s.Save(&flagSnapshot{Flags: map[int64]*localFlag{1: {ID: 1}}})
 		err := s.Clear()
 		require.NoError(t, err)
 		loaded, _ := s.Load()
@@ -49,11 +49,11 @@ func TestFileSnapshotStorage(t *testing.T) {
 	dir := t.TempDir()
 
 	t.Run("Save and Load", func(t *testing.T) {
-		s := NewFileSnapshotStorage(dir)
-		snap := &FlagSnapshot{
-			Flags:    map[int64]*LocalFlag{1: {ID: 1, Key: "f1"}},
+		s := newFileSnapshotStorage(dir)
+		snap := &flagSnapshot{
+			Flags:     map[int64]*localFlag{1: {ID: 1, Key: "f1"}},
 			FetchedAt: time.Now().UnixMilli(),
-			TTLMs:    60000,
+			TTLMs:     60000,
 		}
 
 		err := s.Save(snap)
@@ -67,15 +67,15 @@ func TestFileSnapshotStorage(t *testing.T) {
 
 	t.Run("Load when file not exists returns nil", func(t *testing.T) {
 		emptyDir := t.TempDir()
-		s := NewFileSnapshotStorage(emptyDir)
+		s := newFileSnapshotStorage(emptyDir)
 		loaded, err := s.Load()
 		require.NoError(t, err)
 		assert.Nil(t, loaded)
 	})
 
 	t.Run("Clear removes file", func(t *testing.T) {
-		s := NewFileSnapshotStorage(dir)
-		s.Save(&FlagSnapshot{Flags: map[int64]*LocalFlag{}})
+		s := newFileSnapshotStorage(dir)
+		s.Save(&flagSnapshot{Flags: map[int64]*localFlag{}})
 		path := filepath.Join(dir, "snapshot.json")
 		require.FileExists(t, path)
 

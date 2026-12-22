@@ -42,6 +42,10 @@ class RbacMiddleware(
         add(RoutePermission(Regex("^$base/flags/\\d+\$"), HttpMethod.Put, Permission.FLAGS_WRITE))
         add(RoutePermission(Regex("^$base/flags/\\d+\$"), HttpMethod.Delete, Permission.FLAGS_DELETE))
         add(RoutePermission(Regex("^$base/flags/\\d+/enabled\$"), HttpMethod.Put, Permission.FLAGS_WRITE))
+        add(RoutePermission(Regex("^$base/flags/\\d+/kill\$"), HttpMethod.Post, Permission.FLAGS_WRITE))
+        add(RoutePermission(Regex("^$base/environments\$"), HttpMethod.Get, Permission.FLAGS_READ))
+        add(RoutePermission(Regex("^$base/environments\$"), HttpMethod.Post, Permission.FLAGS_WRITE))
+        add(RoutePermission(Regex("^$base/environments/\\d+/freeze\$"), HttpMethod.Put, Permission.SETTINGS_WRITE))
         add(RoutePermission(Regex("^$base/flags/\\d+/restore\$"), HttpMethod.Put, Permission.FLAGS_WRITE))
         add(RoutePermission(Regex("^$base/flags/\\d+/snapshots\$"), HttpMethod.Get, Permission.FLAGS_READ))
         add(RoutePermission(Regex("^$base/flags/\\d+/snapshots/\\d+/restore\$"), HttpMethod.Put, Permission.FLAGS_WRITE))
@@ -73,6 +77,7 @@ class RbacMiddleware(
         // Export / Import
         add(RoutePermission(Regex("^$base/export/"), HttpMethod.Get, Permission.FLAGS_READ))
         add(RoutePermission(Regex("^$base/import\$"), HttpMethod.Post, Permission.FLAGS_WRITE))
+        add(RoutePermission(Regex("^$base/me\$"), HttpMethod.Get, Permission.FLAGS_READ))
         // Change requests (Enterprise)
         add(RoutePermission(Regex("^$base/change-requests\$"), HttpMethod.Get, Permission.FLAGS_READ))
         add(RoutePermission(Regex("^$base/change-requests\$"), HttpMethod.Post, Permission.FLAGS_WRITE))
@@ -97,6 +102,7 @@ class RbacMiddleware(
         add(RoutePermission(Regex("^$base/slack/status\$"), HttpMethod.Get, Permission.SETTINGS_READ))
         add(RoutePermission(Regex("^$base/slack/test\$"), HttpMethod.Post, Permission.SETTINGS_WRITE))
         add(RoutePermission(Regex("^$base/audit-logs\$"), HttpMethod.Get, Permission.SETTINGS_READ))
+        add(RoutePermission(Regex("^$base/audit-logs/export\$"), HttpMethod.Get, Permission.SETTINGS_READ))
         // Enterprise: roles, tenants, metrics, billing, smart rollout, anomaly
         add(RoutePermission(Regex("^$base/roles\$"), HttpMethod.Get, Permission.SETTINGS_READ))
         add(RoutePermission(Regex("^$base/roles\$"), HttpMethod.Post, Permission.SETTINGS_WRITE))

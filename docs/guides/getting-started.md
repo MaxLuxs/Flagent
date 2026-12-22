@@ -52,6 +52,7 @@ docker run -d -p 18000:18000 \
   -e FLAGENT_ADMIN_EMAIL=admin@local \
   -e FLAGENT_ADMIN_PASSWORD='replace-with-a-strong-password' \
   -e FLAGENT_JWT_AUTH_SECRET='replace-with-a-unique-secret-32chars-min' \
+  -e FLAGENT_INGEST_KEY='replace-with-a-client-ingest-key' \
   -v flagent-data:/data \
   ghcr.io/maxluxs/flagent
 ```
@@ -69,6 +70,7 @@ cd Flagent
 export POSTGRES_PASSWORD='replace-with-a-db-password'
 export FLAGENT_ADMIN_PASSWORD='replace-with-a-strong-password'
 export FLAGENT_JWT_AUTH_SECRET='replace-with-a-unique-secret-32chars-min'
+export FLAGENT_INGEST_KEY='replace-with-a-client-ingest-key'
 docker compose up -d
 ```
 

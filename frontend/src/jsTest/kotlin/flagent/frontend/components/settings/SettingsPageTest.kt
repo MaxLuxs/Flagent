@@ -14,9 +14,13 @@ class SettingsPageTest {
 
     @Test
     fun testSettingsTabsIncludeExportAndImport() {
-        val tabs = listOf("general", "export", "import", "webhooks")
+        val tabs = listOf("general", "export", "import", "webhooks", "audit")
         assertTrue(tabs.contains("export"), "Settings should have Export tab")
         assertTrue(tabs.contains("import"), "Settings should have Import tab")
+        assertTrue(tabs.contains("audit"), "Settings should have Audit tab")
+        assertTrue(LocalizedStrings.auditLogsTab.isNotBlank())
+        assertTrue(LocalizedStrings.auditExportJson.isNotBlank())
+        assertTrue(LocalizedStrings.auditExportCsv.isNotBlank())
     }
 
     @Test

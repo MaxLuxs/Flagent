@@ -4,8 +4,8 @@ import com.flagent.enhanced.storage.FileSnapshotStorage
 import com.flagent.enhanced.storage.SnapshotStorage
 import java.io.File
 
-actual fun createPersistentStorage(path: String): SnapshotStorage =
+internal actual fun createPersistentStorage(path: String): SnapshotStorage =
     FileSnapshotStorage(File(path))
 
-actual fun defaultStoragePath(): String =
+internal actual fun defaultStoragePath(): String =
     File(System.getProperty("user.home"), ".flagent").absolutePath

@@ -106,7 +106,8 @@ const result = await evaluationApi.postEvaluation({
 ### Enhanced SDK (with caching)
 
 ```javascript
-import { FlagentManager, Configuration } from '@flagent/enhanced-client';
+import { Configuration } from '@flagent/client';
+import { FlagentManager } from '@flagent/enhanced-client';
 
 const configuration = new Configuration({
     basePath: 'http://localhost:18000/api/v1'

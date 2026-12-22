@@ -114,6 +114,7 @@ class EvaluationService(
         enableDebug: Boolean,
         clientId: String? = null
     ): EvalResult {
+        val enableDebug = enableDebug && AppConfig.evalDebugEnabled
         if (flag == null) {
             return createBlankResult(
                 flag = null,

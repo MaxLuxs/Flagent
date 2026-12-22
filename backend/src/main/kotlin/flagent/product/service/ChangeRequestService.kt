@@ -1,6 +1,8 @@
 package flagent.product.service
 
 import flagent.api.CoreDependencies
+import flagent.api.EnvironmentFreezeGate
+import flagent.api.EnvironmentFrozenException
 import flagent.api.FlagInfo
 import flagent.product.domain.entity.ChangeRequest
 import flagent.product.domain.entity.ChangeRequestStatus
@@ -40,6 +42,9 @@ class ChangeRequestService(
     suspend fun approve(id: Long, tenantId: Long?, approvedBy: String): ChangeRequest? {
         val cr = repository.findById(id, tenantId) ?: return null
         if (cr.status != ChangeRequestStatus.PENDING) return null
+        if (isSelfApproval(cr.createdBy, approvedBy)) {
+            throw SelfApprovalException()
+        }
         val ok = repository.updateStatus(id, tenantId, ChangeRequestStatus.APPROVED, approvedBy, System.currentTimeMillis())
         return if (ok) cr.copy(status = ChangeRequestStatus.APPROVED, approvedBy = approvedBy, approvedAt = System.currentTimeMillis()) else null
     }
@@ -59,6 +64,10 @@ class ChangeRequestService(
         if (cr.status != ChangeRequestStatus.APPROVED) return Result.failure(IllegalArgumentException("Change request must be approved to apply"))
         val deps = coreDependencies ?: return Result.failure(IllegalArgumentException("Core dependencies not available"))
         val flagRepo = deps.getFlagRepository() ?: return Result.failure(IllegalArgumentException("Flag repository not available"))
+        val flag = flagRepo.findById(cr.flagId) ?: return Result.failure(IllegalArgumentException("Flag ${cr.flagId} not found"))
+        if (EnvironmentFreezeGate.blocksMutation(flag.environmentId)) {
+            return Result.failure(EnvironmentFrozenException())
+        }
         val segmentService = deps.getSegmentService()
         val changes = parseChanges(cr.changesJson)
         for (change in changes) {
@@ -99,7 +108,14 @@ class ChangeRequestService(
             emptyList()
         }
     }
+
+    private fun isSelfApproval(createdBy: String, approvedBy: String): Boolean {
+        if (approvedBy == "api" || createdBy == "api") return false
+        return createdBy.equals(approvedBy, ignoreCase = true)
+    }
 }
+
+class SelfApprovalException : IllegalArgumentException("Cannot approve own change request")
 
 private data class ParsedChange(
     val field: String,

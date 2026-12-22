@@ -37,9 +37,11 @@ services:
       FLAGENT_DB_DBDRIVER: postgres
       FLAGENT_DB_DBCONNECTIONSTR: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-flagent}?user=${POSTGRES_USER:-flagent}&password=${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
       FLAGENT_JWT_AUTH_ENABLED: "true"
+      FLAGENT_EVAL_DEBUG_ENABLED: "false"
       FLAGENT_ADMIN_EMAIL: ${FLAGENT_ADMIN_EMAIL:-admin@local}
       FLAGENT_ADMIN_PASSWORD: ${FLAGENT_ADMIN_PASSWORD:?set FLAGENT_ADMIN_PASSWORD}
       FLAGENT_JWT_AUTH_SECRET: ${FLAGENT_JWT_AUTH_SECRET:?set FLAGENT_JWT_AUTH_SECRET}
+      FLAGENT_INGEST_KEY: ${FLAGENT_INGEST_KEY:-}
     depends_on:
       postgres:
         condition: service_healthy

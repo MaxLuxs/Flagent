@@ -9,11 +9,11 @@ import (
 )
 
 func TestLocalEvaluator_Evaluate(t *testing.T) {
-	evaluator := NewLocalEvaluator()
+	evaluator := newLocalEvaluator()
 
 	t.Run("flag not found", func(t *testing.T) {
-		snapshot := &FlagSnapshot{
-			Flags: make(map[int64]*LocalFlag),
+		snapshot := &flagSnapshot{
+			Flags: make(map[int64]*localFlag),
 		}
 
 		flagKey := "nonexistent"
@@ -28,8 +28,8 @@ func TestLocalEvaluator_Evaluate(t *testing.T) {
 	})
 
 	t.Run("flag disabled", func(t *testing.T) {
-		snapshot := &FlagSnapshot{
-			Flags: map[int64]*LocalFlag{
+		snapshot := &flagSnapshot{
+			Flags: map[int64]*localFlag{
 				1: {
 					ID:      1,
 					Key:     "test_flag",
@@ -50,13 +50,13 @@ func TestLocalEvaluator_Evaluate(t *testing.T) {
 	})
 
 	t.Run("no segments", func(t *testing.T) {
-		snapshot := &FlagSnapshot{
-			Flags: map[int64]*LocalFlag{
+		snapshot := &flagSnapshot{
+			Flags: map[int64]*localFlag{
 				1: {
 					ID:       1,
 					Key:      "test_flag",
 					Enabled:  true,
-					Segments: []*LocalSegment{},
+					Segments: []*localSegment{},
 				},
 			},
 		}
@@ -73,19 +73,19 @@ func TestLocalEvaluator_Evaluate(t *testing.T) {
 	})
 
 	t.Run("successful evaluation with constraints", func(t *testing.T) {
-		snapshot := &FlagSnapshot{
-			Flags: map[int64]*LocalFlag{
+		snapshot := &flagSnapshot{
+			Flags: map[int64]*localFlag{
 				1: {
 					ID:      1,
 					Key:     "test_flag",
 					Enabled: true,
-					Segments: []*LocalSegment{
+					Segments: []*localSegment{
 						{
 							ID:             1,
 							FlagID:         1,
 							Rank:           1,
 							RolloutPercent: 100,
-							Constraints: []*LocalConstraint{
+							Constraints: []*localConstraint{
 								{
 									ID:       1,
 									Property: "tier",
@@ -93,7 +93,7 @@ func TestLocalEvaluator_Evaluate(t *testing.T) {
 									Value:    "premium",
 								},
 							},
-							Distributions: []*LocalDistribution{
+							Distributions: []*localDistribution{
 								{
 									ID:         1,
 									VariantID:  10,
@@ -103,7 +103,7 @@ func TestLocalEvaluator_Evaluate(t *testing.T) {
 							},
 						},
 					},
-					Variants: []*LocalVariant{
+					Variants: []*localVariant{
 						{
 							ID:  10,
 							Key: "treatment",
@@ -129,19 +129,19 @@ func TestLocalEvaluator_Evaluate(t *testing.T) {
 	})
 
 	t.Run("constraints do not match", func(t *testing.T) {
-		snapshot := &FlagSnapshot{
-			Flags: map[int64]*LocalFlag{
+		snapshot := &flagSnapshot{
+			Flags: map[int64]*localFlag{
 				1: {
 					ID:      1,
 					Key:     "test_flag",
 					Enabled: true,
-					Segments: []*LocalSegment{
+					Segments: []*localSegment{
 						{
 							ID:             1,
 							FlagID:         1,
 							Rank:           1,
 							RolloutPercent: 100,
-							Constraints: []*LocalConstraint{
+							Constraints: []*localConstraint{
 								{
 									ID:       1,
 									Property: "tier",
@@ -171,17 +171,17 @@ func TestLocalEvaluator_Evaluate(t *testing.T) {
 }
 
 func TestLocalEvaluator_EvaluateConstraint(t *testing.T) {
-	evaluator := NewLocalEvaluator()
+	evaluator := newLocalEvaluator()
 
 	tests := []struct {
 		name       string
-		constraint *LocalConstraint
+		constraint *localConstraint
 		context    map[string]interface{}
 		expected   bool
 	}{
 		{
 			name: "EQ operator - match",
-			constraint: &LocalConstraint{
+			constraint: &localConstraint{
 				Property: "tier",
 				Operator: "EQ",
 				Value:    "premium",
@@ -191,7 +191,7 @@ func TestLocalEvaluator_EvaluateConstraint(t *testing.T) {
 		},
 		{
 			name: "EQ operator - no match",
-			constraint: &LocalConstraint{
+			constraint: &localConstraint{
 				Property: "tier",
 				Operator: "EQ",
 				Value:    "premium",
@@ -201,7 +201,7 @@ func TestLocalEvaluator_EvaluateConstraint(t *testing.T) {
 		},
 		{
 			name: "IN operator - match",
-			constraint: &LocalConstraint{
+			constraint: &localConstraint{
 				Property: "region",
 				Operator: "IN",
 				Value:    "US,CA,UK",
@@ -211,7 +211,7 @@ func TestLocalEvaluator_EvaluateConstraint(t *testing.T) {
 		},
 		{
 			name: "IN operator - no match",
-			constraint: &LocalConstraint{
+			constraint: &localConstraint{
 				Property: "region",
 				Operator: "IN",
 				Value:    "US,CA,UK",
@@ -221,7 +221,7 @@ func TestLocalEvaluator_EvaluateConstraint(t *testing.T) {
 		},
 		{
 			name: "GT operator - match",
-			constraint: &LocalConstraint{
+			constraint: &localConstraint{
 				Property: "age",
 				Operator: "GT",
 				Value:    "18",
@@ -231,7 +231,7 @@ func TestLocalEvaluator_EvaluateConstraint(t *testing.T) {
 		},
 		{
 			name: "GT operator - no match",
-			constraint: &LocalConstraint{
+			constraint: &localConstraint{
 				Property: "age",
 				Operator: "GT",
 				Value:    "18",
@@ -241,7 +241,7 @@ func TestLocalEvaluator_EvaluateConstraint(t *testing.T) {
 		},
 		{
 			name: "CONTAINS operator - match",
-			constraint: &LocalConstraint{
+			constraint: &localConstraint{
 				Property: "email",
 				Operator: "CONTAINS",
 				Value:    "@example.com",
@@ -286,7 +286,7 @@ func TestLocalEvaluationResult_GetAttachmentValue(t *testing.T) {
 
 func TestFlagSnapshot_IsExpired(t *testing.T) {
 	t.Run("not expired", func(t *testing.T) {
-		snapshot := &FlagSnapshot{
+		snapshot := &flagSnapshot{
 			FetchedAt: time.Now().UnixMilli(),
 			TTLMs:     60000, // 60 seconds
 		}
@@ -294,15 +294,15 @@ func TestFlagSnapshot_IsExpired(t *testing.T) {
 	})
 
 	t.Run("expired", func(t *testing.T) {
-		snapshot := &FlagSnapshot{
+		snapshot := &flagSnapshot{
 			FetchedAt: time.Now().UnixMilli() - 120000, // 2 minutes ago
-			TTLMs:     60000,                            // 60 seconds TTL
+			TTLMs:     60000,                           // 60 seconds TTL
 		}
 		assert.True(t, snapshot.IsExpired())
 	})
 
 	t.Run("no TTL never expires", func(t *testing.T) {
-		snapshot := &FlagSnapshot{
+		snapshot := &flagSnapshot{
 			FetchedAt: time.Now().UnixMilli() - 999999999,
 			TTLMs:     0, // No TTL
 		}
@@ -311,8 +311,8 @@ func TestFlagSnapshot_IsExpired(t *testing.T) {
 }
 
 func TestFlagSnapshot_GetFlagByKey(t *testing.T) {
-	snapshot := &FlagSnapshot{
-		Flags: map[int64]*LocalFlag{
+	snapshot := &flagSnapshot{
+		Flags: map[int64]*localFlag{
 			1: {ID: 1, Key: "flag_a"},
 			2: {ID: 2, Key: "flag_b"},
 		},
@@ -331,8 +331,8 @@ func TestFlagSnapshot_GetFlagByKey(t *testing.T) {
 }
 
 func TestFlagSnapshot_GetFlagByID(t *testing.T) {
-	snapshot := &FlagSnapshot{
-		Flags: map[int64]*LocalFlag{
+	snapshot := &flagSnapshot{
+		Flags: map[int64]*localFlag{
 			1: {ID: 1, Key: "flag_a"},
 			2: {ID: 2, Key: "flag_b"},
 		},
@@ -343,19 +343,19 @@ func TestFlagSnapshot_GetFlagByID(t *testing.T) {
 }
 
 func TestLocalEvaluator_EvaluateBatch(t *testing.T) {
-	evaluator := NewLocalEvaluator()
-	snapshot := &FlagSnapshot{
-		Flags: map[int64]*LocalFlag{
+	evaluator := newLocalEvaluator()
+	snapshot := &flagSnapshot{
+		Flags: map[int64]*localFlag{
 			1: {
 				ID:      1,
 				Key:     "f1",
 				Enabled: true,
-				Segments: []*LocalSegment{{
+				Segments: []*localSegment{{
 					ID: 1, FlagID: 1, Rank: 1, RolloutPercent: 100,
-					Constraints: nil,
-					Distributions: []*LocalDistribution{{ID: 1, VariantID: 1, VariantKey: "control", Percent: 100}},
+					Constraints:   nil,
+					Distributions: []*localDistribution{{ID: 1, VariantID: 1, VariantKey: "control", Percent: 100}},
 				}},
-				Variants: []*LocalVariant{{ID: 1, FlagID: 1, Key: "control"}},
+				Variants: []*localVariant{{ID: 1, FlagID: 1, Key: "control"}},
 			},
 		},
 	}

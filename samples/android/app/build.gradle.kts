@@ -25,6 +25,10 @@ android {
         }
 
         buildConfigField("String", "DEFAULT_BASE_URL", "\"http://10.0.2.2:18000/api/v1\"")
+        val ingestKey = (System.getenv("FLAGENT_INGEST_KEY") ?: "")
+            .replace("\\", "\\\\")
+            .replace("\"", "\\\"")
+        buildConfigField("String", "DEFAULT_INGEST_KEY", "\"$ingestKey\"")
     }
 
     buildTypes {

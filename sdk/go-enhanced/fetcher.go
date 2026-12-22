@@ -8,20 +8,20 @@ import (
 	flagent "github.com/MaxLuxs/Flagent/sdk/go"
 )
 
-// SnapshotFetcher fetches flag snapshots from the server
-type SnapshotFetcher struct {
+// snapshotFetcher fetches flag snapshots from the server
+type snapshotFetcher struct {
 	client *flagent.Client
 }
 
-// NewSnapshotFetcher creates a new snapshot fetcher
-func NewSnapshotFetcher(client *flagent.Client) *SnapshotFetcher {
-	return &SnapshotFetcher{
+// newSnapshotFetcher creates a new snapshot fetcher
+func newSnapshotFetcher(client *flagent.Client) *snapshotFetcher {
+	return &snapshotFetcher{
 		client: client,
 	}
 }
 
 // FetchSnapshot fetches a fresh snapshot from the server
-func (f *SnapshotFetcher) FetchSnapshot(ctx context.Context, ttlMs int64) (*FlagSnapshot, error) {
+func (f *snapshotFetcher) FetchSnapshot(ctx context.Context, ttlMs int64) (*flagSnapshot, error) {
 	// Get snapshot from server (using export endpoint)
 	serverSnapshot, err := f.client.GetSnapshot(ctx)
 	if err != nil {
@@ -29,8 +29,8 @@ func (f *SnapshotFetcher) FetchSnapshot(ctx context.Context, ttlMs int64) (*Flag
 	}
 
 	// Convert to local snapshot format
-	localSnapshot := &FlagSnapshot{
-		Flags:     make(map[int64]*LocalFlag),
+	localSnapshot := &flagSnapshot{
+		Flags:     make(map[int64]*localFlag),
 		FetchedAt: time.Now().UnixMilli(),
 		TTLMs:     ttlMs,
 		Revision:  getRevision(serverSnapshot),
@@ -42,14 +42,14 @@ func (f *SnapshotFetcher) FetchSnapshot(ctx context.Context, ttlMs int64) (*Flag
 			continue
 		}
 
-		localFlag := &LocalFlag{
+		localFlag := &localFlag{
 			ID:          serverFlag.Id,
 			Key:         serverFlag.Key,
 			Enabled:     serverFlag.Enabled,
 			Description: serverFlag.Description,
 			EntityType:  serverFlag.GetEntityType(),
-			Segments:    make([]*LocalSegment, 0),
-			Variants:    make([]*LocalVariant, 0),
+			Segments:    make([]*localSegment, 0),
+			Variants:    make([]*localVariant, 0),
 		}
 
 		// Convert segments
@@ -58,14 +58,14 @@ func (f *SnapshotFetcher) FetchSnapshot(ctx context.Context, ttlMs int64) (*Flag
 				continue
 			}
 
-			localSegment := &LocalSegment{
+			localSegment := &localSegment{
 				ID:             serverSegment.Id,
 				FlagID:         serverFlag.Id,
 				Rank:           int(serverSegment.Rank),
 				RolloutPercent: int(serverSegment.RolloutPercent),
 				Description:    serverSegment.Description,
-				Constraints:    make([]*LocalConstraint, 0),
-				Distributions:  make([]*LocalDistribution, 0),
+				Constraints:    make([]*localConstraint, 0),
+				Distributions:  make([]*localDistribution, 0),
 			}
 
 			// Convert constraints
@@ -74,7 +74,7 @@ func (f *SnapshotFetcher) FetchSnapshot(ctx context.Context, ttlMs int64) (*Flag
 					continue
 				}
 
-				localConstraint := &LocalConstraint{
+				localConstraint := &localConstraint{
 					ID:       serverConstraint.Id,
 					Property: serverConstraint.Property,
 					Operator: serverConstraint.Operator,
@@ -95,10 +95,10 @@ func (f *SnapshotFetcher) FetchSnapshot(ctx context.Context, ttlMs int64) (*Flag
 					variantKey = *serverDist.VariantKey.Get()
 				}
 
-				localDist := &LocalDistribution{
+				localDist := &localDistribution{
 					ID:         serverDist.Id,
 					VariantID:  serverDist.VariantID,
-					VariantKey:  variantKey,
+					VariantKey: variantKey,
 					Percent:    int(serverDist.Percent),
 				}
 
@@ -121,7 +121,7 @@ func (f *SnapshotFetcher) FetchSnapshot(ctx context.Context, ttlMs int64) (*Flag
 				}
 			}
 
-			localVariant := &LocalVariant{
+			localVariant := &localVariant{
 				ID:         serverVariant.Id,
 				FlagID:     serverFlag.Id,
 				Key:        serverVariant.Key,

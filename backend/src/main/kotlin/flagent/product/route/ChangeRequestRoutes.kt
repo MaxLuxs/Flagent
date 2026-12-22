@@ -4,7 +4,9 @@ import flagent.api.constants.ApiConstants
 import flagent.middleware.withManagementAuth
 import flagent.product.domain.entity.ChangeRequestStatus
 import flagent.product.middleware.tenantContextOrNull
+import flagent.api.EnvironmentFrozenException
 import flagent.product.service.ChangeRequestService
+import flagent.product.service.SelfApprovalException
 import io.ktor.http.*
 import io.ktor.server.application.*
 import io.ktor.server.request.*
@@ -101,7 +103,12 @@ fun Routing.configureChangeRequestRoutes(changeRequestService: ChangeRequestServ
                 return@post
             }
             val approvedBy = ctx.userEmail ?: "api"
-            val updated = changeRequestService.approve(id, ctx.tenantId, approvedBy)
+            val updated = try {
+                changeRequestService.approve(id, ctx.tenantId, approvedBy)
+            } catch (e: SelfApprovalException) {
+                call.respond(HttpStatusCode.Conflict, mapOf("error" to (e.message ?: "Cannot approve own change request")))
+                return@post
+            }
             if (updated == null) {
                 call.respond(HttpStatusCode.NotFound, mapOf("error" to "Change request not found or not pending"))
                 return@post
@@ -138,7 +145,11 @@ fun Routing.configureChangeRequestRoutes(changeRequestService: ChangeRequestServ
             result.fold(
                 onSuccess = { call.respond(HttpStatusCode.OK, mapOf("message" to "Changes applied")) },
                 onFailure = { e ->
-                    call.respond(HttpStatusCode.BadRequest, mapOf("error" to (e.message ?: "Apply failed")))
+                    if (e is EnvironmentFrozenException) {
+                        call.respond(HttpStatusCode.Conflict, mapOf("error" to (e.message ?: "Environment is frozen")))
+                    } else {
+                        call.respond(HttpStatusCode.BadRequest, mapOf("error" to (e.message ?: "Apply failed")))
+                    }
                 }
             )
         }

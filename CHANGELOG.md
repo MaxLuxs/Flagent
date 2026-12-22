@@ -11,6 +11,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Compose overlay `docker-compose.keycloak.yml` starts Keycloak next to Flagent for a local OIDC login
 - Change requests page lists the queue and lets an operator create, approve, reject, and apply a flag change
 - Environments page lists and creates environments; the navbar switcher filters flags by the selected environment
+- `GET /api/v1/me` returns the signed-in role and permissions; viewers do not see change-request write actions
+- Change requests list pages through the queue, 50 rows at a time
+- Authors cannot approve their own change request (`409`); the Approve button is hidden for that row
+- Direct enable/disable of a flag in the `prod` environment returns `409`; apply an approved change request instead
+- Editors cannot create or mutate flags in the `prod` environment; owners and admins still can
+- Environment freeze blocks flag writes until unfrozen; freeze and unfreeze require a reason written to the audit log
+- `POST /api/v1/flags/{id}/kill` disables a flag with a required reason, including during freeze and without a prod change request
+- Bank security checklist records present, partial, and missing controls without claiming a CIS pass
+- Settings → Audit lists management events and filters by actor, action, resource, and time
+- `GET /api/v1/audit-logs/export` downloads the same filter as JSON or CSV
+- Audit log list pages through results, 50 rows at a time
+
+### Changed
+- Empty Crash page tells the operator to connect `FlagentCrashReporter.install()` in the SDK
+
+### Security
+- Outgoing webhooks reject loopback, private, link-local, and metadata URLs unless the host is in `FLAGENT_WEBHOOK_ALLOWED_HOSTS`
+- Android sample crash reporter sends `FLAGENT_INGEST_KEY` when the sample is built with that env var
+- `FLAGENT_EVAL_DEBUG_ENABLED=false` drops evaluation constraint logs even if the client sends `enableDebug=true`. Docker, Compose, Helm, and k8s default this to false
+- `/docs` and `/openapi` require management auth when JWT is enabled
 
 ## [0.2.2] - 2026-12-22
 

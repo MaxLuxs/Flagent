@@ -1,5 +1,9 @@
 package flagent.service
 
+import flagent.api.EnvironmentFreezeGate
+import flagent.api.EnvironmentFrozenException
+import flagent.api.ProdWriteDeniedException
+import flagent.api.ProdWriteGate
 import flagent.domain.entity.Variant
 import flagent.domain.repository.IDistributionRepository
 import flagent.domain.repository.IFlagRepository
@@ -26,6 +30,12 @@ class VariantService(
         // Validate flag exists
         val flag = flagRepository.findById(command.flagId)
             ?: throw IllegalArgumentException("error finding flagID ${command.flagId}")
+        if (ProdWriteGate.requiresAdmin(flag.environmentId)) {
+            throw ProdWriteDeniedException()
+        }
+        if (EnvironmentFreezeGate.blocksMutation(flag.environmentId)) {
+            throw EnvironmentFrozenException()
+        }
 
         // Validate variant key
         validateVariantKey(command.key)
@@ -50,6 +60,12 @@ class VariantService(
         // Validate flag exists
         val flag = flagRepository.findById(command.flagId)
             ?: throw IllegalArgumentException("error finding flagID ${command.flagId}")
+        if (ProdWriteGate.requiresAdmin(flag.environmentId)) {
+            throw ProdWriteDeniedException()
+        }
+        if (EnvironmentFreezeGate.blocksMutation(flag.environmentId)) {
+            throw EnvironmentFrozenException()
+        }
 
         // Validate variant exists
         val existing = variantRepository.findById(command.variantId)
@@ -85,6 +101,12 @@ class VariantService(
         // Validate flag exists
         val flag = flagRepository.findById(flagId)
             ?: throw IllegalArgumentException("error finding flagID $flagId")
+        if (ProdWriteGate.requiresAdmin(flag.environmentId)) {
+            throw ProdWriteDeniedException()
+        }
+        if (EnvironmentFreezeGate.blocksMutation(flag.environmentId)) {
+            throw EnvironmentFrozenException()
+        }
 
         // Validate variant exists
         val variant = variantRepository.findById(variantId)

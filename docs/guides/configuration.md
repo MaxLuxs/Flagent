@@ -124,7 +124,9 @@ FLAGENT_RATELIMITER_PERFLAG_PERSECOND_CONSOLE_LOGGING=100
 ### Debug Mode
 
 ```bash
-# Enable debug mode for evaluations (default: true)
+# Enable debug mode for evaluations.
+# Process default: true. Docker image, Compose, Helm, and k8s set false.
+# When false, POST /evaluation ignores enableDebug=true and omits constraint logs.
 FLAGENT_EVAL_DEBUG_ENABLED=true
 
 # Enable evaluation logging (default: true)
@@ -215,11 +217,14 @@ The process default is `FLAGENT_JWT_AUTH_ENABLED=false` so a local jar, CI, and 
 ```bash
 FLAGENT_JWT_AUTH_ENABLED=true
 FLAGENT_JWT_AUTH_SECRET=your-secret-key-at-least-32-characters
+# When JWT is on, GET /docs and GET /openapi require a management JWT.
 # FLAGENT_JWT_AUTH_USER_CLAIM=sub
 # FLAGENT_JWT_AUTH_COOKIE_TOKEN_NAME=access_token
 ```
 
 `POST /auth/login` locks an email after `FLAGENT_LOGIN_MAX_FAILURES` (default 5) failures for `FLAGENT_LOGIN_LOCKOUT_SECONDS` (default 900). A successful login clears the counter.
+
+Outgoing webhook URLs cannot target loopback, private, link-local, or metadata addresses. Allow a host with `FLAGENT_WEBHOOK_ALLOWED_HOSTS=hooks.internal,localhost`.
 
 ### Client ingest
 
@@ -228,6 +233,8 @@ When JWT is on, `POST /api/v1/crashes`, `/metrics`, `/metrics/single`, and `/ana
 ```bash
 FLAGENT_INGEST_KEY=replace-with-a-client-ingest-key
 ```
+
+The Android sample reads the same `FLAGENT_INGEST_KEY` at build time and sends it on crash POST.
 
 Offline SDKs read `GET /api/v1/export/eval_cache/json` without an admin cookie. GitOps and SQLite export stay behind management auth.
 

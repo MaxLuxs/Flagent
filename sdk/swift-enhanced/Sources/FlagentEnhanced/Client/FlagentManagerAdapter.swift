@@ -4,10 +4,10 @@ import AnyCodable
 
 /// Adapts `FlagentManager` to the unified `FlagentClient` protocol and adds `isEnabled`.
 @available(macOS 10.15, iOS 13.0, *)
-public final class FlagentManagerAdapter: FlagentClient {
+final class FlagentManagerAdapter: FlagentClient {
     private let evaluator: FlagentEvaluating
 
-    public init(manager: FlagentManager) {
+    init(manager: FlagentManager) {
         self.evaluator = manager
     }
 
@@ -15,7 +15,7 @@ public final class FlagentManagerAdapter: FlagentClient {
         self.evaluator = evaluator
     }
 
-    public func evaluate(
+    func evaluate(
         flagKey: String? = nil,
         flagID: Int64? = nil,
         entityID: String? = nil,
@@ -33,7 +33,7 @@ public final class FlagentManagerAdapter: FlagentClient {
         )
     }
 
-    public func isEnabled(
+    func isEnabled(
         flagKey: String,
         entityID: String? = nil,
         entityType: String? = nil,
@@ -50,7 +50,7 @@ public final class FlagentManagerAdapter: FlagentClient {
         return result.variantKey != nil
     }
 
-    public func evaluateBatch(
+    func evaluateBatch(
         flagKeys: [String]? = nil,
         flagIDs: [Int64]? = nil,
         entities: [EvaluationEntity],
@@ -62,5 +62,9 @@ public final class FlagentManagerAdapter: FlagentClient {
             entities: entities,
             enableDebug: enableDebug
         )
+    }
+
+    func bootstrap(forceRefresh: Bool = false) async throws {
+        try await evaluator.bootstrap(forceRefresh: forceRefresh)
     }
 }

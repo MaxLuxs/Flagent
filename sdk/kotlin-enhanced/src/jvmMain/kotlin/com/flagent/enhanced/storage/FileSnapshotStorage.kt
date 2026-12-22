@@ -9,7 +9,7 @@ import java.io.File
 /**
  * File-based snapshot storage (JVM). Uses [createPersistentStorage] from common for KMP.
  */
-class FileSnapshotStorage(
+internal class FileSnapshotStorage(
     private val storageDir: File
 ) : SnapshotStorage {
 

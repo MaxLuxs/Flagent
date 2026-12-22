@@ -20,6 +20,13 @@ protocol FlagentEvaluating: AnyObject {
         entities: [EvaluationEntity],
         enableDebug: Bool
     ) async throws -> [EvalResult]
+
+    func bootstrap(forceRefresh: Bool) async throws
+}
+
+@available(macOS 10.15, iOS 13.0, *)
+extension FlagentEvaluating {
+    func bootstrap(forceRefresh: Bool) async throws {}
 }
 
 @available(macOS 10.15, iOS 13.0, *)

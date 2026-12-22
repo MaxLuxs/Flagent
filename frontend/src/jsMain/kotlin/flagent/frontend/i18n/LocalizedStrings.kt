@@ -1363,6 +1363,74 @@ object LocalizedStrings {
         "ru" -> "Slack"
         else -> "Slack"
     }
+    val auditLogsTab: String get() = when (currentLocale) {
+        "ru" -> "Аудит"
+        "zh" -> "审计"
+        else -> "Audit"
+    }
+    val auditLogsDescription: String get() = when (currentLocale) {
+        "ru" -> "Журнал изменений: кто включил или создал флаг, и когда."
+        "zh" -> "变更记录：谁启用或创建了开关，以及时间。"
+        else -> "Change log: who enabled or created a flag, and when."
+    }
+    val auditActor: String get() = when (currentLocale) {
+        "ru" -> "Кто"
+        "zh" -> "操作者"
+        else -> "Actor"
+    }
+    val auditAction: String get() = when (currentLocale) {
+        "ru" -> "Действие"
+        "zh" -> "操作"
+        else -> "Action"
+    }
+    val auditResource: String get() = when (currentLocale) {
+        "ru" -> "Ресурс"
+        "zh" -> "资源"
+        else -> "Resource"
+    }
+    val auditStart: String get() = when (currentLocale) {
+        "ru" -> "С"
+        "zh" -> "开始"
+        else -> "From"
+    }
+    val auditEnd: String get() = when (currentLocale) {
+        "ru" -> "По"
+        "zh" -> "结束"
+        else -> "To"
+    }
+    val auditApplyFilters: String get() = when (currentLocale) {
+        "ru" -> "Применить"
+        "zh" -> "应用"
+        else -> "Apply"
+    }
+    val auditLogsEmpty: String get() = when (currentLocale) {
+        "ru" -> "Записей аудита пока нет. Включите или создайте флаг — событие появится здесь."
+        "zh" -> "暂无审计记录。启用或创建开关后，事件会出现在这里。"
+        else -> "No audit records yet. Enable or create a flag and the event will show up here."
+    }
+    val auditTime: String get() = when (currentLocale) {
+        "ru" -> "Время"
+        "zh" -> "时间"
+        else -> "Time"
+    }
+    val auditDetails: String get() = when (currentLocale) {
+        "ru" -> "Детали"
+        "zh" -> "详情"
+        else -> "Details"
+    }
+    fun auditLogsCount(shown: Int, total: Int): String = when (currentLocale) {
+        "ru" -> "Показано $shown из $total"
+        "zh" -> "显示 $shown / $total"
+        else -> "Showing $shown of $total"
+    }
+    val auditExportJson: String get() = when (currentLocale) {
+        "ru" -> "JSON"
+        else -> "JSON"
+    }
+    val auditExportCsv: String get() = when (currentLocale) {
+        "ru" -> "CSV"
+        else -> "CSV"
+    }
     val firebaseTab: String get() = when (currentLocale) {
         "ru" -> "Firebase"
         else -> "Firebase"
@@ -2419,6 +2487,16 @@ object LocalizedStrings {
     val crashAnalyticsDescription: String get() = when (currentLocale) {
         "ru" -> "Отчёты о крашах из SDK и частота крашей по флагам. Интеграция с обнаружением аномалий и Smart Rollout."
         else -> "Track crash reports from SDK and crash rate per flag. Integrates with Anomaly Detection and Smart Rollout."
+    }
+    val crashEmptyTitle: String get() = when (currentLocale) {
+        "ru" -> "Крашей пока нет"
+        "zh" -> "暂无崩溃"
+        else -> "No crashes yet"
+    }
+    val crashEmptyDescription: String get() = when (currentLocale) {
+        "ru" -> "Подключите reporter в SDK: создайте FlagentCrashReporter и вызовите install() при старте приложения. Если на сервере включён JWT, передайте FLAGENT_INGEST_KEY."
+        "zh" -> "在 SDK 中接入 reporter：创建 FlagentCrashReporter 并在应用启动时调用 install()。若服务器启用了 JWT，请传入 FLAGENT_INGEST_KEY。"
+        else -> "Connect the reporter in the SDK: create FlagentCrashReporter and call install() at app startup. If JWT is on, pass FLAGENT_INGEST_KEY."
     }
     val crashReports: String get() = when (currentLocale) {
         "ru" -> "Отчёты о крашах"

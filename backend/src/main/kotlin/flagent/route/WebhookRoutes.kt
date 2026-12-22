@@ -5,6 +5,7 @@ import flagent.domain.entity.Webhook
 import flagent.domain.entity.WebhookEvents
 import flagent.middleware.withManagementAuth
 import flagent.service.WebhookService
+import flagent.service.WebhookUrlGuard
 import io.ktor.http.HttpStatusCode
 import io.ktor.server.request.receive
 import io.ktor.server.response.respond
@@ -72,6 +73,10 @@ fun Routing.configureWebhookRoutes(webhookService: WebhookService) {
                     call.respond(HttpStatusCode.BadRequest, mapOf("error" to "URL is required"))
                     return@post
                 }
+                if (WebhookUrlGuard.blockedReason(request.url, resolveDns = false) != null) {
+                    call.respond(HttpStatusCode.BadRequest, mapOf("error" to "Webhook URL is not allowed"))
+                    return@post
+                }
                 val validEvents = request.events.filter { it in WebhookEvents.ALL }
                 if (validEvents.isEmpty()) {
                     call.respond(
@@ -105,6 +110,10 @@ fun Routing.configureWebhookRoutes(webhookService: WebhookService) {
                     val request = call.receive<PutWebhookRequest>()
                     if (request.url.isBlank()) {
                         call.respond(HttpStatusCode.BadRequest, mapOf("error" to "URL is required"))
+                        return@put
+                    }
+                    if (WebhookUrlGuard.blockedReason(request.url, resolveDns = false) != null) {
+                        call.respond(HttpStatusCode.BadRequest, mapOf("error" to "Webhook URL is not allowed"))
                         return@put
                     }
                     val validEvents = request.events.filter { it in WebhookEvents.ALL }

@@ -199,6 +199,16 @@ fun SettingsPage() {
                     activeTab = "roles"
                 }
             }
+            if (AppConfig.Features.enableAuditLogs) {
+                SettingsTab(
+                    themeMode,
+                    LocalizedStrings.auditLogsTab,
+                    "history",
+                    activeTab == "audit"
+                ) {
+                    activeTab = "audit"
+                }
+            }
         }
 
         // Tab content
@@ -222,6 +232,7 @@ fun SettingsPage() {
                 "import" -> ImportPanel()
                 "users" -> AdminUsersSettings(themeMode)
                 "roles" -> if (AppConfig.Features.enableRbac) RolesSettings(themeMode)
+                "audit" -> if (AppConfig.Features.enableAuditLogs) AuditLogSettings(themeMode)
             }
         }
     }

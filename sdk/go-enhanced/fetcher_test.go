@@ -7,16 +7,16 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/MaxLuxs/Flagent/sdk/go/api"
 	flagent "github.com/MaxLuxs/Flagent/sdk/go"
+	"github.com/MaxLuxs/Flagent/sdk/go/api"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
 
 func TestSnapshotFetcher(t *testing.T) {
-	t.Run("NewSnapshotFetcher", func(t *testing.T) {
+	t.Run("newSnapshotFetcher", func(t *testing.T) {
 		client, _ := flagent.NewClient("http://localhost:18000/api/v1")
-		f := NewSnapshotFetcher(client)
+		f := newSnapshotFetcher(client)
 		require.NotNil(t, f)
 	})
 
@@ -42,7 +42,7 @@ func TestSnapshotFetcher(t *testing.T) {
 		client, err := flagent.NewClient(server.URL)
 		require.NoError(t, err)
 
-		f := NewSnapshotFetcher(client)
+		f := newSnapshotFetcher(client)
 		ctx := context.Background()
 
 		snap, err := f.FetchSnapshot(ctx, 60000)
@@ -62,7 +62,7 @@ func TestSnapshotFetcher(t *testing.T) {
 		client, err := flagent.NewClient(server.URL)
 		require.NoError(t, err)
 
-		f := NewSnapshotFetcher(client)
+		f := newSnapshotFetcher(client)
 		ctx := context.Background()
 
 		_, err = f.FetchSnapshot(ctx, 60000)
