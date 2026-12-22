@@ -12,13 +12,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Change requests page lists the queue and lets an operator create, approve, reject, and apply a flag change
 - Environments page lists and creates environments; the navbar switcher filters flags by the selected environment
 
+### Security
+- `/docs` and `/openapi` require management auth when JWT is enabled
+
 ## [0.2.2] - 2026-12-22
 
 ### Security
 - Document accepted risk for distroless OS CVEs that still have no Debian trixie Fixed Version
 - SSE `/realtime/sse` and `/api/v1/realtime/sse` require management auth when JWT is enabled. JWT also accepts the `access_token` cookie so the console EventSource can connect
 - `POST /auth/login` returns 429 after repeated failures for the same email
-- `/docs` and `/openapi` require management auth when JWT is enabled
 
 ## [0.2.1] - 2026-12-22
 
