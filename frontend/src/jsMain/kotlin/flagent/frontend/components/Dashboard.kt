@@ -351,10 +351,6 @@ fun Dashboard(tenantViewModel: TenantViewModel? = null) {
                             }
                         }) {
                             Text("${LocalizedStrings.totalEvaluationsLabel}: ${overview.totalEvaluations} · ${LocalizedStrings.uniqueFlagsLabel}: ${overview.uniqueFlags}")
-                            lastMetricsRefreshMs?.let { ts ->
-                                val minAgo = ((currentTimeMillis() - ts) / 60_000).toInt().coerceAtLeast(0)
-                                Text(" · ${LocalizedStrings.dataUpdatedMinutesAgo(minAgo)}")
-                            }
                         }
                         Div({
                             style { display(DisplayStyle.Flex); gap(8.px) }
@@ -940,7 +936,7 @@ private fun StatsRow(themeMode: ThemeMode, stats: DashboardStats) {
     }) {
         StatCard(themeMode, LocalizedStrings.totalFlagsStat, stats.totalFlags.toString(), "flag", FlagentTheme.Primary)
         StatCard(themeMode, LocalizedStrings.enabled, stats.enabledFlags.toString(), "check_circle", FlagentTheme.Success)
-        StatCard(themeMode, LocalizedStrings.disabled, stats.disabledFlags.toString(), "cancel", FlagentTheme.Error)
+        StatCard(themeMode, LocalizedStrings.disabled, stats.disabledFlags.toString(), "toggle_off", FlagentTheme.Error)
         StatCard(themeMode, LocalizedStrings.withSegmentsStat, stats.flagsWithSegments.toString(), "dashboard", FlagentTheme.Secondary)
     }
 }

@@ -308,7 +308,10 @@ private fun TopNavbar(
                     Span(attrs = {
                         classes("app-nav-cmd-label")
                         style { opacity(0.9) }
-                    }) { Text("⌘K") }
+                    }) {
+                        val cmdLabel = if ((js("typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform)") as Boolean)) "⌘K" else "Ctrl+K"
+                        Text(cmdLabel)
+                    }
                 }
                 NavbarLink(AppConfig.docsUrl, "menu_book", flagent.frontend.i18n.LocalizedStrings.docs, themeMode, external = true)
                 NavbarLink(AppConfig.githubUrl, "code", flagent.frontend.i18n.LocalizedStrings.github, themeMode, external = true)

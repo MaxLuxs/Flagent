@@ -93,6 +93,11 @@ object LocalizedStrings {
         "zh" -> "创建开关"
         else -> "Create Flag"
     }
+    val createFlagHelp: String get() = when (currentLocale) {
+        "ru" -> "Создаёт boolean-флаг с вариантом on и rollout 100%. Включи его на следующей странице перед оценкой."
+        "zh" -> "创建一个带 on 变体、100% 放量的布尔开关。请在下一页启用后再做评估。"
+        else -> "Creates a boolean flag with variant on and 100% rollout. Enable it on the next page before evaluation."
+    }
     val createFirstFlag: String get() = when (currentLocale) {
         "ru" -> "Создай первый флаг"
         "zh" -> "创建第一个开关"
@@ -713,6 +718,11 @@ object LocalizedStrings {
         else -> "Entity Type:"
     }
 
+    val flagNotesPlaceholder: String get() = when (currentLocale) {
+        "ru" -> "Заметки в Markdown..."
+        "zh" -> "Markdown 备注..."
+        else -> "Enter markdown notes..."
+    }
     val flagNotes: String get() = when (currentLocale) {
         "ru" -> "Заметки по флагу"
         "zh" -> "开关备注"

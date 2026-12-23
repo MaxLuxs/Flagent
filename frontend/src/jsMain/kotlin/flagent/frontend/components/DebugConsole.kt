@@ -7,6 +7,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import flagent.frontend.api.ApiClient
 import flagent.frontend.components.Icon
+import flagent.frontend.components.common.ToggleSwitch
 import flagent.frontend.i18n.LocalizedStrings
 import flagent.frontend.state.LocalThemeMode
 import flagent.frontend.theme.FlagentTheme
@@ -279,27 +280,28 @@ private fun SingleEvaluationSection(initialFlagKey: String?) {
                             }
                         }
                     }
-                    if (loading.value || flagKey.value.isBlank()) {
+                    val evalDisabled = loading.value || flagKey.value.isBlank()
+                    if (evalDisabled) {
                         attr("disabled", "true")
                     }
                     style {
                         padding(10.px, 20.px)
-                        backgroundColor(FlagentTheme.Primary)
-                        color(Color.white)
-                        property("opacity", if (loading.value || flagKey.value.isBlank()) "0.45" else "1")
+                        backgroundColor(if (evalDisabled) FlagentTheme.inputBg(themeMode) else FlagentTheme.Primary)
+                        color(if (evalDisabled) FlagentTheme.textLight(themeMode) else Color.white)
                         border {
-                            width(0.px)
-                            style(LineStyle.None)
+                            width(1.px)
+                            style(LineStyle.Solid)
+                            color(if (evalDisabled) FlagentTheme.inputBorder(themeMode) else FlagentTheme.Primary)
                         }
                         borderRadius(FlagentTheme.RadiusControl)
-                        cursor(if (loading.value || flagKey.value.isBlank()) "not-allowed" else "pointer")
+                        cursor(if (evalDisabled) "not-allowed" else "pointer")
                         fontSize(14.px)
                         fontWeight("600")
                         display(DisplayStyle.Flex)
                         alignItems(AlignItems.Center)
                         gap(8.px)
                         property("transition", "all 0.2s")
-                        property("box-shadow", if (loading.value || flagKey.value.isBlank()) "none" else "0 2px 4px ${FlagentTheme.Shadow}")
+                        property("box-shadow", if (evalDisabled) "none" else "0 2px 4px ${FlagentTheme.Shadow}")
                     }
                     onMouseEnter {
                         if (!loading.value && flagKey.value.isNotBlank()) {
@@ -334,6 +336,7 @@ private fun SingleEvaluationSection(initialFlagKey: String?) {
                 Label {
                     Text(LocalizedStrings.flagKeyWithColon)
                     Input(InputType.Text) {
+                        attr("placeholder", LocalizedStrings.flagKeyPlaceholder)
                         value(flagKey.value)
                         onInput { event -> flagKey.value = event.value }
                         style {
@@ -432,18 +435,12 @@ private fun SingleEvaluationSection(initialFlagKey: String?) {
                         cursor("pointer")
                     }
                 }) {
-                    Label {
-                        Input(InputType.Checkbox) {
-                            checked(enableDebug.value)
-                            onChange { event ->
-                                enableDebug.value = event.target.checked
-                            }
-                            style {
-                                cursor("pointer")
-                            }
-                        }
-                        Span({ style { color(FlagentTheme.text(themeMode)) } }) { Text(LocalizedStrings.enableDebug) }
-                    }
+                    ToggleSwitch(
+                        checked = enableDebug.value,
+                        onCheckedChange = { enableDebug.value = it },
+                        label = LocalizedStrings.enableDebug,
+                        ariaLabel = LocalizedStrings.enableDebug
+                    )
                 }
             }
         }
@@ -781,18 +778,12 @@ private fun BatchEvaluationSection(initialFlagKey: String?) {
                         cursor("pointer")
                     }
                 }) {
-                    Label {
-                        Input(InputType.Checkbox) {
-                            checked(enableDebug.value)
-                            onChange { event ->
-                                enableDebug.value = event.target.checked
-                            }
-                            style {
-                                cursor("pointer")
-                            }
-                        }
-                        Span({ style { color(FlagentTheme.text(themeMode)) } }) { Text(LocalizedStrings.enableDebug) }
-                    }
+                    ToggleSwitch(
+                        checked = enableDebug.value,
+                        onCheckedChange = { enableDebug.value = it },
+                        label = LocalizedStrings.enableDebug,
+                        ariaLabel = LocalizedStrings.enableDebug
+                    )
                 }
             }
         }

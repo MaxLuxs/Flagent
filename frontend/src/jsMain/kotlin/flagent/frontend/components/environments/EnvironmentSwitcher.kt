@@ -11,7 +11,6 @@ import flagent.frontend.api.EnvironmentResponse
 import flagent.frontend.i18n.LocalizedStrings
 import flagent.frontend.state.LocalThemeMode
 import flagent.frontend.state.SelectedEnvironment
-import flagent.frontend.state.ThemeMode
 import flagent.frontend.theme.FlagentTheme
 import org.jetbrains.compose.web.css.*
 import org.jetbrains.compose.web.dom.*
@@ -24,7 +23,6 @@ fun EnvironmentSwitcher() {
     }
     val selected = SelectedEnvironment.id
     val themeMode = LocalThemeMode.current
-    val dark = themeMode == ThemeMode.Dark
     Select({
         classes("env-switcher")
         attr("aria-label", LocalizedStrings.environmentsNav)
@@ -37,9 +35,9 @@ fun EnvironmentSwitcher() {
             borderRadius(FlagentTheme.RadiusControl)
             border(1.px)
             property("border-style", "solid")
-            property("border-color", if (dark) "rgba(255,255,255,0.16)" else FlagentTheme.cardBorder(themeMode).toString())
-            backgroundColor(if (dark) FlagentTheme.Overlay else FlagentTheme.inputBg(themeMode))
-            color(if (dark) Color.white else FlagentTheme.text(themeMode))
+            property("border-color", FlagentTheme.inputBorder(themeMode).toString())
+            backgroundColor(FlagentTheme.inputBg(themeMode))
+            color(FlagentTheme.text(themeMode))
             fontSize(13.px)
             property("max-width", "160px")
         }
