@@ -224,11 +224,7 @@ validationTimeout = 5000
 
 ### Автоочистка
 
-`AiRolloutScheduler` чистит старые данные. Конфигурация:
-```bash
-export METRIC_RETENTION_DAYS=90
-export ANOMALY_RETENTION_DAYS=180
-```
+Сервер запускает `AiRolloutScheduler`, если не задано `FLAGENT_AI_ROLLOUT_SCHEDULER=false`. Раз в сутки удаляются метрики, алерты аномалий и история умного rollout старше 30 дней.
 
 ### Ручная очистка
 

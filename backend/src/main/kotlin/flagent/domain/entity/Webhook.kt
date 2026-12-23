@@ -23,7 +23,8 @@ object WebhookEvents {
     const val FLAG_ENABLED = "flag.enabled"
     const val FLAG_DISABLED = "flag.disabled"
     const val ANOMALY_DETECTED = "anomaly.detected"
+    const val CHANGE_REQUEST_PENDING = "change_request.pending"
 
     val ALL_FLAG_EVENTS = listOf(FLAG_CREATED, FLAG_UPDATED, FLAG_DELETED, FLAG_ENABLED, FLAG_DISABLED)
-    val ALL = ALL_FLAG_EVENTS + ANOMALY_DETECTED
+    val ALL = ALL_FLAG_EVENTS + ANOMALY_DETECTED + CHANGE_REQUEST_PENDING
 }

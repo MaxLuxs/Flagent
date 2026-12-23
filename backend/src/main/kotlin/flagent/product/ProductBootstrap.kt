@@ -55,8 +55,10 @@ import flagent.product.route.configureRbacRoutes
 import flagent.product.route.configureSlackRoutes
 import flagent.product.route.configureSmartRolloutRoutes
 import flagent.product.route.ssoRoutes
+import flagent.product.service.AiRolloutScheduler
 import flagent.product.service.AnomalyDetectionService
 import flagent.product.service.AuditLogService
+import flagent.product.service.ChangeRequestNotifier
 import flagent.product.service.ChangeRequestService
 import flagent.product.service.ExperimentInsightsService
 import flagent.product.service.MetricsCollectionService
@@ -68,6 +70,7 @@ import flagent.product.service.SsoService
 import io.ktor.server.application.Application
 import io.ktor.server.application.ApplicationCall
 import io.ktor.server.auth.AuthenticationConfig
+import flagent.service.WebhookService
 import io.ktor.server.routing.Routing
 import kotlinx.coroutines.runBlocking
 import mu.KotlinLogging
@@ -81,6 +84,14 @@ private val logger = KotlinLogging.logger {}
  * No license gate.
  */
 object ProductBootstrap {
+    @Volatile
+    private var rolloutScheduler: AiRolloutScheduler? = null
+
+    fun stop() {
+        rolloutScheduler?.stop()
+        rolloutScheduler = null
+    }
+
     fun configureAuthentication(config: AuthenticationConfig) {
         config.addSsoJwtBearer()
     }
@@ -128,7 +139,7 @@ object ProductBootstrap {
         RbacMiddleware(rbacService).configure(application)
     }
 
-    fun configureRoutes(routing: Routing, context: EnterpriseBackendContext) {
+    fun configureRoutes(routing: Routing, context: EnterpriseBackendContext, webhookService: WebhookService? = null) {
         val tenantRepository = TenantRepository(context)
         val ssoRepository = SsoRepository(context)
         val anomalyAlertRepository = AnomalyAlertRepository(context)
@@ -155,7 +166,23 @@ object ProductBootstrap {
         )
         val metricsCollectionService = MetricsCollectionService(metricsRepository)
         val experimentInsightsService = ExperimentInsightsService(metricsRepository)
-        val changeRequestService = ChangeRequestService(ChangeRequestRepository(context), coreDeps)
+        val changeRequestService = ChangeRequestService(
+            ChangeRequestRepository(context),
+            coreDeps,
+            notifier = ChangeRequestNotifier { cr ->
+                slackNotificationService?.sendChangeRequestPending(cr)
+                webhookService?.dispatchChangeRequestPending(cr)
+            }
+        )
+        if (EnterpriseConfig.aiRolloutSchedulerEnabled && rolloutScheduler == null) {
+            val scheduler = AiRolloutScheduler(
+                anomalyDetectionService,
+                smartRolloutService,
+                metricsCollectionService
+            )
+            scheduler.start()
+            rolloutScheduler = scheduler
+        }
         val projectService = ProjectService(ProjectRepository(context))
 
         routing.configureChangeRequestRoutes(changeRequestService)

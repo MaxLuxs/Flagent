@@ -202,7 +202,8 @@ fun ChangeRequestsPage() {
                         }
                     }) {
                         Span({ style { fontSize(14.px); color(FlagentTheme.text(themeMode)) } }) {
-                            Text("#${cr.id} · flag ${cr.flagId} · ${cr.status} · ${cr.createdBy}")
+                            val statusLabel = if (cr.expired) LocalizedStrings.changeRequestsExpired else cr.status
+                            Text("#${cr.id} · flag ${cr.flagId} · $statusLabel · ${cr.createdBy}")
                         }
                         Div({
                             style {
@@ -222,7 +223,7 @@ fun ChangeRequestsPage() {
                                 if (cr.status == "PENDING") {
                                     val ownRequest = currentEmail != null &&
                                         cr.createdBy.equals(currentEmail, ignoreCase = true)
-                                    if (!ownRequest) {
+                                    if (!ownRequest && !cr.expired) {
                                         ActionButton(LocalizedStrings.changeRequestsApprove) {
                                             act { ApiClient.approveChangeRequest(cr.id) }
                                         }
@@ -231,7 +232,7 @@ fun ChangeRequestsPage() {
                                         act { ApiClient.rejectChangeRequest(cr.id) }
                                     }
                                 }
-                                if (cr.status == "APPROVED") {
+                                if (cr.status == "APPROVED" && !cr.expired) {
                                     ActionButton(LocalizedStrings.changeRequestsApply) {
                                         act { ApiClient.applyChangeRequest(cr.id) }
                                     }

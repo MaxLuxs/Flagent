@@ -52,6 +52,33 @@ class SlackNotificationService(
         }
     }
 
+    fun sendChangeRequestPending(cr: flagent.product.domain.entity.ChangeRequest) {
+        if (!enabled || webhookUrl.isNullOrBlank()) return
+        scope.launch {
+            try {
+                sendSlackMessage(
+                    SlackMessage(
+                        text = "Change request #${cr.id} for flag ${cr.flagId} is waiting for approval",
+                        blocks = listOf(
+                            SlackBlock(
+                                "section",
+                                text = SlackText(
+                                    "mrkdwn",
+                                    "*Change request #${cr.id}* for flag `${cr.flagId}` is waiting for approval.\nCreated by `${cr.createdBy}`."
+                                )
+                            )
+                        ),
+                        username = username,
+                        channel = channel
+                    )
+                )
+                logger.info("Sent pending change request to Slack: id=${cr.id}, flag=${cr.flagId}")
+            } catch (e: Exception) {
+                logger.error("Failed to send pending change request to Slack", e)
+            }
+        }
+    }
+
     fun sendRolloutNotification(config: SmartRolloutConfig, decision: RolloutDecision, flagKey: String) {
         if (!enabled || webhookUrl.isNullOrBlank()) return
         if (decision.action != RolloutDecision.Action.ROLLBACK && decision.action != RolloutDecision.Action.FAIL && !config.notifyOnIncrement) return

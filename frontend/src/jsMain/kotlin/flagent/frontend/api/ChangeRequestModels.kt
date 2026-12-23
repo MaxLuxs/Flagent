@@ -27,7 +27,8 @@ data class ChangeRequestResponse(
     val changes: String,
     val approvedBy: String? = null,
     val approvedAt: Long? = null,
-    val createdAt: Long
+    val createdAt: Long,
+    val expired: Boolean = false
 )
 
 @Serializable

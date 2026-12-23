@@ -18,7 +18,10 @@ import kotlinx.serialization.json.jsonPrimitive
  */
 class ChangeRequestService(
     private val repository: IChangeRequestRepository,
-    private val coreDependencies: CoreDependencies?
+    private val coreDependencies: CoreDependencies?,
+    private val notifier: ChangeRequestNotifier? = null,
+    private val ttlMs: Long = flagent.product.config.EnterpriseConfig.changeRequestTtlHours * 3_600_000L,
+    private val now: () -> Long = { System.currentTimeMillis() }
 ) {
 
     suspend fun create(tenantId: Long?, flagId: Int, createdBy: String, changesJson: String, status: ChangeRequestStatus = ChangeRequestStatus.PENDING): ChangeRequest {
@@ -28,9 +31,18 @@ class ChangeRequestService(
             status = status,
             createdBy = createdBy,
             changesJson = changesJson,
-            createdAt = System.currentTimeMillis()
+            createdAt = now()
         )
-        return repository.save(cr)
+        val saved = repository.save(cr)
+        if (saved.status == ChangeRequestStatus.PENDING) {
+            notifier?.onPending(saved)
+        }
+        return saved
+    }
+
+    fun isExpired(cr: ChangeRequest): Boolean {
+        if (cr.status != ChangeRequestStatus.PENDING && cr.status != ChangeRequestStatus.APPROVED) return false
+        return now() - cr.createdAt > ttlMs
     }
 
     suspend fun findById(id: Long, tenantId: Long?): ChangeRequest? =
@@ -42,6 +54,7 @@ class ChangeRequestService(
     suspend fun approve(id: Long, tenantId: Long?, approvedBy: String): ChangeRequest? {
         val cr = repository.findById(id, tenantId) ?: return null
         if (cr.status != ChangeRequestStatus.PENDING) return null
+        if (isExpired(cr)) throw ChangeRequestExpiredException()
         if (isSelfApproval(cr.createdBy, approvedBy)) {
             throw SelfApprovalException()
         }
@@ -62,6 +75,7 @@ class ChangeRequestService(
     suspend fun apply(id: Long, tenantId: Long?): Result<Unit> {
         val cr = repository.findById(id, tenantId) ?: return Result.failure(IllegalArgumentException("Change request not found"))
         if (cr.status != ChangeRequestStatus.APPROVED) return Result.failure(IllegalArgumentException("Change request must be approved to apply"))
+        if (isExpired(cr)) return Result.failure(ChangeRequestExpiredException())
         val deps = coreDependencies ?: return Result.failure(IllegalArgumentException("Core dependencies not available"))
         val flagRepo = deps.getFlagRepository() ?: return Result.failure(IllegalArgumentException("Flag repository not available"))
         val flag = flagRepo.findById(cr.flagId) ?: return Result.failure(IllegalArgumentException("Flag ${cr.flagId} not found"))
@@ -116,6 +130,12 @@ class ChangeRequestService(
 }
 
 class SelfApprovalException : IllegalArgumentException("Cannot approve own change request")
+
+class ChangeRequestExpiredException : IllegalArgumentException("Change request expired")
+
+fun interface ChangeRequestNotifier {
+    fun onPending(cr: ChangeRequest)
+}
 
 private data class ParsedChange(
     val field: String,

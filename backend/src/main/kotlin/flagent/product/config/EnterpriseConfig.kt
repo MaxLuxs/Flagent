@@ -20,6 +20,13 @@ object EnterpriseConfig {
 
     val slackEnabled: Boolean =
         System.getenv("FLAGENT_SLACK_ENABLED")?.toBoolean() ?: false
+
+    /** Pending and approved change requests older than this cannot be approved or applied. */
+    val changeRequestTtlHours: Long =
+        System.getenv("FLAGENT_CHANGE_REQUEST_TTL_HOURS")?.toLongOrNull()?.takeIf { it > 0 } ?: 168
+
+    val aiRolloutSchedulerEnabled: Boolean =
+        System.getenv("FLAGENT_AI_ROLLOUT_SCHEDULER")?.toBoolean() ?: true
     val slackWebhookUrl: String = System.getenv("FLAGENT_SLACK_WEBHOOK_URL") ?: ""
     val slackChannel: String? = System.getenv("FLAGENT_SLACK_CHANNEL")
 

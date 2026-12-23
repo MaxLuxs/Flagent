@@ -31,9 +31,10 @@ class WebhookTest {
 
     @Test
     fun `WebhookEvents ALL contains all flag events and anomaly`() {
-        assertEquals(6, WebhookEvents.ALL.size)
+        assertEquals(7, WebhookEvents.ALL.size)
         assertTrue(WebhookEvents.ALL.contains(WebhookEvents.FLAG_CREATED))
         assertTrue(WebhookEvents.ALL.contains(WebhookEvents.ANOMALY_DETECTED))
+        assertTrue(WebhookEvents.ALL.contains(WebhookEvents.CHANGE_REQUEST_PENDING))
     }
 
     @Test
