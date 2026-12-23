@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-23
+
+### Changed
+- README, getting started, and the SDK pages describe the JVM OpenFeature provider and the `@FeatureFlag` class selector
+- Getting started evaluates flags with `Flagent.builder()` and the official OpenFeature Kotlin API
+- Swift feature-flag macros are documented as a design note; no macro ships in this release
+
 ## [0.5.0] - 2026-12-23
 
 ### Added
@@ -179,7 +186,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Security
 - Added CodeQL security scanning workflow
 
-[Unreleased]: https://github.com/MaxLuxs/Flagent/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/MaxLuxs/Flagent/compare/v0.5.1...HEAD
+[0.5.1]: https://github.com/MaxLuxs/Flagent/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/MaxLuxs/Flagent/compare/v0.4.1...v0.5.0
 [0.4.1]: https://github.com/MaxLuxs/Flagent/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/MaxLuxs/Flagent/compare/v0.2.1...v0.4.0

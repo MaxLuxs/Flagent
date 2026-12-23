@@ -31,11 +31,11 @@ describe('HealthApi', () => {
     const api = new HealthApi(config, 'https://api.example.com/api/v1', mockAxios);
 
     (mockAxios.request as jest.Mock).mockResolvedValue({
-      data: { version: '0.5.0' },
+      data: { version: '0.5.1' },
       status: 200,
     });
 
     const result = await api.getInfo();
-    expect(result.data.version).toBe('0.5.0');
+    expect(result.data.version).toBe('0.5.1');
   });
 });

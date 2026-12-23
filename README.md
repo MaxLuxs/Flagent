@@ -93,7 +93,8 @@ Compose fails if those variables are unset. See [docker-compose.yml](docker-comp
 | Go | [sdk/go-enhanced](sdk/go-enhanced/README.md) |
 | Dart / Flutter | [sdk/flutter-enhanced](sdk/flutter-enhanced/README.md) |
 | OpenFeature Java provider | [sdk/java-openfeature](sdk/java-openfeature/README.md) |
-| Kotlin OpenFeature-style client | [sdk/kotlin-openfeature](sdk/kotlin-openfeature/README.md) (experimental facade, not the official OpenFeature SDK) |
+| Kotlin OpenFeature provider | [sdk/kotlin-openfeature](sdk/kotlin-openfeature/README.md) (JVM uses the official OpenFeature Kotlin SDK) |
+| `@FeatureFlag` selector | [docs/guides/feature-flag-selection.md](docs/guides/feature-flag-selection.md) |
 
 JS, Python, and Dart packages are not on npm, PyPI, or pub.dev yet. Build them from this repo or use the release assets.
 

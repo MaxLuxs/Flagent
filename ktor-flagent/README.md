@@ -18,7 +18,7 @@ Ktor плагин для функциональности Flagent - feature flag
 
 ```kotlin
 dependencies {
-    implementation("com.flagent:ktor-flagent:0.5.0")
+    implementation("com.flagent:ktor-flagent:0.5.1")
 }
 ```
 

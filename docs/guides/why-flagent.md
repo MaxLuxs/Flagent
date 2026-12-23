@@ -6,7 +6,7 @@ A short guide to Flagent's value proposition and how it compares to other featur
 
 - **Kotlin and Ktor** — The API and admin UI are written in Kotlin. SDKs exist for Kotlin, Java, JavaScript, Swift, Python, Go, and Dart.
 - **Self-hosted** — Your data stays on your infrastructure. Deploy on-premise or in your own cloud.
-- **OpenFeature** — A Java provider implements the OpenFeature SDK. The Kotlin module is an experimental OpenFeature-style facade, not the official OpenFeature API.
+- **OpenFeature** — The Java provider implements the OpenFeature SDK. On the JVM, `FlagentOfficialProvider` implements the official OpenFeature Kotlin SDK. Other Kotlin Multiplatform targets use the Flagent client in the same module.
 - **One platform** — Feature flags, A/B experiments, analytics events, evaluation counts, and crash ingestion in a single UI and API.
 - **Self-hosted product features** — Smart Rollout, Anomaly Detection, OAuth/OIDC SSO, RBAC, audit log, Slack alerts, projects, and environments ship in the public build.
 

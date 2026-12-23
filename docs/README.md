@@ -48,6 +48,7 @@ Feature flags, A/B testing, dynamic configuration. Documentation index.
 | Trunk-Based Development | [Guide](guides/trunk-based-development.md) |
 | Build-Time Verification | [Guide](guides/build-time-verification.md) |
 | Declarative UI | [Guide](guides/declarative-ui.md) |
+| Feature flag selection | [Guide](guides/feature-flag-selection.md) |
 | VS Code Extension | [Guide](guides/vscode-extension.md) |
 | Publishing | [Guide](guides/publishing.md) |
 | Roadmap | [Guide](guides/roadmap.md) |

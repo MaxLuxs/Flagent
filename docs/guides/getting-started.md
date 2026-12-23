@@ -149,7 +149,7 @@ Evaluate the flag from your app. Pick your platform (anchors): [Kotlin](#kotlin)
 
 ```kotlin
 dependencies {
-    implementation("com.flagent:kotlin-enhanced:0.5.0")
+    implementation("com.flagent:kotlin-enhanced:0.5.1")
 }
 ```
 
@@ -164,26 +164,23 @@ runBlocking {
 }
 ```
 
-**Optional: OpenFeature client:**
+**Optional: official OpenFeature Kotlin SDK (JVM):**
 
-If you prefer an OpenFeature-style API, use the multiplatform `kotlin-openfeature`
-module on top of the same backend:
+`kotlin-openfeature` is built from this repo. It is not published to GitHub Packages yet.
 
 ```kotlin
-val provider = FlagentOpenFeatureProvider(
-    FlagentOpenFeatureConfig(baseUrl = "http://localhost:18000/api/v1")
+OpenFeatureAPI.setProviderAndWait(
+    FlagentOfficialProvider(FlagentOpenFeatureConfig(baseUrl = "http://localhost:18000/api/v1"))
 )
-val ofClient = DefaultOpenFeatureClient(provider)
-
-val enabled = ofClient.getBooleanValue(
-    key = "my_first_flag",
-    defaultValue = false,
-    context = EvaluationContext(targetingKey = "user123")
-)
+OpenFeatureAPI.setEvaluationContextAndWait(ImmutableContext("user123"))
+val enabled = OpenFeatureAPI.getClient().getBooleanValue("my_first_flag", false)
 ```
 
-See `sdk/kotlin-openfeature/README.md` and the Android sample (`samples/android`)
-for a full example of this integration.
+See `sdk/kotlin-openfeature/README.md` and `samples/kotlin`. Other Kotlin Multiplatform targets keep `FlagentOpenFeatureProvider` in the same module.
+
+**Optional: pick a class with `@FeatureFlag`:**
+
+Mark one class `enabled = true` and one `enabled = false` on the same interface. KSP generates `FeatureFlagBindings`. See [feature-flag-selection.md](feature-flag-selection.md) and `samples/kotlin-feature-flags`.
 
 **Verify in Debug Console:** Open [Debug Console](frontend-ui.md#evaluation--debug-console) in the UI (sidebar → Debug Console), enter flag key `my_first_flag` and entity ID `user123`, then click Evaluate.
 
@@ -193,7 +190,7 @@ for a full example of this integration.
 
 **Install:**
 ```kotlin
-implementation("com.flagent:ktor-flagent:0.5.0")
+implementation("com.flagent:ktor-flagent:0.5.1")
 ```
 
 **Minimal code:**
@@ -216,7 +213,7 @@ val result = client?.evaluate(EvaluationRequest(flagKey = "my_first_flag", entit
 
 **Install:**
 ```kotlin
-implementation("com.flagent:flagent-spring-boot-starter:0.5.0")
+implementation("com.flagent:flagent-spring-boot-starter:0.5.1")
 ```
 
 **Minimal code (e.g. in a controller):**
@@ -276,7 +273,7 @@ asyncio.run(main())
 
 **Install (Swift Package Manager):**
 ```swift
-.package(url: "https://github.com/MaxLuxs/Flagent.git", from: "0.5.0")
+.package(url: "https://github.com/MaxLuxs/Flagent.git", from: "0.5.1")
 ```
 
 **Minimal code:**
@@ -561,7 +558,7 @@ Use the version from the root [`VERSION`](https://github.com/MaxLuxs/Flagent/blo
 
 ```kotlin
 dependencies {
-    implementation("com.flagent:kotlin-enhanced:0.5.0")
+    implementation("com.flagent:kotlin-enhanced:0.5.1")
 }
 ```
 
@@ -599,7 +596,7 @@ const client = new FlagentClient({
 
 ```swift
 // Package.swift
-.package(url: "https://github.com/MaxLuxs/Flagent.git", from: "0.5.0")
+.package(url: "https://github.com/MaxLuxs/Flagent.git", from: "0.5.1")
 ```
 
 ```swift
@@ -665,6 +662,8 @@ Docker image includes UI. If you see only Swagger at /docs, ensure you use the l
 - **[Architecture](../architecture/backend.md)** - Understand how Flagent works
 - **[Use Cases](use-cases.md)** - See real-world examples
 - **[Examples](../examples/README.md)** - Code examples for common scenarios
+- **[Feature flag selection](feature-flag-selection.md)** - `@FeatureFlag` and the generated class selector
+- **[OpenFeature Kotlin provider](../../sdk/kotlin-openfeature/README.md)** - official OpenFeature Kotlin SDK on the JVM
 
 ## Troubleshooting
 

@@ -61,7 +61,7 @@ fun LandingFooter() {
                 }) {
                     Text(
                         "Flagent reduces release risk and drives innovation: ship behind flags, roll back in one click without redeploying, and run A/B tests with type-safe SDKs. " +
-                            "Open source, self-host free, with an OpenFeature-style Kotlin Multiplatform client when you want vendor-agnostic integration."
+                            "Open source, self-host free, with a JVM provider for the official OpenFeature Kotlin SDK when you want vendor-agnostic integration."
                     )
                 }
                 Div(attrs = {

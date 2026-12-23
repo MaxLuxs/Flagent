@@ -14,7 +14,7 @@ Enhanced Kotlin client library for Flagent API with caching, management, and con
 
 ## Installation
 
-Published JVM artifacts are on GitHub Packages and need a GitHub token with `read:packages`. They are not on Maven Central yet. Use the version from the [latest release](https://github.com/MaxLuxs/Flagent/releases) (`0.5.0` at the time of writing).
+Published JVM artifacts are on GitHub Packages and need a GitHub token with `read:packages`. They are not on Maven Central yet. Use the version from the [latest release](https://github.com/MaxLuxs/Flagent/releases) (`0.5.1` at the time of writing).
 
 ```kotlin
 repositories {
@@ -28,7 +28,7 @@ repositories {
 }
 
 dependencies {
-    implementation("com.flagent:kotlin-enhanced:0.5.0")
+    implementation("com.flagent:kotlin-enhanced:0.5.1")
 }
 ```
 
