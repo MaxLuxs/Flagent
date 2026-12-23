@@ -9,6 +9,8 @@ FLAGENT_MCP_ENABLED=true
 FLAGENT_MCP_PATH=/mcp
 ```
 
+When JWT is on, `/mcp` requires the same management credential as flag CRUD. Write tools stay behind that check.
+
 When running in **eval-only mode** (`FLAGENT_EVAL_ONLY_MODE=true`), the server only exposes read and evaluate tools; `create_flag` and `update_flag` are not registered.
 
 ## Tools

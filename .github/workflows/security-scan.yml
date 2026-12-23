@@ -102,6 +102,15 @@ jobs:
           output: 'trivy-results.sarif'
           severity: 'CRITICAL,HIGH'
 
+      - name: Fail on Critical findings
+        uses: aquasecurity/trivy-action@master
+        with:
+          image-ref: 'flagent:${{ github.sha }}'
+          format: 'table'
+          exit-code: '1'
+          severity: 'CRITICAL'
+          ignore-unfixed: false
+
       - name: Upload Trivy Results to GitHub Security
         uses: github/codeql-action/upload-sarif@v4
         if: hashFiles('trivy-results.sarif') != ''

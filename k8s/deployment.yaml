@@ -17,6 +17,10 @@ spec:
         app: flagent
         component: server
     spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        fsGroup: 65532
       containers:
       - name: flagent
         image: ghcr.io/maxluxs/flagent:v0.4.0
@@ -54,7 +58,7 @@ spec:
         - name: FLAGENT_DB_DBDRIVER
           value: "postgres"
         - name: FLAGENT_DB_DBCONNECTIONSTR
-          value: "jdbc:postgresql://$(FLAGENT_DB_HOST):$(FLAGENT_DB_PORT)/$(FLAGENT_DB_DATABASE)?user=$(FLAGENT_DB_USER)&password=$(FLAGENT_DB_PASSWORD)&sslmode=disable"
+          value: "jdbc:postgresql://$(FLAGENT_DB_HOST):$(FLAGENT_DB_PORT)/$(FLAGENT_DB_DATABASE)?user=$(FLAGENT_DB_USER)&password=$(FLAGENT_DB_PASSWORD)&sslmode=require"
         - name: FLAGENT_EVALCACHE_REFRESHINTERVAL
           value: "60000"
         - name: FLAGENT_JWT_AUTH_ENABLED
@@ -85,7 +89,7 @@ spec:
             cpu: "1000m"
         livenessProbe:
           httpGet:
-            path: /api/v1/health
+            path: /api/v1/live
             port: 18000
           initialDelaySeconds: 30
           periodSeconds: 10
@@ -93,7 +97,7 @@ spec:
           failureThreshold: 3
         readinessProbe:
           httpGet:
-            path: /api/v1/health
+            path: /api/v1/ready
             port: 18000
           initialDelaySeconds: 15
           periodSeconds: 5

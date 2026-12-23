@@ -2,6 +2,7 @@ package flagent.route
 
 import com.sun.management.HotSpotDiagnosticMXBean
 import flagent.config.AppConfig
+import flagent.middleware.withManagementAuth
 import io.ktor.http.ContentType
 import io.ktor.http.HttpStatusCode
 import io.ktor.server.response.respond
@@ -29,6 +30,7 @@ fun Routing.configureProfilingRoutes() {
         return
     }
 
+    withManagementAuth {
     route("/debug/pprof") {
         // Heap dump endpoint
         get("/heap") {
@@ -151,5 +153,6 @@ fun Routing.configureProfilingRoutes() {
                 )
             }
         }
+    }
     }
 }

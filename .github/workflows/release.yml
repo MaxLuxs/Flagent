@@ -90,9 +90,75 @@ jobs:
           (cd sdk/swift-enhanced && swift build && swift test)
           (cd sdk/swift-debug-ui && swift build && swift test)
 
+  load-test-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_DB: flagent
+          POSTGRES_USER: flagent
+          POSTGRES_PASSWORD: flagent
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        ports:
+          - 5432:5432
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '25'
+          distribution: 'temurin'
+          cache: gradle
+      - run: chmod +x gradlew
+      - run: ./gradlew :backend:shadowJar -x test --no-daemon
+      - name: Start Flagent
+        env:
+          PORT: 8000
+          FLAGENT_DB_DBDRIVER: postgresql
+          FLAGENT_DB_DBCONNECTIONSTR: jdbc:postgresql://localhost:5432/flagent?user=flagent&password=flagent
+          FLAGENT_ALLOW_INSECURE_DEFAULTS: "true"
+          DB_POOL_SIZE: "100"
+        run: |
+          java -jar backend/build/libs/backend-all.jar > flagent.log 2>&1 &
+          echo $! > flagent.pid
+          for i in {1..30}; do
+            if curl -sf http://localhost:8000/api/v1/ready > /dev/null; then
+              break
+            fi
+            sleep 2
+          done
+          curl -sf http://localhost:8000/api/v1/ready
+      - name: Seed flags
+        run: |
+          for i in 1 2 3 4 5; do
+            curl -s -X POST http://localhost:8000/api/v1/flags \
+              -H "Content-Type: application/json" \
+              -d "{\"key\":\"test_flag_$i\",\"description\":\"Load test flag $i\",\"enabled\":true}"
+          done
+      - name: Install k6
+        run: |
+          curl -fsSL https://dl.k6.io/key.gpg | sudo gpg --dearmor -o /usr/share/keyrings/k6-archive-keyring.gpg
+          echo "deb [signed-by=/usr/share/keyrings/k6-archive-keyring.gpg] https://dl.k6.io/deb stable main" | sudo tee /etc/apt/sources.list.d/k6.list
+          sudo apt-get update
+          sudo apt-get install -y k6
+      - name: Evaluation load test
+        run: |
+          k6 run infrastructure/load-tests/evaluation-load-test.js \
+            -e EVAL_VUS=200 -e EVAL_DURATION=15s \
+            -e BASE_URL=http://localhost:8000 \
+            --no-thresholds
+          k6 run infrastructure/load-tests/evaluation-load-test.js \
+            -e EVAL_VUS=200 -e EVAL_DURATION=30s \
+            -e BASE_URL=http://localhost:8000
+
   build-and-release:
     runs-on: ubuntu-latest
-    needs: [release-validation, release-validation-android, release-validation-swift]
+    needs: [release-validation, release-validation-android, release-validation-swift, load-test-gate]
     steps:
       - name: Check out source code
         uses: actions/checkout@v4
@@ -203,6 +269,13 @@ jobs:
         id: tag
         run: echo "VERSION=${GITHUB_REF#refs/tags/}" >> "$GITHUB_OUTPUT"
       
+      - name: Generate SBOM
+        uses: anchore/sbom-action@v0
+        with:
+          path: backend/build/libs
+          format: spdx-json
+          output-file: flagent-sbom.spdx.json
+
       - name: Create Release
         uses: softprops/action-gh-release@v2
         with:
@@ -231,5 +304,6 @@ jobs:
             flagent-swift-debug-ui-sdk-*.tar.gz
             flagent-dart-sdk-*.tar.gz
             flagent-flutter-enhanced-sdk-*.tar.gz
+            flagent-sbom.spdx.json
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

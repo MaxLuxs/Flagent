@@ -63,13 +63,13 @@ nodeSelector: {}
 ## Security context
 securityContext:
   runAsNonRoot: true
-  runAsUser: 1000
-  fsGroup: 1000
+  runAsUser: 65532
+  fsGroup: 65532
 
 ## Liveness and readiness probes
 livenessProbe:
   httpGet:
-    path: /api/v1/health
+    path: /api/v1/live
     port: 18000
   initialDelaySeconds: 30
   periodSeconds: 10
@@ -78,7 +78,7 @@ livenessProbe:
 
 readinessProbe:
   httpGet:
-    path: /api/v1/health
+    path: /api/v1/ready
     port: 18000
   initialDelaySeconds: 15
   periodSeconds: 5
@@ -99,6 +99,8 @@ config:
     name: "flagent"
     user: "flagent"
     password: ""
+    # Bundled Postgres has no TLS. Prod installs set this to require.
+    sslMode: "disable"
     maxPoolSize: 10
     
   ## Eval cache configuration

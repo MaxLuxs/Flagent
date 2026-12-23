@@ -13,7 +13,6 @@ import io.ktor.server.auth.Authentication
 import io.ktor.server.request.header
 import io.ktor.server.request.path
 import io.ktor.server.response.respond
-import java.security.MessageDigest
 
 /**
  * /docs and /openapi stay public when JWT is off.
@@ -41,7 +40,7 @@ suspend fun ApplicationCall.allowDocs(): Boolean {
 
 private fun ApplicationCall.hasDocsCredential(): Boolean {
     val adminKey = request.header("X-Admin-Key")?.trim().orEmpty()
-    if (adminKey.isNotBlank() && AppConfig.adminApiKey.isNotBlank() && keysEqual(AppConfig.adminApiKey, adminKey)) {
+    if (adminKey.isNotBlank() && (keysEqual(AppConfig.adminApiKey, adminKey) || keysEqual(AppConfig.adminApiKeyPrevious, adminKey))) {
         return true
     }
     val bearer = request.header(HttpHeaders.Authorization)
@@ -53,7 +52,8 @@ private fun ApplicationCall.hasDocsCredential(): Boolean {
 }
 
 private fun keysEqual(expected: String, provided: String): Boolean {
+    if (expected.isBlank()) return false
     val a = expected.toByteArray(Charsets.UTF_8)
     val b = provided.toByteArray(Charsets.UTF_8)
-    return a.size == b.size && MessageDigest.isEqual(a, b)
+    return a.size == b.size && java.security.MessageDigest.isEqual(a, b)
 }

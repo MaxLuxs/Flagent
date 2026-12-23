@@ -30,6 +30,7 @@ fun Application.configurePrometheusMetrics() {
 
     routing {
         get(AppConfig.prometheusPath) {
+            if (!call.allowDocs()) return@get
             call.respond(appMicrometerRegistry.scrape())
         }
     }

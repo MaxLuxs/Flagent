@@ -65,7 +65,7 @@ object AppConfig {
         ))
     val dbConnectionStr: String = System.getenv("FLAGENT_DB_DBCONNECTIONSTR") ?: "flagent.sqlite"
     val dbConnectionDebug: Boolean =
-        System.getenv("FLAGENT_DB_DBCONNECTION_DEBUG")?.toBoolean() ?: true
+        System.getenv("FLAGENT_DB_DBCONNECTION_DEBUG")?.toBoolean() ?: false
     val dbConnectionRetryAttempts: UInt =
         System.getenv("FLAGENT_DB_DBCONNECTION_RETRY_ATTEMPTS")?.toUIntOrNull() ?: 9u
     val dbConnectionRetryDelay: Duration =
@@ -273,6 +273,8 @@ object AppConfig {
         System.getenv("FLAGENT_JWT_AUTH_WHITELIST_PATHS")?.split(",")?.map { it.trim() }
             ?: listOf(
                 "${ApiConstants.API_BASE_PATH}/health",
+                "${ApiConstants.API_BASE_PATH}/live",
+                "${ApiConstants.API_BASE_PATH}/ready",
                 "${ApiConstants.API_BASE_PATH}/evaluation",
                 "${ApiConstants.API_BASE_PATH}/integrations/github/webhook",
                 "/static"
@@ -312,6 +314,8 @@ object AppConfig {
         System.getenv("FLAGENT_BASIC_AUTH_WHITELIST_PATHS")?.split(",")?.map { it.trim() }
             ?: listOf(
                 "${ApiConstants.API_BASE_PATH}/health",
+                "${ApiConstants.API_BASE_PATH}/live",
+                "${ApiConstants.API_BASE_PATH}/ready",
                 "${ApiConstants.API_BASE_PATH}/evaluation",
                 "${ApiConstants.API_BASE_PATH}/integrations/github/webhook"
             )
@@ -332,6 +336,22 @@ object AppConfig {
     val adminPassword: String = System.getenv("FLAGENT_ADMIN_PASSWORD") ?: ""
     val adminPasswordHash: String = System.getenv("FLAGENT_ADMIN_PASSWORD_HASH") ?: ""
     val adminApiKey: String = System.getenv("FLAGENT_ADMIN_API_KEY") ?: ""
+    val adminApiKeyPrevious: String = System.getenv("FLAGENT_ADMIN_API_KEY_PREVIOUS") ?: ""
+
+    /** Comma-separated IPv4 addresses or CIDR blocks. Empty disables the admin allowlist. */
+    val adminIpAllowlist: List<String> =
+        System.getenv("FLAGENT_ADMIN_IP_ALLOWLIST")
+            ?.split(",")
+            ?.map { it.trim() }
+            ?.filter { it.isNotEmpty() }
+            ?: emptyList()
+
+    /** Requests per client IP per minute on evaluation routes. 0 disables the limit. */
+    val evalRateLimitPerMinute: Int =
+        System.getenv("FLAGENT_EVAL_RATE_LIMIT_PER_MINUTE")?.toIntOrNull() ?: 0
+
+    val newsletterEnabled: Boolean =
+        System.getenv("FLAGENT_NEWSLETTER_ENABLED")?.toBoolean() ?: false
 
     val loginMaxFailures: Int =
         System.getenv("FLAGENT_LOGIN_MAX_FAILURES")?.toIntOrNull() ?: 5
@@ -347,6 +367,7 @@ object AppConfig {
 
     /** Optional client ingest key for POST /crashes, /metrics, /analytics/events when JWT is on. */
     val ingestKey: String = System.getenv("FLAGENT_INGEST_KEY") ?: ""
+    val ingestKeyPrevious: String = System.getenv("FLAGENT_INGEST_KEY_PREVIOUS") ?: ""
 
     // Local-only escape hatch for empty or default admin password / placeholder JWT secrets.
     val allowInsecureDefaults: Boolean =

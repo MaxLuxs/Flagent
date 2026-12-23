@@ -10,7 +10,9 @@ import flagent.middleware.addHeaderProvider
 import flagent.middleware.addJwtProvider
 import flagent.middleware.configureCompression
 import flagent.middleware.configureCookieAuth
+import flagent.middleware.configureAdminIpAllowlist
 import flagent.middleware.configureDocsAuth
+import flagent.middleware.configureOpsAuth
 import flagent.middleware.configureErrorHandling
 import flagent.middleware.configureLogging
 import flagent.middleware.configureNewRelic
@@ -173,6 +175,8 @@ fun Application.module() {
 
     configurePlugins()
     configureDocsAuth()
+    configureOpsAuth()
+    configureAdminIpAllowlist()
     val eventBus = configureRealtimeEventBus()
 
     val repos = createRepositories()

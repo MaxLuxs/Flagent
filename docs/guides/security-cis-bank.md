@@ -2,7 +2,7 @@
 
 This is a fact sheet for a closed-contour review. It is not a CIS certification and not a 1.0 attestation.
 
-Scope: this tree (0.3 change-request UI and 0.4 governance on top of 0.2.1 API). `main` can lag open PRs. Where a control lives on another open PR, the table says so.
+Scope: this tree. The table records what the code does now.
 
 Status values:
 
@@ -22,8 +22,8 @@ Status values:
 | Public SSO login list | Present | `GET /sso/providers` returns the public DTO (`toPublicDTO()`), not client secret. |
 | SSO provider write | Present | `POST /sso/providers` and `/tenants/me/sso/providers` require management auth. |
 | SAML | Missing | Public build returns 501. Use OAuth or OIDC. |
-| Login rate limit / lockout | Missing | `POST /auth/login` has no attempt throttle in this tree. |
-| Client ingest key | Partial | With JWT on, crash/metrics/analytics POST need management auth or `FLAGENT_INGEST_KEY`. Android sample still constructs the crash reporter with `apiKey = null`. |
+| Login rate limit / lockout | Present | `POST /auth/login` locks an email after `FLAGENT_LOGIN_MAX_FAILURES` failures. |
+| Client ingest key | Present | With JWT on, crash/metrics/analytics POST need management auth or `FLAGENT_INGEST_KEY`. The Android sample sends `FLAGENT_INGEST_KEY` from the build environment. |
 
 ## Change control
 
@@ -38,8 +38,8 @@ Status values:
 | Freeze window | Present | `PUT /api/v1/environments/{id}/freeze` requires a reason. Flag writes return 409 while frozen. Reason is in the audit log. |
 | Kill switch with reason | Present | `POST /api/v1/flags/{id}/kill` requires a reason, writes `flag.killed`, works during freeze, and still denies editor prod writes. |
 | Pending CR expiry | Present | Pending and approved change requests older than `FLAGENT_CHANGE_REQUEST_TTL_HOURS` (default 168) cannot be approved or applied. |
-| Environments UI | Missing | API exists. Environments screens are on a separate open PR, not this branch. |
-| Audit log UI and JSON/CSV export | Missing | `GET /api/v1/audit-logs` exists. Settings Audit UI and `/audit-logs/export` are on a separate open PR. |
+| Environments UI | Present | `EnvironmentsPage` lists and creates environments. |
+| Audit log UI and JSON/CSV export | Present | Settings Audit UI and `GET /api/v1/audit-logs/export`. |
 
 ## Delivery
 
@@ -47,36 +47,37 @@ Status values:
 | --- | --- | --- |
 | Compose / Helm / k8s image pin | Present | Compose, Helm, and k8s default to `ghcr.io/maxluxs/flagent:v0.4.0`. |
 | Helm JWT and required secrets | Present | Chart enables JWT. Password and JWT secret have empty defaults, not `changeme`. |
-| Helm / k8s runAsUser | Partial | Chart `runAsUser`/`fsGroup` are 1000. Distroless image user is 65532. |
-| Postgres TLS | Missing | Helm and k8s JDBC URLs use `sslmode=disable`. |
+| Helm / k8s runAsUser | Present | Chart and `k8s/deployment.yaml` set `runAsUser`/`fsGroup` to 65532. |
+| Postgres TLS | Partial | `k8s/deployment.yaml` and `helm/flagent/values-prod.yaml` use `sslmode=require`. The chart default stays `disable` because the bundled Postgres subchart has no TLS. |
 | Distroless nonroot | Present | Runtime image is `gcr.io/distroless/java25-debian13:nonroot`. |
-| Distroless OS CVEs | Partial | `SECURITY.md` on `main` records accepted High findings with review date 2026-03-22. This branch's `SECURITY.md` does not yet carry that table. Alerts are not dismissed. |
-| SBOM / image signature | Missing | Release workflow does not attach an SBOM or Cosign signature. |
-| Backup script | Partial | `infrastructure/scripts/backup-database.sh` dumps Postgres. There is no restore runbook in this tree. |
-| HA runbook | Missing | Helm `replicaCount: 3` is not an HA guide. Eval cache refresh is 60s. |
-| Load-test gate on release tag | Missing | k6 runs on PRs to `main`. Tag publish does not wait on that job. |
+| Distroless OS CVEs | Accepted | `SECURITY.md` records accepted High findings with review date 2026-03-22. Alerts are not dismissed. |
+| SBOM / image signature | Partial | The release workflow attaches `flagent-sbom.spdx.json`. Cosign is not in this release. |
+| Backup script | Present | `backup-database.sh` and `restore-database.sh`, with `docs/guides/backup-restore.md`. |
+| HA runbook | Present | `docs/guides/ha.md` describes the 60s eval cache and per-process limits. |
+| Load-test gate on release tag | Present | `release.yml` runs the evaluation k6 gate before publishing. The threshold stays p95 50 ms. |
 
 ## Observability of the control plane
 
 | Control | Status | Fact |
 | --- | --- | --- |
 | Evaluation remains public | Present | `/evaluation` stays on the JWT whitelist. That is intentional. |
-| Eval debug flag | Partial | `FLAGENT_EVAL_DEBUG_ENABLED` defaults to `true`. Docker/prod do not force it off. |
-| SSE requires auth | Missing | `GET /api/v1/realtime/sse` is not behind management auth. |
-| `/docs` and `/openapi` | Missing | Swagger UI and the OpenAPI document stay reachable with JWT on. |
-| Webhook SSRF deny list | Missing | Webhook delivery does not reject loopback, link-local, or metadata URLs. |
+| Eval debug flag | Present | The jar default is `true`. The Docker image, Compose, Helm, and k8s set `FLAGENT_EVAL_DEBUG_ENABLED=false`. |
+| SSE requires auth | Present | `GET /api/v1/realtime/sse` sits behind `withManagementAuth` when JWT is on. |
+| `/docs` and `/openapi` | Present | With JWT on, `/docs` and `/openapi` require a management credential. |
+| Webhook SSRF deny list | Present | `WebhookUrlGuard` rejects loopback, private, link-local, and metadata URLs unless the host is allowlisted. |
 | GitHub webhook HMAC | Present | Unsigned GitHub deliveries return 401 when the secret is set. |
 
 ## Local IdP demo
 
 | Control | Status | Fact |
 | --- | --- | --- |
-| Keycloak compose overlay | Missing | Not in this branch. The overlay and `docs/guides/keycloak-demo.md` are a separate open PR against `main`. |
+| Keycloak compose overlay | Present | `docker-compose.keycloak.yml` and `docs/guides/keycloak-demo.md`. |
 
 ## What this checklist does not claim
 
 - CIS Benchmark pass, SOC 2, or a signed 1.0 attestation.
-- That every **Present** row is already on `main`.
 - That Trivy High is zero.
+- That Kotlin CodeQL is on. The current CodeQL CLI rejects Kotlin 2.5, so the workflow analyzes Java only.
+- That a dependency license allowlist is enforced.
 
 Review this page when a listed PR merges, when Debian publishes a Fixed Version for the accepted CVEs, or before a bank install.

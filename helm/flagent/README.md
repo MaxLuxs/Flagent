@@ -32,6 +32,8 @@ helm install flagent ./flagent
 helm install flagent ./flagent -f custom-values.yaml
 ```
 
+For Postgres with TLS, add `-f ./flagent/values-prod.yaml`. The bundled Postgres subchart has no TLS, so the default `sslMode` stays `disable`.
+
 ## Quick Start
 
 ### 1. Install with required secrets

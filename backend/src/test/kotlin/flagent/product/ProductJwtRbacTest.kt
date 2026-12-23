@@ -53,7 +53,12 @@ class ProductJwtRbacTest {
         every { AppConfig.headerAuthEnabled } returns false
         every { AppConfig.adminAuthEnabled } returns true
         every { AppConfig.adminApiKey } returns ""
+        every { AppConfig.adminApiKeyPrevious } returns ""
         every { AppConfig.ingestKey } returns ""
+        every { AppConfig.ingestKeyPrevious } returns ""
+        every { AppConfig.adminIpAllowlist } returns emptyList()
+        every { AppConfig.prometheusEnabled } returns false
+        every { AppConfig.mcpPath } returns "/mcp"
         every { AppConfig.allowInsecureDefaults } returns true
         every { AppConfig.webPrefix } returns ""
         every { AppConfig.mcpEnabled } returns false

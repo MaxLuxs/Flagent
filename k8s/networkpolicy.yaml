@@ -1,0 +1,26 @@
+# One process serves evaluation and the admin API on port 18000.
+# A NetworkPolicy cannot open evaluation to every client and hide admin on that same port.
+# This baseline limits who can reach the pod. Evaluation does not require a client certificate.
+# Put mTLS on the admin ingress, not on the Flagent container port.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: flagent
+spec:
+  podSelector:
+    matchLabels:
+      app: flagent
+      component: server
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              flagent-client: "true"
+        - namespaceSelector:
+            matchLabels:
+              flagent-admin: "true"
+      ports:
+        - protocol: TCP
+          port: 18000
