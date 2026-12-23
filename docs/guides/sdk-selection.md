@@ -8,6 +8,8 @@
 |-----|-----------|--------------------|------------------|----------------------------|--------------------|
 | **Kotlin Enhanced** | JVM, Android, KMP (iOS) | `Flagent.builder().baseUrl(...).build()` | ✅ | ✅ (mode `.offline`) | Мобильные приложения (Android/iOS), десктоп, общий Kotlin-код. Единый API: `evaluate`, `isEnabled`, `evaluateBatch`. |
 | **Kotlin (base)** | JVM, Android, KMP | `EvaluationApi` + низкоуровневый API | ✅ | ❌ | Когда нужен только вызов API без кэша и офлайн-режима. |
+| **Kotlin OpenFeature** | JVM | `OpenFeatureAPI` + `FlagentOfficialProvider` | ✅ | ❌ | Когда вызов уже идёт через официальный OpenFeature Kotlin SDK. Модуль собирается из репозитория. |
+| **`@FeatureFlag`** | JVM | KSP `FeatureFlagBindings` | ✅ | ❌ | Выбор класса по булеву флагу. См. [feature-flag-selection.md](feature-flag-selection.md). |
 | **Ktor plugin** | Ktor server | `installFlagent { ... }` | ✅ | ❌ | Сервер на Ktor: один плагин, `getFlagentClient()`, кэш на сервере. |
 | **Spring Boot Starter** | Spring Boot | `application.yml` + `FlagentEvaluationFacade` | ✅ | ❌ | Сервер на Spring: автоконфиг, инъекция фасада. |
 | **JavaScript Enhanced** | Browser, Node, React Native | `Flagent.create({ basePath, ... })` | ✅ | ❌* | Веб и React Native; кэш, один объект с `evaluate`/`isEnabled`/`evaluateBatch`. |

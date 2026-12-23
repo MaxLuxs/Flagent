@@ -38,19 +38,19 @@ FlagentProvider(manager = manager) {
 }
 ```
 
-## Planned: `@FeatureFlag` for functions and classes
+## `@FeatureFlag` class selector
 
-Compose/React wrappers switch UI. The next SDK step is a Kotlin annotation that picks an implementation:
+Compose and React wrappers switch UI. Kotlin services can mark two classes that share an interface:
 
 ```kotlin
-@FeatureFlag("new_checkout", enabled = true)
-fun newCheckout() { ... }
+@FeatureFlag("new_checkout_flow", enabled = true)
+class NewCheckout : Checkout
 
-@FeatureFlag("new_checkout", enabled = false)
-fun oldCheckout() { ... }
+@FeatureFlag("new_checkout_flow", enabled = false)
+class LegacyCheckout : Checkout
 ```
 
-Same idea for a class, a Koin/Dagger binding, or a Spring `@ConditionalOnFlag`. A compiler/KSP plugin evaluates the flag and wires the matching function or type. This is not shipped yet; Compose `FeatureFlag` remains the supported API.
+KSP generates `com.flagent.featureflags.FeatureFlagBindings`. The app evaluates the flag, then calls the generated selector. Function annotations, Koin/Dagger bindings, and Spring `@ConditionalOnFlag` are not part of this selector. See [feature-flag-selection.md](feature-flag-selection.md).
 
 ## См. также
 

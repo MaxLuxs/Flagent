@@ -128,6 +128,20 @@ val result = client.evaluate(flagKey = "my_first_flag", entityID = "user123")
 if (result.variantKey == "enabled") { /* функция включена */ }
 ```
 
+**Опционально: официальный OpenFeature Kotlin SDK (JVM).** Модуль `kotlin-openfeature` собирается из этого репозитория и пока не публикуется в GitHub Packages.
+
+```kotlin
+OpenFeatureAPI.setProviderAndWait(
+    FlagentOfficialProvider(FlagentOpenFeatureConfig(baseUrl = "http://localhost:18000/api/v1"))
+)
+OpenFeatureAPI.setEvaluationContextAndWait(ImmutableContext("user123"))
+val enabled = OpenFeatureAPI.getClient().getBooleanValue("my_first_flag", false)
+```
+
+Подробности: `sdk/kotlin-openfeature/README.md` и `samples/kotlin`.
+
+**Опционально: выбор класса через `@FeatureFlag`.** Одна реализация с `enabled = true`, другая с `enabled = false`, общий интерфейс. KSP генерирует `FeatureFlagBindings`. См. [feature-flag-selection.md](../../../guides/feature-flag-selection.md) и `samples/kotlin-feature-flags`.
+
 **Проверь в Debug Console:** откройте [Debug Console](frontend-ui.md#evaluation--debug-console) в UI (сайдбар → Debug Console), введите ключ флага `my_first_flag` и entity ID `user123`, нажмите Evaluate.
 
 ---

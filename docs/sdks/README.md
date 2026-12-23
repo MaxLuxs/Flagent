@@ -32,6 +32,8 @@ Official client SDKs for Flagent. Use them to evaluate feature flags, run A/B te
 |-----|-------------|
 | **flagent-koin** [sdk/flagent-koin](https://github.com/MaxLuxs/Flagent/tree/main/sdk/flagent-koin) | Koin DI module (KMP) |
 | **Spring Boot Starter** [sdk/spring-boot-starter](https://github.com/MaxLuxs/Flagent/tree/main/sdk/spring-boot-starter) | Auto-configuration for Spring Boot |
+| **Kotlin OpenFeature** [sdk/kotlin-openfeature](https://github.com/MaxLuxs/Flagent/tree/main/sdk/kotlin-openfeature) | JVM `FlagentOfficialProvider` for the official OpenFeature Kotlin SDK; other KMP targets use the Flagent client |
+| **`@FeatureFlag`** [flagent-annotations](https://github.com/MaxLuxs/Flagent/tree/main/sdk/flagent-annotations) · [flagent-ksp](https://github.com/MaxLuxs/Flagent/tree/main/sdk/flagent-ksp) | KSP selector for the enabled and disabled class implementations |
 
 ### Debug UI (optional)
 

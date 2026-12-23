@@ -17,6 +17,8 @@
   * [Trunk-Based Development](guides/trunk-based-development.md)
   * [Build-Time Verification](guides/build-time-verification.md)
   * [Declarative UI](guides/declarative-ui.md)
+  * [Feature flag selection](guides/feature-flag-selection.md)
+  * [Swift feature-flag macros](guides/swift-feature-flag-macros.md)
   * [VS Code Extension](guides/vscode-extension.md)
   * [Publishing](guides/publishing.md)
   * [Frontend UI](guides/frontend-ui.md)

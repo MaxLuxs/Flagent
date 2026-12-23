@@ -32,6 +32,8 @@
 |-----|----------|
 | **flagent-koin** [sdk/flagent-koin](https://github.com/MaxLuxs/Flagent/tree/main/sdk/flagent-koin) | Koin DI модуль (KMP) |
 | **Spring Boot Starter** [sdk/spring-boot-starter](https://github.com/MaxLuxs/Flagent/tree/main/sdk/spring-boot-starter) | Автоконфигурация для Spring Boot |
+| **Kotlin OpenFeature** [sdk/kotlin-openfeature](https://github.com/MaxLuxs/Flagent/tree/main/sdk/kotlin-openfeature) | На JVM `FlagentOfficialProvider` для официального OpenFeature Kotlin SDK; остальные KMP-таргеты используют клиент Flagent |
+| **`@FeatureFlag`** [flagent-annotations](https://github.com/MaxLuxs/Flagent/tree/main/sdk/flagent-annotations) · [flagent-ksp](https://github.com/MaxLuxs/Flagent/tree/main/sdk/flagent-ksp) | KSP выбирает класс для включённого и выключенного флага |
 
 ### Debug UI (опционально)
 

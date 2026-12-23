@@ -93,7 +93,8 @@ docker compose up -d
 | Go | [sdk/go-enhanced](sdk/go-enhanced/README.md) |
 | Dart / Flutter | [sdk/flutter-enhanced](sdk/flutter-enhanced/README.md) |
 | OpenFeature Java provider | [sdk/java-openfeature](sdk/java-openfeature/README.md) |
-| Kotlin OpenFeature-style client | [sdk/kotlin-openfeature](sdk/kotlin-openfeature/README.md) (экспериментальный фасад, не официальный OpenFeature SDK) |
+| Kotlin OpenFeature provider | [sdk/kotlin-openfeature](sdk/kotlin-openfeature/README.md) (на JVM — официальный OpenFeature Kotlin SDK) |
+| Выбор реализации через `@FeatureFlag` | [docs/guides/feature-flag-selection.md](docs/guides/feature-flag-selection.md) |
 
 Пакеты JS, Python и Dart пока не опубликованы в npm, PyPI и pub.dev. Собирайте из этого репозитория или берите assets релиза.
 
