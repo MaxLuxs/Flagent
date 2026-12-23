@@ -27,7 +27,7 @@ jobs:
           - 5432:5432
     steps:
       - name: Check out source code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         # Submodules (e.g. internal/flagent-enterprise) are not inited by default; core build runs without enterprise.
       
       - name: Set up JDK 25
@@ -126,7 +126,7 @@ jobs:
           - 5432:5432
     steps:
       - name: Check out source code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       
       - name: Set up JDK 25
         uses: actions/setup-java@v4
@@ -161,7 +161,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out source code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Set up JDK 25
         uses: actions/setup-java@v4
         with:
@@ -186,7 +186,7 @@ jobs:
   actionlint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Download actionlint
         id: get_actionlint
         run: bash <(curl https://raw.githubusercontent.com/rhysd/actionlint/main/scripts/download-actionlint.bash)
@@ -198,7 +198,7 @@ jobs:
   go-sdk:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Set up Go
         uses: actions/setup-go@v5
         with:
@@ -212,7 +212,7 @@ jobs:
   js-sdk:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
@@ -230,7 +230,7 @@ jobs:
   python-sdk:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -242,7 +242,7 @@ jobs:
   dart-sdk:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Set up Dart
         uses: dart-lang/setup-dart@v1
         with:
@@ -260,7 +260,7 @@ jobs:
       # PackageAndroidArtifact$IncrementalSplitterRunnable often OOMs with default heap
       GRADLE_OPTS: -Xmx4096m -XX:MaxMetaspaceSize=512m
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Set up JDK 25
         uses: actions/setup-java@v4
         with:
@@ -296,7 +296,7 @@ jobs:
   kotlin-sdk-apple:
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Set up JDK 25
         uses: actions/setup-java@v4
         with:
@@ -310,7 +310,7 @@ jobs:
   samples:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Set up JDK 25
         uses: actions/setup-java@v4
         with:
@@ -334,7 +334,7 @@ jobs:
     # Playwright 1.58.1 supports Ubuntu 24.04; ubuntu-latest is now 26.04 and cannot install Chromium.
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Set up JDK 25
         uses: actions/setup-java@v4
         with:
@@ -388,7 +388,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out source code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Quick Start from empty Docker state
         run: |
           chmod +x scripts/ci-quick-start.sh
