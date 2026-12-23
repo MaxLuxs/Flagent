@@ -5,9 +5,12 @@ import com.flagent.client.api.EvaluationApi;
 import com.flagent.client.model.EvalContext;
 import com.flagent.client.model.EvalResult;
 
+import java.util.Map;
+import java.util.TreeMap;
+
 /**
  * Facade for flag evaluation with optional in-memory cache (Caffeine).
- * When cache is enabled, results are cached by (flagKey/flagID, entityID, entityType).
+ * When cache is enabled, results are cached by (flagKey/flagID, entityID, entityType, entityContext).
  */
 public class FlagentEvaluationFacade {
 
@@ -47,6 +50,20 @@ public class FlagentEvaluationFacade {
         String flag = ctx.getFlagID() != null ? String.valueOf(ctx.getFlagID()) : (ctx.getFlagKey() != null ? ctx.getFlagKey() : "");
         String entityId = ctx.getEntityID() != null ? ctx.getEntityID() : "";
         String entityType = ctx.getEntityType() != null ? ctx.getEntityType() : "";
-        return flag + "_" + entityId + "_" + entityType;
+        return flag + "_" + entityId + "_" + entityType + "_" + canonicalEntityContext(ctx.getEntityContext());
+    }
+
+    private static String canonicalEntityContext(Map<String, Object> entityContext) {
+        if (entityContext == null || entityContext.isEmpty()) {
+            return "";
+        }
+        StringBuilder builder = new StringBuilder();
+        for (Map.Entry<String, Object> entry : new TreeMap<>(entityContext).entrySet()) {
+            if (builder.length() > 0) {
+                builder.append('&');
+            }
+            builder.append(entry.getKey()).append('=').append(entry.getValue());
+        }
+        return builder.toString();
     }
 }

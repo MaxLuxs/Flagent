@@ -35,8 +35,8 @@ kotlin {
     sourceSets {
         val commonMain by getting {
             dependencies {
-                implementation(project(":kotlin-client"))
-                implementation(project(":kotlin-enhanced"))
+                api(project(":kotlin-client"))
+                api(project(":kotlin-enhanced"))
                 implementation(libs.koin.core)
                 implementation(libs.ktor.client.core)
                 implementation(libs.kotlinx.coroutines.core)

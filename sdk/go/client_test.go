@@ -207,10 +207,10 @@ func TestGetFlag(t *testing.T) {
 			assert.Equal(t, http.MethodGet, r.Method)
 			w.Header().Set("Content-Type", "application/json; charset=utf-8")
 			flag := api.Flag{
-				Id:          1,
-				Key:         "test_flag",
-				Description: "",
-				Enabled:     true,
+				Id:                 1,
+				Key:                "test_flag",
+				Description:        "",
+				Enabled:            true,
 				DataRecordsEnabled: false,
 			}
 			json.NewEncoder(w).Encode(flag)
@@ -360,6 +360,49 @@ func TestGetSnapshot(t *testing.T) {
 		require.NoError(t, err)
 		assert.Len(t, snapshot.Flags, 2)
 		assert.Equal(t, "flag_a", snapshot.Flags[0].Key)
+	})
+
+	t.Run("live eval cache JSON uses flagId segmentId variantId", func(t *testing.T) {
+		server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			assert.Equal(t, "/export/eval_cache/json", r.URL.Path)
+			w.Header().Set("Content-Type", "application/json; charset=utf-8")
+			_, _ = w.Write([]byte(`{
+			  "flags": [{
+			    "id": 1,
+			    "key": "new_checkout",
+			    "description": "demo",
+			    "enabled": true,
+			    "dataRecordsEnabled": false,
+			    "segments": [{
+			      "id": 10,
+			      "flagId": 1,
+			      "description": "all",
+			      "rank": 1,
+			      "rolloutPercent": 100,
+			      "constraints": [{"id": 20, "segmentId": 10, "property": "country", "operator": "EQ", "value": "US"}],
+			      "distributions": [{"id": 30, "segmentId": 10, "variantId": 40, "variantKey": "on", "percent": 100}]
+			    }],
+			    "variants": [{"id": 40, "flagId": 1, "key": "on"}]
+			  }]
+			}`))
+		}))
+		defer server.Close()
+
+		client, err := NewClient(server.URL)
+		require.NoError(t, err)
+
+		snapshot, err := client.GetSnapshot(context.Background())
+		require.NoError(t, err)
+		require.Len(t, snapshot.Flags, 1)
+		assert.Equal(t, "new_checkout", snapshot.Flags[0].Key)
+		require.Len(t, snapshot.Flags[0].Segments, 1)
+		assert.Equal(t, int64(1), snapshot.Flags[0].Segments[0].FlagID)
+		require.Len(t, snapshot.Flags[0].Segments[0].Constraints, 1)
+		assert.Equal(t, int64(10), snapshot.Flags[0].Segments[0].Constraints[0].SegmentID)
+		require.Len(t, snapshot.Flags[0].Segments[0].Distributions, 1)
+		assert.Equal(t, int64(40), snapshot.Flags[0].Segments[0].Distributions[0].VariantID)
+		require.Len(t, snapshot.Flags[0].Variants, 1)
+		assert.Equal(t, int64(1), snapshot.Flags[0].Variants[0].FlagID)
 	})
 }
 

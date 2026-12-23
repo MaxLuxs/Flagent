@@ -226,7 +226,8 @@ func (c *Client) GetSnapshot(ctx context.Context) (*FlagSnapshot, error) {
 	if err != nil {
 		return nil, convertError(err, "failed to get snapshot")
 	}
-	// API returns map[string]interface{}, unmarshal to FlagSnapshot
+	// API returns map[string]interface{}. Live export JSON uses flagId/segmentId/variantId.
+	normalizeEvalCacheJSON(result)
 	jsonBytes, err := json.Marshal(result)
 	if err != nil {
 		return nil, NewNetworkError("failed to marshal snapshot: "+err.Error(), err)

@@ -115,6 +115,20 @@ describe('InMemoryEvaluationCache', () => {
       expect(await cache.get(key2)).toEqual(result2);
     }, 5000);
 
+    it('should treat different entityContext as different keys', async () => {
+      const us: CacheKey = { flagKey: 'test_flag', entityID: 'user1', entityContext: { country: 'US' } };
+      const de: CacheKey = { flagKey: 'test_flag', entityID: 'user1', entityContext: { country: 'DE' } };
+      const evalResult: EvalResult = {
+        flagKey: 'test_flag',
+        variantKey: 'control',
+      };
+
+      await cache.put(us, evalResult);
+
+      expect(await cache.get(us)).toEqual(evalResult);
+      expect(await cache.get(de)).toBeNull();
+    });
+
     it('should keep non-expired entries', async () => {
       const key: CacheKey = { flagKey: 'test_flag', entityID: 'user1' };
       const evalResult: EvalResult = {

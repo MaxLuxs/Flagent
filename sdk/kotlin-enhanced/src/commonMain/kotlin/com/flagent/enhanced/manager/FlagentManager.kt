@@ -50,7 +50,7 @@ class FlagentManager(
         entityContext: Map<String, Any>? = null,
         enableDebug: Boolean = false
     ): EvalResult = withContext(Dispatchers.Default) {
-        val cacheKey = CacheKey(flagKey, flagID, entityID, entityType)
+        val cacheKey = CacheKey(flagKey, flagID, entityID, entityType, entityContext)
         val cached = cache?.get(cacheKey)
         if (cached != null) return@withContext cached
         val jsonEntityContext: JsonObject? = entityContext?.let { ctx ->

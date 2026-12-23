@@ -9,9 +9,18 @@ data class CacheKey(
     val flagKey: String?,
     val flagID: Long?,
     val entityID: String?,
-    val entityType: String?
+    val entityType: String?,
+    val entityContext: Map<String, Any>? = null
 ) {
-    internal fun toKeyString(): String = "${flagID ?: flagKey}_${entityID}_${entityType}"
+    internal fun toKeyString(): String =
+        "${flagID ?: flagKey}_${entityID}_${entityType}_${canonicalEntityContext(entityContext)}"
+}
+
+internal fun canonicalEntityContext(entityContext: Map<String, Any>?): String {
+    if (entityContext.isNullOrEmpty()) return ""
+    return entityContext.entries.sortedBy { it.key }.joinToString("&") { (key, value) ->
+        "$key=${value}"
+    }
 }
 
 private data class CachedEntry(

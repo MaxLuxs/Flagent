@@ -12,15 +12,15 @@ How to run all tests (unit, integration, E2E) in the Flagent project.
 | **Shared (KMP)** | `./gradlew :shared:jvmTest` | JDK 25 |
 | **Frontend unit** | `./gradlew :frontend:jsTest` | Node.js |
 | **Ktor plugin** | `./gradlew :ktor-flagent:test` | JDK 25 |
-| **SDK Kotlin** | `./gradlew :kotlin-client:test` | JDK 25 |
+| **SDK Kotlin** | `./gradlew :kotlin-client:jvmTest` | JDK 25 |
 | **SDK Java** | `./gradlew :java-client:test` | JDK 25 |
-| **Koin** | `./gradlew :flagent-koin:test` | JDK 25 |
+| **Koin** | `./gradlew :flagent-koin:jvmTest` | JDK 25 |
 | **Playwright E2E** | `cd frontend/e2e && npx playwright test` | Backend + frontend running |
 
 ## Run everything that works locally (no Docker/Postgres)
 
 ```bash
-./gradlew clean :backend:test :shared:jvmTest :frontend:jsTest :ktor-flagent:test :kotlin-client:test :java-client:test :flagent-koin:test --no-daemon -q
+./gradlew clean :backend:test :shared:jvmTest :frontend:jsTest :ktor-flagent:test :kotlin-client:jvmTest :java-client:test :flagent-koin:jvmTest --no-daemon -q
 ```
 
 - **Backend test** excludes `*IntegrationTest` and tag `e2e` by default (so no Postgres/Docker needed).

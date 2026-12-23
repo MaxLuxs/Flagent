@@ -1,6 +1,7 @@
 package com.flagent.sample.di
 
 import com.flagent.client.apis.EvaluationApi
+import com.flagent.client.apis.ExportApi
 import com.flagent.client.apis.FlagApi
 import com.flagent.enhanced.config.FlagentConfig
 import com.flagent.enhanced.manager.FlagentManager
@@ -23,4 +24,6 @@ object AppModule {
     ): FlagentManager = provider.getManager(baseUrl, config)
 
     fun getFlagApi(baseUrl: String): FlagApi = provider.getFlagApi(baseUrl)
+
+    fun getExportApi(baseUrl: String): ExportApi = provider.getExportApi(baseUrl)
 }

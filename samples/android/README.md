@@ -108,7 +108,7 @@ Configure the app:
 
 ### Debug Screen
 
-Visual debugging interface for flags and evaluations (to be fully implemented).
+Visual debugging interface for flags and evaluations. The flags list is loaded from the public `GET /export/eval_cache/json` snapshot.
 
 ## SDK Comparison
 

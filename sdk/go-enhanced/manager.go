@@ -3,6 +3,7 @@ package flagentenhanced
 import (
 	"context"
 	"crypto/md5"
+	"encoding/json"
 	"fmt"
 	"log"
 	"sync"
@@ -137,9 +138,11 @@ func (m *Manager) EvictExpired() {
 
 // generateCacheKey generates a cache key for evaluation
 func (m *Manager) generateCacheKey(flagKey string, entityID string, entityContext map[string]interface{}) string {
-	// Simple implementation - can be improved with better hashing
-	contextStr := fmt.Sprintf("%v", entityContext)
-	hash := md5.Sum([]byte(flagKey + entityID + contextStr))
+	contextBytes, err := json.Marshal(entityContext)
+	if err != nil {
+		contextBytes = []byte(fmt.Sprintf("%v", entityContext))
+	}
+	hash := md5.Sum([]byte(flagKey + entityID + string(contextBytes)))
 	return fmt.Sprintf("%x", hash)
 }
 
