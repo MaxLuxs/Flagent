@@ -87,7 +87,6 @@ import org.jetbrains.compose.web.css.width
 import org.jetbrains.compose.web.dom.A
 import org.jetbrains.compose.web.dom.Button
 import org.jetbrains.compose.web.dom.Div
-import org.jetbrains.compose.web.dom.H3
 import org.jetbrains.compose.web.dom.Input
 import org.jetbrains.compose.web.dom.Label
 import org.jetbrains.compose.web.dom.Option
@@ -195,7 +194,10 @@ private fun FlagTableRow(
                 Text(flag.key.ifBlank { "flag_${flag.id}" }.replace("_", "_\u200B"))
             }
             if (flag.description.isNotBlank()) {
-                Div({ style { fontSize(12.px); color(FlagentTheme.textLight(themeMode)); marginTop(2.px) } }) {
+                Div({
+                    classes("flag-key-desc")
+                    style { fontSize(12.px); color(FlagentTheme.textLight(themeMode)); marginTop(2.px) }
+                }) {
                     Text(flag.description)
                 }
             }
@@ -204,7 +206,18 @@ private fun FlagTableRow(
             attr("class", "flag-col-secondary flag-col-name")
             style { padding(8.px, 10.px); textAlign("left"); maxWidth(280.px) }
         }) {
-            Div({ style { display(DisplayStyle.Flex); flexWrap(FlexWrap.Wrap); gap(6.px); alignItems(AlignItems.Center) } }) {
+            Div({
+                style {
+                    fontSize(13.px)
+                    color(FlagentTheme.text(themeMode))
+                    property("overflow", "hidden")
+                    property("text-overflow", "ellipsis")
+                    property("white-space", "nowrap")
+                }
+            }) {
+                Text(flag.description.ifBlank { "—" })
+            }
+            Div({ style { display(DisplayStyle.Flex); flexWrap(FlexWrap.Wrap); gap(6.px); alignItems(AlignItems.Center); marginTop(4.px) } }) {
                 Span({ style { display(DisplayStyle.InlineBlock); padding(2.px, 8.px); backgroundColor(FlagentTheme.PrimaryLight); color(FlagentTheme.PrimaryDark); borderRadius(FlagentTheme.RadiusPill); fontSize(11.px); fontWeight("500") } }) {
                     Text("#${flag.id}")
                 }
@@ -771,26 +784,9 @@ fun FlagsList() {
             subtitle = LocalizedStrings.featureFlagsSubtitle
         )
 
-        val effectiveTotalCount = if (totalCount.value > 0L) totalCount.value else flags.size.toLong()
-
-        if (!loading.value && error.value == null && effectiveTotalCount > 0L) {
-            Div({
-                style {
-                    fontSize(13.px)
-                    color(FlagentTheme.textLight(themeMode))
-                    marginBottom(12.px)
-                    display(DisplayStyle.Flex)
-                    alignItems(AlignItems.Center)
-                    gap(8.px)
-                }
-            }) {
-                Icon("insights", size = 18.px, color = FlagentTheme.textLight(themeMode))
-                Text(LocalizedStrings.featureFlagCount(effectiveTotalCount))
-            }
-        }
-
         // Create Flag Section
         Div({
+            classes("flags-create-bar")
             style {
                 marginBottom(10.px)
                 padding(10.px)
@@ -801,52 +797,14 @@ fun FlagsList() {
                     color(FlagentTheme.cardBorder(themeMode))
                 }
                 borderRadius(FlagentTheme.RadiusCard)
-                property("box-shadow", "0 4px 12px ${FlagentTheme.Shadow}")
-                property("transition", "all 0.3s cubic-bezier(0.4, 0, 0.2, 1)")
-            }
-            onMouseEnter {
-                val element = it.currentTarget as org.w3c.dom.HTMLElement
-                element.style.setProperty("box-shadow", "0 8px 20px rgba(0, 0, 0, 0.12)")
-            }
-            onMouseLeave {
-                val element = it.currentTarget as org.w3c.dom.HTMLElement
-                element.style.setProperty("box-shadow", "0 4px 12px rgba(0, 0, 0, 0.08)")
+                property("box-shadow", "none")
             }
         }) {
             Div({
-                style {
-                    display(DisplayStyle.Flex)
-                    alignItems(AlignItems.Center)
-                    gap(8.px)
-                    marginBottom(8.px)
-                }
-            }) {
-                Icon(
-                    name = "add_circle_outline",
-                    size = 22.px,
-                    color = FlagentTheme.Primary
-                )
-                H3({
-                    style {
-                        margin(0.px)
-                        color(FlagentTheme.text(themeMode))
-                        fontSize(18.px)
-                        fontWeight("600")
-                    }
-                }) {
-                    Text(LocalizedStrings.createNewFlag)
-                }
-                InfoTooltip(
-                    title = LocalizedStrings.featureFlagsTooltipTitle,
-                    description = LocalizedStrings.featureFlagsTooltipDescription,
-                    details = LocalizedStrings.featureFlagsTooltipDetails
-                )
-            }
-            Div({
+                classes("flags-create-row")
                 style {
                     display(DisplayStyle.Flex)
                     gap(10.px)
-                    marginBottom(10.px)
                     flexWrap(FlexWrap.Wrap)
                     alignItems(AlignItems.Center)
                 }
@@ -884,13 +842,12 @@ fun FlagsList() {
                     }
                     style {
                         padding(8.px, 12.px)
-                        backgroundColor(FlagentTheme.Primary)
-                        color(Color.white)
-                        property("opacity", if (createFlagDisabled) "0.45" else "1")
+                        backgroundColor(if (createFlagDisabled) FlagentTheme.inputBg(themeMode) else FlagentTheme.Primary)
+                        color(if (createFlagDisabled) FlagentTheme.textLight(themeMode) else Color.white)
                         border {
                             width(1.px)
                             style(LineStyle.Solid)
-                            color(FlagentTheme.Primary)
+                            color(if (createFlagDisabled) FlagentTheme.cardBorder(themeMode) else FlagentTheme.Primary)
                         }
                         borderRadius(FlagentTheme.RadiusControl)
                         cursor(if (createFlagDisabled) "not-allowed" else "pointer")
@@ -901,35 +858,12 @@ fun FlagsList() {
                         gap(6.px)
                         property("white-space", "nowrap")
                         property("flex-shrink", "0")
-                        property("transition", "all 0.3s cubic-bezier(0.4, 0, 0.2, 1)")
-                        property(
-                            "box-shadow",
-                            if (createFlagDisabled) "none" else "0 4px 12px rgba(14, 165, 233, 0.28)"
-                        )
-                    }
-                    onMouseEnter {
-                        if (!createFlagDisabled) {
-                            val element = it.currentTarget as org.w3c.dom.HTMLElement
-                            element.style.transform = "translateY(-2px) scale(1.02)"
-                            element.style.setProperty(
-                                "box-shadow",
-                                "0 6px 16px rgba(14, 165, 233, 0.4)"
-                            )
-                        }
-                    }
-                    onMouseLeave {
-                        val element = it.currentTarget as org.w3c.dom.HTMLElement
-                        element.style.transform = "translateY(0) scale(1)"
-                        element.style.setProperty(
-                            "box-shadow",
-                            if (createFlagDisabled) "none" else "0 4px 12px rgba(14, 165, 233, 0.28)"
-                        )
                     }
                 }) {
                     Icon(
                         name = if (creatingFlag.value) "hourglass_empty" else "add",
                         size = 18.px,
-                        color = Color.white
+                        color = if (createFlagDisabled) FlagentTheme.textLight(themeMode) else Color.white
                     )
                     Text(if (creatingFlag.value) LocalizedStrings.creating else LocalizedStrings.createFlag)
                 }

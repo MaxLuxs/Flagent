@@ -188,6 +188,12 @@
             flex: 1 1 280px;
             max-width: 420px;
         }
+        .flags-create-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
         .flags-toolbar {
             display: flex;
             flex-direction: column;
@@ -426,6 +432,9 @@
             .flagent-flags-table .flag-col-status .flagent-switch-row > span {
                 display: none;
             }
+            .flag-key-desc {
+                display: block !important;
+            }
             .flag-detail-heading {
                 flex-direction: column !important;
                 align-items: stretch !important;
@@ -522,6 +531,9 @@
         }
         
         .flagent-flags-table .flag-col-name {
+            display: table-cell;
+        }
+        .flag-key-desc {
             display: none;
         }
         .debug-eval-layout {

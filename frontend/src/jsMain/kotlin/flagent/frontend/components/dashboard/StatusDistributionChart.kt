@@ -18,7 +18,7 @@ data class StatusSlice(val label: String, val count: Int, val color: String)
 private val CHART_PALETTE = arrayOf("#10B981", "#EF4444", "#0EA5E9", "#14B8A6")
 
 /**
- * Pie/doughnut chart for flag status distribution (enabled, disabled, with segments, experiments).
+ * Doughnut chart for mutually exclusive flag status (enabled vs disabled).
  */
 @Composable
 fun StatusDistributionChart(
@@ -49,6 +49,17 @@ fun StatusDistributionChart(
         }
     }
 
+    H3({
+        style {
+            margin(0.px, 0.px, 12.px, 0.px)
+            fontSize(15.px)
+            fontWeight("600")
+            color(FlagentTheme.text(themeMode))
+            textAlign("center")
+        }
+    }) {
+        Text(title)
+    }
     Div({
         style {
             display(DisplayStyle.Flex)
@@ -61,10 +72,11 @@ fun StatusDistributionChart(
     }) {
         Div({
             style {
-                width(220.px)
-                height(220.px)
+                width(200.px)
+                height(200.px)
                 flexShrink(0)
                 position(Position.Relative)
+                overflow("visible")
             }
         }) {
             Canvas({
@@ -133,8 +145,6 @@ private fun createPieChart(
     val data = slices.map { it.count }.toTypedArray()
     val colors = slices.map { it.color }.toTypedArray()
     val Chart = js("window.Chart")
-    val isDark = themeMode == ThemeMode.Dark
-    val titleColor = if (isDark) "rgba(255,255,255,0.9)" else "rgba(0,0,0,0.85)"
 
     val config = js("""({
         type: 'doughnut',
@@ -143,7 +153,7 @@ private fun createPieChart(
             responsive: true,
             maintainAspectRatio: false,
             plugins: {
-                title: { display: true, text: '', font: { size: 16, weight: 'bold' }, color: '' },
+                title: { display: false, text: '', font: { size: 16, weight: 'bold' }, color: '' },
                 legend: { display: false }
             },
             cutout: '62%'
@@ -152,7 +162,5 @@ private fun createPieChart(
     config.data.labels = labels
     config.data.datasets[0].data = data
     config.data.datasets[0].backgroundColor = colors
-    config.options.plugins.title.text = title
-    config.options.plugins.title.color = titleColor
     return js("new Chart(canvas, config)")
 }

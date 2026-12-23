@@ -82,36 +82,38 @@ fun FlagEditor(flagId: Int?) {
             padding(0.px)
         }
     }) {
-        Button({
-            classes("flagent-back")
-            attr("aria-label", LocalizedStrings.backToFlags)
-            onClick { Router.navigateTo(Route.FlagsList) }
-            style {
-                display(DisplayStyle.Flex)
-                alignItems(AlignItems.Center)
-                gap(6.px)
-                marginBottom(12.px)
-                padding(6.px, 8.px)
-                backgroundColor(Color.transparent)
-                color(FlagentTheme.textLight(themeMode))
-                border {
-                    width(0.px)
-                    style(LineStyle.None)
+        if (flagId != null) {
+            Button({
+                classes("flagent-back")
+                attr("aria-label", LocalizedStrings.backToFlags)
+                onClick { Router.navigateTo(Route.FlagsList) }
+                style {
+                    display(DisplayStyle.Flex)
+                    alignItems(AlignItems.Center)
+                    gap(6.px)
+                    marginBottom(12.px)
+                    padding(6.px, 8.px)
+                    backgroundColor(Color.transparent)
+                    color(FlagentTheme.textLight(themeMode))
+                    border {
+                        width(0.px)
+                        style(LineStyle.None)
+                    }
+                    borderRadius(FlagentTheme.RadiusControl)
+                    cursor("pointer")
+                    fontSize(13.px)
+                    fontWeight("500")
                 }
-                borderRadius(FlagentTheme.RadiusControl)
-                cursor("pointer")
-                fontSize(13.px)
-                fontWeight("500")
+                onMouseEnter {
+                    (it.currentTarget as HTMLElement).style.color = FlagentTheme.text(themeMode).toString()
+                }
+                onMouseLeave {
+                    (it.currentTarget as HTMLElement).style.color = FlagentTheme.textLight(themeMode).toString()
+                }
+            }) {
+                Icon("arrow_back", size = 18.px)
+                Text(LocalizedStrings.backToFlags)
             }
-            onMouseEnter {
-                (it.target as HTMLElement).style.color = FlagentTheme.text(themeMode).toString()
-            }
-            onMouseLeave {
-                (it.target as HTMLElement).style.color = FlagentTheme.textLight(themeMode).toString()
-            }
-        }) {
-            Icon("arrow_back", size = 18.px)
-            Text(LocalizedStrings.backToFlags)
         }
         if (loading.value) {
             Spinner()
@@ -433,7 +435,7 @@ private fun CreateFlagForm() {
                 color(FlagentTheme.textLight(themeMode))
             }
         }) {
-            Text("Creates a boolean flag with variant on and 100% rollout. Enable it on the next page before evaluation.")
+            Text(LocalizedStrings.createFlagHelp)
         }
         Div({
             classes("form-narrow")
@@ -517,6 +519,7 @@ private fun CreateFlagForm() {
                 }
             }
             
+            val createDisabled = saving.value || description.value.isBlank()
             Button({
                 onClick {
                     if (description.value.isBlank()) {
@@ -545,19 +548,17 @@ private fun CreateFlagForm() {
                         }
                     }
                 }
-                val createDisabled = saving.value || description.value.isBlank()
                 if (createDisabled) {
                     attr("disabled", "true")
                 }
                 style {
                     padding(10.px, 16.px)
-                    backgroundColor(FlagentTheme.Primary)
-                    color(Color.white)
-                    property("opacity", if (createDisabled) "0.45" else "1")
+                    backgroundColor(if (createDisabled) FlagentTheme.inputBg(themeMode) else FlagentTheme.Primary)
+                    color(if (createDisabled) FlagentTheme.textLight(themeMode) else Color.white)
                     border {
                         width(1.px)
                         style(LineStyle.Solid)
-                        color(FlagentTheme.Primary)
+                        color(if (createDisabled) FlagentTheme.inputBorder(themeMode) else FlagentTheme.Primary)
                     }
                     borderRadius(FlagentTheme.RadiusControl)
                     fontWeight("600")
@@ -569,7 +570,7 @@ private fun CreateFlagForm() {
                     property("width", "auto")
                 }
             }) {
-                Icon("add", size = 18.px, color = Color.white)
+                Icon("add", size = 18.px, color = if (createDisabled) FlagentTheme.textLight(themeMode) else Color.white)
                 Text(if (saving.value) LocalizedStrings.creating else LocalizedStrings.createFlag)
             }
         }
@@ -1165,14 +1166,14 @@ private fun FlagSettingsCard(
                         fontSize(12.px)
                     }
                 }) {
-                    Text(if (showMdEditor.value) "view" else "edit")
+                    Text(if (showMdEditor.value) LocalizedStrings.view else LocalizedStrings.edit)
                 }
             }
             if (showMdEditor.value || notes.value.isNotEmpty()) {
                 MarkdownEditor(
                     value = notes.value,
                     onValueChange = { notes.value = it },
-                    placeholder = "Enter markdown notes...",
+                    placeholder = LocalizedStrings.flagNotesPlaceholder,
                     showPreview = showMdEditor.value
                 )
             }

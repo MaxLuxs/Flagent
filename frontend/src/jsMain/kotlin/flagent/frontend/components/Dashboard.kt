@@ -351,10 +351,6 @@ fun Dashboard(tenantViewModel: TenantViewModel? = null) {
                             }
                         }) {
                             Text("${LocalizedStrings.totalEvaluationsLabel}: ${overview.totalEvaluations} · ${LocalizedStrings.uniqueFlagsLabel}: ${overview.uniqueFlags}")
-                            lastMetricsRefreshMs?.let { ts ->
-                                val minAgo = ((currentTimeMillis() - ts) / 60_000).toInt().coerceAtLeast(0)
-                                Text(" · ${LocalizedStrings.dataUpdatedMinutesAgo(minAgo)}")
-                            }
                         }
                         Div({
                             style { display(DisplayStyle.Flex); gap(8.px) }
@@ -422,9 +418,7 @@ fun Dashboard(tenantViewModel: TenantViewModel? = null) {
                 // Status distribution (from current flags stats)
                 val statusSlices = listOf(
                     StatusSlice(LocalizedStrings.statusEnabledLabel, stats!!.enabledFlags, "#10B981"),
-                    StatusSlice(LocalizedStrings.statusDisabledLabel, stats!!.disabledFlags, "#EF4444"),
-                    StatusSlice(LocalizedStrings.statusWithSegments, stats!!.flagsWithSegments, "#0EA5E9"),
-                    StatusSlice(LocalizedStrings.statusExperiments, stats!!.flagsWithVariants, "#F59E0B")
+                    StatusSlice(LocalizedStrings.statusDisabledLabel, stats!!.disabledFlags, "#EF4444")
                 ).filter { it.count > 0 }
                 if (statusSlices.isNotEmpty()) {
                     Div({
@@ -942,7 +936,7 @@ private fun StatsRow(themeMode: ThemeMode, stats: DashboardStats) {
     }) {
         StatCard(themeMode, LocalizedStrings.totalFlagsStat, stats.totalFlags.toString(), "flag", FlagentTheme.Primary)
         StatCard(themeMode, LocalizedStrings.enabled, stats.enabledFlags.toString(), "check_circle", FlagentTheme.Success)
-        StatCard(themeMode, LocalizedStrings.disabled, stats.disabledFlags.toString(), "cancel", FlagentTheme.Error)
+        StatCard(themeMode, LocalizedStrings.disabled, stats.disabledFlags.toString(), "toggle_off", FlagentTheme.Error)
         StatCard(themeMode, LocalizedStrings.withSegmentsStat, stats.flagsWithSegments.toString(), "dashboard", FlagentTheme.Secondary)
     }
 }

@@ -17,6 +17,7 @@ import org.jetbrains.compose.web.dom.*
 @Composable
 fun TenantSwitcher(viewModel: TenantViewModel) {
     val themeMode = LocalThemeMode.current
+    val darkNav = themeMode == ThemeMode.Dark
     val globalState = LocalGlobalState.current
     val isOpen = remember { mutableStateOf(false) }
     
@@ -34,8 +35,8 @@ fun TenantSwitcher(viewModel: TenantViewModel) {
                 gap(8.px)
                 padding(8.px, 16.px)
                 backgroundColor(Color.transparent)
-                color(Color.white)
-                border(1.px, LineStyle.Solid, Color("rgba(255, 255, 255, 0.3)"))
+                color(if (darkNav) Color.white else FlagentTheme.text(themeMode))
+                border(1.px, LineStyle.Solid, if (darkNav) Color("rgba(255, 255, 255, 0.3)") else FlagentTheme.cardBorder(themeMode))
                 borderRadius(FlagentTheme.RadiusControl)
                 cursor("pointer")
                 fontSize(14.px)

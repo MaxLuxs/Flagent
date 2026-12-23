@@ -9,16 +9,10 @@ import androidx.compose.runtime.setValue
 import flagent.frontend.api.ApiClient
 import flagent.frontend.api.EnvironmentResponse
 import flagent.frontend.i18n.LocalizedStrings
+import flagent.frontend.state.LocalThemeMode
 import flagent.frontend.state.SelectedEnvironment
 import flagent.frontend.theme.FlagentTheme
-import org.jetbrains.compose.web.css.Color
-import org.jetbrains.compose.web.css.backgroundColor
-import org.jetbrains.compose.web.css.border
-import org.jetbrains.compose.web.css.borderRadius
-import org.jetbrains.compose.web.css.color
-import org.jetbrains.compose.web.css.fontSize
-import org.jetbrains.compose.web.css.padding
-import org.jetbrains.compose.web.css.px
+import org.jetbrains.compose.web.css.*
 import org.jetbrains.compose.web.dom.*
 
 @Composable
@@ -28,6 +22,7 @@ fun EnvironmentSwitcher() {
         environments = runCatching { ApiClient.getEnvironments() }.getOrDefault(emptyList())
     }
     val selected = SelectedEnvironment.id
+    val themeMode = LocalThemeMode.current
     Select({
         classes("env-switcher")
         attr("aria-label", LocalizedStrings.environmentsNav)
@@ -38,9 +33,11 @@ fun EnvironmentSwitcher() {
         style {
             padding(6.px, 10.px)
             borderRadius(FlagentTheme.RadiusControl)
-            border(0.px)
-            backgroundColor(FlagentTheme.Overlay)
-            color(Color.white)
+            border(1.px)
+            property("border-style", "solid")
+            property("border-color", FlagentTheme.inputBorder(themeMode).toString())
+            backgroundColor(FlagentTheme.inputBg(themeMode))
+            color(FlagentTheme.text(themeMode))
             fontSize(13.px)
             property("max-width", "160px")
         }
