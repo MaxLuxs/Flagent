@@ -424,7 +424,7 @@ fun Dashboard(tenantViewModel: TenantViewModel? = null) {
                     StatusSlice(LocalizedStrings.statusEnabledLabel, stats!!.enabledFlags, "#10B981"),
                     StatusSlice(LocalizedStrings.statusDisabledLabel, stats!!.disabledFlags, "#EF4444"),
                     StatusSlice(LocalizedStrings.statusWithSegments, stats!!.flagsWithSegments, "#0EA5E9"),
-                    StatusSlice(LocalizedStrings.statusExperiments, stats!!.flagsWithVariants, "#14B8A6")
+                    StatusSlice(LocalizedStrings.statusExperiments, stats!!.flagsWithVariants, "#F59E0B")
                 ).filter { it.count > 0 }
                 if (statusSlices.isNotEmpty()) {
                     Div({
@@ -486,7 +486,7 @@ fun Dashboard(tenantViewModel: TenantViewModel? = null) {
                                     justifyContent(JustifyContent.SpaceBetween)
                                     alignItems(AlignItems.Center)
                                     padding(8.px, 12.px)
-                                    backgroundColor(FlagentTheme.inputBg(themeMode))
+                                    backgroundColor(if (themeMode == ThemeMode.Light) FlagentTheme.BackgroundAlt else FlagentTheme.inputBg(themeMode))
                                     borderRadius(FlagentTheme.RadiusControl)
                                     cursor("pointer")
                                 }

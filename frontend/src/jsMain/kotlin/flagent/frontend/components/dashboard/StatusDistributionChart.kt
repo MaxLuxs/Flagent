@@ -28,13 +28,16 @@ fun StatusDistributionChart(
 ) {
     val canvasId = remember { "status-chart-${currentTimeMillis()}" }
     var chartInstance by remember { mutableStateOf<dynamic>(null) }
+    val resolved = slices.mapIndexed { i, s ->
+        if (s.color.startsWith("var(")) s.copy(color = CHART_PALETTE[i % CHART_PALETTE.size]) else s
+    }
 
     LaunchedEffect(slices, themeMode) {
         val canvas = document.getElementById(canvasId) as? HTMLCanvasElement
         if (canvas != null) destroyChartOnCanvas(canvas)
         chartInstance = null
         if (canvas != null && slices.isNotEmpty() && slices.any { it.count > 0 }) {
-            chartInstance = createPieChart(canvas, slices, title, themeMode)
+            chartInstance = createPieChart(canvas, resolved, title, themeMode)
         }
     }
 
@@ -48,15 +51,69 @@ fun StatusDistributionChart(
 
     Div({
         style {
+            display(DisplayStyle.Flex)
+            alignItems(AlignItems.Center)
+            justifyContent(JustifyContent.Center)
+            gap(32.px)
+            flexWrap(FlexWrap.Wrap)
             width(100.percent)
-            height(240.px)
-            position(Position.Relative)
         }
     }) {
-        Canvas({
-            id(canvasId)
-            style { width(100.percent); height(100.percent) }
-        })
+        Div({
+            style {
+                width(220.px)
+                height(220.px)
+                flexShrink(0)
+                position(Position.Relative)
+            }
+        }) {
+            Canvas({
+                id(canvasId)
+                style { width(100.percent); height(100.percent) }
+            })
+        }
+        Div({
+            style {
+                display(DisplayStyle.Flex)
+                flexDirection(FlexDirection.Column)
+                gap(10.px)
+                property("min-width", "180px")
+            }
+        }) {
+            resolved.forEach { slice ->
+                Div({
+                    style {
+                        display(DisplayStyle.Flex)
+                        alignItems(AlignItems.Center)
+                        gap(10.px)
+                    }
+                }) {
+                    Span({
+                        style {
+                            width(10.px)
+                            height(10.px)
+                            borderRadius(999.px)
+                            property("background", slice.color)
+                            flexShrink(0)
+                        }
+                    })
+                    Span({
+                        style {
+                            flex(1)
+                            fontSize(13.px)
+                            color(FlagentTheme.text(themeMode))
+                        }
+                    }) { Text(slice.label) }
+                    Span({
+                        style {
+                            fontSize(13.px)
+                            fontWeight("600")
+                            color(FlagentTheme.text(themeMode))
+                        }
+                    }) { Text(slice.count.toString()) }
+                }
+            }
+        }
     }
 }
 
@@ -74,14 +131,10 @@ private fun createPieChart(
 ): dynamic {
     val labels = slices.map { it.label }.toTypedArray()
     val data = slices.map { it.count }.toTypedArray()
-    // Chart.js does not resolve CSS variables (var(--flagent-*)); use hex palette by index
-    val colors = slices.mapIndexed { i, s ->
-        if (s.color.startsWith("var(")) CHART_PALETTE[i % CHART_PALETTE.size] else s.color
-    }.toTypedArray()
+    val colors = slices.map { it.color }.toTypedArray()
     val Chart = js("window.Chart")
     val isDark = themeMode == ThemeMode.Dark
     val titleColor = if (isDark) "rgba(255,255,255,0.9)" else "rgba(0,0,0,0.85)"
-    val legendColor = if (isDark) "rgba(255,255,255,0.7)" else "rgba(0,0,0,0.6)"
 
     val config = js("""({
         type: 'doughnut',
@@ -91,9 +144,9 @@ private fun createPieChart(
             maintainAspectRatio: false,
             plugins: {
                 title: { display: true, text: '', font: { size: 16, weight: 'bold' }, color: '' },
-                legend: { display: true, position: 'bottom', labels: { color: '', padding: 12, boxWidth: 12 } }
+                legend: { display: false }
             },
-            cutout: '55%'
+            cutout: '62%'
         }
     })""")
     config.data.labels = labels
@@ -101,6 +154,5 @@ private fun createPieChart(
     config.data.datasets[0].backgroundColor = colors
     config.options.plugins.title.text = title
     config.options.plugins.title.color = titleColor
-    config.options.plugins.legend.labels.color = legendColor
     return js("new Chart(canvas, config)")
 }

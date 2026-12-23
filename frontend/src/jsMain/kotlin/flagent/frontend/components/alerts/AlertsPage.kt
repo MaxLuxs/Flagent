@@ -88,7 +88,7 @@ fun AlertsPage() {
                     viewModel.loadUnresolvedAlerts()
                 }
             }) {
-                Icon("refresh", size = 16.px, color = FlagentTheme.Background)
+                Icon("refresh", size = 16.px)
                 Text(" Refresh")
             }
         }
@@ -246,7 +246,7 @@ fun AlertsPage() {
                                     }
                                 }
                             }) {
-                                Icon("check", size = 16.px, color = FlagentTheme.Background)
+                                Icon("check", size = 16.px)
                                 Text(" Resolve")
                             }
                         }

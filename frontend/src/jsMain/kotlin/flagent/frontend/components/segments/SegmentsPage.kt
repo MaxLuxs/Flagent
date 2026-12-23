@@ -252,10 +252,7 @@ fun SegmentsPage() {
                         gap(8.px)
                     }
                 }) {
-                    Span({
-                        classes("material-icons")
-                        style { fontSize(20.px); color(FlagentTheme.textLight(themeMode)) }
-                    }) { Text("search") }
+                    Icon("search", size = 20.px, color = FlagentTheme.textLight(themeMode))
                     Input(InputType.Text) {
                         value(searchQuery)
                         onInput { event -> searchQuery = event.value }
@@ -373,7 +370,6 @@ private fun SegmentsTable(
     sortAscending: Boolean,
     onSort: ((String) -> Unit)?
 ) {
-    val columns = "minmax(180px, 1.6fr) 64px minmax(160px, 1.4fr) 130px 120px 108px"
     Div({
         classes("flagent-table-wrap")
         style {
@@ -381,112 +377,111 @@ private fun SegmentsTable(
             overflowX("auto")
         }
     }) {
-        Div({
+        Table({
             style {
-                display(DisplayStyle.Grid)
-                property("grid-template-columns", columns)
-                property("min-width", "760px")
                 width(100.percent)
+                property("border-collapse", "collapse")
+                property("min-width", "760px")
             }
         }) {
-            SegmentsHeaderCell(themeMode, LocalizedStrings.flagKey, "flagKey", sortColumn, sortAscending, onSort)
-            SegmentsHeaderCell(themeMode, "ID", "id", sortColumn, sortAscending, onSort)
-            SegmentsHeaderCell(themeMode, LocalizedStrings.description, "description", sortColumn, sortAscending, onSort)
-            SegmentsHeaderCell(themeMode, LocalizedStrings.rolloutPercent, "rolloutPercent", sortColumn, sortAscending, onSort)
-            SegmentsHeaderCell(themeMode, LocalizedStrings.constraints, "constraints", sortColumn, sortAscending, onSort)
-            SegmentsHeaderCell(themeMode, LocalizedStrings.action, null, sortColumn, sortAscending, onSort)
-
-            rows.forEach { (segment, flag) ->
-                Div({
+            Thead {
+                Tr({
                     style {
-                        padding(10.px, 12.px)
-                        fontSize(14.px)
-                        color(FlagentTheme.Primary)
-                        cursor("pointer")
+                        backgroundColor(FlagentTheme.inputBg(themeMode))
                         property("border-bottom", "1px solid ${FlagentTheme.cardBorder(themeMode)}")
-                        display(DisplayStyle.Flex)
-                        alignItems(AlignItems.Center)
                     }
-                    onClick { Router.navigateTo(Route.FlagDetail(flag.id)) }
                 }) {
-                    Text(flag.key.ifBlank { "Flag #${flag.id}" })
+                    SegmentsHeaderCell(themeMode, LocalizedStrings.flagKey, "flagKey", sortColumn, sortAscending, onSort)
+                    SegmentsHeaderCell(themeMode, "ID", "id", sortColumn, sortAscending, onSort)
+                    SegmentsHeaderCell(themeMode, LocalizedStrings.description, "description", sortColumn, sortAscending, onSort)
+                    SegmentsHeaderCell(themeMode, LocalizedStrings.rolloutPercent, "rolloutPercent", sortColumn, sortAscending, onSort)
+                    SegmentsHeaderCell(themeMode, LocalizedStrings.constraints, "constraints", sortColumn, sortAscending, onSort)
+                    SegmentsHeaderCell(themeMode, LocalizedStrings.action, null, sortColumn, sortAscending, onSort)
                 }
-                Div({
-                    style {
-                        padding(10.px, 12.px)
-                        fontSize(14.px)
-                        color(FlagentTheme.textLight(themeMode))
-                        property("border-bottom", "1px solid ${FlagentTheme.cardBorder(themeMode)}")
-                        display(DisplayStyle.Flex)
-                        alignItems(AlignItems.Center)
-                    }
-                }) {
-                    Text(segment.id.toString())
-                }
-                Div({
-                    style {
-                        padding(10.px, 12.px)
-                        fontSize(14.px)
-                        color(FlagentTheme.text(themeMode))
-                        property("border-bottom", "1px solid ${FlagentTheme.cardBorder(themeMode)}")
-                        property("overflow", "hidden")
-                        property("text-overflow", "ellipsis")
-                        property("white-space", "nowrap")
-                        display(DisplayStyle.Flex)
-                        alignItems(AlignItems.Center)
-                    }
-                }) {
-                    Text(segment.description?.ifBlank { "—" } ?: "—")
-                }
-                Div({
-                    style {
-                        padding(10.px, 12.px)
-                        fontSize(14.px)
-                        color(FlagentTheme.text(themeMode))
-                        property("border-bottom", "1px solid ${FlagentTheme.cardBorder(themeMode)}")
-                        display(DisplayStyle.Flex)
-                        alignItems(AlignItems.Center)
-                    }
-                }) {
-                    Text("${segment.rolloutPercent}%")
-                }
-                Div({
-                    style {
-                        padding(10.px, 12.px)
-                        fontSize(14.px)
-                        color(FlagentTheme.text(themeMode))
-                        property("border-bottom", "1px solid ${FlagentTheme.cardBorder(themeMode)}")
-                        display(DisplayStyle.Flex)
-                        alignItems(AlignItems.Center)
-                    }
-                }) {
-                    Text(segment.constraints.size.toString())
-                }
-                Div({
-                    style {
-                        padding(8.px, 12.px)
-                        property("border-bottom", "1px solid ${FlagentTheme.cardBorder(themeMode)}")
-                        display(DisplayStyle.Flex)
-                        alignItems(AlignItems.Center)
-                    }
-                }) {
-                    Button({
+            }
+            Tbody {
+                rows.forEach { (segment, flag) ->
+                    Tr({
                         style {
-                            padding(6.px, 10.px)
-                            backgroundColor(FlagentTheme.inputBg(themeMode))
-                            color(FlagentTheme.text(themeMode))
-                            border(1.px, LineStyle.Solid, FlagentTheme.cardBorder(themeMode))
-                            borderRadius(FlagentTheme.RadiusControl)
-                            cursor("pointer")
-                            fontSize(12.px)
-                            display(DisplayStyle.Flex)
-                            alignItems(AlignItems.Center)
-                            gap(4.px)
+                            property("border-bottom", "1px solid ${FlagentTheme.cardBorder(themeMode)}")
                         }
-                        onClick { Router.navigateTo(Route.FlagDetail(flag.id)) }
                     }) {
-                        Icon("settings", size = 14.px)
-                        Text(LocalizedStrings.edit)
+                        Td({
+                            style {
+                                padding(10.px, 12.px)
+                                fontSize(13.px)
+                                color(FlagentTheme.Primary)
+                                cursor("pointer")
+                                property("font-family", "'JetBrains Mono', 'SF Mono', ui-monospace, Menlo, monospace")
+                            }
+                            onClick { Router.navigateTo(Route.FlagDetail(flag.id)) }
+                        }) {
+                            Text(flag.key.ifBlank { "Flag #${flag.id}" })
+                        }
+                        Td({
+                            style {
+                                padding(10.px, 12.px)
+                                fontSize(14.px)
+                                color(FlagentTheme.textLight(themeMode))
+                            }
+                        }) {
+                            Text(segment.id.toString())
+                        }
+                        Td({
+                            style {
+                                padding(10.px, 12.px)
+                                fontSize(14.px)
+                                color(FlagentTheme.text(themeMode))
+                                property("max-width", "240px")
+                                property("overflow", "hidden")
+                                property("text-overflow", "ellipsis")
+                                property("white-space", "nowrap")
+                            }
+                        }) {
+                            Text(segment.description?.ifBlank { "—" } ?: "—")
+                        }
+                        Td({
+                            style {
+                                padding(10.px, 12.px)
+                                fontSize(14.px)
+                                color(FlagentTheme.text(themeMode))
+                            }
+                        }) {
+                            Text("${segment.rolloutPercent}%")
+                        }
+                        Td({
+                            style {
+                                padding(10.px, 12.px)
+                                fontSize(14.px)
+                                color(FlagentTheme.text(themeMode))
+                            }
+                        }) {
+                            Text(segment.constraints.size.toString())
+                        }
+                        Td({
+                            style {
+                                padding(8.px, 12.px)
+                            }
+                        }) {
+                            Button({
+                                style {
+                                    padding(6.px, 10.px)
+                                    backgroundColor(FlagentTheme.inputBg(themeMode))
+                                    color(FlagentTheme.text(themeMode))
+                                    border(1.px, LineStyle.Solid, FlagentTheme.cardBorder(themeMode))
+                                    borderRadius(FlagentTheme.RadiusControl)
+                                    cursor("pointer")
+                                    fontSize(12.px)
+                                    display(DisplayStyle.Flex)
+                                    alignItems(AlignItems.Center)
+                                    gap(4.px)
+                                }
+                                onClick { Router.navigateTo(Route.FlagDetail(flag.id)) }
+                            }) {
+                                Icon("settings", size = 14.px)
+                                Text(LocalizedStrings.edit)
+                            }
+                        }
                     }
                 }
             }
@@ -503,28 +498,32 @@ private fun SegmentsHeaderCell(
     sortAscending: Boolean,
     onSort: ((String) -> Unit)?
 ) {
-    Div({
+    Th({
         style {
             padding(10.px, 12.px)
             fontSize(12.px)
             fontWeight(600)
             color(FlagentTheme.textLight(themeMode))
             property("text-transform", "uppercase")
-            backgroundColor(FlagentTheme.inputBg(themeMode))
-            property("border-bottom", "1px solid ${FlagentTheme.cardBorder(themeMode)}")
-            display(DisplayStyle.Flex)
-            alignItems(AlignItems.Center)
-            gap(4.px)
+            textAlign("left")
             if (sortKey != null && onSort != null) cursor("pointer")
         }
         if (sortKey != null && onSort != null) {
             onClick { onSort(sortKey) }
         }
     }) {
-        Text(label)
-        if (sortKey != null && sortColumn == sortKey) {
-            Span({ style { fontSize(12.px); color(FlagentTheme.Primary) } }) {
-                Text(if (sortAscending) "↑" else "↓")
+        Span({
+            style {
+                display(DisplayStyle.Flex)
+                alignItems(AlignItems.Center)
+                gap(4.px)
+            }
+        }) {
+            Text(label)
+            if (sortKey != null && sortColumn == sortKey) {
+                Span({ style { fontSize(12.px); color(FlagentTheme.Primary) } }) {
+                    Text(if (sortAscending) "↑" else "↓")
+                }
             }
         }
     }

@@ -166,7 +166,7 @@ fun Navbar(authViewModel: AuthViewModel? = null, tenantViewModel: TenantViewMode
                                 Router.navigateTo(Route.Alerts)
                             }
                         }) {
-                            Icon("notifications", size = 18.px, color = FlagentTheme.Background)
+                            Icon("notifications", size = 18.px)
                             Text(LocalizedStrings.alertsNav)
                         }
                         
@@ -256,7 +256,7 @@ fun Navbar(authViewModel: AuthViewModel? = null, tenantViewModel: TenantViewMode
                                 Router.navigateTo(Route.Login)
                             }
                         }) {
-                            Icon("login", size = 18.px, color = FlagentTheme.Background)
+                            Icon("login", size = 18.px)
                             Text(LocalizedStrings.loginButton)
                         }
                     }
@@ -285,8 +285,7 @@ fun Navbar(authViewModel: AuthViewModel? = null, tenantViewModel: TenantViewMode
                 }) {
                     Icon(
                         name = "menu_book",
-                        size = 18.px,
-                        color = FlagentTheme.Background
+                        size = 18.px
                     )
                     Text(flagent.frontend.i18n.LocalizedStrings.docs)
                 }
@@ -321,7 +320,7 @@ private fun NavLink(label: String, icon: String, path: String) {
             Router.navigateToPath(path)
         }
     }) {
-        Icon(icon, size = 18.px, color = FlagentTheme.Background)
+        Icon(icon, size = 18.px)
         Text(label)
     }
 }

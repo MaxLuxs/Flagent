@@ -200,10 +200,7 @@ fun ExperimentsPage() {
                         gap(8.px)
                     }
                 }) {
-                    Span({
-                        classes("material-icons")
-                        style { fontSize(20.px); color(FlagentTheme.textLight(themeMode)) }
-                    }) { Text("search") }
+                    Icon("search", size = 20.px, color = FlagentTheme.textLight(themeMode))
                     Input(InputType.Text) {
                         value(searchQuery)
                         onInput { event -> searchQuery = event.value }
@@ -524,7 +521,7 @@ fun ExperimentsPage() {
                                                                 style { padding(6.px, 10.px); backgroundColor(FlagentTheme.Primary); color(Color.white); border(0.px); borderRadius(FlagentTheme.RadiusControl); cursor("pointer"); fontSize(12.px) }
                                                                 onClick { Router.navigateTo(Route.FlagMetrics(flag.id)) }
                                                             }) {
-                                                                Icon("bar_chart", size = 14.px, color = FlagentTheme.Background)
+                                                                Icon("bar_chart", size = 14.px)
                                                                 Text(LocalizedStrings.viewMetrics)
                                                             }
                                                         }
@@ -725,7 +722,7 @@ fun ExperimentsPage() {
                                                 }
                                                 onClick { Router.navigateTo(Route.FlagMetrics(flag.id)) }
                                             }) {
-                                                Icon("bar_chart", size = 14.px, color = FlagentTheme.Background)
+                                                Icon("bar_chart", size = 14.px)
                                                 Text(LocalizedStrings.viewMetrics)
                                             }
                                         }

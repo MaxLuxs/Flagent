@@ -157,7 +157,7 @@ fun ExperimentCard(flag: FlagResponse) {
                     }
                     onClick { Router.navigateTo(Route.FlagMetrics(flag.id)) }
                 }) {
-                    Icon("bar_chart", size = 14.px, color = FlagentTheme.Background)
+                    Icon("bar_chart", size = 14.px)
                     Text(" ${LocalizedStrings.viewMetrics}")
                 }
             }

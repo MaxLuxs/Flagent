@@ -318,8 +318,7 @@ private fun SingleEvaluationSection(initialFlagKey: String?) {
                 }) {
                     Icon(
                         name = if (loading.value) "hourglass_empty" else "send",
-                        size = 18.px,
-                        color = FlagentTheme.Background
+                        size = 18.px
                     )
                     Text(if (loading.value) LocalizedStrings.loading else LocalizedStrings.evaluate)
                 }

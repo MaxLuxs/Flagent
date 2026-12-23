@@ -82,7 +82,7 @@ private fun ProjectsListView() {
                 }
                 onClick { showCreate = true; createName = ""; createKey = "" }
             }) {
-                Icon("add", size = 18.px, color = FlagentTheme.Background)
+                Icon("add", size = 18.px)
                 Text(" New project")
             }
             if (showCreate) {

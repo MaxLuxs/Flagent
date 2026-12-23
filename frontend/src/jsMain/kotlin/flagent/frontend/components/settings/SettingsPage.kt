@@ -272,7 +272,7 @@ private fun SettingsTab(
         Icon(
             icon,
             size = 18.px,
-            color = if (isActive) FlagentTheme.Primary else FlagentTheme.textLight(themeMode)
+            color = if (isActive) FlagentTheme.Primary else FlagentTheme.text(themeMode)
         )
         Text(label)
     }

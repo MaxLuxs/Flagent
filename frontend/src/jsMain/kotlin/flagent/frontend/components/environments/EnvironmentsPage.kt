@@ -99,7 +99,7 @@ fun EnvironmentsPage() {
                 }
                 onClick { showCreate = true; createName = ""; createKey = "" }
             }) {
-                Icon("add", size = 18.px, color = FlagentTheme.Background)
+                Icon("add", size = 18.px)
                 Text(" ${LocalizedStrings.environmentsCreate}")
             }
             if (showCreate) {

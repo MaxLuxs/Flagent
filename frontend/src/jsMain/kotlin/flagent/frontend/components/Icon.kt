@@ -1,7 +1,6 @@
 package flagent.frontend.components
 
 import androidx.compose.runtime.Composable
-import flagent.frontend.theme.FlagentTheme
 import org.jetbrains.compose.web.attributes.AttrsScopeBuilder
 import org.jetbrains.compose.web.css.*
 import org.jetbrains.compose.web.dom.Span
@@ -10,9 +9,9 @@ import org.w3c.dom.HTMLElement
 
 /**
  * Material Icon component with smooth animations
- * 
+ *
  * Usage:
- * Icon("add") - renders add icon
+ * Icon("add") - inherits parent color
  * Icon("search", size = 20.px, color = FlagentTheme.Primary, animated = true)
  */
 @Composable
@@ -25,6 +24,7 @@ fun Icon(
 ) {
     val glyph = navGlyph(name)
     Span({
+        classes("flagent-icon")
         if (glyph == null) {
             classes("material-icons")
         }
@@ -32,6 +32,8 @@ fun Icon(
             fontSize(size)
             property("transition", "all 0.2s cubic-bezier(0.4, 0, 0.2, 1)")
             property("vertical-align", "middle")
+            property("flex-shrink", "0")
+            property("color", (color ?: "currentColor").toString())
             if (glyph != null) {
                 width(size)
                 height(size)
@@ -39,9 +41,6 @@ fun Icon(
                 property("background-color", "currentColor")
                 property("mask", "url(\"$glyph\") center / contain no-repeat")
                 property("-webkit-mask", "url(\"$glyph\") center / contain no-repeat")
-            }
-            if (color != null) {
-                color(color)
             }
         }
         if (animated) {

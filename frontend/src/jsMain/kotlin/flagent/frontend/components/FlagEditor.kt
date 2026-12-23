@@ -110,7 +110,7 @@ fun FlagEditor(flagId: Int?) {
                 (it.target as HTMLElement).style.color = FlagentTheme.textLight(themeMode).toString()
             }
         }) {
-            Icon("arrow_back", size = 18.px, color = FlagentTheme.textLight(themeMode))
+            Icon("arrow_back", size = 18.px)
             Text(LocalizedStrings.backToFlags)
         }
         if (loading.value) {
@@ -1297,7 +1297,7 @@ private fun FlagSettingsCard(
                             onClick { addTag() }
                             style {
                                 padding(5.px, 10.px)
-                                backgroundColor(FlagentTheme.Success)
+                                backgroundColor(FlagentTheme.Primary)
                                 color(Color.white)
                                 border {
                                     width(0.px)
@@ -1521,12 +1521,12 @@ private fun VariantsSection(
                     }
                     style {
                         padding(12.px, 20.px)
-                        backgroundColor(if (variantDisabled) FlagentTheme.inputBg(themeMode) else FlagentTheme.Success)
+                        backgroundColor(if (variantDisabled) FlagentTheme.inputBg(themeMode) else FlagentTheme.Primary)
                         color(if (variantDisabled) FlagentTheme.textLight(themeMode) else Color.white)
                         border {
                             width(1.px)
                             style(LineStyle.Solid)
-                            color(if (variantDisabled) FlagentTheme.cardBorder(themeMode) else FlagentTheme.Success)
+                            color(if (variantDisabled) FlagentTheme.cardBorder(themeMode) else FlagentTheme.Primary)
                         }
                         borderRadius(FlagentTheme.RadiusControl)
                         cursor(if (variantDisabled) "not-allowed" else "pointer")
@@ -1723,7 +1723,7 @@ private fun VariantCard(
                     }
                     style {
                         padding(8.px, 12.px)
-                        backgroundColor(if (saving.value || !attachmentValid.value) FlagentTheme.NeutralLighter else FlagentTheme.Success)
+                        backgroundColor(if (saving.value || !attachmentValid.value) FlagentTheme.NeutralLighter else FlagentTheme.Primary)
                         color(Color.white)
                         border {
                             width(0.px)
@@ -2032,7 +2032,7 @@ private fun SegmentsSection(
                     }
                     style {
                         padding(5.px, 10.px)
-                        backgroundColor(FlagentTheme.Success)
+                        backgroundColor(FlagentTheme.Primary)
                         color(Color.white)
                         border {
                             width(0.px)
@@ -2378,7 +2378,7 @@ private fun SegmentCard(
                     }
                     style {
                         padding(5.px, 10.px)
-                        backgroundColor(if (saving.value) FlagentTheme.NeutralLighter else FlagentTheme.Success)
+                        backgroundColor(if (saving.value) FlagentTheme.NeutralLighter else FlagentTheme.Primary)
                         color(Color.white)
                         border {
                             width(0.px)
@@ -2941,7 +2941,7 @@ private fun ConstraintRow(
                 }
                 style {
                     padding(6.px, 12.px)
-                    backgroundColor(if (saving.value) FlagentTheme.NeutralLighter else FlagentTheme.Success)
+                    backgroundColor(if (saving.value) FlagentTheme.NeutralLighter else FlagentTheme.Primary)
                     color(Color.white)
                     border {
                         width(0.px)
