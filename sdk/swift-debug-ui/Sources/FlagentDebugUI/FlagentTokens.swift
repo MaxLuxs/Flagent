@@ -64,7 +64,8 @@ public enum FlagentTokens {
         public static let sm: CGFloat = 8
         public static let md: CGFloat = 14
         public static let lg: CGFloat = 24
-        public static let card: CGFloat = 16
+        public static let card: CGFloat = 12
+        public static let control: CGFloat = 8
         public static let pill: CGFloat = 999
     }
 }

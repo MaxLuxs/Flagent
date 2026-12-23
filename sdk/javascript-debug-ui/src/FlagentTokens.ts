@@ -76,7 +76,8 @@ export const FlagentTokens = {
     "sm": "8px",
     "md": "14px",
     "lg": "24px",
-    "card": "16px",
+    "card": "12px",
+    "control": "8px",
     "pill": "999px"
   },
   "typography": {
