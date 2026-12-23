@@ -20,6 +20,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `docs.html` and `sdk.html` load Docsify from `docs/vendor` and do not use Google Fonts or jsDelivr
 - why-flagent lists change requests and Unleash import, and states that SAML is not in the public build
 
+### Fixed
+- Sample evaluation CI starts the backend with `FLAGENT_ALLOW_INSECURE_DEFAULTS=true`
+
 ## [0.6.1] - 2026-12-23
 
 ### Added
