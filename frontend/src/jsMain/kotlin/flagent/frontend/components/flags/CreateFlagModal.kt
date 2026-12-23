@@ -98,7 +98,7 @@ fun CreateFlagModal(
                         property("background-color", "transparent")
                         color(FlagentTheme.textLight(themeMode))
                         border { width(0.px); style(LineStyle.None) }
-                        borderRadius(FlagentTheme.RadiusPill)
+                        borderRadius(FlagentTheme.RadiusControl)
                         cursor("pointer")
                         fontSize(20.px)
                         property("line-height", "1")

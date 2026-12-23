@@ -566,7 +566,7 @@ private fun LanguageOptionButton(
     Button({
         style {
             padding(8.px, 14.px)
-            borderRadius(999.px)
+            borderRadius(FlagentTheme.RadiusControl)
             border(
                 1.px,
                 LineStyle.Solid,
@@ -622,9 +622,9 @@ private fun SettingItem(
                 padding(8.px, 12.px)
                 backgroundColor(FlagentTheme.inputBg(themeMode))
                 color(FlagentTheme.text(themeMode))
-                borderRadius(4.px)
+                borderRadius(FlagentTheme.RadiusControl)
                 fontSize(13.px)
-                fontFamily("'Monaco', 'Courier New', monospace")
+                fontFamily("'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif")
             }
         }) {
             Text(value)

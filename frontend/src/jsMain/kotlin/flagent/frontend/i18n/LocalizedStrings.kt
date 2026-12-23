@@ -39,6 +39,12 @@ object LocalizedStrings {
         "zh" -> "功能开关"
         else -> "Feature Flags"
     }
+
+    fun featureFlagCount(n: Long): String = when (currentLocale) {
+        "ru" -> "$n ${ruCountWord(n.toInt(), "флаг", "флага", "флагов")}"
+        "zh" -> "$n 个开关"
+        else -> if (n == 1L) "1 feature flag" else "$n feature flags"
+    }
     
     val createNewFlag: String get() = when (currentLocale) {
         "ru" -> "Создать новый флаг"

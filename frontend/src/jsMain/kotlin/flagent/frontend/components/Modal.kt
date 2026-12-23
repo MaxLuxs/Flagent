@@ -132,7 +132,7 @@ fun Modal(
                             width(0.px)
                             style(LineStyle.None)
                         }
-                        borderRadius(FlagentTheme.RadiusPill)
+                        borderRadius(FlagentTheme.RadiusControl)
                         cursor("pointer")
                         fontSize(20.px)
                         property("line-height", "1")
@@ -185,7 +185,7 @@ fun Modal(
                                 width(0.px)
                                 style(LineStyle.None)
                             }
-                            borderRadius(FlagentTheme.RadiusPill)
+                            borderRadius(FlagentTheme.RadiusControl)
                             cursor("pointer")
                             property("transition", "background-color 0.2s")
                         }
@@ -218,7 +218,7 @@ fun Modal(
                                 width(0.px)
                                 style(LineStyle.None)
                             }
-                            borderRadius(FlagentTheme.RadiusPill)
+                            borderRadius(FlagentTheme.RadiusControl)
                             cursor(if (confirmDisabled || confirmLoading) "not-allowed" else "pointer")
                             property("transition", "background-color 0.2s")
                         }

@@ -1166,7 +1166,7 @@ fun AnalyticsPage() {
                             padding(6.px, 10.px)
                             backgroundColor(FlagentTheme.PrimaryLight)
                             color(FlagentTheme.PrimaryDark)
-                            borderRadius(16.px)
+                            borderRadius(FlagentTheme.RadiusControl)
                             fontSize(12.px)
                             cursor("pointer")
                         }
@@ -1184,7 +1184,7 @@ fun AnalyticsPage() {
                             backgroundColor(FlagentTheme.inputBg(themeMode))
                             color(FlagentTheme.text(themeMode))
                             border(1.px, LineStyle.Solid, FlagentTheme.cardBorder(themeMode))
-                            borderRadius(16.px)
+                            borderRadius(FlagentTheme.RadiusControl)
                             fontSize(12.px)
                             cursor("pointer")
                         }

@@ -243,7 +243,7 @@ fun Dashboard(tenantViewModel: TenantViewModel? = null) {
                             backgroundColor(FlagentTheme.Primary)
                             color(Color.white)
                             border(0.px)
-                            borderRadius(FlagentTheme.RadiusPill)
+                            borderRadius(FlagentTheme.RadiusControl)
                             cursor("pointer")
                             fontSize(14.px)
                             fontWeight("600")
@@ -368,7 +368,7 @@ fun Dashboard(tenantViewModel: TenantViewModel? = null) {
                                     style {
                                         padding(6.px, 12.px)
                                         fontSize(12.px)
-                                        borderRadius(FlagentTheme.RadiusPill)
+                                        borderRadius(FlagentTheme.RadiusControl)
                                         border(1.px, LineStyle.Solid, FlagentTheme.cardBorder(themeMode))
                                         backgroundColor(if (metricsPeriod == period) FlagentTheme.Primary else FlagentTheme.inputBg(themeMode))
                                         color(if (metricsPeriod == period) Color.white else FlagentTheme.text(themeMode))
@@ -493,7 +493,7 @@ fun Dashboard(tenantViewModel: TenantViewModel? = null) {
                                     alignItems(AlignItems.Center)
                                     padding(8.px, 12.px)
                                     backgroundColor(FlagentTheme.inputBg(themeMode))
-                                    borderRadius(FlagentTheme.RadiusPill)
+                                    borderRadius(FlagentTheme.RadiusControl)
                                     cursor("pointer")
                                 }
                                 onClick { Router.navigateTo(Route.FlagDetail(tf.flagId)) }
@@ -583,9 +583,13 @@ fun Dashboard(tenantViewModel: TenantViewModel? = null) {
                                     fontWeight("600")
                                     margin(0.px)
                                     color(FlagentTheme.text(themeMode))
+                                    display(DisplayStyle.Flex)
+                                    alignItems(AlignItems.Center)
+                                    gap(8.px)
                                 }
                             }) {
-                                Text("🚨 ${LocalizedStrings.unresolvedAlerts}")
+                                Icon("notifications", size = 20.px, color = FlagentTheme.Warning)
+                                Text(LocalizedStrings.unresolvedAlerts)
                             }
                             Button({
                                 style {
@@ -593,7 +597,7 @@ fun Dashboard(tenantViewModel: TenantViewModel? = null) {
                                     backgroundColor(FlagentTheme.Primary)
                                     color(Color.white)
                                     border(0.px)
-                                    borderRadius(FlagentTheme.RadiusPill)
+                                    borderRadius(FlagentTheme.RadiusControl)
                                     cursor("pointer")
                                     fontSize(14.px)
                                 }
@@ -610,7 +614,7 @@ fun Dashboard(tenantViewModel: TenantViewModel? = null) {
                                 style {
                                     padding(12.px)
                                     backgroundColor(FlagentTheme.inputBg(themeMode))
-                                    borderRadius(FlagentTheme.RadiusPill)
+                                    borderRadius(FlagentTheme.RadiusControl)
                                     marginBottom(10.px)
                                 }
                             }) {
@@ -773,7 +777,7 @@ private fun DashboardLayoutToolbar(
                     backgroundColor(FlagentTheme.inputBg(themeMode))
                     color(FlagentTheme.text(themeMode))
                     border(1.px, LineStyle.Solid, FlagentTheme.cardBorder(themeMode))
-                    borderRadius(FlagentTheme.RadiusPill)
+                    borderRadius(FlagentTheme.RadiusControl)
                 }
                 onClick { onReset() }
             }) { Text(LocalizedStrings.dashboardResetLayout) }
@@ -786,7 +790,7 @@ private fun DashboardLayoutToolbar(
                 backgroundColor(if (customize) FlagentTheme.Primary else FlagentTheme.inputBg(themeMode))
                 color(if (customize) Color.white else FlagentTheme.text(themeMode))
                 border(1.px, LineStyle.Solid, FlagentTheme.cardBorder(themeMode))
-                borderRadius(FlagentTheme.RadiusPill)
+                borderRadius(FlagentTheme.RadiusControl)
             }
             onClick { onToggle() }
         }) {
@@ -866,7 +870,7 @@ private fun DashboardLayoutButton(themeMode: ThemeMode, label: String, onClick: 
             backgroundColor(FlagentTheme.inputBg(themeMode))
             color(FlagentTheme.text(themeMode))
             border(1.px, LineStyle.Solid, FlagentTheme.cardBorder(themeMode))
-            borderRadius(FlagentTheme.RadiusPill)
+            borderRadius(FlagentTheme.RadiusControl)
         }
         onClick { onClick() }
     }) { Text(label) }
@@ -1092,7 +1096,7 @@ private fun CrashOverviewSection(themeMode: ThemeMode, crashOverview: CrashListR
                     backgroundColor(FlagentTheme.Primary)
                     color(Color.white)
                     border(0.px)
-                    borderRadius(FlagentTheme.RadiusPill)
+                    borderRadius(FlagentTheme.RadiusControl)
                 }
                 onClick { Router.navigateTo(Route.Crash) }
             }) {
@@ -1122,7 +1126,7 @@ private fun CrashOverviewSection(themeMode: ThemeMode, crashOverview: CrashListR
                         style {
                             padding(8.px, 12.px)
                             backgroundColor(FlagentTheme.inputBg(themeMode))
-                            borderRadius(FlagentTheme.RadiusPill)
+                            borderRadius(FlagentTheme.RadiusControl)
                             fontSize(13.px)
                             color(FlagentTheme.textLight(themeMode))
                         }
@@ -1339,7 +1343,7 @@ private fun QuickActionButton(themeMode: ThemeMode, label: String, icon: String,
             padding(12.px, 16.px)
             backgroundColor(FlagentTheme.inputBg(themeMode))
             border(1.px, LineStyle.Solid, FlagentTheme.cardBorder(themeMode))
-            borderRadius(FlagentTheme.RadiusPill)
+            borderRadius(FlagentTheme.RadiusControl)
             cursor("pointer")
             fontSize(14.px)
             fontWeight("500")

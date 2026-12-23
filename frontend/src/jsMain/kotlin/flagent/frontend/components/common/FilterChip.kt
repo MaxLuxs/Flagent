@@ -17,12 +17,15 @@ fun FilterChip(
     label: String,
     active: Boolean,
     onClick: () -> Unit,
-    minWidth: CSSSizeValue<CSSUnit.px> = 130.px
+    minWidth: CSSSizeValue<CSSUnit.px> = 0.px
 ) {
     Span({
+        classes("flagent-chip")
         style {
             padding(6.px, 12.px)
-            minWidth(minWidth)
+            if (minWidth.value > 0f) {
+                minWidth(minWidth)
+            }
             property("flex-shrink", "0")
             property("white-space", "nowrap")
             display(DisplayStyle.InlineBlock)
@@ -34,7 +37,7 @@ fun FilterChip(
                 style(LineStyle.Solid)
                 color(if (active) FlagentTheme.Primary else FlagentTheme.cardBorder(themeMode))
             }
-            borderRadius(FlagentTheme.RadiusPill)
+            borderRadius(FlagentTheme.RadiusControl)
             fontSize(12.px)
             cursor("pointer")
         }

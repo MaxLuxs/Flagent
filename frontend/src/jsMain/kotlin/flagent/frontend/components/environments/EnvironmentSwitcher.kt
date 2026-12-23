@@ -38,11 +38,12 @@ fun EnvironmentSwitcher() {
         }
         style {
             padding(6.px, 10.px)
-            borderRadius(6.px)
+            borderRadius(FlagentTheme.RadiusControl)
             border(0.px)
             backgroundColor(FlagentTheme.Overlay)
             color(Color.white)
             fontSize(13.px)
+            property("max-width", "180px")
         }
     }) {
         Option(value = "") { Text(LocalizedStrings.environmentsAll) }

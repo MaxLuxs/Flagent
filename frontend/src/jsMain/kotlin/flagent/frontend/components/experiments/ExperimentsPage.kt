@@ -249,7 +249,7 @@ fun ExperimentsPage() {
                             backgroundColor(FlagentTheme.inputBg(themeMode))
                             color(FlagentTheme.text(themeMode))
                             border(1.px, LineStyle.Solid, FlagentTheme.cardBorder(themeMode))
-                            borderRadius(16.px)
+                            borderRadius(FlagentTheme.RadiusControl)
                             cursor("pointer")
                         }
                         onClick {
@@ -260,7 +260,6 @@ fun ExperimentsPage() {
                         Text(LocalizedStrings.clearFilters)
                     }
                 }
-                Span({ style { marginLeft(8.px); color(FlagentTheme.textLight(themeMode)); fontSize(13.px) } }) { Text("•") }
                 Button({
                     style {
                         padding(6.px, 12.px)
@@ -320,7 +319,7 @@ fun ExperimentsPage() {
                                 padding(6.px, 10.px)
                                 backgroundColor(FlagentTheme.PrimaryLight)
                                 color(FlagentTheme.PrimaryDark)
-                                borderRadius(16.px)
+                                borderRadius(FlagentTheme.RadiusControl)
                                 fontSize(12.px)
                                 cursor("pointer")
                             }
@@ -338,7 +337,7 @@ fun ExperimentsPage() {
                                 backgroundColor(FlagentTheme.inputBg(themeMode))
                                 color(FlagentTheme.text(themeMode))
                                 border(1.px, LineStyle.Solid, FlagentTheme.cardBorder(themeMode))
-                                borderRadius(16.px)
+                                borderRadius(FlagentTheme.RadiusControl)
                                 fontSize(12.px)
                                 cursor("pointer")
                             }

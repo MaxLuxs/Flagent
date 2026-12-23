@@ -125,13 +125,49 @@
             background-color: var(--input-bg);
             border: 1px solid var(--input-border);
             color: var(--input-text);
-            border-radius: var(--flagent-radius-md, 14px);
+            border-radius: var(--flagent-radius-control, 8px);
         }
         button {
-            border-radius: var(--flagent-radius-pill, 999px);
+            border-radius: var(--flagent-radius-control, 8px);
         }
         button.flagent-card-btn {
-            border-radius: var(--flagent-radius-card, 16px);
+            border-radius: var(--flagent-radius-card, 12px);
+        }
+        button.flagent-pill {
+            border-radius: var(--flagent-radius-pill, 999px);
+        }
+        .flagent-chip {
+            border-radius: var(--flagent-radius-control, 8px);
+        }
+        .form-narrow {
+            max-width: 560px;
+            width: 100%;
+        }
+        .form-narrow button {
+            align-self: flex-start;
+            width: auto;
+        }
+        .flag-settings-form input,
+        .flag-settings-form textarea,
+        .flag-settings-form select {
+            max-width: 720px;
+        }
+        .flagent-table-wrap {
+            overflow-x: auto;
+            width: 100%;
+        }
+        table.flagent-data-table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: auto;
+            display: table;
+            white-space: normal;
+        }
+        button:disabled {
+            cursor: not-allowed;
+        }
+        code {
+            font-family: inherit;
         }
         [data-theme="dark"] code, [data-theme="dark"] pre {
             color: var(--input-text);
@@ -176,9 +212,10 @@
             
             /* Mobile-friendly table overflow */
             table {
-                display: block;
+                display: table;
+                width: 100%;
                 overflow-x: auto;
-                white-space: nowrap;
+                white-space: normal;
             }
             
             /* Stack flex containers on mobile */
@@ -367,8 +404,8 @@
         }
         .debug-eval-layout {
             display: grid !important;
-            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-            gap: 12px;
+            grid-template-columns: minmax(260px, 420px) minmax(0, 1fr);
+            gap: 16px;
             align-items: start;
         }
         @media (max-width: 960px) {

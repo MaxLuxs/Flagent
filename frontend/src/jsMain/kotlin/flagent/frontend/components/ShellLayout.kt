@@ -224,7 +224,7 @@ private fun TopNavbar(
                         backgroundColor(Color.transparent)
                         color(Color.white)
                         border(0.px)
-                        borderRadius(FlagentTheme.RadiusPill)
+                        borderRadius(FlagentTheme.RadiusControl)
                         cursor("pointer")
                         display(DisplayStyle.Flex)
                         alignItems(AlignItems.Center)
@@ -279,7 +279,7 @@ private fun TopNavbar(
                         backgroundColor(Color.transparent)
                         color(Color("rgba(255,255,255,0.85)"))
                         border(0.px)
-                        borderRadius(FlagentTheme.RadiusPill)
+                        borderRadius(FlagentTheme.RadiusControl)
                         cursor("pointer")
                         fontSize(13.px)
                         display(DisplayStyle.Flex)
@@ -314,7 +314,7 @@ private fun TopNavbar(
                         alignItems(AlignItems.Center)
                         gap(6.px)
                         padding(8.px, 12.px)
-                        borderRadius(FlagentTheme.RadiusPill)
+                        borderRadius(FlagentTheme.RadiusControl)
                         property("transition", "all 0.2s ease")
                     }
                     onMouseEnter {
@@ -336,7 +336,7 @@ private fun TopNavbar(
                         backgroundColor(Color.transparent)
                         color(Color("rgba(255,255,255,0.9)"))
                         border(0.px)
-                        borderRadius(FlagentTheme.RadiusPill)
+                        borderRadius(FlagentTheme.RadiusControl)
                         cursor("pointer")
                         fontSize(18.px)
                         display(DisplayStyle.Flex)
@@ -378,7 +378,7 @@ private fun TopNavbar(
                                 backgroundColor(Color.transparent)
                                 color(Color.white)
                                 border(1.px, LineStyle.Solid, Color("rgba(255,255,255,0.4)"))
-                                borderRadius(FlagentTheme.RadiusPill)
+                                borderRadius(FlagentTheme.RadiusControl)
                                 cursor("pointer")
                                 fontSize(13.px)
                                 fontWeight("600")
@@ -407,7 +407,7 @@ private fun TopNavbar(
                                 alignItems(AlignItems.Center)
                                 gap(6.px)
                                 padding(8.px, 12.px)
-                                borderRadius(FlagentTheme.RadiusPill)
+                                borderRadius(FlagentTheme.RadiusControl)
                                 property("transition", "all 0.2s ease")
                             }
                             onClick { e -> e.preventDefault(); Router.navigateTo(Route.Login) }
@@ -503,7 +503,7 @@ private fun NavbarLink(url: String, icon: String, label: String, external: Boole
             alignItems(AlignItems.Center)
             gap(6.px)
             padding(8.px, 12.px)
-            borderRadius(FlagentTheme.RadiusPill)
+            borderRadius(FlagentTheme.RadiusControl)
             property("transition", "all 0.2s ease")
         }
         onMouseEnter {
@@ -593,7 +593,7 @@ private fun Sidebar(
                             fontSize(10.px)
                             fontWeight("bold")
                             padding(2.px, 5.px)
-                            borderRadius(FlagentTheme.RadiusPill)
+                            borderRadius(FlagentTheme.RadiusControl)
                             minWidth(16.px)
                             textAlign("center")
                         }
