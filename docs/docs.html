@@ -10,9 +10,6 @@
   <meta name="description" content="Flagent Documentation - Guides, API, SDKs, and tutorials for feature flags and A/B testing">
   <title>Flagent Documentation</title>
   <link rel="stylesheet" href="styles.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="docsify-custom.css">
 </head>
 <body class="docs-page">
@@ -88,7 +85,7 @@
       </div>
       <div class="footer-bottom">
         <p>&copy; 2026 Flagent. Open source under Apache 2.0</p>
-        <p style="margin-top: 8px; font-size: 12px; opacity: 0.85;">Documentation version 0.6.1 · Last updated Dec 2026</p>
+        <p style="margin-top: 8px; font-size: 12px; opacity: 0.85;">Documentation version 0.7.0 · Last updated Dec 2026</p>
       </div>
     </div>
   </footer>
@@ -113,8 +110,35 @@
             '/roadmap': '/guides/roadmap.md',
             '/roadmap.md': '/guides/roadmap.md'
           };
-          [['configuration','guides/configuration.ru'],['deployment','guides/deployment.ru'],['getting-started','guides/getting-started.ru'],['versioning','guides/versioning.ru'],['faq','guides/faq.ru'],['mcp','guides/mcp.ru'],['use-cases','guides/use-cases.ru'],['gitops','guides/gitops.ru'],['preview-environments','guides/preview-environments.ru'],['trunk-based-development','guides/trunk-based-development.ru'],['build-time-verification','guides/build-time-verification.ru'],['vscode-extension','guides/vscode-extension.ru'],['publishing','guides/publishing.ru'],['endpoints','api/endpoints.ru'],['evaluation-spec','architecture/evaluation-spec.ru'],['frontend','architecture/frontend.ru'],['backend','architecture/backend.ru'],['offline-first-sdk','features/offline-first-sdk.ru'],['real-time-updates','features/real-time-updates.ru'],['performance-optimizations','features/performance-optimizations.ru'],['benchmarks','performance/benchmarks.ru'],['tuning-guide','performance/tuning-guide.ru']].forEach(function(p) {
+          [
+            ['guides/configuration','languages/ru/guides/configuration.ru'],
+            ['guides/deployment','languages/ru/guides/deployment.ru'],
+            ['guides/getting-started','languages/ru/guides/getting-started.ru'],
+            ['guides/security-cis-bank','languages/ru/guides/security-cis-bank.ru'],
+            ['guides/keycloak-demo','languages/ru/guides/keycloak-demo.ru'],
+            ['guides/versioning','languages/ru/guides/versioning.ru'],
+            ['guides/faq','languages/ru/guides/faq.ru'],
+            ['guides/mcp','languages/ru/guides/mcp.ru'],
+            ['guides/use-cases','languages/ru/guides/use-cases.ru'],
+            ['guides/gitops','languages/ru/guides/gitops.ru'],
+            ['guides/preview-environments','languages/ru/guides/preview-environments.ru'],
+            ['guides/trunk-based-development','languages/ru/guides/trunk-based-development.ru'],
+            ['guides/build-time-verification','languages/ru/guides/build-time-verification.ru'],
+            ['guides/vscode-extension','languages/ru/guides/vscode-extension.ru'],
+            ['guides/publishing','languages/ru/guides/publishing.ru'],
+            ['api/endpoints','languages/ru/api/endpoints.ru'],
+            ['architecture/evaluation-spec','languages/ru/architecture/evaluation-spec.ru'],
+            ['architecture/frontend','languages/ru/architecture/frontend.ru'],
+            ['architecture/backend','languages/ru/architecture/backend.ru'],
+            ['features/offline-first-sdk','languages/ru/features/offline-first-sdk.ru'],
+            ['features/real-time-updates','languages/ru/features/real-time-updates.ru'],
+            ['features/performance-optimizations','languages/ru/features/performance-optimizations.ru'],
+            ['performance/benchmarks','languages/ru/performance/benchmarks.ru'],
+            ['performance/tuning-guide','languages/ru/performance/tuning-guide.ru']
+          ].forEach(function(p) {
             a['/' + p[0] + '.ru'] = '/' + p[1];
+            var shortName = p[0].split('/').pop();
+            a['/' + shortName + '.ru'] = '/' + p[1];
           });
           a['/roadmap.ru'] = '/guides/roadmap.md';
           a['/guides/roadmap.ru'] = '/guides/roadmap.md';
@@ -166,10 +190,10 @@
       };
     })();
   </script>
-  <script src="https://cdn.jsdelivr.net/npm/docsify@4"></script>
-  <script src="https://cdn.jsdelivr.net/npm/docsify@4/lib/plugins/search.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/docsify-copy-code@2"></script>
-  <script src="https://cdn.jsdelivr.net/npm/docsify@4/lib/plugins/zoom-image.min.js"></script>
+  <script src="vendor/docsify/docsify.min.js"></script>
+  <script src="vendor/docsify/search.min.js"></script>
+  <script src="vendor/docsify/docsify-copy-code.min.js"></script>
+  <script src="vendor/docsify/zoom-image.min.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

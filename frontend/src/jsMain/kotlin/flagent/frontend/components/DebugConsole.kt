@@ -256,7 +256,7 @@ private fun SingleEvaluationSection(initialFlagKey: String?) {
                                         }
                                     } else null
                                 } catch (e: Exception) {
-                                    error.value = "Invalid JSON in entity context: ${e.message}"
+                                    error.value = LocalizedStrings.invalidJsonInEntityContext(e.message)
                                     loading.value = false
                                     return@launch
                                 }
@@ -273,7 +273,7 @@ private fun SingleEvaluationSection(initialFlagKey: String?) {
                                 debugMessage.value = evalResult.evalDebugLog?.msg
                                 result.value = formatJson(Json.encodeToString(EvaluationResponse.serializer(), evalResult))
                             } catch (e: Exception) {
-                                error.value = e.message ?: "Failed to evaluate flag"
+                                error.value = e.message ?: LocalizedStrings.failedToEvaluateFlag
                             } finally {
                                 loading.value = false
                             }
@@ -650,7 +650,7 @@ private fun BatchEvaluationSection(initialFlagKey: String?) {
                                         }
                                     } ?: emptyList()
                                 } catch (e: Exception) {
-                                    error.value = "Invalid JSON in entities: ${e.message}"
+                                    error.value = LocalizedStrings.invalidJsonInEntities(e.message)
                                     loading.value = false
                                     return@launch
                                 }
@@ -674,7 +674,7 @@ private fun BatchEvaluationSection(initialFlagKey: String?) {
                                 val batchResult = ApiClient.evaluateBatch(batchRequest)
                                 result.value = formatJson(Json.encodeToString(EvaluationBatchResponse.serializer(), batchResult))
                             } catch (e: Exception) {
-                                error.value = e.message ?: "Failed to evaluate batch"
+                                error.value = e.message ?: LocalizedStrings.failedToEvaluateBatch
                             } finally {
                                 loading.value = false
                             }

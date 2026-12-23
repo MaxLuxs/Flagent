@@ -32,6 +32,7 @@ class RealtimeClient(
 ) {
     private val scope = CoroutineScope(Dispatchers.Default + SupervisorJob())
     private var connectionJob: Job? = null
+    private var connectionEpoch = 0
 
     private val _events = MutableSharedFlow<FlagUpdateEvent>(
         replay = 0,
@@ -52,11 +53,12 @@ class RealtimeClient(
             logger.warn { "Already connected to realtime updates" }
             return
         }
+        val epoch = ++connectionEpoch
         connectionJob = scope.launch {
             var reconnectAttempt = 0
-            while (isActive) {
+            while (isActive && connectionEpoch == epoch) {
                 try {
-                    _connectionStatus.value = ConnectionStatus.Connecting
+                    publish(epoch, ConnectionStatus.Connecting)
                     val url = buildString {
                         append("$baseUrl/api/v1/realtime/sse")
                         val params = mutableListOf<String>()
@@ -66,17 +68,18 @@ class RealtimeClient(
                     }
                     logger.info { "Connecting to SSE: $url" }
                     httpClient.sse(url) {
-                        _connectionStatus.value = ConnectionStatus.Connected
+                        publish(epoch, ConnectionStatus.Connected)
                         reconnectAttempt = 0
                         logger.info { "Connected to realtime updates" }
                         incoming.collect { event -> handleSSEEvent(event) }
                     }
-                    _connectionStatus.value = ConnectionStatus.Disconnected
+                    publish(epoch, ConnectionStatus.Disconnected)
                     logger.info { "SSE connection closed" }
                 } catch (e: Exception) {
                     if (e is CancellationException) throw e
+                    if (connectionEpoch != epoch || !isActive) break
                     logger.error(e) { "SSE connection error: ${e.message}" }
-                    _connectionStatus.value = ConnectionStatus.Error(e.message ?: "Unknown error")
+                    publish(epoch, ConnectionStatus.Error(e.message ?: "Unknown error"))
                     if (!config.autoReconnect) break
                     val delayMs = config.reconnectDelayMs * (1 shl reconnectAttempt.coerceAtMost(5))
                     reconnectAttempt++
@@ -88,10 +91,19 @@ class RealtimeClient(
     }
 
     fun disconnect() {
+        connectionEpoch++
         connectionJob?.cancel()
         connectionJob = null
         _connectionStatus.value = ConnectionStatus.Disconnected
         logger.info { "Disconnected from realtime updates" }
+    }
+
+    private fun publish(epoch: Int, status: ConnectionStatus) {
+        if (connectionEpoch != epoch) return
+        _connectionStatus.value = status
+        if (connectionEpoch != epoch) {
+            _connectionStatus.value = ConnectionStatus.Disconnected
+        }
     }
 
     private suspend fun handleSSEEvent(event: ServerSentEvent) {

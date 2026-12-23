@@ -12,10 +12,13 @@ if ! curl -sf "$BASE/api/v1/health" >/dev/null; then
     cd "$ROOT"
     export FLAGENT_DB_DBDRIVER=sqlite3
     export FLAGENT_DB_DBCONNECTIONSTR="${FLAGENT_DB_DBCONNECTIONSTR:-/tmp/flagent-ci.sqlite}"
+    # :backend:run does not set the local hatch; empty admin password fails closed.
+    export FLAGENT_ALLOW_INSECURE_DEFAULTS="${FLAGENT_ALLOW_INSECURE_DEFAULTS:-true}"
     ./gradlew :backend:run --no-daemon
   ) >"$LOG" 2>&1 &
   started=1
-  for _ in $(seq 1 90); do
+  # Cold macos runners compile :backend:run past 3 minutes.
+  for _ in $(seq 1 240); do
     if curl -sf "$BASE/api/v1/health" >/dev/null; then
       break
     fi
@@ -25,6 +28,7 @@ fi
 
 if ! curl -sf "$BASE/api/v1/health" >/dev/null; then
   echo "backend did not become healthy; see $LOG" >&2
+  tail -n 80 "$LOG" >&2 || true
   exit 1
 fi
 

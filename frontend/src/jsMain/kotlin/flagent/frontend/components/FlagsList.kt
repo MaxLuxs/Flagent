@@ -198,12 +198,12 @@ private fun FlagTableRow(
                 }
                 if (flag.variants.isNotEmpty()) {
                     Span({ style { fontSize(11.px); color(FlagentTheme.textLight(themeMode)); display(DisplayStyle.InlineBlock) } }) {
-                        Text("${flag.variants.size} ${if (flag.variants.size == 1) "variant" else "variants"}")
+                        Text(LocalizedStrings.flagVariantCount(flag.variants.size))
                     }
                 }
                 if (flag.segments.isNotEmpty()) {
                     Span({ style { fontSize(11.px); color(FlagentTheme.textLight(themeMode)); display(DisplayStyle.InlineBlock) } }) {
-                        Text(" · ${flag.segments.size} ${if (flag.segments.size == 1) "segment" else "segments"}")
+                        Text(" · ${LocalizedStrings.flagSegmentCount(flag.segments.size)}")
                     }
                 }
             }
@@ -1740,7 +1740,7 @@ fun FlagsList() {
                                             size = 16.px,
                                             color = FlagentTheme.text(themeMode)
                                         )
-                                        Text("Name")
+                                        Text(LocalizedStrings.nameLabel)
                                         if (sortColumn.value == "description") {
                                             Span({ style { fontSize(12.px); color(FlagentTheme.Primary) } }) {
                                                 Text(if (sortAscending.value) "↑" else "↓")

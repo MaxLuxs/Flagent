@@ -50,7 +50,8 @@ class ImportService(
             when (format.lowercase()) {
                 "yaml", "yml" -> yamlMapper.readValue<FlagsImportFile>(content).flags
                 "json" -> jsonMapper.readValue<FlagsImportFile>(content).flags
-                else -> return ImportResult(errors = listOf("Unsupported format: $format. Use yaml or json."))
+                "unleash" -> flagent.service.import.UnleashImportMapper.toFlags(content)
+                else -> return ImportResult(errors = listOf("Unsupported format: $format. Use yaml, json, or unleash."))
             }
         } catch (e: Exception) {
             logger.warn(e) { "Import parse error: ${e.message}" }

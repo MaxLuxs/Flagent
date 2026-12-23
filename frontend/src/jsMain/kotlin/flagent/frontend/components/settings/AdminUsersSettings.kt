@@ -133,7 +133,7 @@ fun AdminUsersSettings(themeMode: ThemeMode) {
                     textAlign("center")
                     color(FlagentTheme.textLight(themeMode))
                 }
-            }) { Text("No users yet. Add one to get started.") }
+            }) { Text(LocalizedStrings.noUsersYet) }
         } else {
             Div({
                 style {
@@ -251,7 +251,7 @@ fun AdminUsersSettings(themeMode: ThemeMode) {
                         fontSize(13.px)
                         color(FlagentTheme.textLight(themeMode))
                     }
-                }) { Text("Showing ${users.value.size} of ${totalCount.value}") }
+                }) { Text(LocalizedStrings.showingUsers(users.value.size, totalCount.value)) }
             }
         }
     }
@@ -374,7 +374,7 @@ private fun AddUserModal(themeMode: ThemeMode, onClose: () -> Unit, onSuccess: (
                                 }
                             }
                         } else {
-                            onError("Email and password are required")
+                            onError(LocalizedStrings.emailAndPasswordRequired)
                         }
                     }
                     style {

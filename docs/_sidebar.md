@@ -1,6 +1,7 @@
 * **Getting Started**
   * [Overview](README.md)
   * [Getting Started](guides/getting-started.md)
+  * [Keycloak demo](guides/keycloak-demo.md)
   * [Configuration](guides/configuration.md)
   * [MCP (AI Assistants)](guides/mcp.md)
   * [Deployment](guides/deployment.md)
@@ -27,6 +28,7 @@
   * [Publishing](guides/publishing.md)
   * [Frontend UI](guides/frontend-ui.md)
   * [Bank security checklist](guides/security-cis-bank.md)
+  * [Verify the image](guides/image-verify.md)
   * [Roadmap](guides/roadmap.md)
   * [Contributing](guides/contributing.md)
   * [Testing](guides/testing.md)
