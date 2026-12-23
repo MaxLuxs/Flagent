@@ -49,8 +49,8 @@ Status values:
 | Helm JWT and required secrets | Present | Chart enables JWT. Password and JWT secret have empty defaults, not `changeme`. |
 | Helm / k8s runAsUser | Present | Chart and `k8s/deployment.yaml` set `runAsUser`/`fsGroup` to 65532. |
 | Postgres TLS | Partial | `k8s/deployment.yaml` and `helm/flagent/values-prod.yaml` use `sslmode=require`. The chart default stays `disable` because the bundled Postgres subchart has no TLS. |
-| Distroless nonroot | Present | Runtime image is `gcr.io/distroless/java25-debian13:nonroot`. |
-| Distroless OS CVEs | Accepted | `SECURITY.md` records accepted High findings with review date 2027-03-23. Alerts are not dismissed. |
+| Nonroot runtime, no shell | Present | Runtime is Temurin 25 on Debian forky packages, uid 65532, no shell. |
+| Runtime OS CVEs | Present | Distroless Debian 13 accepted-risk table is gone. `SECURITY.md` records the forky runtime and the libexpat patch. Alerts are not dismissed. |
 | SBOM / image signature | Present | `release.yml` attaches `flagent-sbom.spdx.json`. `cd_docker.yml` signs the pushed digest with Cosign. Verify with `docs/guides/image-verify.md`. |
 | Backup script | Present | `backup-database.sh` and `restore-database.sh`, with `docs/guides/backup-restore.md`. |
 | HA runbook | Present | `docs/guides/ha.md` describes the 60s eval cache and per-process limits. |

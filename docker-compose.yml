@@ -51,7 +51,7 @@ services:
       - flagent-network
     volumes:
       - flagent-data:/data
-    # Distroless has no shell. /data stays writable for SQLite if the driver is switched.
+    # Runtime image has no shell. /data stays writable for SQLite if the driver is switched.
     # read_only is omitted: the JVM writes hsperfdata and temp files outside /tmp on some JDKs.
     tmpfs:
       - /tmp
