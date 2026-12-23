@@ -28,6 +28,7 @@ class RealtimeClientTest {
             val realtime = RealtimeClient(client, "http://localhost:18000", RealtimeConfig())
             realtime.connect()
             realtime.disconnect()
+            kotlinx.coroutines.delay(200)
             assertEquals(ConnectionStatus.Disconnected, realtime.connectionStatus.value)
             realtime.shutdown()
         } finally {
