@@ -283,6 +283,18 @@ jobs:
           name: Release ${{ steps.tag.outputs.VERSION }}
           draft: false
           prerelease: false
+          generate_release_notes: true
+          body: |
+            Verify the published image after `cd_docker` finishes:
+
+            ```
+            cosign verify ghcr.io/maxluxs/flagent:${{ steps.tag.outputs.VERSION }} \
+              --certificate-identity-regexp 'https://github.com/MaxLuxs/Flagent/.github/workflows/cd_docker.yml@.*' \
+              --certificate-oidc-issuer https://token.actions.githubusercontent.com
+            ```
+
+            The SPDX SBOM is attached as `flagent-sbom.spdx.json`.
+
           files: |
             backend/build/distributions/*.zip
             backend/build/libs/*.jar

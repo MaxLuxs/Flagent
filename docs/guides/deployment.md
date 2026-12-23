@@ -44,7 +44,15 @@ docker compose up -d
 open http://localhost:18000
 ```
 
-See `docker-compose.yml` for the complete configuration.
+Grafana is a Compose profile. It provisions the evaluation and metrics dashboards:
+
+```bash
+export GRAFANA_ADMIN_PASSWORD='replace-with-a-grafana-password'
+docker compose --profile grafana up -d
+open http://localhost:3000
+```
+
+See `docker-compose.yml` for the complete configuration. Image signature: [image-verify.md](image-verify.md).
 
 ## Self-Hosted Deployment
 

@@ -7,25 +7,26 @@ Ready-to-use Grafana dashboards for monitoring AI-Powered Rollouts.
 ### 1. Start Grafana
 
 ```bash
-# With Docker Compose
-docker-compose -f grafana/docker-compose.grafana.yml up -d
+# From the repository root, with the rest of the stack
+export POSTGRES_PASSWORD='replace-with-a-db-password'
+export FLAGENT_ADMIN_PASSWORD='replace-with-a-strong-password'
+export FLAGENT_JWT_AUTH_SECRET='replace-with-a-unique-secret-32chars-min'
+export GRAFANA_ADMIN_PASSWORD='replace-with-a-grafana-password'
+docker compose --profile grafana up -d
 
-# Or standalone
-docker run -d \
-  --name=grafana \
-  -p 3000:3000 \
-  -e GF_SECURITY_ADMIN_PASSWORD=admin \
-  -v $(pwd)/grafana/provisioning:/etc/grafana/provisioning \
-  -v $(pwd)/grafana/dashboards:/etc/grafana/provisioning/dashboards \
-  grafana/grafana:10.0.0
+# Or the Grafana-only file, from infrastructure/, on the existing flagent-network
+cd infrastructure
+docker compose -f grafana/docker-compose.grafana.yml up -d
 ```
+
+Grafana listens on http://localhost:3000. The provisioned dashboards are Evaluations, Metrics Overview, and Anomaly Alerts.
 
 ### 2. Open Grafana
 
 ```
 URL: http://localhost:3000
-Username: admin
-Password: admin (or value from GRAFANA_ADMIN_PASSWORD)
+Username: admin (or GRAFANA_ADMIN_USER)
+Password: the value of GRAFANA_ADMIN_PASSWORD
 ```
 
 ### 3. Configure Data Source
@@ -44,6 +45,12 @@ Grafana auto-configures PostgreSQL data source via provisioning.
 4. Save & Test
 
 ## Dashboards
+
+### 0. Flagent - Evaluations
+
+**UID:** `flagent-evaluations`
+
+Reads `evaluation_events` joined to `flags.key`. Panels: evaluations in the last hour, distinct flags, distinct clients, evaluations by flag, top flags.
 
 ### 1. Flagent - Metrics Overview
 
@@ -101,7 +108,7 @@ Grafana auto-configures PostgreSQL data source via provisioning.
 **Success Rate:**
 ```sql
 SELECT
-  time_bucket('5 minutes', to_timestamp(timestamp / 1000)) AS time,
+  to_timestamp((timestamp / 300000) * 300) AS time,
   flag_key,
   AVG(metric_value) AS value
 FROM metric_data_points
@@ -114,7 +121,7 @@ ORDER BY time
 **Error Rate:**
 ```sql
 SELECT
-  time_bucket('5 minutes', to_timestamp(timestamp / 1000)) AS time,
+  to_timestamp((timestamp / 300000) * 300) AS time,
   flag_key,
   AVG(metric_value) AS value
 FROM metric_data_points
@@ -127,7 +134,7 @@ ORDER BY time
 **Latency (p95):**
 ```sql
 SELECT
-  time_bucket('5 minutes', to_timestamp(timestamp / 1000)) AS time,
+  to_timestamp((timestamp / 300000) * 300) AS time,
   flag_key,
   percentile_cont(0.95) WITHIN GROUP (ORDER BY metric_value) AS p95
 FROM metric_data_points
@@ -159,7 +166,7 @@ ORDER BY
 **Timeline:**
 ```sql
 SELECT
-  time_bucket('1 hour', to_timestamp(detected_at / 1000)) AS time,
+  date_trunc('hour', to_timestamp(detected_at / 1000.0)) AS time,
   severity,
   COUNT(*) AS value
 FROM anomaly_alerts
@@ -261,25 +268,9 @@ psql -h postgres -U flagent -d flagent -c "SELECT 1"
 # Configuration → Data Sources → Flagent Postgres → Edit
 ```
 
-### time_bucket Function Not Found
+### Charts stay empty after provision
 
-**Cause:** TimescaleDB extension not installed
-
-**Solution:**
-
-**Option 1: Install TimescaleDB (recommended)**
-```sql
-CREATE EXTENSION IF NOT EXISTS timescaledb;
-```
-
-**Option 2: Replace time_bucket with date_trunc**
-```sql
--- Replace this:
-time_bucket('5 minutes', to_timestamp(timestamp / 1000))
-
--- With this:
-date_trunc('minute', to_timestamp(timestamp / 1000))
-```
+The shipped dashboards use plain Postgres (`to_timestamp` and `date_trunc`). They do not need TimescaleDB. Check that the datasource uid is `flagent-postgres` and that `evaluation_events` or `metric_data_points` has rows.
 
 ## Best Practices
 

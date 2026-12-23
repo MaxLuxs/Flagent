@@ -80,6 +80,8 @@ docker compose up -d
 
 Compose fails if those variables are unset. See [docker-compose.yml](docker-compose.yml).
 
+Grafana dashboards: set `GRAFANA_ADMIN_PASSWORD` and run `docker compose --profile grafana up -d`. Verify a release image with [docs/guides/image-verify.md](docs/guides/image-verify.md).
+
 ## SDKs
 
 | SDK | Docs |

@@ -50,8 +50,8 @@ Status values:
 | Helm / k8s runAsUser | Present | Chart and `k8s/deployment.yaml` set `runAsUser`/`fsGroup` to 65532. |
 | Postgres TLS | Partial | `k8s/deployment.yaml` and `helm/flagent/values-prod.yaml` use `sslmode=require`. The chart default stays `disable` because the bundled Postgres subchart has no TLS. |
 | Distroless nonroot | Present | Runtime image is `gcr.io/distroless/java25-debian13:nonroot`. |
-| Distroless OS CVEs | Accepted | `SECURITY.md` records accepted High findings with review date 2026-03-22. Alerts are not dismissed. |
-| SBOM / image signature | Partial | The release workflow attaches `flagent-sbom.spdx.json`. Cosign is not in this release. |
+| Distroless OS CVEs | Accepted | `SECURITY.md` records accepted High findings with review date 2027-03-23. Alerts are not dismissed. |
+| SBOM / image signature | Present | `release.yml` attaches `flagent-sbom.spdx.json`. `cd_docker.yml` signs the pushed digest with Cosign. Verify with `docs/guides/image-verify.md`. |
 | Backup script | Present | `backup-database.sh` and `restore-database.sh`, with `docs/guides/backup-restore.md`. |
 | HA runbook | Present | `docs/guides/ha.md` describes the 60s eval cache and per-process limits. |
 | Load-test gate on release tag | Present | `release.yml` runs the evaluation k6 gate before publishing. The threshold stays p95 50 ms. |
@@ -66,6 +66,7 @@ Status values:
 | `/docs` and `/openapi` | Present | With JWT on, `/docs` and `/openapi` require a management credential. |
 | Webhook SSRF deny list | Present | `WebhookUrlGuard` rejects loopback, private, link-local, and metadata URLs unless the host is allowlisted. |
 | GitHub webhook HMAC | Present | Unsigned GitHub deliveries return 401 when the secret is set. |
+| Grafana dashboards | Present | `docker compose --profile grafana up -d` provisions evaluation, metrics, and anomaly dashboards from `infrastructure/grafana/dashboards`. |
 
 ## Local IdP demo
 

@@ -7,25 +7,26 @@
 ### 1. Запуск Grafana
 
 ```bash
-# С Docker Compose
-docker-compose -f grafana/docker-compose.grafana.yml up -d
+# Из корня репозитория, вместе со стеком
+export POSTGRES_PASSWORD='replace-with-a-db-password'
+export FLAGENT_ADMIN_PASSWORD='replace-with-a-strong-password'
+export FLAGENT_JWT_AUTH_SECRET='replace-with-a-unique-secret-32chars-min'
+export GRAFANA_ADMIN_PASSWORD='replace-with-a-grafana-password'
+docker compose --profile grafana up -d
 
-# Или standalone
-docker run -d \
-  --name=grafana \
-  -p 3000:3000 \
-  -e GF_SECURITY_ADMIN_PASSWORD=admin \
-  -v $(pwd)/grafana/provisioning:/etc/grafana/provisioning \
-  -v $(pwd)/grafana/dashboards:/etc/grafana/provisioning/dashboards \
-  grafana/grafana:10.0.0
+# Или отдельный файл Grafana из infrastructure/, сеть flagent-network уже должна быть
+cd infrastructure
+docker compose -f grafana/docker-compose.grafana.yml up -d
 ```
+
+Grafana слушает http://localhost:3000. Подключаются дашборды Evaluations, Metrics Overview и Anomaly Alerts.
 
 ### 2. Открыть Grafana
 
 ```
 URL: http://localhost:3000
 Username: admin
-Password: admin (или значение из GRAFANA_ADMIN_PASSWORD)
+Password: значение GRAFANA_ADMIN_PASSWORD
 ```
 
 ### 3. Настроить Data Source
@@ -101,7 +102,7 @@ Grafana автоматически настроит PostgreSQL data source че�
 **Success Rate:**
 ```sql
 SELECT
-  time_bucket('5 minutes', to_timestamp(timestamp / 1000)) AS time,
+  to_timestamp((timestamp / 300000) * 300) AS time,
   flag_key,
   AVG(metric_value) AS value
 FROM metric_data_points
@@ -114,7 +115,7 @@ ORDER BY time
 **Error Rate:**
 ```sql
 SELECT
-  time_bucket('5 minutes', to_timestamp(timestamp / 1000)) AS time,
+  to_timestamp((timestamp / 300000) * 300) AS time,
   flag_key,
   AVG(metric_value) AS value
 FROM metric_data_points
@@ -127,7 +128,7 @@ ORDER BY time
 **Latency (p95):**
 ```sql
 SELECT
-  time_bucket('5 minutes', to_timestamp(timestamp / 1000)) AS time,
+  to_timestamp((timestamp / 300000) * 300) AS time,
   flag_key,
   percentile_cont(0.95) WITHIN GROUP (ORDER BY metric_value) AS p95
 FROM metric_data_points
@@ -159,7 +160,7 @@ ORDER BY
 **Timeline:**
 ```sql
 SELECT
-  time_bucket('1 hour', to_timestamp(detected_at / 1000)) AS time,
+  date_trunc('hour', to_timestamp(detected_at / 1000.0)) AS time,
   severity,
   COUNT(*) AS value
 FROM anomaly_alerts
@@ -261,25 +262,9 @@ psql -h postgres -U flagent -d flagent -c "SELECT 1"
 # Configuration → Data Sources → Flagent Postgres → Edit
 ```
 
-### Time_bucket function not found
+### Графики пустые после запуска
 
-**Причина:** TimescaleDB extension не установлена
-
-**Решение:**
-
-**Option 1: Install TimescaleDB (рекомендуется)**
-```sql
-CREATE EXTENSION IF NOT EXISTS timescaledb;
-```
-
-**Option 2: Replace time_bucket с date_trunc**
-```sql
--- Replace this:
-time_bucket('5 minutes', to_timestamp(timestamp / 1000))
-
--- With this:
-date_trunc('minute', to_timestamp(timestamp / 1000))
-```
+Дашборды в поставке используют обычный Postgres (`to_timestamp` и `date_trunc`), TimescaleDB не нужен. Проверьте uid источника `flagent-postgres` и что в `evaluation_events` или `metric_data_points` есть строки.
 
 ## Best Practices
 

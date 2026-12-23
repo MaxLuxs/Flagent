@@ -49,7 +49,15 @@ docker compose up -d
 open http://localhost:18000
 ```
 
-См. `docker-compose.yml` для полной конфигурации.
+Grafana включается профилем Compose и поднимает дашборды evaluation и metrics:
+
+```bash
+export GRAFANA_ADMIN_PASSWORD='replace-with-a-grafana-password'
+docker compose --profile grafana up -d
+open http://localhost:3000
+```
+
+См. `docker-compose.yml` для полной конфигурации. Проверка подписи образа: [image-verify.md](../../../guides/image-verify.md).
 
 ## Self-Hosted развертывание
 
