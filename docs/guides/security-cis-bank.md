@@ -45,7 +45,7 @@ Status values:
 
 | Control | Status | Fact |
 | --- | --- | --- |
-| Compose / Helm / k8s image pin | Present | Compose, Helm, and k8s default to `ghcr.io/maxluxs/flagent:v0.4.0`. |
+| Compose / Helm / k8s image pin | Present | Compose, Helm, and k8s default to `ghcr.io/maxluxs/flagent:v0.7.0`. |
 | Helm JWT and required secrets | Present | Chart enables JWT. Password and JWT secret have empty defaults, not `changeme`. |
 | Helm / k8s runAsUser | Present | Chart and `k8s/deployment.yaml` set `runAsUser`/`fsGroup` to 65532. |
 | Postgres TLS | Partial | `k8s/deployment.yaml` and `helm/flagent/values-prod.yaml` use `sslmode=require`. The chart default stays `disable` because the bundled Postgres subchart has no TLS. |

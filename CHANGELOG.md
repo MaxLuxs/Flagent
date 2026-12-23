@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Compose, Helm, k8s, and install docs pin the published `ghcr.io/maxluxs/flagent:v0.7.0` image
+
 ## [0.7.0] - 2026-12-23
 
 ### Added

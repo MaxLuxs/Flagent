@@ -29,7 +29,7 @@ docker run -d --name flagent -p 18000:18000 \
   -e FLAGENT_ADMIN_EMAIL="admin@local" \
   -e FLAGENT_ADMIN_PASSWORD="replace-with-a-strong-password" \
   -e FLAGENT_JWT_AUTH_SECRET="replace-with-a-unique-secret-32chars-min" \
-  ghcr.io/maxluxs/flagent:v0.4.0
+  ghcr.io/maxluxs/flagent:v0.7.0
 ```
 
 Откройте http://localhost:18000 и войдите как `admin@local` с паролем, который задали. Образ не принимает пустой пароль и пароль `admin`.
@@ -65,7 +65,7 @@ JVM-артефакты лежат в [GitHub Packages](https://github.com/MaxLux
 - Self-hosted SSO (OAuth/OIDC), RBAC, audit log, Smart Rollout, anomaly alerts
 - SDK: Kotlin, Java, JavaScript, Swift, Python, Go, Dart
 
-Статус: active development. Опубликованный образ и релиз: `v0.4.0`. `main` может быть впереди этого тега.
+Статус: active development. Опубликованный образ: `v0.7.0`. `main` может быть впереди этого тега.
 
 ## PostgreSQL
 
