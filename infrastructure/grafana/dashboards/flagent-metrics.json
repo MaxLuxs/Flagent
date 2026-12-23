@@ -25,7 +25,7 @@
     {
       "datasource": {
         "type": "postgres",
-        "uid": "${DS_FLAGENT_POSTGRES}"
+        "uid": "flagent-postgres"
       },
       "fieldConfig": {
         "defaults": {
@@ -99,12 +99,12 @@
         {
           "datasource": {
             "type": "postgres",
-            "uid": "${DS_FLAGENT_POSTGRES}"
+            "uid": "flagent-postgres"
           },
           "editorMode": "code",
           "format": "time_series",
           "rawQuery": true,
-          "rawSql": "SELECT\n  time_bucket('5 minutes', to_timestamp(timestamp / 1000)) AS time,\n  flag_key,\n  AVG(metric_value) AS value\nFROM metric_data_points\nWHERE\n  metric_type = 'SUCCESS_RATE'\n  AND timestamp >= extract(epoch from now() - interval '$__range')::bigint * 1000\nGROUP BY time, flag_key\nORDER BY time",
+          "rawSql": "SELECT\n  to_timestamp((timestamp / 300000) * 300) AS time,\n  flag_key,\n  AVG(metric_value) AS value\nFROM metric_data_points\nWHERE\n  metric_type = 'SUCCESS_RATE'\n  AND timestamp >= extract(epoch from now() - interval '$__range')::bigint * 1000\nGROUP BY time, flag_key\nORDER BY time",
           "refId": "A",
           "sql": {
             "columns": [
@@ -131,7 +131,7 @@
     {
       "datasource": {
         "type": "postgres",
-        "uid": "${DS_FLAGENT_POSTGRES}"
+        "uid": "flagent-postgres"
       },
       "fieldConfig": {
         "defaults": {
@@ -209,12 +209,12 @@
         {
           "datasource": {
             "type": "postgres",
-            "uid": "${DS_FLAGENT_POSTGRES}"
+            "uid": "flagent-postgres"
           },
           "editorMode": "code",
           "format": "time_series",
           "rawQuery": true,
-          "rawSql": "SELECT\n  time_bucket('5 minutes', to_timestamp(timestamp / 1000)) AS time,\n  flag_key,\n  AVG(metric_value) AS value\nFROM metric_data_points\nWHERE\n  metric_type = 'ERROR_RATE'\n  AND timestamp >= extract(epoch from now() - interval '$__range')::bigint * 1000\nGROUP BY time, flag_key\nORDER BY time",
+          "rawSql": "SELECT\n  to_timestamp((timestamp / 300000) * 300) AS time,\n  flag_key,\n  AVG(metric_value) AS value\nFROM metric_data_points\nWHERE\n  metric_type = 'ERROR_RATE'\n  AND timestamp >= extract(epoch from now() - interval '$__range')::bigint * 1000\nGROUP BY time, flag_key\nORDER BY time",
           "refId": "A"
         }
       ],
@@ -224,7 +224,7 @@
     {
       "datasource": {
         "type": "postgres",
-        "uid": "${DS_FLAGENT_POSTGRES}"
+        "uid": "flagent-postgres"
       },
       "fieldConfig": {
         "defaults": {
@@ -306,12 +306,12 @@
         {
           "datasource": {
             "type": "postgres",
-            "uid": "${DS_FLAGENT_POSTGRES}"
+            "uid": "flagent-postgres"
           },
           "editorMode": "code",
           "format": "time_series",
           "rawQuery": true,
-          "rawSql": "SELECT\n  time_bucket('5 minutes', to_timestamp(timestamp / 1000)) AS time,\n  flag_key,\n  AVG(metric_value) AS avg,\n  percentile_cont(0.95) WITHIN GROUP (ORDER BY metric_value) AS p95,\n  MAX(metric_value) AS max\nFROM metric_data_points\nWHERE\n  metric_type = 'LATENCY_MS'\n  AND timestamp >= extract(epoch from now() - interval '$__range')::bigint * 1000\nGROUP BY time, flag_key\nORDER BY time",
+          "rawSql": "SELECT\n  to_timestamp((timestamp / 300000) * 300) AS time,\n  flag_key,\n  AVG(metric_value) AS avg,\n  percentile_cont(0.95) WITHIN GROUP (ORDER BY metric_value) AS p95,\n  MAX(metric_value) AS max\nFROM metric_data_points\nWHERE\n  metric_type = 'LATENCY_MS'\n  AND timestamp >= extract(epoch from now() - interval '$__range')::bigint * 1000\nGROUP BY time, flag_key\nORDER BY time",
           "refId": "A"
         }
       ],
@@ -321,7 +321,7 @@
     {
       "datasource": {
         "type": "postgres",
-        "uid": "${DS_FLAGENT_POSTGRES}"
+        "uid": "flagent-postgres"
       },
       "fieldConfig": {
         "defaults": {
@@ -374,7 +374,7 @@
         {
           "datasource": {
             "type": "postgres",
-            "uid": "${DS_FLAGENT_POSTGRES}"
+            "uid": "flagent-postgres"
           },
           "editorMode": "code",
           "format": "table",
@@ -389,7 +389,7 @@
     {
       "datasource": {
         "type": "postgres",
-        "uid": "${DS_FLAGENT_POSTGRES}"
+        "uid": "flagent-postgres"
       },
       "fieldConfig": {
         "defaults": {
@@ -451,7 +451,7 @@
         {
           "datasource": {
             "type": "postgres",
-            "uid": "${DS_FLAGENT_POSTGRES}"
+            "uid": "flagent-postgres"
           },
           "editorMode": "code",
           "format": "table",
@@ -466,7 +466,7 @@
     {
       "datasource": {
         "type": "postgres",
-        "uid": "${DS_FLAGENT_POSTGRES}"
+        "uid": "flagent-postgres"
       },
       "fieldConfig": {
         "defaults": {
@@ -509,7 +509,7 @@
         {
           "datasource": {
             "type": "postgres",
-            "uid": "${DS_FLAGENT_POSTGRES}"
+            "uid": "flagent-postgres"
           },
           "editorMode": "code",
           "format": "table",
@@ -524,7 +524,7 @@
     {
       "datasource": {
         "type": "postgres",
-        "uid": "${DS_FLAGENT_POSTGRES}"
+        "uid": "flagent-postgres"
       },
       "fieldConfig": {
         "defaults": {
@@ -569,7 +569,7 @@
         {
           "datasource": {
             "type": "postgres",
-            "uid": "${DS_FLAGENT_POSTGRES}"
+            "uid": "flagent-postgres"
           },
           "editorMode": "code",
           "format": "table",
@@ -584,7 +584,7 @@
     {
       "datasource": {
         "type": "postgres",
-        "uid": "${DS_FLAGENT_POSTGRES}"
+        "uid": "flagent-postgres"
       },
       "fieldConfig": {
         "defaults": {
@@ -629,7 +629,7 @@
         {
           "datasource": {
             "type": "postgres",
-            "uid": "${DS_FLAGENT_POSTGRES}"
+            "uid": "flagent-postgres"
           },
           "editorMode": "code",
           "format": "table",

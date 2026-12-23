@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.1] - 2026-12-23
+
+### Added
+- Cosign keyless signature of the GHCR image; release notes include `cosign verify`
+- Compose profile `grafana` provisions evaluation, metrics, and anomaly dashboards
+
+### Changed
+- Grafana dashboards use the provisioned Postgres datasource and plain SQL buckets
+- Distroless accepted-risk review date is 2027-03-23; the High CVE set is unchanged
+
 ## [0.6.0] - 2026-12-23
 
 ### Added
@@ -202,7 +212,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Security
 - Added CodeQL security scanning workflow
 
-[Unreleased]: https://github.com/MaxLuxs/Flagent/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/MaxLuxs/Flagent/compare/v0.6.1...HEAD
+[0.6.1]: https://github.com/MaxLuxs/Flagent/compare/v0.6.0...v0.6.1
 [0.6.0]: https://github.com/MaxLuxs/Flagent/compare/v0.5.1...v0.6.0
 [0.5.1]: https://github.com/MaxLuxs/Flagent/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/MaxLuxs/Flagent/compare/v0.4.1...v0.5.0

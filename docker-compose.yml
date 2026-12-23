@@ -2,6 +2,8 @@
 # Required secrets (no admin/admin happy path):
 #   FLAGENT_ADMIN_PASSWORD, FLAGENT_JWT_AUTH_SECRET (>=32 chars, not a placeholder),
 #   POSTGRES_PASSWORD
+# Grafana profile also needs GRAFANA_ADMIN_PASSWORD:
+#   docker compose --profile grafana up -d
 # Local insecure defaults: FLAGENT_ALLOW_INSECURE_DEFAULTS=true (do not use in production).
 
 services:
@@ -58,9 +60,38 @@ services:
     cap_drop:
       - ALL
 
+  grafana:
+    profiles: ["grafana"]
+    image: grafana/grafana:10.0.0
+    container_name: flagent-grafana
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      POSTGRES_DB: ${POSTGRES_DB:-flagent}
+      POSTGRES_USER: ${POSTGRES_USER:-flagent}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+    volumes:
+      - grafana-storage:/var/lib/grafana
+      - ./infrastructure/grafana/provisioning:/etc/grafana/provisioning
+      - ./infrastructure/grafana/dashboards:/var/lib/grafana/dashboards
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - flagent-network
+    security_opt:
+      - no-new-privileges:true
+
 volumes:
   flagent-pgdata:
   flagent-data:
+  grafana-storage:
 
 networks:
   flagent-network:

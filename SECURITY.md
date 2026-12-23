@@ -53,15 +53,15 @@ Bank review: [docs/guides/security-cis-bank.md](docs/guides/security-cis-bank.md
 
 The runtime image is `gcr.io/distroless/java25-debian13:nonroot` (index `sha256:1824306a43ade0e23658a606e8b6bd4422778a5e5d437cfc7c4035dce32396ca`). Distroless has no apt. A Trivy finding with an empty Fixed Version cannot be patched in this repo until Debian trixie ships a fixed package and Google rebuilds the base image.
 
-Scan of `ghcr.io/maxluxs/flagent:v0.2.1` (`sha256:9596cbff01cf8c4b204bb7e6859f8e18b69edb218ed44bc9656965e5d949abf3`) on 2026-12-22: Critical 0, High 11, Medium 34, Low 21. Every finding has an empty Fixed Version. Application JAR findings: 0.
+Scan of `ghcr.io/maxluxs/flagent:v0.4.0` on 2026-12-23: Critical 0, High 10 unique CVEs. Trivy also lists `libc6` for the same glibc CVE as `libc-bin`. Every High finding has an empty Fixed Version. Application JAR findings: 0.
 
 Debian trixie packages in that image: `libuuid1` `2.41.5-0+deb13u1`, `libexpat1` `2.9.0-1~deb13u1`, `libc6`/`libc-bin` `2.41-12+deb13u6`. Trixie still marks the High util-linux, expat, and glibc CVEs vulnerable (no DSA). Rebuilding the same Dockerfile does not lower High.
 
 GitHub code scanning alerts stay open. We do not dismiss them.
 
-### Accepted risk (review by 2026-03-22)
+### Accepted risk (review by 2027-03-23)
 
-Owner: Flagent maintainers. Review on 2026-03-22, or earlier if Debian trixie publishes a Fixed Version or distroless is rebuilt.
+Owner: Flagent maintainers. Review on 2027-03-23, or earlier if Debian trixie publishes a Fixed Version or distroless is rebuilt.
 
 Compensating controls: distroless runtime, nonroot user, no shell, Compose drops capabilities and sets `no-new-privileges`. The image does not ship `mount` or `nsenter`. Scanner findings remain until the base packages move.
 

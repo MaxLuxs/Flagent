@@ -25,7 +25,7 @@
     {
       "datasource": {
         "type": "postgres",
-        "uid": "${DS_FLAGENT_POSTGRES}"
+        "uid": "flagent-postgres"
       },
       "fieldConfig": {
         "defaults": {
@@ -133,7 +133,7 @@
         {
           "datasource": {
             "type": "postgres",
-            "uid": "${DS_FLAGENT_POSTGRES}"
+            "uid": "flagent-postgres"
           },
           "editorMode": "code",
           "format": "table",
@@ -148,7 +148,7 @@
     {
       "datasource": {
         "type": "postgres",
-        "uid": "${DS_FLAGENT_POSTGRES}"
+        "uid": "flagent-postgres"
       },
       "fieldConfig": {
         "defaults": {
@@ -195,7 +195,7 @@
         {
           "datasource": {
             "type": "postgres",
-            "uid": "${DS_FLAGENT_POSTGRES}"
+            "uid": "flagent-postgres"
           },
           "editorMode": "code",
           "format": "table",
@@ -210,7 +210,7 @@
     {
       "datasource": {
         "type": "postgres",
-        "uid": "${DS_FLAGENT_POSTGRES}"
+        "uid": "flagent-postgres"
       },
       "fieldConfig": {
         "defaults": {
@@ -284,12 +284,12 @@
         {
           "datasource": {
             "type": "postgres",
-            "uid": "${DS_FLAGENT_POSTGRES}"
+            "uid": "flagent-postgres"
           },
           "editorMode": "code",
           "format": "time_series",
           "rawQuery": true,
-          "rawSql": "SELECT\n  time_bucket('1 hour', to_timestamp(detected_at / 1000)) AS time,\n  severity,\n  COUNT(*) AS value\nFROM anomaly_alerts\nWHERE detected_at >= extract(epoch from now() - interval '$__range')::bigint * 1000\nGROUP BY time, severity\nORDER BY time",
+          "rawSql": "SELECT\n  date_trunc('hour', to_timestamp(detected_at / 1000.0)) AS time,\n  severity,\n  COUNT(*) AS value\nFROM anomaly_alerts\nWHERE detected_at >= extract(epoch from now() - interval '$__range')::bigint * 1000\nGROUP BY time, severity\nORDER BY time",
           "refId": "A"
         }
       ],
@@ -299,7 +299,7 @@
     {
       "datasource": {
         "type": "postgres",
-        "uid": "${DS_FLAGENT_POSTGRES}"
+        "uid": "flagent-postgres"
       },
       "fieldConfig": {
         "defaults": {
@@ -441,7 +441,7 @@
         {
           "datasource": {
             "type": "postgres",
-            "uid": "${DS_FLAGENT_POSTGRES}"
+            "uid": "flagent-postgres"
           },
           "editorMode": "code",
           "format": "table",
@@ -482,7 +482,7 @@
     {
       "datasource": {
         "type": "postgres",
-        "uid": "${DS_FLAGENT_POSTGRES}"
+        "uid": "flagent-postgres"
       },
       "fieldConfig": {
         "defaults": {
@@ -533,7 +533,7 @@
         {
           "datasource": {
             "type": "postgres",
-            "uid": "${DS_FLAGENT_POSTGRES}"
+            "uid": "flagent-postgres"
           },
           "editorMode": "code",
           "format": "table",
@@ -548,7 +548,7 @@
     {
       "datasource": {
         "type": "postgres",
-        "uid": "${DS_FLAGENT_POSTGRES}"
+        "uid": "flagent-postgres"
       },
       "fieldConfig": {
         "defaults": {
@@ -595,7 +595,7 @@
         {
           "datasource": {
             "type": "postgres",
-            "uid": "${DS_FLAGENT_POSTGRES}"
+            "uid": "flagent-postgres"
           },
           "editorMode": "code",
           "format": "table",
@@ -610,7 +610,7 @@
     {
       "datasource": {
         "type": "postgres",
-        "uid": "${DS_FLAGENT_POSTGRES}"
+        "uid": "flagent-postgres"
       },
       "fieldConfig": {
         "defaults": {
@@ -661,7 +661,7 @@
         {
           "datasource": {
             "type": "postgres",
-            "uid": "${DS_FLAGENT_POSTGRES}"
+            "uid": "flagent-postgres"
           },
           "editorMode": "code",
           "format": "table",

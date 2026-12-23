@@ -17,7 +17,7 @@
 
 ```kotlin
 dependencies {
-    implementation("com.flagent:kotlin-enhanced:0.6.0")
+    implementation("com.flagent:kotlin-enhanced:0.6.1")
 }
 ```
 
@@ -53,10 +53,10 @@ lifecycleScope.launch {
 
 ## iOS — Swift enhanced client
 
-SPM резолвит корневой `Package.swift`. Тег релиза: `v0.6.0`.
+SPM резолвит корневой `Package.swift`. Тег релиза: `v0.6.1`.
 
 ```swift
-.package(url: "https://github.com/MaxLuxs/Flagent.git", from: "0.6.0")
+.package(url: "https://github.com/MaxLuxs/Flagent.git", from: "0.6.1")
 ```
 
 Продукты: `FlagentClient`, `FlagentEnhanced`, `FlagentDebugUI`. Для локальной сборки можно указать путь:
