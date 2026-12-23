@@ -115,7 +115,7 @@ http://localhost:18000
 **Установка:**
 ```kotlin
 dependencies {
-    implementation("com.flagent:kotlin-enhanced:0.6.0")  // GitHub Packages, нужен token с read:packages
+    implementation("com.flagent:kotlin-enhanced:0.6.1")  // GitHub Packages, нужен token с read:packages
 }
 ```
 
@@ -150,7 +150,7 @@ val enabled = OpenFeatureAPI.getClient().getBooleanValue("my_first_flag", false)
 
 **Установка:**
 ```kotlin
-implementation("com.flagent:ktor-flagent:0.6.0")
+implementation("com.flagent:ktor-flagent:0.6.1")
 ```
 
 **Минимальный код:**
@@ -173,7 +173,7 @@ val result = client?.evaluate(EvaluationRequest(flagKey = "my_first_flag", entit
 
 **Установка:**
 ```kotlin
-implementation("com.flagent:flagent-spring-boot-starter:0.6.0")
+implementation("com.flagent:flagent-spring-boot-starter:0.6.1")
 ```
 
 **Минимальный код (например в контроллере):**
@@ -232,7 +232,7 @@ asyncio.run(main())
 
 **Установка (Swift Package Manager):**
 ```swift
-.package(url: "https://github.com/MaxLuxs/Flagent.git", from: "0.6.0")
+.package(url: "https://github.com/MaxLuxs/Flagent.git", from: "0.6.1")
 ```
 
 **Минимальный код:**
@@ -517,7 +517,7 @@ println(result.debugLogs) // Посмотреть, почему флаг сов�
 
 ```kotlin
 dependencies {
-    implementation("com.flagent:kotlin-enhanced:0.6.0")
+    implementation("com.flagent:kotlin-enhanced:0.6.1")
 }
 ```
 
@@ -557,7 +557,7 @@ const client = new FlagentClient({
 
 ```swift
 // Package.swift
-.package(url: "https://github.com/MaxLuxs/Flagent.git", from: "0.6.0")
+.package(url: "https://github.com/MaxLuxs/Flagent.git", from: "0.6.1")
 ```
 
 ```swift

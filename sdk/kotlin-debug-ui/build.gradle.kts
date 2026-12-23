@@ -10,7 +10,7 @@ plugins {
 }
 
 group = "com.flagent"
-// Fallback when not building from source: com.flagent:kotlin-enhanced:0.6.0
+// Fallback when not building from source: com.flagent:kotlin-enhanced:0.6.1
 
 repositories {
     mavenCentral()
