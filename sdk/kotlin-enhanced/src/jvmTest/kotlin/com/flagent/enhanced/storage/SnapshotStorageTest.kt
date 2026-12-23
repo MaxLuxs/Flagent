@@ -65,7 +65,7 @@ class SnapshotStorageTest {
     }
 
     @Test
-    fun `InMemorySnapshotStorage load returns null when snapshot expired`() = runBlocking {
+    fun `InMemorySnapshotStorage load returns expired snapshot for offline fallback`() = runBlocking {
         val storage = InMemorySnapshotStorage()
         val expiredSnapshot = createTestSnapshot(
             fetchedAt = System.currentTimeMillis() - 400_000,
@@ -75,7 +75,8 @@ class SnapshotStorageTest {
 
         val loaded = storage.load()
 
-        assertNull(loaded)
+        assertNotNull(loaded)
+        assertTrue(loaded!!.isExpired())
     }
 
     @Test
@@ -152,7 +153,7 @@ class SnapshotStorageTest {
     }
 
     @Test
-    fun `FileSnapshotStorage load returns null when snapshot expired`() = runTest {
+    fun `FileSnapshotStorage load returns expired snapshot for offline fallback`() = runTest {
         val dir = File.createTempFile("flagent_storage", "").apply { delete(); mkdirs() }
         try {
             val storage = FileSnapshotStorage(dir)
@@ -163,7 +164,9 @@ class SnapshotStorageTest {
                 )
             )
             val loaded = storage.load()
-            assertNull(loaded)
+            assertNotNull(loaded)
+            assertTrue(loaded!!.isExpired())
+            assertFalse(storage.hasValidSnapshot())
         } finally {
             dir.deleteRecursively()
         }

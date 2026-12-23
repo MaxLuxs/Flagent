@@ -9,10 +9,7 @@ internal class InMemorySnapshotStorage : SnapshotStorage {
         cachedSnapshot = snapshot
     }
 
-    override suspend fun load(): FlagSnapshot? {
-        val snapshot = cachedSnapshot
-        return if (snapshot?.isExpired() == true) null else snapshot
-    }
+    override suspend fun load(): FlagSnapshot? = cachedSnapshot
 
     override suspend fun clear() {
         cachedSnapshot = null

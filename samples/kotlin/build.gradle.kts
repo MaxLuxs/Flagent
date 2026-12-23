@@ -16,6 +16,7 @@ dependencies {
     // Flagent Kotlin SDK (local)
     implementation(project(":kotlin-client"))
     implementation(project(":kotlin-enhanced"))
+    implementation(project(":kotlin-openfeature"))
     
     // Kotlinx
     implementation(libs.kotlinx.coroutines.core)

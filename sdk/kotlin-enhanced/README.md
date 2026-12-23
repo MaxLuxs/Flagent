@@ -55,7 +55,11 @@ if (client.isEnabled("new_feature", "user123")) {
 }
 ```
 
+JVM artifacts are built for JDK 25.
+
 ### Offline / client-side (local snapshot evaluation)
+
+Call `FlagentAndroid.init(context)` on Android before the first offline bootstrap so the snapshot is stored under the app files directory. If the next bootstrap cannot reach the server, evaluation uses that stored snapshot, including after the TTL expires.
 
 ```kotlin
 import com.flagent.enhanced.entry.Flagent

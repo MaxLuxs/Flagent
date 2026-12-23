@@ -103,4 +103,4 @@ Task {
 
 ## Рекомендация
 
-Для приложений используйте enhanced-клиент (Kotlin `Flagent.builder()` / Swift `Flagent.builder()`), не сырой generated API. OpenFeature-подобный слой: `kotlin-openfeature`.
+Для приложений используйте enhanced-клиент (Kotlin `Flagent.builder()` / Swift `Flagent.builder()`), не сырой generated API. На JVM официальный OpenFeature provider живёт в `kotlin-openfeature`. Офлайн: после успешного bootstrap следующий запуск без сети берёт сохранённый snapshot. На Android до первого offline bootstrap вызовите `FlagentAndroid.init(context)`.

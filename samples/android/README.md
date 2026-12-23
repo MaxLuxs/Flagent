@@ -9,8 +9,8 @@ Sample Android application demonstrating the usage of Flagent SDK for feature fl
 - **Caching** - Enhanced SDK provides automatic caching of evaluation results
 - **Debug UI** - Visual debugging interface for flags and evaluations
 - **Settings** - Configure API base URL, cache settings, and authentication
-- **OpenFeature-like client** - Demonstrates the `kotlin-openfeature` KMP client
-  and how it maps Flagent evaluations into an OpenFeature-style API
+- **OpenFeature client** - Demonstrates the `kotlin-openfeature` KMP client
+  and how it maps Flagent evaluations. The official OpenFeature Kotlin provider is JVM-only; see `sdk/kotlin-openfeature`.
 
 ## Requirements
 
@@ -70,7 +70,7 @@ The result will show:
 - Debug log (if enabled)
 - Cache indicator (for Enhanced SDK)
 
-The screen also contains an **OpenFeature-like** section that uses the
+The screen also contains an **OpenFeature** section that uses the
 `kotlin-openfeature` KMP module:
 
 - Boolean flag: `new_android_ui`

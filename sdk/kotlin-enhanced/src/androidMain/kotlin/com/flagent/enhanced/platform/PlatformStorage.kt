@@ -11,7 +11,7 @@ internal actual fun createPersistentStorage(path: String): SnapshotStorage =
     if (path.isBlank()) InMemorySnapshotStorage()
     else FileSnapshotStorage(File(path))
 
-internal actual fun defaultStoragePath(): String = ""
+internal actual fun defaultStoragePath(): String = FlagentAndroid.storageDir
 
 private class FileSnapshotStorage(private val storageDir: File) : SnapshotStorage {
     private val json = Json {
@@ -33,9 +33,12 @@ private class FileSnapshotStorage(private val storageDir: File) : SnapshotStorag
     override suspend fun load(): FlagSnapshot? {
         return try {
             if (!snapshotFile.exists()) null
-            else json.decodeFromString(FlagSnapshot.serializer(), snapshotFile.readText()).takeIf { !it.isExpired() }
+            else json.decodeFromString(FlagSnapshot.serializer(), snapshotFile.readText())
         } catch (_: Exception) { null }
     }
     override suspend fun clear() { if (snapshotFile.exists()) snapshotFile.delete() }
-    override suspend fun hasValidSnapshot(): Boolean = load() != null
+    override suspend fun hasValidSnapshot(): Boolean {
+        val snapshot = load()
+        return snapshot != null && !snapshot.isExpired()
+    }
 }

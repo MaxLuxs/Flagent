@@ -1,6 +1,7 @@
 [versions]
 # Kotlin (2.3.0 required for Kotlin/JS K2; 2.2.x has "Symbol for Any not found" / "Missing stdlib class")
 kotlin = "2.5.0"
+ksp = "2.3.16"
 
 # Ktor
 ktor = "3.6.3"
@@ -238,6 +239,7 @@ kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 kotlin-plugin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 compose = { id = "org.jetbrains.compose", version.ref = "compose" }
 android-application = { id = "com.android.application", version.ref = "android-gradle-plugin" }
 android-library = { id = "com.android.library", version.ref = "android-gradle-plugin" }

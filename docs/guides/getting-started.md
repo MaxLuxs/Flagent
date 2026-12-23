@@ -164,7 +164,7 @@ runBlocking {
 }
 ```
 
-**Optional: OpenFeature-like KMP client:**
+**Optional: OpenFeature client:**
 
 If you prefer an OpenFeature-style API, use the multiplatform `kotlin-openfeature`
 module on top of the same backend:

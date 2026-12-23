@@ -6,6 +6,7 @@ import com.flagent.client.models.EvalResult
 import com.flagent.enhanced.config.FlagentConfig
 import com.flagent.enhanced.entry.Flagent
 import com.flagent.enhanced.entry.FlagentClient
+import com.flagent.sample.SampleActiveFlags
 import com.flagent.openfeature.AttributeValue
 import com.flagent.openfeature.DefaultOpenFeatureClient
 import com.flagent.openfeature.EvaluationContext as OfEvaluationContext
@@ -145,6 +146,10 @@ class EvaluationViewModel : ViewModel() {
                     entityContext = entityContext,
                     enableDebug = enableDebug
                 )
+                val key = result.flagKey ?: flagKey
+                if (!key.isNullOrBlank() && result.variantKey != null) {
+                    SampleActiveFlags.keys = (SampleActiveFlags.keys + key).distinct()
+                }
                 _state.value = EvaluationState.Success(
                     result = result,
                     status = classify(result),

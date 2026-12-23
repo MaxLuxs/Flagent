@@ -52,6 +52,17 @@ kotlin {
                 implementation(kotlin("test"))
             }
         }
+        val jvmMain by getting {
+            dependencies {
+                api("dev.openfeature:kotlin-sdk:0.9.0")
+                implementation(libs.kotlinx.coroutines.core)
+            }
+        }
+        val jvmTest by getting {
+            dependencies {
+                implementation(kotlin("test"))
+            }
+        }
     }
 }
 
@@ -69,7 +80,7 @@ publishing {
         withType<org.gradle.api.publish.maven.MavenPublication>().configureEach {
             pom {
                 name.set("Flagent Kotlin OpenFeature adapter")
-                description.set("OpenFeature-like Kotlin multiplatform client built on top of Flagent Kotlin client")
+                description.set("Flagent provider for the official OpenFeature Kotlin SDK, plus a KMP evaluation client")
                 url.set("https://github.com/MaxLuxs/Flagent")
                 licenses {
                     license {

@@ -285,6 +285,11 @@ jobs:
       - name: Build android-sample app
         run: ./gradlew :android-sample:app:assembleDebug --no-daemon
 
+      - name: Evaluate sample flag against backend
+        run: |
+          chmod +x scripts/ci-sample-evaluation.sh
+          scripts/ci-sample-evaluation.sh
+
   kotlin-sdk-apple:
     runs-on: macos-latest
     steps:
@@ -320,7 +325,7 @@ jobs:
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
       - name: Build sample-ktor and sample-kotlin (from monorepo root)
-        run: ./gradlew :sample-ktor:build :sample-kotlin:build -x test --no-daemon
+        run: ./gradlew :sample-ktor:build :sample-kotlin:build :sample-kotlin-feature-flags:build -x test --no-daemon
 
   frontend-e2e:
     # Playwright 1.58.1 supports Ubuntu 24.04; ubuntu-latest is now 26.04 and cannot install Chromium.

@@ -43,7 +43,8 @@ func evaluateAndPrint(
             print("Debug: \(msg)")
         }
     } catch {
-        print("Evaluation error (handled): \(error.localizedDescription)")
+        print("Evaluation error: \(error.localizedDescription)")
+        exit(1)
     }
     print()
 }
@@ -64,6 +65,21 @@ func main() async {
         print("FlagentEnhanced requires macOS 10.15 / iOS 13")
         return
     }
+
+    let ingestKey = ProcessInfo.processInfo.environment["FLAGENT_INGEST_KEY"]
+        ?? ProcessInfo.processInfo.environment["FLAGENT_API_KEY"]
+    let crashBase = basePath
+        .replacingOccurrences(of: "/api/v1", with: "")
+        .trimmingCharacters(in: CharacterSet(charactersIn: "/"))
+    var activeFlagKeys: [String] = []
+    let reporter = FlagentCrashReporter(
+        baseUrl: crashBase.isEmpty ? "http://localhost:18000" : crashBase,
+        apiKey: ingestKey,
+        platform: "swift",
+        appVersion: "sample",
+        activeFlagKeys: { activeFlagKeys }
+    )
+    reporter.install()
 
     let client = Flagent.builder()
         .baseURL(basePath)
@@ -106,7 +122,50 @@ func main() async {
             print("Result \(index + 1): \(result.flagKey ?? "?") -> \(status(of: result))")
         }
     } catch {
-        print("Batch evaluation error (handled): \(error.localizedDescription)")
+        print("Batch evaluation error: \(error.localizedDescription)")
+        exit(1)
+    }
+
+    print()
+    print("Crash reporter")
+    print(String(repeating: "-", count: 60))
+    do {
+        let enabled = try await client.isEnabled(
+            flagKey: enabledKey,
+            entityID: "user123",
+            entityType: "user",
+            entityContext: nil
+        )
+        if enabled { activeFlagKeys = [enabledKey] }
+    } catch {
+        print("Crash flag lookup error: \(error.localizedDescription)")
+        exit(1)
+    }
+    reporter.report(
+        message: "swift sample crash",
+        stackTrace: "FlagentSwiftSample.main"
+    )
+    print("Reported sample crash with flags: \(activeFlagKeys)")
+
+    print()
+    print("Offline snapshot")
+    print(String(repeating: "-", count: 60))
+    let offline = Flagent.builder()
+        .baseURL(basePath)
+        .mode(.offline)
+        .build()
+    do {
+        try await offline.bootstrap()
+        let offlineEnabled = try await offline.isEnabled(
+            flagKey: enabledKey,
+            entityID: "user123",
+            entityType: "user",
+            entityContext: nil
+        )
+        print("offline isEnabled: \(offlineEnabled)")
+    } catch {
+        print("Offline bootstrap error: \(error.localizedDescription)")
+        exit(1)
     }
 
     print()

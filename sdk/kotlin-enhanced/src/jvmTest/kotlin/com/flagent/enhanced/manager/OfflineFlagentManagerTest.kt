@@ -17,6 +17,7 @@ import io.mockk.mockk
 import kotlinx.coroutines.runBlocking
 import org.junit.jupiter.api.Assertions.*
 import org.junit.jupiter.api.Test
+import java.io.File
 
 private fun <T : Any> httpResponseWithBody(ktorResponse: KtorResponse, body: T): HttpResponse<T> {
     val provider = object : BodyProvider<T> {
@@ -166,5 +167,77 @@ class OfflineFlagentManagerTest {
         assertTrue(manager.isReady())
         manager.clearCache()
         assertFalse(manager.isReady())
+    }
+
+    @Test
+    fun `bootstrap uses stored snapshot when network fetch fails`() = runBlocking {
+        val dir = File.createTempFile("flagent_offline", "").apply { delete(); mkdirs() }
+        try {
+            val exportApi = mockk<ExportApi>()
+            val flagApi = mockk<FlagApi>()
+            coEvery { exportApi.getExportEvalCacheJSON() } throws RuntimeException("Export unavailable")
+            val segment = Segment(
+                id = 10L,
+                flagID = 1L,
+                description = "",
+                rank = 1L,
+                rolloutPercent = 100L,
+                constraints = emptyList(),
+                distributions = listOf(Distribution(100L, 10L, 20L, 100L, "variant_a"))
+            )
+            val variant = Variant(id = 20L, flagID = 1L, key = "variant_a", attachment = null)
+            val flag = Flag(
+                id = 1L,
+                key = "offline_flag",
+                description = "",
+                enabled = true,
+                dataRecordsEnabled = false,
+                segments = listOf(segment),
+                variants = listOf(variant)
+            )
+            val ktorResponse = mockk<KtorResponse>(relaxed = true)
+            coEvery {
+                flagApi.findFlags(any(), any(), any(), any(), any(), any(), any(), any(), any())
+            } returns httpResponseWithBody(ktorResponse, listOf(flag))
+
+            val online = OfflineFlagentManager(
+                exportApi,
+                flagApi,
+                OfflineFlagentConfig(
+                    enablePersistence = true,
+                    storagePath = dir.absolutePath,
+                    autoRefresh = false,
+                    snapshotTtlMs = 1
+                ),
+                null
+            )
+            online.bootstrap()
+            Thread.sleep(5)
+
+            val offlineExport = mockk<ExportApi>()
+            val offlineFlags = mockk<FlagApi>()
+            coEvery { offlineExport.getExportEvalCacheJSON() } throws RuntimeException("airplane")
+            coEvery {
+                offlineFlags.findFlags(any(), any(), any(), any(), any(), any(), any(), any(), any())
+            } throws RuntimeException("airplane")
+
+            val offline = OfflineFlagentManager(
+                offlineExport,
+                offlineFlags,
+                OfflineFlagentConfig(
+                    enablePersistence = true,
+                    storagePath = dir.absolutePath,
+                    autoRefresh = false,
+                    snapshotTtlMs = 1
+                ),
+                null
+            )
+            offline.bootstrap()
+            val result = offline.evaluate(flagKey = "offline_flag", entityID = "user123")
+            assertTrue(result.isEnabled())
+            assertEquals("variant_a", result.variantKey)
+        } finally {
+            dir.deleteRecursively()
+        }
     }
 }

@@ -139,7 +139,7 @@ fun EvaluationScreen(
         Divider()
 
         Text(
-            text = "OpenFeature-like evaluation",
+            text = "OpenFeature evaluation",
             style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.Bold
         )
@@ -168,7 +168,7 @@ fun EvaluationScreen(
             modifier = Modifier.fillMaxWidth(),
             enabled = state !is EvaluationState.Loading
         ) {
-            Text("Evaluate (OpenFeature-like)")
+            Text("Evaluate (OpenFeature)")
         }
 
         when (val s = state) {
@@ -235,7 +235,7 @@ fun EvaluationScreen(
                         verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
                         Text(
-                            text = "OpenFeature-like result",
+                            text = "OpenFeature result",
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onSecondaryContainer

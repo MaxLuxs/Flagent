@@ -8,14 +8,22 @@ public struct OfflineFlagentConfig {
     public let autoRefresh: Bool
     /// Refresh interval in ms when autoRefresh is true (reserved).
     public let refreshIntervalMs: Int64
+    /// Persist the last snapshot so evaluation still works without network.
+    public let enablePersistence: Bool
+    /// Directory for the snapshot file. Nil uses the caches directory.
+    public let storagePath: String?
 
     public init(
         snapshotTtlMs: Int64 = 300_000,
         autoRefresh: Bool = false,
-        refreshIntervalMs: Int64 = 60_000
+        refreshIntervalMs: Int64 = 60_000,
+        enablePersistence: Bool = true,
+        storagePath: String? = nil
     ) {
         self.snapshotTtlMs = snapshotTtlMs
         self.autoRefresh = autoRefresh
         self.refreshIntervalMs = refreshIntervalMs
+        self.enablePersistence = enablePersistence
+        self.storagePath = storagePath
     }
 }

@@ -32,6 +32,7 @@ Version: see root [VERSION](https://github.com/MaxLuxs/Flagent/blob/main/VERSION
 
 * Kotlin 2.2.20
 * Gradle 8.14
+* JDK 25 for the published JVM artifacts (`jvmTarget` 25). Android uses the Android toolchain; Apple and JS targets do not need a JVM.
 
 ## Build
 

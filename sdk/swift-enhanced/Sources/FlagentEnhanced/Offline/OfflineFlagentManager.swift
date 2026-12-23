@@ -3,29 +3,61 @@ import FlagentClient
 import AnyCodable
 import Combine
 
+protocol SnapshotFetching {
+    func fetchSnapshot() async throws -> OfflineFlagSnapshot
+}
+
+extension SnapshotFetcher: SnapshotFetching {}
+
 /// Offline-first manager: fetches snapshot (Export API or FlagAPI fallback) and evaluates locally.
 @available(macOS 10.15, iOS 13.0, *)
 public final class OfflineFlagentManager {
-    private let config: OfflineFlagentConfig
-    private let fetcher: SnapshotFetcher
+    private let fetcher: SnapshotFetching
+    private let store: SnapshotStore
     private let evaluator = LocalEvaluator()
     private let queue = DispatchQueue(label: "com.flagent.offline")
     private var currentSnapshot: OfflineFlagSnapshot?
     private var isBootstrapped = false
 
     public init(config: OfflineFlagentConfig = OfflineFlagentConfig()) {
-        self.config = config
         self.fetcher = SnapshotFetcher(ttlMs: config.snapshotTtlMs)
+        self.store = SnapshotStore(config: config)
     }
 
-    /// Load snapshot from network (or cache in future). Call once before evaluate; evaluate will bootstrap lazily if needed.
+    init(fetcher: SnapshotFetching, config: OfflineFlagentConfig) {
+        self.fetcher = fetcher
+        self.store = SnapshotStore(config: config)
+    }
+
+    /// Load a fresh cached snapshot, otherwise fetch. If the fetch fails, use the last stored snapshot.
     public func bootstrap(forceRefresh: Bool = false) async throws {
         let shouldSkip = queue.sync { isBootstrapped && !forceRefresh }
         if shouldSkip { return }
-        let snapshot = try await fetcher.fetchSnapshot()
-        queue.sync {
-            currentSnapshot = snapshot
-            isBootstrapped = true
+
+        if !forceRefresh, let cached = store.load(), !cached.isExpired() {
+            queue.sync {
+                currentSnapshot = cached
+                isBootstrapped = true
+            }
+            return
+        }
+
+        do {
+            let snapshot = try await fetcher.fetchSnapshot()
+            store.save(snapshot)
+            queue.sync {
+                currentSnapshot = snapshot
+                isBootstrapped = true
+            }
+        } catch {
+            if let cached = store.load() ?? queue.sync(execute: { currentSnapshot }) {
+                queue.sync {
+                    currentSnapshot = cached
+                    isBootstrapped = true
+                }
+                return
+            }
+            throw error
         }
     }
 
