@@ -49,8 +49,8 @@
 | JWT в Helm и обязательные секреты | Есть | Chart включает JWT. Пароль и JWT secret по умолчанию пустые, не `changeme`. |
 | runAsUser в Helm / k8s | Есть | Chart и `k8s/deployment.yaml` ставят `runAsUser`/`fsGroup` 65532. |
 | TLS Postgres | Частично | `k8s/deployment.yaml` и `helm/flagent/values-prod.yaml` используют `sslmode=require`. В chart по умолчанию `disable`, потому что встроенный Postgres subchart без TLS. |
-| Distroless nonroot | Есть | Runtime-образ `gcr.io/distroless/java25-debian13:nonroot`. |
-| CVE ОС distroless | Принято | `SECURITY.md` фиксирует принятые High с датой пересмотра 2027-03-23. Алерты не закрываются. |
+| Nonroot без командной оболочки | Есть | Образ: Temurin 25 на пакетах Debian forky, uid 65532, без командной оболочки. |
+| CVE ОС образа | Есть | Таблица принятого риска distroless Debian 13 снята. `SECURITY.md` описывает образ на forky и патч libexpat. Алерты не закрываются. |
 | SBOM и подпись образа | Есть | `release.yml` прикладывает `flagent-sbom.spdx.json`. `cd_docker.yml` подписывает digest через Cosign. Проверка: `docs/guides/image-verify.md`. |
 | Скрипт backup | Есть | `backup-database.sh` и `restore-database.sh`, плюс `docs/guides/backup-restore.md`. |
 | Runbook HA | Есть | `docs/guides/ha.md` описывает кэш evaluation на 60 с и лимиты на процесс. |

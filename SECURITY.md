@@ -49,37 +49,14 @@ GitHub webhooks require `FLAGENT_GITHUB_WEBHOOK_SECRET`; unsigned deliveries are
 
 Bank review: [docs/guides/security-cis-bank.md](docs/guides/security-cis-bank.md) lists what this tree actually does. It is not a CIS certification.
 
-## Distroless OS CVEs
+## Runtime OS CVEs
 
-The runtime image is `gcr.io/distroless/java25-debian13:nonroot` (index `sha256:1824306a43ade0e23658a606e8b6bd4422778a5e5d437cfc7c4035dce32396ca`). Distroless has no apt. A Trivy finding with an empty Fixed Version cannot be patched in this repo until Debian trixie ships a fixed package and Google rebuilds the base image.
+The published image no longer uses `gcr.io/distroless/java25-debian13:nonroot`. That base stays on Debian trixie. Trivy scores it as debian 13, every High finding had an empty Fixed Version, and copying newer `.so` files into the same image did not clear those findings.
 
-Scan of `ghcr.io/maxluxs/flagent:v0.4.0` on 2026-12-23: Critical 0, High 10 unique CVEs. Trivy also lists `libc6` for the same glibc CVE as `libc-bin`. Every High finding has an empty Fixed Version. Application JAR findings: 0.
+The runtime is now Temurin 25 on Debian forky packages, uid 65532, no shell. glibc is `2.44-6` and util-linux/`libuuid1` is `2.42.4-1`. Those versions are the Debian fixes for the previous High glibc and util-linux CVEs. libexpat is built from 2.11.0 plus `docker/expat-CVE-2026-137992.patch` (upstream PR 1537) because forky `2.11.0-2` is still marked vulnerable to CVE-2026-137992 and 2.12.0 is not released.
 
-Debian trixie packages in that image: `libuuid1` `2.41.5-0+deb13u1`, `libexpat1` `2.9.0-1~deb13u1`, `libc6`/`libc-bin` `2.41-12+deb13u6`. Trixie still marks the High util-linux, expat, and glibc CVEs vulnerable (no DSA). Rebuilding the same Dockerfile does not lower High.
+A local Trivy scan of that runtime on 2026-12-23 reported 0 OS findings. GitHub code scanning alerts stay open until a rebuilt image is published and rescanned. We do not dismiss them.
 
-GitHub code scanning alerts stay open. We do not dismiss them.
-
-### Accepted risk (review by 2027-03-23)
-
-Owner: Flagent maintainers. Review on 2027-03-23, or earlier if Debian trixie publishes a Fixed Version or distroless is rebuilt.
-
-Compensating controls: distroless runtime, nonroot user, no shell, Compose drops capabilities and sets `no-new-privileges`. The image does not ship `mount` or `nsenter`. Scanner findings remain until the base packages move.
-
-| CVE | Package | Installed | Severity | Why accepted |
-| --- | --- | --- | --- | --- |
-| CVE-2026-78410 | libuuid1 | 2.41.5-0+deb13u1 | High | No trixie Fixed Version |
-| CVE-2026-78409 | libuuid1 | 2.41.5-0+deb13u1 | High | No trixie Fixed Version |
-| CVE-2026-78408 | libuuid1 | 2.41.5-0+deb13u1 | High | No trixie Fixed Version |
-| CVE-2026-76642 | libuuid1 | 2.41.5-0+deb13u1 | High | No trixie Fixed Version |
-| CVE-2026-137992 | libexpat1 | 2.9.0-1~deb13u1 | High | No trixie Fixed Version |
-| CVE-2026-118370 | libexpat1 | 2.9.0-1~deb13u1 | High | No trixie Fixed Version |
-| CVE-2026-117610 | libexpat1 | 2.9.0-1~deb13u1 | High | No trixie Fixed Version |
-| CVE-2026-115506 | libexpat1 | 2.9.0-1~deb13u1 | High | No trixie Fixed Version |
-| CVE-2026-113351 | libexpat1 | 2.9.0-1~deb13u1 | High | No trixie Fixed Version |
-| CVE-2026-146838 | libc6, libc-bin | 2.41-12+deb13u6 | High | No trixie Fixed Version |
-
-Medium and Low findings on the same scan are the same class: empty Fixed Version on distroless OS packages (`libexpat1`, `libc6`/`libc-bin`, `gcc-14-base`/`libgcc-s1`/`libstdc++6`, `libuuid1`, `libbz2-1.0`, `libpng16-16t64`, `liblcms2-2`). They share this owner and review date.
-
-When a Fixed Version appears, rebuild and republish the image. Do not keep this table after that rebuild.
+Debian forky is testing, not stable. Rebuild when trixie ships the same fixes and a Java 25 distroless image is rebuilt, or when forky/sid publishes a newer advisory.
 
 Thanks for helping keep Flagent and our users safe.

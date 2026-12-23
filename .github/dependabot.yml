@@ -12,6 +12,10 @@ updates:
     directory: "/sdk/javascript"
     schedule:
       interval: weekly
+    ignore:
+      # ts-jest@29.4.15 peers typescript <7
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: docker
     directory: "/"
     schedule:
