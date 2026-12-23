@@ -44,7 +44,7 @@ docker run -d --name flagent -p 18000:18000 \
   -e FLAGENT_ADMIN_EMAIL=admin@local \
   -e FLAGENT_ADMIN_PASSWORD='replace-with-a-strong-password' \
   -e FLAGENT_JWT_AUTH_SECRET='replace-with-a-unique-secret-32chars-min' \
-  ghcr.io/maxluxs/flagent:v0.2.1
+  ghcr.io/maxluxs/flagent:v0.4.0
 ```
 
 Then open `http://localhost:18000` in your browser. The image enables JWT and will not start without those secrets. See [Getting Started](getting-started.md) for more details.
@@ -69,7 +69,7 @@ Yes! Flagent is stateless and can be deployed to Kubernetes. See [Deployment Gui
 
 ### Is Flagent production-ready?
 
-Flagent is in active development. The published image is `v0.2.1`. Health checks, Prometheus metrics, and PostgreSQL/MySQL are in the repo. Measure latency on your own hardware; see [Benchmarks](../performance/benchmarks.md).
+Flagent is in active development. The published image is `v0.4.0`. Health checks, Prometheus metrics, and PostgreSQL/MySQL are in the repo. Measure latency on your own hardware; see [Benchmarks](../performance/benchmarks.md).
 
 ## Feature Flags
 

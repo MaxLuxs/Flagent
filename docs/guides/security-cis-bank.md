@@ -45,7 +45,7 @@ Status values:
 
 | Control | Status | Fact |
 | --- | --- | --- |
-| Compose / Helm / k8s image pin | Partial | This branch still defaults Compose and Helm to `0.2.0`. Pin to `v0.2.1` is an open PR against `main`. |
+| Compose / Helm / k8s image pin | Present | Compose, Helm, and k8s default to `ghcr.io/maxluxs/flagent:v0.4.0`. |
 | Helm JWT and required secrets | Present | Chart enables JWT. Password and JWT secret have empty defaults, not `changeme`. |
 | Helm / k8s runAsUser | Partial | Chart `runAsUser`/`fsGroup` are 1000. Distroless image user is 65532. |
 | Postgres TLS | Missing | Helm and k8s JDBC URLs use `sslmode=disable`. |

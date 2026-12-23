@@ -29,7 +29,7 @@ docker run -d --name flagent -p 18000:18000 \
   -e FLAGENT_ADMIN_EMAIL="admin@local" \
   -e FLAGENT_ADMIN_PASSWORD="replace-with-a-strong-password" \
   -e FLAGENT_JWT_AUTH_SECRET="replace-with-a-unique-secret-32chars-min" \
-  ghcr.io/maxluxs/flagent:v0.2.1
+  ghcr.io/maxluxs/flagent:v0.4.0
 ```
 
 打开 http://localhost:18000 ，用 `admin@local` 和你设置的密码登录。镜像会拒绝空密码和密码 `admin`。
@@ -65,7 +65,7 @@ JVM 构件目前在 [GitHub Packages](https://github.com/MaxLuxs/Flagent/package
 - 自托管 SSO（OAuth/OIDC）、RBAC、审计日志、Smart Rollout、异常告警
 - SDK：Kotlin、Java、JavaScript、Swift、Python、Go、Dart
 
-状态：积极开发中。已发布镜像和版本：`v0.2.1`。`main` 可能领先该标签。
+状态：积极开发中。已发布镜像和版本：`v0.4.0`。`main` 可能领先该标签。
 
 ## PostgreSQL
 

@@ -29,7 +29,7 @@ docker run -d --name flagent -p 18000:18000 \
   -e FLAGENT_ADMIN_EMAIL="admin@local" \
   -e FLAGENT_ADMIN_PASSWORD="replace-with-a-strong-password" \
   -e FLAGENT_JWT_AUTH_SECRET="replace-with-a-unique-secret-32chars-min" \
-  ghcr.io/maxluxs/flagent:v0.2.1
+  ghcr.io/maxluxs/flagent:v0.4.0
 ```
 
 Open http://localhost:18000 and sign in with `admin@local` and the password you set. The image rejects an empty password and the password `admin`.
@@ -65,7 +65,7 @@ JVM artifacts are on [GitHub Packages](https://github.com/MaxLuxs/Flagent/packag
 - Self-hosted SSO (OAuth/OIDC), RBAC, audit log, Smart Rollout, anomaly alerts
 - SDKs for Kotlin, Java, JavaScript, Swift, Python, Go, Dart
 
-Status: active development. Current published image and release: `v0.2.1`. Source on `main` may be ahead of that tag.
+Status: active development. Current published image and release: `v0.4.0`. Source on `main` may be ahead of that tag.
 
 ## PostgreSQL
 
