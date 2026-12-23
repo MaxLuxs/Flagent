@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-23
+
+### Added
+- Docs Pages serves getting started, the bank security checklist, and the Keycloak demo in English and Russian
+- Full Chinese UI strings for flags, settings, and debug
+- `POST /api/v1/import` accepts `format=unleash` and creates flags from an Unleash feature export
+- `./scripts/demo-5min.sh` starts Compose, logs in, creates a flag, and evaluates it
+- Sidebar Crash, Debug, and Profile icons use local SVG glyphs
+
+### Changed
+- `docs.html` and `sdk.html` load Docsify from `docs/vendor` and do not use Google Fonts or jsDelivr
+- why-flagent lists change requests and Unleash import, and states that SAML is not in the public build
+
 ## [0.6.1] - 2026-12-23
 
 ### Added
@@ -212,7 +225,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Security
 - Added CodeQL security scanning workflow
 
-[Unreleased]: https://github.com/MaxLuxs/Flagent/compare/v0.6.1...HEAD
+[Unreleased]: https://github.com/MaxLuxs/Flagent/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/MaxLuxs/Flagent/compare/v0.6.1...v0.7.0
 [0.6.1]: https://github.com/MaxLuxs/Flagent/compare/v0.6.0...v0.6.1
 [0.6.0]: https://github.com/MaxLuxs/Flagent/compare/v0.5.1...v0.6.0
 [0.5.1]: https://github.com/MaxLuxs/Flagent/compare/v0.5.0...v0.5.1

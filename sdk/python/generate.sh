@@ -42,7 +42,7 @@ $GENERATOR_CMD generate \
     -i "$OPENAPI_SPEC" \
     -g python \
     -o "$TEMP_DIR" \
-    --additional-properties=packageName=openapi_client,packageVersion=0.6.1,library=asyncio,generateSourceCodeOnly=true,projectName=flagent-generated
+    --additional-properties=packageName=openapi_client,packageVersion=0.7.0,library=asyncio,generateSourceCodeOnly=true,projectName=flagent-generated
 
 # Remove old generated code
 rm -rf "$OUTPUT_DIR"
