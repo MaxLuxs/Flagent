@@ -118,7 +118,7 @@ fun SettingsPage() {
                         color(Color.white)
                     }
                 }) {
-                    Text(if (AppConfig.isEnterprise) "ENTERPRISE" else "OPEN SOURCE")
+                    Text(if (AppConfig.isEnterprise) LocalizedStrings.enterpriseBadge else LocalizedStrings.openSourceBadge)
                 }
             }
             SettingsTab(
@@ -522,31 +522,31 @@ private fun GeneralSettings(themeMode: flagent.frontend.state.ThemeMode) {
                     gap(10.px)
                 }
             }) {
-                FeatureBadge(themeMode, "Metrics", AppConfig.Features.enableMetrics)
-                FeatureBadge(themeMode, "Smart Rollout", AppConfig.Features.enableSmartRollout)
+                FeatureBadge(themeMode, LocalizedStrings.metricsTab, AppConfig.Features.enableMetrics)
+                FeatureBadge(themeMode, LocalizedStrings.smartRolloutFeature, AppConfig.Features.enableSmartRollout)
                 FeatureBadge(
                     themeMode,
-                    "Anomaly Detection",
+                    LocalizedStrings.anomalyDetectionFeature,
                     AppConfig.Features.enableAnomalyDetection
                 )
-                FeatureBadge(themeMode, "Real-time Updates", AppConfig.Features.enableRealtime)
+                FeatureBadge(themeMode, LocalizedStrings.realtimeUpdatesFeature, AppConfig.Features.enableRealtime)
 
                 FeatureBadge(themeMode, "SSO", AppConfig.Features.enableSso)
                 FeatureBadge(themeMode, "Slack", AppConfig.Features.enableSlack)
-                FeatureBadge(themeMode, "Advanced Analytics", AppConfig.Features.enableAdvancedAnalytics)
-                FeatureBadge(themeMode, "Audit Logs", AppConfig.Features.enableAuditLogs)
+                FeatureBadge(themeMode, LocalizedStrings.advancedAnalyticsFeature, AppConfig.Features.enableAdvancedAnalytics)
+                FeatureBadge(themeMode, LocalizedStrings.auditLogsTab, AppConfig.Features.enableAuditLogs)
                 FeatureBadge(themeMode, "RBAC", AppConfig.Features.enableRbac)
-                FeatureBadge(themeMode, "Projects", AppConfig.Features.enableProjects)
+                FeatureBadge(themeMode, LocalizedStrings.projectsNav, AppConfig.Features.enableProjects)
                 if (AppConfig.isEnterprise) {
                     FeatureBadge(
                         themeMode,
-                        "Multi-Tenancy",
+                        LocalizedStrings.multiTenancyTab,
                         AppConfig.Features.enableMultiTenancy,
                         isEnterprise = true
                     )
                     FeatureBadge(
                         themeMode,
-                        "Billing",
+                        LocalizedStrings.billingTab,
                         AppConfig.Features.enableBilling,
                         isEnterprise = true
                     )
@@ -892,8 +892,8 @@ private fun SlackSettings(themeMode: flagent.frontend.state.ThemeMode) {
                             try {
                                 val res = ApiClient.sendSlackTestNotification()
                                 testResult.value = if (res.success) (res.message
-                                    ?: "Test notification sent.") else (res.error
-                                    ?: "Failed to send.")
+                                    ?: LocalizedStrings.testNotificationSent) else (res.error
+                                    ?: LocalizedStrings.failedToSendNotification)
                             } catch (e: Exception) {
                                 testResult.value =
                                     ErrorHandler.getUserMessage(ErrorHandler.handle(e))

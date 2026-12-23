@@ -6,6 +6,7 @@ Flagent поддерживает GitOps-подход: конфигурация �
 
 - **Export**: экспорт флагов в YAML/JSON
 - **Import**: импорт из файла в Flagent
+- **Unleash**: `POST /api/v1/import` с `{"format":"unleash","content":"<export json>"}`. Поле `name` становится ключом флага, `rollout` стратегии — процентом сегмента.
 - **GitHub Action**: автоматический sync при push в `main`
 - **GitHub Webhook**: автоподсказка/создание флага при открытии PR
 

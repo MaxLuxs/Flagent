@@ -129,4 +129,27 @@ class ImportServiceTest {
         assertEquals(0, result.created)
         assertEquals(1, result.updated)
     }
+
+    @Test
+    fun importFromContent_unleashExport_createsFlag() = runBlocking {
+        val flagService = mockk<FlagService>(relaxed = true)
+        val segmentService = mockk<SegmentService>(relaxed = true)
+        val variantService = mockk<VariantService>(relaxed = true)
+        val distributionService = mockk<DistributionService>(relaxed = true)
+        val constraintService = mockk<ConstraintService>(relaxed = true)
+        val flagRepository = mockk<IFlagRepository>(relaxed = true)
+        coEvery { flagRepository.findByKey("kill-switch") } returns null
+        coEvery { flagService.createFlag(any(), any()) } returns Flag(id = 2, key = "kill-switch", description = "")
+        coEvery { flagService.updateFlag(any(), any(), any()) } returns Flag(id = 2, key = "kill-switch", description = "")
+        coEvery { flagService.setFlagEnabled(any(), any(), any()) } returns null
+        val service = ImportService(
+            flagService, segmentService, variantService,
+            distributionService, constraintService, flagRepository
+        )
+        val export = """{"features":[{"name":"kill-switch","enabled":false}]}"""
+        val result = service.importFromContent("unleash", export, "importer")
+        assertEquals(1, result.created)
+        assertEquals(0, result.updated)
+        assertTrue(result.errors.isEmpty())
+    }
 }

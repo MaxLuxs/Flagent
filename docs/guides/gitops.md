@@ -42,6 +42,8 @@ jobs:
           ./scripts/flagent-cli.sh import --url ${{ secrets.FLAGENT_URL }} --file flags.yaml --api-key ${{ secrets.FLAGENT_API_KEY }}
 ```
 
+Unleash feature export: `POST /api/v1/import` with `{"format":"unleash","content":"<export json>"}`. Feature `name` becomes the flag key. Strategy `rollout` becomes the segment percent.
+
 ### 3. flags.yaml format
 
 Example:

@@ -95,7 +95,7 @@ fun RolesSettings(themeMode: flagent.frontend.state.ThemeMode) {
                     textAlign("center")
                     color(FlagentTheme.textLight(themeMode))
                 }
-            }) { Text("Loading...") }
+            }) { Text(LocalizedStrings.loading) }
         } else {
             H3({
                 style {
@@ -106,7 +106,7 @@ fun RolesSettings(themeMode: flagent.frontend.state.ThemeMode) {
                     color(FlagentTheme.text(themeMode))
                 }
             }) {
-                Text("Available Roles")
+                Text(LocalizedStrings.availableRoles)
             }
             for (role in roles.value) {
                 Div({
@@ -128,7 +128,7 @@ fun RolesSettings(themeMode: flagent.frontend.state.ThemeMode) {
                                 color(FlagentTheme.badgeText(themeMode))
                                 borderRadius(4.px)
                             }
-                        }) { Text("Built-in") }
+                        }) { Text(LocalizedStrings.builtIn) }
                     }
                     Div({ style { fontSize(13.px); color(FlagentTheme.textLight(themeMode)); marginTop(4.px) } }) {
                         Text(role.permissions.joinToString(", "))
@@ -144,7 +144,7 @@ fun RolesSettings(themeMode: flagent.frontend.state.ThemeMode) {
                     color(FlagentTheme.text(themeMode))
                 }
             }) {
-                Text("Users")
+                Text(LocalizedStrings.usersLabel)
             }
             for (user in users.value) {
                 Div({
@@ -161,7 +161,7 @@ fun RolesSettings(themeMode: flagent.frontend.state.ThemeMode) {
                     Div {
                         Span({ style { fontWeight("500"); color(FlagentTheme.text(themeMode)) } }) { Text(user.email) }
                         Span({ style { fontSize(13.px); color(FlagentTheme.textLight(themeMode)); marginLeft(8.px) } }) {
-                            Text("Role: ${user.role}")
+                            Text(LocalizedStrings.roleLabel(user.role))
                         }
                     }
                     val currentValue = when {

@@ -6,6 +6,7 @@ import flagent.frontend.api.CreateWebhookRequest
 import flagent.frontend.api.PutWebhookRequest
 import flagent.frontend.api.WebhookResponse
 import flagent.frontend.components.common.ConfirmDialog
+import flagent.frontend.i18n.LocalizedStrings
 import flagent.frontend.state.LocalThemeMode
 import flagent.frontend.theme.FlagentTheme
 import flagent.frontend.util.ErrorHandler
@@ -71,7 +72,7 @@ fun WebhooksSettings() {
                 color(FlagentTheme.text(themeMode))
             }
         }) {
-            Text("Webhooks")
+            Text(LocalizedStrings.webhooks)
         }
         P({
             style {
@@ -80,7 +81,7 @@ fun WebhooksSettings() {
                 fontSize(14.px)
             }
         }) {
-            Text("Notify external systems when flags change. Configure URLs to receive events (flag.created, flag.updated, etc.) with optional HMAC signature.")
+            Text(LocalizedStrings.webhooksDescription)
         }
         if (error.value != null) {
             Div({
@@ -102,7 +103,7 @@ fun WebhooksSettings() {
                     textAlign("center")
                     color(FlagentTheme.textLight(themeMode))
                 }
-            }) { Text("Loading...") }
+            }) { Text(LocalizedStrings.loading) }
         } else {
             Button({
                 onClick { showAddDialog = true }
@@ -118,7 +119,7 @@ fun WebhooksSettings() {
                     marginBottom(20.px)
                 }
             }) {
-                Text("+ Add Webhook")
+                Text(LocalizedStrings.addWebhook)
             }
             if (webhooks.value.isEmpty()) {
                 Div({
@@ -130,7 +131,7 @@ fun WebhooksSettings() {
                         color(FlagentTheme.textLight(themeMode))
                     }
                 }) {
-                    Text("No webhooks configured. Add one to receive flag change notifications.")
+                    Text(LocalizedStrings.noWebhooksConfigured)
                 }
             } else {
                 webhooks.value.forEach { wh ->
@@ -156,7 +157,7 @@ fun WebhooksSettings() {
                                 }
                                 if (wh.secretSet) {
                                     Div({ style { fontSize(12.px); color(FlagentTheme.textLight(themeMode)); marginTop(2.px) } }) {
-                                        Text("HMAC secret is set")
+                                        Text(LocalizedStrings.hmacSecretSet)
                                     }
                                 }
                             }
@@ -177,7 +178,7 @@ fun WebhooksSettings() {
                                         cursor("pointer")
                                         fontSize(13.px)
                                     }
-                                }) { Text("Edit") }
+                                }) { Text(LocalizedStrings.edit) }
                                 Button({
                                     onClick { deleteConfirm = wh }
                                     style {
@@ -189,7 +190,7 @@ fun WebhooksSettings() {
                                         cursor("pointer")
                                         fontSize(13.px)
                                     }
-                                }) { Text("Delete") }
+                                }) { Text(LocalizedStrings.delete) }
                             }
                         }
                     }
@@ -244,9 +245,9 @@ fun WebhooksSettings() {
     deleteConfirm?.let { wh ->
         ConfirmDialog(
             isOpen = true,
-            title = "Delete webhook",
-            message = "Delete webhook to ${wh.url}?",
-            confirmLabel = "Delete",
+            title = LocalizedStrings.deleteWebhook,
+            message = LocalizedStrings.deleteWebhookTo(wh.url),
+            confirmLabel = LocalizedStrings.delete,
             isDangerous = true,
             errorMessage = deleteError.value,
             onConfirm = {
@@ -315,7 +316,7 @@ private fun WebhookEditDialog(
                     marginBottom(16.px)
                     color(FlagentTheme.text(themeMode))
                 }
-            }) { Text(if (initialUrl.isEmpty()) "Add Webhook" else "Edit Webhook") }
+            }) { Text(if (initialUrl.isEmpty()) LocalizedStrings.addWebhookTitle else LocalizedStrings.editWebhook) }
             saveError?.let { err ->
                 Div({
                     style {
@@ -338,7 +339,7 @@ private fun WebhookEditDialog(
                         fontWeight("500")
                         color(FlagentTheme.text(themeMode))
                     }
-                }) { Text("URL") }
+                }) { Text(LocalizedStrings.urlLabel) }
                 Input(InputType.Text) {
                     value(url)
                     onInput { url = it.value; onClearError() }
@@ -360,7 +361,7 @@ private fun WebhookEditDialog(
                         fontWeight("500")
                         color(FlagentTheme.text(themeMode))
                     }
-                }) { Text("Events") }
+                }) { Text(LocalizedStrings.eventsLabel) }
                 Div({
                     style {
                         display(DisplayStyle.Flex)
@@ -396,7 +397,7 @@ private fun WebhookEditDialog(
                         fontWeight("500")
                         color(FlagentTheme.text(themeMode))
                     }
-                }) { Text(if (secretAlreadySet) "Secret (leave blank to keep current)" else "Secret (optional, for HMAC)") }
+                }) { Text(if (secretAlreadySet) LocalizedStrings.secretKeepCurrent else LocalizedStrings.secretOptionalHmac) }
                 Input(InputType.Password) {
                     value(secret)
                     onInput { secret = it.value; onClearError() }
@@ -415,7 +416,7 @@ private fun WebhookEditDialog(
                     checked(enabled)
                     onInput { enabled = (it.target.asDynamic().checked as Boolean) }
                 }
-                Span({ style { color(FlagentTheme.text(themeMode)) } }) { Text("Enabled") }
+                Span({ style { color(FlagentTheme.text(themeMode)) } }) { Text(LocalizedStrings.enabled) }
             }
             Div({
                 style {
@@ -434,7 +435,7 @@ private fun WebhookEditDialog(
                         borderRadius(6.px)
                         cursor("pointer")
                     }
-                }) { Text("Cancel") }
+                }) { Text(LocalizedStrings.cancel) }
                 Button({
                     onClick {
                         if (url.isNotBlank() && selectedEvents.isNotEmpty()) {
@@ -449,7 +450,7 @@ private fun WebhookEditDialog(
                         borderRadius(6.px)
                         cursor("pointer")
                     }
-                }) { Text("Save") }
+                }) { Text(LocalizedStrings.save) }
             }
         }
     }

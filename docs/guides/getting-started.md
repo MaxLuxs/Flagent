@@ -76,6 +76,8 @@ docker compose up -d
 
 Compose requires those env vars and enables JWT. The compose file pins `ghcr.io/maxluxs/flagent:v0.4.0`; override with `FLAGENT_IMAGE`. For a local Keycloak OIDC login, see [keycloak-demo.md](keycloak-demo.md).
 
+Five-minute path, login and evaluation included: `./scripts/demo-5min.sh`. The script generates local secrets when they are unset.
+
 #### Build from Source
 
 ```bash

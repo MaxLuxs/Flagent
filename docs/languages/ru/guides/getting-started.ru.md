@@ -31,6 +31,8 @@ docker run -d -p 18000:18000 \
 
 Образ включает JWT и не стартует с пустым паролем, паролем `admin` или шаблонным JWT secret. По умолчанию SQLite (`/data/flagent.sqlite`). Том `-v flagent-data:/data` сохраняет данные между перезапусками. Только для локальной отладки: `-e FLAGENT_ALLOW_INSECURE_DEFAULTS=true`.
 
+Пятиминутный путь со входом и evaluation: `./scripts/demo-5min.sh`. Если секреты не заданы, скрипт создаёт локальные значения.
+
 #### Через Docker Compose (PostgreSQL)
 
 ```bash

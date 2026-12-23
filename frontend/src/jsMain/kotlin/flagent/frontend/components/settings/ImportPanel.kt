@@ -4,6 +4,7 @@ import androidx.compose.runtime.*
 import flagent.frontend.api.ApiClient
 import flagent.frontend.api.ImportResult
 import flagent.frontend.components.Icon
+import flagent.frontend.i18n.LocalizedStrings
 import flagent.frontend.state.LocalThemeMode
 import flagent.frontend.theme.FlagentTheme
 import flagent.frontend.util.ErrorHandler
@@ -25,7 +26,7 @@ fun ImportPanel() {
 
     fun doImport() {
         if (content.value.isBlank()) {
-            error.value = "Content is required"
+            error.value = LocalizedStrings.contentRequired
             return
         }
         scope.launch {
@@ -58,7 +59,7 @@ fun ImportPanel() {
                 color(FlagentTheme.text(themeMode))
             }
         }) {
-            Text("Import Flags")
+            Text(LocalizedStrings.importFlags)
         }
         P({
             style {
@@ -67,7 +68,7 @@ fun ImportPanel() {
                 fontSize(14.px)
             }
         }) {
-            Text("Paste YAML or JSON in GitOps format (from Export). Existing flags with matching keys will be updated.")
+            Text(LocalizedStrings.importFlagsPasteHint)
         }
 
         error.value?.let { err ->
@@ -92,7 +93,7 @@ fun ImportPanel() {
                 gap(12.px)
             }
         }) {
-            Span({ style { fontWeight("500"); color(FlagentTheme.text(themeMode)) } }) { Text("Format:") }
+            Span({ style { fontWeight("500"); color(FlagentTheme.text(themeMode)) } }) { Text(LocalizedStrings.formatLabel) }
             Select(attrs = {
                 attr("value", format.value)
                 onChange { event ->
@@ -110,13 +111,14 @@ fun ImportPanel() {
             }) {
                 Option(value = "yaml") { Text("YAML") }
                 Option(value = "json") { Text("JSON") }
+                Option(value = "unleash") { Text("Unleash") }
             }
         }
 
         TextArea {
             value(content.value)
             onInput { content.value = it.value }
-            attr("placeholder", "Paste GitOps YAML or JSON here...")
+            attr("placeholder", LocalizedStrings.importPlaceholder)
             style {
                 width(100.percent)
                 minHeight(200.px)
@@ -145,7 +147,7 @@ fun ImportPanel() {
                 fontWeight(500)
             }
         }) {
-            Text(if (loading.value) "Importing..." else "Import")
+            Text(if (loading.value) LocalizedStrings.importing else LocalizedStrings.importAction)
         }
 
         result.value?.let { r ->
@@ -169,10 +171,10 @@ fun ImportPanel() {
                     }
                 }) {
                     Icon("check_circle", size = 20.px, color = FlagentTheme.Success)
-                    Text("Import complete")
+                    Text(LocalizedStrings.importComplete)
                 }
                 P({ style { margin(0.px); fontSize(14.px); color(FlagentTheme.text(themeMode)) } }) {
-                    Text("Created: ${r.created}, Updated: ${r.updated}")
+                    Text(LocalizedStrings.importCreatedUpdated(r.created, r.updated))
                 }
                 if (r.errors.isNotEmpty()) {
                     Div({
@@ -185,7 +187,7 @@ fun ImportPanel() {
                             color(FlagentTheme.errorText(themeMode))
                         }
                     }) {
-                        Text("Errors:")
+                        Text(LocalizedStrings.errorsLabel)
                         r.errors.forEach { err ->
                             Div({ style { marginTop(4.px) } }) { Text(err) }
                         }

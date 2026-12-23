@@ -8,7 +8,8 @@ A short guide to Flagent's value proposition and how it compares to other featur
 - **Self-hosted** — Your data stays on your infrastructure. Deploy on-premise or in your own cloud.
 - **OpenFeature** — The Java provider implements the OpenFeature SDK. On the JVM, `FlagentOfficialProvider` implements the official OpenFeature Kotlin SDK. Other Kotlin Multiplatform targets use the Flagent client in the same module.
 - **One platform** — Feature flags, A/B experiments, analytics events, evaluation counts, and crash ingestion in a single UI and API.
-- **Self-hosted product features** — Smart Rollout, Anomaly Detection, OAuth/OIDC SSO, RBAC, audit log, Slack alerts, projects, and environments ship in the public build.
+- **Self-hosted product features** — Smart Rollout, Anomaly Detection, OAuth/OIDC SSO, RBAC, audit log, change requests, Slack alerts, projects, and environments ship in the public build.
+- **Unleash import** — `POST /api/v1/import` with `format=unleash` creates flags from an Unleash feature export.
 
 ## Comparison
 
@@ -21,7 +22,8 @@ A short guide to Flagent's value proposition and how it compares to other featur
 | **Analytics** | Events, evaluation counts, per-flag insights | Yes | Yes (integrations) | Depends on provider |
 | **Crash by flag** | Yes (list + crash rate used by anomaly/rollout) | Via integrations | Via integrations | Depends on provider |
 | **SDKs** | Kotlin (KMP), JS, Swift, Python, Go, Java, Ktor plugin | Many (LD SDKs) | Many (Unleash SDKs) | Many (OpenFeature SDKs) |
-| **Security / ops** | OAuth/OIDC SSO, RBAC, audit, Smart Rollout, Anomaly in the public self-hosted build | Full enterprise suite | Pro/Enterprise tiers | Depends on provider |
+| **Security / ops** | OAuth/OIDC SSO, RBAC, audit, change requests, Smart Rollout, Anomaly in the public self-hosted build. SAML is not in the public build. | Full enterprise suite | Pro/Enterprise tiers | Depends on provider |
+| **Import** | GitOps YAML/JSON and Unleash feature export | Vendor import tools | Own export/import | Depends on provider |
 
 Sources: public documentation and marketing pages of each product (LaunchDarkly, Unleash, OpenFeature). Comparison is for orientation only; verify current offerings before decisions.
 
