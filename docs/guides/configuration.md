@@ -232,6 +232,8 @@ When JWT is on, `POST /api/v1/crashes`, `/metrics`, `/metrics/single`, and `/ana
 
 ```bash
 FLAGENT_INGEST_KEY=replace-with-a-client-ingest-key
+# Optional overlap during rotation. Both keys work until you clear the previous value and restart.
+# FLAGENT_INGEST_KEY_PREVIOUS=the-old-ingest-key
 ```
 
 The Android sample reads the same `FLAGENT_INGEST_KEY` at build time and sends it on crash POST.
@@ -283,6 +285,11 @@ FLAGENT_JWT_AUTH_SECRET=at-least-32-characters-secret
 
 # Optional: API key for admin API without login (X-Admin-Key header)
 # FLAGENT_ADMIN_API_KEY=your-admin-api-key
+# FLAGENT_ADMIN_API_KEY_PREVIOUS=the-old-admin-api-key
+# FLAGENT_ADMIN_IP_ALLOWLIST=10.0.0.0/8
+# FLAGENT_EVAL_RATE_LIMIT_PER_MINUTE=0
+# FLAGENT_NEWSLETTER_ENABLED=false
+# FLAGENT_DB_DBCONNECTION_DEBUG=false
 ```
 
 - **Login:** Use `FLAGENT_ADMIN_EMAIL` as the login field (email, not username).

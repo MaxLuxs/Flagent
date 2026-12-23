@@ -34,6 +34,10 @@ private sealed class SubscribeResult {
  */
 fun Routing.configureNewsletterRoutes() {
     post("/newsletter") {
+        if (!flagent.config.AppConfig.newsletterEnabled) {
+            call.respond(HttpStatusCode.NotFound, mapOf("error" to "Not found"))
+            return@post
+        }
         try {
             val req = call.receive<NewsletterSubscribeRequest>()
             val raw = req.email.trim()

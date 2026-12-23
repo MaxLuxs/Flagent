@@ -250,13 +250,13 @@ spec:
             cpu: "2000m"
         livenessProbe:
           httpGet:
-            path: /api/v1/health
+            path: /api/v1/live
             port: 18000
           initialDelaySeconds: 30
           periodSeconds: 10
         readinessProbe:
           httpGet:
-            path: /api/v1/health
+            path: /api/v1/ready
             port: 18000
           initialDelaySeconds: 10
           periodSeconds: 5

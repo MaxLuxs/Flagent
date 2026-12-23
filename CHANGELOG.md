@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-23
+
+### Added
+- Postgres backup and restore scripts, plus backup, HA, admin-network, and air-gap guides
+- `/api/v1/live` and `/api/v1/ready`; `/api/v1/health` checks the database
+- Optional admin IP allowlist, evaluation rate limit, and previous ingest/admin API keys for rotation
+- Release workflow attaches an SPDX SBOM and waits on the evaluation load-test gate
+- Dependabot updates and a Gradle wrapper checksum
+- Helm `values-prod.yaml` sets Postgres `sslmode=require`
+
+### Changed
+- Helm and k8s run as uid 65532
+- SQL debug logging, newsletter signup, and pprof stay off unless explicitly enabled
+- MCP, Prometheus, and pprof require management auth when JWT is on
+- Security scan fails on Critical image findings
+
 ## [0.5.1] - 2026-12-23
 
 ### Changed
@@ -186,7 +202,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Security
 - Added CodeQL security scanning workflow
 
-[Unreleased]: https://github.com/MaxLuxs/Flagent/compare/v0.5.1...HEAD
+[Unreleased]: https://github.com/MaxLuxs/Flagent/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/MaxLuxs/Flagent/compare/v0.5.1...v0.6.0
 [0.5.1]: https://github.com/MaxLuxs/Flagent/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/MaxLuxs/Flagent/compare/v0.4.1...v0.5.0
 [0.4.1]: https://github.com/MaxLuxs/Flagent/compare/v0.4.0...v0.4.1

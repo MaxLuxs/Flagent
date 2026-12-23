@@ -9,7 +9,6 @@ import io.ktor.server.application.pluginOrNull
 import io.ktor.server.auth.Authentication
 import io.ktor.server.request.header
 import io.ktor.server.response.respond
-import java.security.MessageDigest
 
 const val INGEST_KEY_HEADER = "X-Flagent-Ingest-Key"
 
@@ -23,10 +22,9 @@ suspend fun ApplicationCall.allowIngest(): Boolean {
     // Route unit tests install routing without the Authentication plugin.
     if (application.pluginOrNull(Authentication) == null) return true
     if (hasManagementCredential()) return true
-    val expected = AppConfig.ingestKey
     val provided = request.header(INGEST_KEY_HEADER)?.trim().orEmpty()
         .ifBlank { request.header("X-API-Key")?.trim().orEmpty() }
-    if (expected.isNotBlank() && provided.isNotBlank() && keysEqual(expected, provided)) {
+    if (keyAccepted(provided, AppConfig.ingestKey, AppConfig.ingestKeyPrevious)) {
         return true
     }
     respond(HttpStatusCode.Unauthorized, mapOf("error" to "Not authorized"))
@@ -35,7 +33,7 @@ suspend fun ApplicationCall.allowIngest(): Boolean {
 
 private fun ApplicationCall.hasManagementCredential(): Boolean {
     val adminKey = request.header("X-Admin-Key")?.trim().orEmpty()
-    if (adminKey.isNotBlank() && AppConfig.adminApiKey.isNotBlank() && keysEqual(AppConfig.adminApiKey, adminKey)) {
+    if (keyAccepted(adminKey, AppConfig.adminApiKey, AppConfig.adminApiKeyPrevious)) {
         return true
     }
     val bearer = request.header(HttpHeaders.Authorization)
@@ -46,8 +44,14 @@ private fun ApplicationCall.hasManagementCredential(): Boolean {
     return bearer != null && JwtUtils.verifyOrNull(bearer) != null
 }
 
+private fun keyAccepted(provided: String, current: String, previous: String): Boolean {
+    if (provided.isBlank()) return false
+    return keysEqual(current, provided) || keysEqual(previous, provided)
+}
+
 private fun keysEqual(expected: String, provided: String): Boolean {
+    if (expected.isBlank()) return false
     val a = expected.toByteArray(Charsets.UTF_8)
     val b = provided.toByteArray(Charsets.UTF_8)
-    return a.size == b.size && MessageDigest.isEqual(a, b)
+    return a.size == b.size && java.security.MessageDigest.isEqual(a, b)
 }

@@ -330,6 +330,22 @@ object Database {
         }
     }
 
+    /** True when the pool can run `SELECT 1`. */
+    fun ping(): Boolean {
+        val pool = dataSource ?: return false
+        return try {
+            pool.connection.use { connection ->
+                connection.createStatement().use { statement ->
+                    statement.execute("SELECT 1")
+                }
+            }
+            true
+        } catch (e: Exception) {
+            logger.warn { "Database ping failed: ${e.message}" }
+            false
+        }
+    }
+
     /**
      * Close database connection
      */

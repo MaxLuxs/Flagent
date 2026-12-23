@@ -56,7 +56,7 @@ spec:
         - name: FLAGENT_DB_DBDRIVER
           value: {{ .Values.config.database.driver | quote }}
         - name: FLAGENT_DB_DBCONNECTIONSTR
-          value: "jdbc:postgresql://$(FLAGENT_DB_HOST):$(FLAGENT_DB_PORT)/$(FLAGENT_DB_DATABASE)?user=$(FLAGENT_DB_USER)&password=$(FLAGENT_DB_PASSWORD)&sslmode=disable"
+          value: "jdbc:postgresql://$(FLAGENT_DB_HOST):$(FLAGENT_DB_PORT)/$(FLAGENT_DB_DATABASE)?user=$(FLAGENT_DB_USER)&password=$(FLAGENT_DB_PASSWORD)&sslmode={{ .Values.config.database.sslMode | default "disable" }}"
         - name: FLAGENT_EVALCACHE_REFRESHINTERVAL
           value: {{ .Values.config.evalCache.refreshInterval | quote }}
         - name: FLAGENT_JWT_AUTH_ENABLED

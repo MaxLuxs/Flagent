@@ -10,6 +10,7 @@ import flagent.api.model.EvaluationRequest
 import flagent.api.model.EvaluationResponse
 import flagent.api.model.SegmentDebugLogResponse
 import flagent.service.EvalResult
+import flagent.middleware.allowEvaluation
 import flagent.service.EvaluationService
 import io.ktor.http.HttpStatusCode
 import kotlinx.serialization.json.JsonPrimitive
@@ -26,6 +27,7 @@ import io.ktor.server.routing.route
 fun Routing.configureEvaluationRoutes(evaluationService: EvaluationService) {
     route(ApiConstants.API_BASE_PATH) {
         post("/evaluation") {
+            if (!call.allowEvaluation()) return@post
             val request = call.receive<EvaluationRequest>()
             val environmentId = EvalEnvironmentProvider.getEnvironmentId(call as Any)
             val clientId = call.request.header("X-Client-Id")?.takeIf { it.isNotBlank() }
@@ -43,6 +45,7 @@ fun Routing.configureEvaluationRoutes(evaluationService: EvaluationService) {
         }
 
         post("/evaluation/batch") {
+            if (!call.allowEvaluation()) return@post
             val request = try {
                 call.receive<EvaluationBatchRequest>()
             } catch (e: Exception) {

@@ -57,8 +57,9 @@ class InstanceContextMiddleware(
     }
 
     private fun isAdminApiKey(header: String?): Boolean {
-        val expected = AppConfig.adminApiKey
-        return !header.isNullOrBlank() && expected.isNotBlank() && header == expected
+        if (header.isNullOrBlank()) return false
+        return header == AppConfig.adminApiKey && AppConfig.adminApiKey.isNotBlank() ||
+            header == AppConfig.adminApiKeyPrevious && AppConfig.adminApiKeyPrevious.isNotBlank()
     }
 
     private suspend fun resolve(bearer: String): TenantContext {

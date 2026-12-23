@@ -4,6 +4,10 @@
   * [Configuration](guides/configuration.md)
   * [MCP (AI Assistants)](guides/mcp.md)
   * [Deployment](guides/deployment.md)
+  * [Backup and restore](guides/backup-restore.md)
+  * [High availability](guides/ha.md)
+  * [Admin network](guides/admin-network.md)
+  * [Air-gapped build](guides/air-gap.md)
 
 * **Guides**
   * [Why Flagent](guides/why-flagent.md)

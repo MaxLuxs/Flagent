@@ -1,0 +1,7 @@
+# Production overlay. Use with an external Postgres that accepts TLS.
+# helm install flagent ./flagent -f values-prod.yaml ...
+config:
+  database:
+    sslMode: "require"
+  evalDebug:
+    enabled: false
