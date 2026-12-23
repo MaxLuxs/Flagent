@@ -78,11 +78,11 @@ fun Breadcrumbs() {
                             property("transition", "color 0.2s")
                         }
                         onMouseEnter {
-                            val element = it.target as org.w3c.dom.HTMLElement
-                            element.style.color = FlagentTheme.PrimaryLight.toString()
+                            val element = it.currentTarget as org.w3c.dom.HTMLElement
+                            element.style.color = FlagentTheme.Primary.toString()
                         }
                         onMouseLeave {
-                            val element = it.target as org.w3c.dom.HTMLElement
+                            val element = it.currentTarget as org.w3c.dom.HTMLElement
                             element.style.color = FlagentTheme.PrimaryLight.toString()
                         }
                     }) {
@@ -90,10 +90,10 @@ fun Breadcrumbs() {
                     }
                 }
                 else -> {
-                    A(href = Route.Dashboard.PATH, attrs = {
+                    A(href = Route.FlagsList.PATH, attrs = {
                         onClick { 
                             it.preventDefault()
-                            Router.navigateTo(Route.Dashboard) 
+                            Router.navigateTo(Route.FlagsList) 
                         }
                         style {
                             textDecoration("none")
@@ -101,16 +101,8 @@ fun Breadcrumbs() {
                             cursor("pointer")
                             property("transition", "color 0.2s")
                         }
-                        onMouseEnter {
-                            val element = it.target as org.w3c.dom.HTMLElement
-                            element.style.color = FlagentTheme.PrimaryLight.toString()
-                        }
-                        onMouseLeave {
-                            val element = it.target as org.w3c.dom.HTMLElement
-                            element.style.color = FlagentTheme.PrimaryLight.toString()
-                        }
                     }) {
-                        Text(LocalizedStrings.home)
+                        Text(LocalizedStrings.flagsNav)
                     }
                 }
             }
@@ -131,11 +123,11 @@ fun Breadcrumbs() {
                             property("transition", "color 0.2s")
                         }
                         onMouseEnter {
-                            val element = it.target as org.w3c.dom.HTMLElement
-                            element.style.color = FlagentTheme.PrimaryLight.toString()
+                            val element = it.currentTarget as org.w3c.dom.HTMLElement
+                            element.style.color = FlagentTheme.Primary.toString()
                         }
                         onMouseLeave {
-                            val element = it.target as org.w3c.dom.HTMLElement
+                            val element = it.currentTarget as org.w3c.dom.HTMLElement
                             element.style.color = FlagentTheme.PrimaryLight.toString()
                         }
                     }) {
@@ -180,11 +172,11 @@ fun Breadcrumbs() {
                                 property("transition", "color 0.2s")
                             }
                             onMouseEnter {
-                                val element = it.target as org.w3c.dom.HTMLElement
+                                val element = it.currentTarget as org.w3c.dom.HTMLElement
                                 element.style.color = FlagentTheme.PrimaryLight.toString()
                             }
                             onMouseLeave {
-                                val element = it.target as org.w3c.dom.HTMLElement
+                                val element = it.currentTarget as org.w3c.dom.HTMLElement
                                 element.style.color = FlagentTheme.PrimaryLight.toString()
                             }
                         }) {
@@ -228,11 +220,11 @@ fun Breadcrumbs() {
                                 property("transition", "color 0.2s")
                             }
                             onMouseEnter {
-                                val element = it.target as org.w3c.dom.HTMLElement
+                                val element = it.currentTarget as org.w3c.dom.HTMLElement
                                 element.style.color = FlagentTheme.PrimaryLight.toString()
                             }
                             onMouseLeave {
-                                val element = it.target as org.w3c.dom.HTMLElement
+                                val element = it.currentTarget as org.w3c.dom.HTMLElement
                                 element.style.color = FlagentTheme.PrimaryLight.toString()
                             }
                         }) {
@@ -265,11 +257,11 @@ fun Breadcrumbs() {
                                 property("transition", "color 0.2s")
                             }
                             onMouseEnter {
-                                val element = it.target as org.w3c.dom.HTMLElement
+                                val element = it.currentTarget as org.w3c.dom.HTMLElement
                                 element.style.color = FlagentTheme.PrimaryLight.toString()
                             }
                             onMouseLeave {
-                                val element = it.target as org.w3c.dom.HTMLElement
+                                val element = it.currentTarget as org.w3c.dom.HTMLElement
                                 element.style.color = FlagentTheme.PrimaryLight.toString()
                             }
                         }) {

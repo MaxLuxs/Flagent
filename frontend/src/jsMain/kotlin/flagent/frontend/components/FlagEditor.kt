@@ -82,36 +82,38 @@ fun FlagEditor(flagId: Int?) {
             padding(0.px)
         }
     }) {
-        Button({
-            classes("flagent-back")
-            attr("aria-label", LocalizedStrings.backToFlags)
-            onClick { Router.navigateTo(Route.FlagsList) }
-            style {
-                display(DisplayStyle.Flex)
-                alignItems(AlignItems.Center)
-                gap(6.px)
-                marginBottom(12.px)
-                padding(6.px, 8.px)
-                backgroundColor(Color.transparent)
-                color(FlagentTheme.textLight(themeMode))
-                border {
-                    width(0.px)
-                    style(LineStyle.None)
+        if (flagId != null) {
+            Button({
+                classes("flagent-back")
+                attr("aria-label", LocalizedStrings.backToFlags)
+                onClick { Router.navigateTo(Route.FlagsList) }
+                style {
+                    display(DisplayStyle.Flex)
+                    alignItems(AlignItems.Center)
+                    gap(6.px)
+                    marginBottom(12.px)
+                    padding(6.px, 8.px)
+                    backgroundColor(Color.transparent)
+                    color(FlagentTheme.textLight(themeMode))
+                    border {
+                        width(0.px)
+                        style(LineStyle.None)
+                    }
+                    borderRadius(FlagentTheme.RadiusControl)
+                    cursor("pointer")
+                    fontSize(13.px)
+                    fontWeight("500")
                 }
-                borderRadius(FlagentTheme.RadiusControl)
-                cursor("pointer")
-                fontSize(13.px)
-                fontWeight("500")
+                onMouseEnter {
+                    (it.currentTarget as HTMLElement).style.color = FlagentTheme.text(themeMode).toString()
+                }
+                onMouseLeave {
+                    (it.currentTarget as HTMLElement).style.color = FlagentTheme.textLight(themeMode).toString()
+                }
+            }) {
+                Icon("arrow_back", size = 18.px)
+                Text(LocalizedStrings.backToFlags)
             }
-            onMouseEnter {
-                (it.target as HTMLElement).style.color = FlagentTheme.text(themeMode).toString()
-            }
-            onMouseLeave {
-                (it.target as HTMLElement).style.color = FlagentTheme.textLight(themeMode).toString()
-            }
-        }) {
-            Icon("arrow_back", size = 18.px)
-            Text(LocalizedStrings.backToFlags)
         }
         if (loading.value) {
             Spinner()

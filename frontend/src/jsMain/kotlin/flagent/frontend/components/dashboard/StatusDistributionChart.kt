@@ -18,7 +18,7 @@ data class StatusSlice(val label: String, val count: Int, val color: String)
 private val CHART_PALETTE = arrayOf("#10B981", "#EF4444", "#0EA5E9", "#14B8A6")
 
 /**
- * Pie/doughnut chart for flag status distribution (enabled, disabled, with segments, experiments).
+ * Doughnut chart for mutually exclusive flag status (enabled vs disabled).
  */
 @Composable
 fun StatusDistributionChart(

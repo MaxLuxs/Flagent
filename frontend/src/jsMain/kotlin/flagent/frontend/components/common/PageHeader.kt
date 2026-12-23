@@ -36,7 +36,7 @@ fun PageHeader(
             H1({
                 style {
                     fontSize(20.px)
-                    fontWeight("bold")
+                    fontWeight("600")
                     color(FlagentTheme.text(themeMode))
                     margin(0.px)
                 }

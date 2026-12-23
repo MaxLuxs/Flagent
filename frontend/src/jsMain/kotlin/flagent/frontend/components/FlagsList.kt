@@ -801,16 +801,7 @@ fun FlagsList() {
                     color(FlagentTheme.cardBorder(themeMode))
                 }
                 borderRadius(FlagentTheme.RadiusCard)
-                property("box-shadow", "0 4px 12px ${FlagentTheme.Shadow}")
-                property("transition", "all 0.3s cubic-bezier(0.4, 0, 0.2, 1)")
-            }
-            onMouseEnter {
-                val element = it.currentTarget as org.w3c.dom.HTMLElement
-                element.style.setProperty("box-shadow", "0 8px 20px rgba(0, 0, 0, 0.12)")
-            }
-            onMouseLeave {
-                val element = it.currentTarget as org.w3c.dom.HTMLElement
-                element.style.setProperty("box-shadow", "0 4px 12px rgba(0, 0, 0, 0.08)")
+                property("box-shadow", "none")
             }
         }) {
             Div({
@@ -901,29 +892,6 @@ fun FlagsList() {
                         gap(6.px)
                         property("white-space", "nowrap")
                         property("flex-shrink", "0")
-                        property("transition", "all 0.3s cubic-bezier(0.4, 0, 0.2, 1)")
-                        property(
-                            "box-shadow",
-                            if (createFlagDisabled) "none" else "0 4px 12px rgba(14, 165, 233, 0.28)"
-                        )
-                    }
-                    onMouseEnter {
-                        if (!createFlagDisabled) {
-                            val element = it.currentTarget as org.w3c.dom.HTMLElement
-                            element.style.transform = "translateY(-2px) scale(1.02)"
-                            element.style.setProperty(
-                                "box-shadow",
-                                "0 6px 16px rgba(14, 165, 233, 0.4)"
-                            )
-                        }
-                    }
-                    onMouseLeave {
-                        val element = it.currentTarget as org.w3c.dom.HTMLElement
-                        element.style.transform = "translateY(0) scale(1)"
-                        element.style.setProperty(
-                            "box-shadow",
-                            if (createFlagDisabled) "none" else "0 4px 12px rgba(14, 165, 233, 0.28)"
-                        )
                     }
                 }) {
                     Icon(

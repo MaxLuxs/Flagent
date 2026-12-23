@@ -209,7 +209,7 @@ private fun AppShell(
         )
         ShellLayout(authViewModel = authViewModel, tenantViewModel = tenantViewModel) { vm ->
             when (route) {
-                is Route.FlagDetail, is Route.CreateFlag, is Route.DebugConsole, is Route.FlagHistory, is Route.FlagMetrics,
+                is Route.FlagDetail, is Route.CreateFlag, is Route.FlagHistory, is Route.FlagMetrics,
                 is Route.FlagRollout, is Route.FlagAnomalies -> Breadcrumbs()
                 else -> {}
             }
