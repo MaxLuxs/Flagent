@@ -59,7 +59,7 @@ public class FlagentManager {
         entityContext: [String: AnyCodable]? = nil,
         enableDebug: Bool = false
     ) async throws -> EvalResult {
-        let cacheKey = CacheKey(flagKey: flagKey, flagID: flagID, entityID: entityID, entityType: entityType)
+        let cacheKey = CacheKey(flagKey: flagKey, flagID: flagID, entityID: entityID, entityType: entityType, entityContext: entityContext)
         
         // Try cache first
         if let cached = cache?.get(key: cacheKey) {

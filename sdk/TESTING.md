@@ -4,7 +4,7 @@
 
 | SDK | Тесты | Команда |
 |-----|-------|---------|
-| Kotlin (base) | Model + API | `./gradlew :kotlin-client:test` |
+| Kotlin (base) | Model + API | `./gradlew :kotlin-client:jvmTest` |
 | Kotlin Enhanced | Manager, Cache, Evaluator, Storage, Realtime | `./gradlew :kotlin-enhanced:jvmTest` |
 | Java | Model + API | `./gradlew :java-client:test` |
 | JavaScript Enhanced | FlagentManager, EvaluationCache | `cd sdk/javascript-enhanced && npm test` |
@@ -15,6 +15,8 @@
 | Swift Enhanced | FlagentEnhancedTests | `cd sdk/swift-enhanced && swift test` |
 | Python | client, models | `cd sdk/python && pip install -e ".[dev]" && pytest` |
 | JavaScript (base) | EvaluationApi, exports | `cd sdk/javascript && npm test` |
+| JavaScript Debug UI | Debug panel | `cd sdk/javascript-debug-ui && npm test` |
+| Kotlin OpenFeature | Provider mapping | `./gradlew :kotlin-openfeature:jvmTest` |
 
 ## Как проверить SDK
 

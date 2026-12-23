@@ -42,7 +42,7 @@ kotlin {
     sourceSets {
         val commonMain by getting {
             dependencies {
-                implementation(project(":kotlin-client"))
+                api(project(":kotlin-client"))
                 implementation(libs.kotlinx.serialization.json)
                 implementation(libs.ktor.client.core)
             }

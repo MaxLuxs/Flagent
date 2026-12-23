@@ -38,8 +38,8 @@ kotlin {
     sourceSets {
         val commonMain by getting {
             dependencies {
-                implementation(project(":kotlin-client"))
-                implementation(project(":kotlin-enhanced"))
+                api(project(":kotlin-client"))
+                api(project(":kotlin-enhanced"))
                 implementation(libs.kotlinx.coroutines.core)
                 implementation(libs.kotlinx.serialization.json)
                 implementation(libs.compose.runtime)

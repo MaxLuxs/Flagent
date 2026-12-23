@@ -86,6 +86,7 @@ export class FlagentManager {
       flagID: options.flagID,
       entityID: options.entityID,
       entityType: options.entityType,
+      entityContext: options.entityContext,
     };
 
     // Try cache first

@@ -58,6 +58,29 @@ class EvaluationCacheTest {
         
         assertEquals(key1.toKeyString(), key2.toKeyString())
     }
+
+    @Test
+    fun `test cache key includes entity context`() = runBlocking {
+        val cache = InMemoryEvaluationCache(ttlMs = 60000)
+        val us = CacheKey(
+            flagKey = "test_flag",
+            flagID = null,
+            entityID = "user1",
+            entityType = "user",
+            entityContext = mapOf("country" to "US")
+        )
+        val de = CacheKey(
+            flagKey = "test_flag",
+            flagID = null,
+            entityID = "user1",
+            entityType = "user",
+            entityContext = mapOf("country" to "DE")
+        )
+
+        cache.put(us, createTestEvalResult())
+        assertNotNull(cache.get(us))
+        assertNull(cache.get(de))
+    }
     
     @Test
     fun `test evict expired`() = runBlocking {

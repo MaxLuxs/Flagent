@@ -14,11 +14,28 @@ export interface CacheKey {
   entityID?: string;
   /** The entity type */
   entityType?: string;
+  /** Additional evaluation context. Different context must not share a cache entry. */
+  entityContext?: Record<string, unknown>;
 }
 
 interface CachedEntry {
   result: EvalResult;
   timestamp: number;
+}
+
+function canonicalEntityContext(entityContext?: Record<string, unknown>): string {
+  if (!entityContext) {
+    return '';
+  }
+  const keys = Object.keys(entityContext).sort();
+  if (keys.length === 0) {
+    return '';
+  }
+  const sorted: Record<string, unknown> = {};
+  for (const key of keys) {
+    sorted[key] = entityContext[key];
+  }
+  return JSON.stringify(sorted);
 }
 
 /**
@@ -75,7 +92,7 @@ export class InMemoryEvaluationCache implements EvaluationCache {
   }
 
   private toKeyString(key: CacheKey): string {
-    return `${key.flagID ?? key.flagKey ?? ''}_${key.entityID ?? ''}_${key.entityType ?? ''}`;
+    return `${key.flagID ?? key.flagKey ?? ''}_${key.entityID ?? ''}_${key.entityType ?? ''}_${canonicalEntityContext(key.entityContext)}`;
   }
 
   async get(key: CacheKey): Promise<EvalResult | null> {

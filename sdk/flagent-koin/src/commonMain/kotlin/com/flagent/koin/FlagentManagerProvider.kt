@@ -1,6 +1,7 @@
 package com.flagent.koin
 
 import com.flagent.client.apis.EvaluationApi
+import com.flagent.client.apis.ExportApi
 import com.flagent.client.apis.FlagApi
 import com.flagent.enhanced.config.FlagentConfig
 import com.flagent.enhanced.manager.FlagentManager
@@ -21,6 +22,7 @@ class FlagentManagerProvider(
     private val managerCache = mutableMapOf<Pair<String, FlagentConfig>, FlagentManager>()
     private val apiCache = mutableMapOf<String, EvaluationApi>()
     private val flagApiCache = mutableMapOf<String, FlagApi>()
+    private val exportApiCache = mutableMapOf<String, ExportApi>()
     private val mutex = Mutex()
 
     fun getManager(baseUrl: String, config: FlagentConfig = defaultConfig): FlagentManager =
@@ -35,12 +37,21 @@ class FlagentManagerProvider(
         } }
 
     /**
-     * Returns cached FlagApi for the given baseUrl (e.g. for debug UI flags list).
+     * Returns cached FlagApi for the given baseUrl.
      */
     fun getFlagApi(baseUrl: String): FlagApi =
         kotlinx.coroutines.runBlocking { mutex.withLock {
             val url = normalizeBaseUrl(baseUrl)
             flagApiCache.getOrPut(url) { FlagApi(baseUrl = url, httpClientEngine = httpClientEngine ?: defaultHttpClientEngine()) }
+        } }
+
+    /**
+     * Returns cached ExportApi for the given baseUrl (public eval-cache snapshot).
+     */
+    fun getExportApi(baseUrl: String): ExportApi =
+        kotlinx.coroutines.runBlocking { mutex.withLock {
+            val url = normalizeBaseUrl(baseUrl)
+            exportApiCache.getOrPut(url) { ExportApi(baseUrl = url, httpClientEngine = httpClientEngine ?: defaultHttpClientEngine()) }
         } }
 
     private fun normalizeBaseUrl(baseUrl: String): String =

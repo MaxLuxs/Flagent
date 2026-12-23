@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flagent_client/flagent_client.dart';
 
 /// Cache key for evaluation results.
@@ -8,16 +10,24 @@ class CacheKey {
   final int? flagID;
   final String? entityID;
   final String? entityType;
+  final Map<String, dynamic>? entityContext;
 
   const CacheKey({
     this.flagKey,
     this.flagID,
     this.entityID,
     this.entityType,
+    this.entityContext,
   });
 
   String toKeyString() =>
-      '${flagID ?? flagKey ?? ''}_${entityID ?? ''}_${entityType ?? ''}';
+      '${flagID ?? flagKey ?? ''}_${entityID ?? ''}_${entityType ?? ''}_${_canonicalEntityContext(entityContext)}';
+}
+
+String _canonicalEntityContext(Map<String, dynamic>? entityContext) {
+  if (entityContext == null || entityContext.isEmpty) return '';
+  final keys = entityContext.keys.toList()..sort();
+  return jsonEncode({for (final key in keys) key: entityContext[key]});
 }
 
 /// Cache interface for evaluation results.

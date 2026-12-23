@@ -70,6 +70,9 @@ jobs:
       - name: Test OpenFeature Java provider
         run: ./gradlew :flagent-openfeature:test --no-daemon
 
+      - name: Test Java client, OpenFeature Kotlin, Spring starter
+        run: ./gradlew :java-client:test :kotlin-openfeature:jvmTest :flagent-spring-boot-starter:test --no-daemon
+
       - name: Compile Kotlin SDK Android targets
         run: ./gradlew :kotlin-client:compileAndroidMain :kotlin-enhanced:compileAndroidMain --no-daemon
 
@@ -220,9 +223,9 @@ jobs:
       - name: Build and test sdk/javascript-enhanced
         run: |
           cd sdk/javascript-enhanced && npm install && npm run build && npm test
-      - name: Build sdk/javascript-debug-ui
+      - name: Build and test sdk/javascript-debug-ui
         run: |
-          cd sdk/javascript-debug-ui && npm install && npm run build
+          cd sdk/javascript-debug-ui && npm install && npm run build && npm test
 
   python-sdk:
     runs-on: ubuntu-latest

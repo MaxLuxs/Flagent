@@ -45,6 +45,27 @@ void main() {
       });
     });
 
+    test('different entityContext values are different keys', () async {
+      const us = CacheKey(
+        flagKey: 'test_flag',
+        entityID: 'user1',
+        entityContext: {'country': 'US'},
+      );
+      const de = CacheKey(
+        flagKey: 'test_flag',
+        entityID: 'user1',
+        entityContext: {'country': 'DE'},
+      );
+      final evalResult = EvalResult((b) => b
+        ..flagKey = 'test_flag'
+        ..variantKey = 'control');
+
+      await cache.put(us, evalResult);
+
+      expect(await cache.get(us), isNotNull);
+      expect(await cache.get(de), isNull);
+    });
+
     group('put', () {
       test('stores evaluation result', () async {
         const key = CacheKey(flagKey: 'test_flag', entityID: 'user1');

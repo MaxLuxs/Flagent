@@ -86,6 +86,27 @@ describe('FlagentManager', () => {
       expect(mockApi.postEvaluation).toHaveBeenCalledTimes(1);
     });
 
+    it('should miss cache when entityContext differs', async () => {
+      (mockApi.postEvaluation as jest.Mock)
+        .mockResolvedValueOnce({ data: { flagKey: 'test_flag', variantKey: 'us' } })
+        .mockResolvedValueOnce({ data: { flagKey: 'test_flag', variantKey: 'de' } });
+
+      const us = await manager.evaluate({
+        flagKey: 'test_flag',
+        entityID: 'user1',
+        entityContext: { country: 'US' },
+      });
+      const de = await manager.evaluate({
+        flagKey: 'test_flag',
+        entityID: 'user1',
+        entityContext: { country: 'DE' },
+      });
+
+      expect(us.variantKey).toBe('us');
+      expect(de.variantKey).toBe('de');
+      expect(mockApi.postEvaluation).toHaveBeenCalledTimes(2);
+    });
+
     it('should not use cache when disabled', async () => {
       const managerWithoutCache = new FlagentManager(mockConfig, {
         enableCache: false,

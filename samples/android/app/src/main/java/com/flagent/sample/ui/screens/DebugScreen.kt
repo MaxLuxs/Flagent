@@ -15,6 +15,14 @@ import com.flagent.debug.ui.FlagentDebugUI
 import com.flagent.enhanced.config.FlagentConfig
 import com.flagent.sample.di.AppModule
 import com.flagent.sample.viewmodel.SettingsViewModel
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.booleanOrNull
+import kotlinx.serialization.json.contentOrNull
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
+import kotlinx.serialization.json.longOrNull
 
 @Composable
 fun DebugScreen(
@@ -30,32 +38,11 @@ fun DebugScreen(
         )
     )
 
-    val flagApi = remember(settings.baseUrl) { AppModule.getFlagApi(settings.baseUrl) }
+    val exportApi = remember(settings.baseUrl) { AppModule.getExportApi(settings.baseUrl) }
     val flagsProvider: (suspend () -> List<FlagRow>) = {
         try {
-            val response = flagApi.findFlags(
-                limit = 1000,
-                offset = null,
-                enabled = null,
-                description = null,
-                key = null,
-                descriptionLike = null,
-                preload = null,
-                deleted = null,
-                tags = null
-            )
-            response.body().map { f ->
-                FlagRow(
-                    key = f.key,
-                    id = f.id,
-                    enabled = f.enabled,
-                    variantKeys = f.variants?.map { it.key } ?: emptyList(),
-                    description = f.description,
-                    tags = f.tags?.map { it.`value` } ?: emptyList()
-                )
-            }
+            snapshotFlags(exportApi.getExportEvalCacheJSON().body())
         } catch (_: Exception) {
-            // Server unreachable (e.g. backend not running): return empty list
             emptyList()
         }
     }
@@ -68,5 +55,25 @@ fun DebugScreen(
         ) {
             FlagentDebugUI.DebugScreen(manager = manager, flagsProvider = flagsProvider)
         }
+    }
+}
+
+private fun snapshotFlags(snapshot: JsonObject): List<FlagRow> {
+    val flags = snapshot["flags"] as? JsonArray ?: return emptyList()
+    return flags.mapNotNull { element ->
+        val flag = element as? JsonObject ?: return@mapNotNull null
+        val key = flag["key"]?.jsonPrimitive?.contentOrNull ?: return@mapNotNull null
+        FlagRow(
+            key = key,
+            id = flag["id"]?.jsonPrimitive?.longOrNull ?: 0L,
+            enabled = flag["enabled"]?.jsonPrimitive?.booleanOrNull ?: false,
+            variantKeys = flag["variants"]?.jsonArray?.mapNotNull { variant ->
+                variant.jsonObject["key"]?.jsonPrimitive?.contentOrNull
+            } ?: emptyList(),
+            description = flag["description"]?.jsonPrimitive?.contentOrNull,
+            tags = flag["tags"]?.jsonArray?.mapNotNull { tag ->
+                tag.jsonObject["value"]?.jsonPrimitive?.contentOrNull
+            } ?: emptyList()
+        )
     }
 }

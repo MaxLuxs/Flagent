@@ -113,6 +113,7 @@ class FlagentManager {
       flagID: flagID,
       entityID: entityID,
       entityType: entityType,
+      entityContext: entityContext,
     );
 
     if (_cache != null) {

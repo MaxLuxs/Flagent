@@ -1,21 +1,41 @@
 import Foundation
 import FlagentClient
+import AnyCodable
 
 struct CacheKey: Hashable {
     let flagKey: String?
     let flagID: Int64?
     let entityID: String?
     let entityType: String?
+    let entityContextKey: String
     
-    init(flagKey: String? = nil, flagID: Int64? = nil, entityID: String? = nil, entityType: String? = nil) {
+    init(
+        flagKey: String? = nil,
+        flagID: Int64? = nil,
+        entityID: String? = nil,
+        entityType: String? = nil,
+        entityContext: [String: AnyCodable]? = nil
+    ) {
         self.flagKey = flagKey
         self.flagID = flagID
         self.entityID = entityID
         self.entityType = entityType
+        self.entityContextKey = CacheKey.canonicalEntityContext(entityContext)
     }
     
     func toKeyString() -> String {
-        return "\(flagID?.description ?? flagKey ?? "")_\(entityID ?? "")_\(entityType ?? "")"
+        return "\(flagID?.description ?? flagKey ?? "")_\(entityID ?? "")_\(entityType ?? "")_\(entityContextKey)"
+    }
+
+    private static func canonicalEntityContext(_ entityContext: [String: AnyCodable]?) -> String {
+        guard let entityContext, !entityContext.isEmpty else { return "" }
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.sortedKeys]
+        guard let data = try? encoder.encode(entityContext),
+              let encoded = String(data: data, encoding: .utf8) else {
+            return entityContext.keys.sorted().map { "\($0)=\(String(describing: entityContext[$0]?.value))" }.joined(separator: "&")
+        }
+        return encoded
     }
 }
 
@@ -45,7 +65,7 @@ class InMemoryEvaluationCache: EvaluationCache {
     }
     
     func get(key: CacheKey) -> EvalResult? {
-        return queue.sync {
+        return queue.sync(flags: .barrier) {
             guard let entry = cache[key.toKeyString()],
                   !entry.isExpired(ttl: ttl, currentTime: Date()) else {
                 cache.removeValue(forKey: key.toKeyString())
