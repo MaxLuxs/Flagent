@@ -247,7 +247,10 @@ private fun TopNavbar(
                 onMouseLeave { (it.target as org.w3c.dom.HTMLElement).style.opacity = "1" }
             }) {
                 FlagentMark(40)
-                Span(attrs = { style { fontWeight("600"); fontSize(18.px) } }) { Text("Flagent") }
+                Span(attrs = {
+                    classes("app-nav-brand-text")
+                    style { fontWeight("600"); fontSize(18.px) }
+                }) { Text("Flagent") }
                 Span(attrs = {
                     classes("app-nav-version")
                     style {
@@ -299,7 +302,10 @@ private fun TopNavbar(
                     }
                 }) {
                     Icon("search", size = 18.px, color = FlagentTheme.Background)
-                    Span(attrs = { style { opacity(0.9) } }) { Text("⌘K") }
+                    Span(attrs = {
+                        classes("app-nav-cmd-label")
+                        style { opacity(0.9) }
+                    }) { Text("⌘K") }
                 }
                 NavbarLink(AppConfig.docsUrl, "menu_book", flagent.frontend.i18n.LocalizedStrings.docs, external = true)
                 A(href = AppConfig.blogUrl, attrs = {

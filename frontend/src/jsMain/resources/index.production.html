@@ -148,12 +148,41 @@
             width: auto;
         }
         .flag-settings-form {
-            max-width: 840px;
+            max-width: 100%;
         }
         .flag-settings-form input,
         .flag-settings-form textarea,
-        .flag-settings-form select {
-            max-width: 100%;
+        .flag-settings-form select,
+        .flag-detail-page input[type="text"],
+        .flag-detail-page input[type="number"],
+        .flag-detail-page textarea,
+        .flag-detail-page select {
+            max-width: min(560px, 100%);
+        }
+        .flagent-back:hover {
+            background: rgba(148, 163, 184, 0.16);
+        }
+        .variant-create-input {
+            flex: 0 1 360px;
+            max-width: 360px;
+            width: 100%;
+        }
+        .debug-json {
+            max-height: none;
+            overflow: auto;
+        }
+        .dashboard-charts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+            gap: 20px;
+            align-items: start;
+        }
+        .analytics-filter {
+            width: auto;
+            min-width: 160px;
+        }
+        .analytics-filter-platform {
+            min-width: 240px;
         }
         .flags-create-input {
             flex: 1 1 280px;
@@ -188,7 +217,14 @@
             width: 100%;
         }
         .settings-value {
+            display: block;
+            width: min(560px, 100%);
             max-width: 560px;
+            box-sizing: border-box;
+        }
+        .flags-key-input {
+            width: 160px;
+            max-width: 180px;
         }
         .flagent-table-wrap {
             overflow-x: auto;
@@ -351,6 +387,13 @@
             .app-navbar-links {
                 min-width: 0;
             }
+            .app-navbar-links select.env-switcher {
+                max-width: 124px !important;
+                width: 124px;
+            }
+            .app-nav-cmd-label {
+                display: none;
+            }
             .flagent-flags-table {
                 display: table !important;
                 width: 100% !important;
@@ -418,10 +461,25 @@
             .flags-search-input,
             .toolbar-search,
             .settings-value,
-            .flag-settings-form {
+            .flag-settings-form,
+            .flags-key-input {
                 max-width: 100% !important;
                 width: 100%;
                 flex-basis: 100%;
+            }
+            .variant-create-input {
+                max-width: min(360px, 100%) !important;
+                width: min(360px, 100%);
+                flex-basis: auto;
+            }
+            .flag-settings-form input,
+            .flag-settings-form textarea,
+            .flag-settings-form select,
+            .flag-detail-page input[type="text"],
+            .flag-detail-page input[type="number"],
+            .flag-detail-page textarea,
+            .flag-detail-page select {
+                max-width: 100%;
             }
         }
         
@@ -437,6 +495,18 @@
             }
             .app-content-area {
                 padding: 8px !important;
+            }
+            .app-nav-brand-text {
+                display: none;
+            }
+            .app-navbar-links select.env-switcher {
+                max-width: 108px !important;
+                width: 108px;
+            }
+            .variant-create-input {
+                max-width: 100% !important;
+                width: 100%;
+                flex-basis: 100%;
             }
         }
         

@@ -19,14 +19,19 @@ import flagent.frontend.theme.FlagentTheme
 import flagent.frontend.util.ErrorHandler
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.web.attributes.InputType
+import org.jetbrains.compose.web.css.AlignItems
 import org.jetbrains.compose.web.css.Color
+import org.jetbrains.compose.web.css.DisplayStyle
 import org.jetbrains.compose.web.css.LineStyle
+import org.jetbrains.compose.web.css.alignItems
 import org.jetbrains.compose.web.css.backgroundColor
 import org.jetbrains.compose.web.css.border
 import org.jetbrains.compose.web.css.borderRadius
 import org.jetbrains.compose.web.css.color
 import org.jetbrains.compose.web.css.cursor
+import org.jetbrains.compose.web.css.display
 import org.jetbrains.compose.web.css.fontSize
+import org.jetbrains.compose.web.css.gap
 import org.jetbrains.compose.web.css.marginBottom
 import org.jetbrains.compose.web.css.marginLeft
 import org.jetbrains.compose.web.css.marginTop
@@ -141,24 +146,28 @@ fun EnvironmentsPage() {
                     }) { Text(LocalizedStrings.environmentsCreate) }
                 }
             }
-            Div({ style { marginTop(16.px) } }) {
+            Div({ style { marginTop(16.px); maxWidth(720.px) } }) {
                 environments.forEach { env ->
                     val selected = SelectedEnvironment.id == env.id
                     Div({
                         style {
+                            display(DisplayStyle.Flex)
+                            alignItems(AlignItems.Center)
+                            gap(10.px)
                             padding(12.px, 16.px)
                             marginBottom(8.px)
                             backgroundColor(FlagentTheme.cardBg(themeMode))
-                            borderRadius(8.px)
+                            borderRadius(FlagentTheme.RadiusControl)
                             border(1.px, LineStyle.Solid, if (selected) FlagentTheme.Primary else FlagentTheme.cardBorder(themeMode))
                             cursor("pointer")
                         }
                         onClick { SelectedEnvironment.select(env.id) }
                     }) {
+                        Icon("layers", size = 18.px, color = if (selected) FlagentTheme.Primary else FlagentTheme.textLight(themeMode))
                         Span({ style { fontSize(15.px); color(FlagentTheme.text(themeMode)) } }) {
                             Text(env.name)
                         }
-                        Span({ style { fontSize(13.px); color(FlagentTheme.textLight(themeMode)); marginLeft(8.px) } }) {
+                        Span({ style { fontSize(13.px); color(FlagentTheme.textLight(themeMode)) } }) {
                             Text(env.key)
                         }
                         if (selected) {

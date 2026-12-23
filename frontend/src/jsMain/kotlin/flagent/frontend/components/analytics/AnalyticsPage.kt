@@ -51,7 +51,7 @@ fun AnalyticsPage() {
     var analyticsOverviewPrevious by remember { mutableStateOf<AnalyticsOverviewResponse?>(null) }
     var isLoading by remember { mutableStateOf(true) }
     var error by remember { mutableStateOf<String?>(null) }
-    var activeTab by remember { mutableStateOf("events") }
+    var activeTab by remember { mutableStateOf("overview") }
     var timeRange by remember { mutableStateOf("24h") }
     var compareWithPrevious by remember { mutableStateOf(false) }
     var flagsSearchQuery by remember { mutableStateOf("") }
@@ -292,7 +292,23 @@ fun AnalyticsPage() {
                     Input(InputType.Text) {
                         value(eventsFilterPlatform)
                         onInput { eventsFilterPlatform = it.target.value }
+                        classes("analytics-filter", "analytics-filter-platform")
                         attr("placeholder", "Platform (e.g. android, ios, web)")
+                        style {
+                            padding(6.px, 10.px)
+                            borderRadius(FlagentTheme.RadiusControl)
+                            border(1.px, LineStyle.Solid, FlagentTheme.inputBorder(themeMode))
+                            backgroundColor(FlagentTheme.inputBg(themeMode))
+                            color(FlagentTheme.text(themeMode))
+                            fontSize(13.px)
+                            width(240.px)
+                        }
+                    }
+                    Input(InputType.Text) {
+                        value(eventsFilterAppVersion)
+                        onInput { eventsFilterAppVersion = it.target.value }
+                        classes("analytics-filter")
+                        attr("placeholder", "App version")
                         style {
                             padding(6.px, 10.px)
                             borderRadius(FlagentTheme.RadiusControl)
@@ -304,22 +320,9 @@ fun AnalyticsPage() {
                         }
                     }
                     Input(InputType.Text) {
-                        value(eventsFilterAppVersion)
-                        onInput { eventsFilterAppVersion = it.target.value }
-                        attr("placeholder", "App version")
-                        style {
-                            padding(6.px, 10.px)
-                            borderRadius(FlagentTheme.RadiusControl)
-                            border(1.px, LineStyle.Solid, FlagentTheme.inputBorder(themeMode))
-                            backgroundColor(FlagentTheme.inputBg(themeMode))
-                            color(FlagentTheme.text(themeMode))
-                            fontSize(13.px)
-                            width(120.px)
-                        }
-                    }
-                    Input(InputType.Text) {
                         value(eventsFilterEventName)
                         onInput { eventsFilterEventName = it.target.value }
+                        classes("analytics-filter")
                         attr("placeholder", "Event name")
                         style {
                             padding(6.px, 10.px)
@@ -328,7 +331,7 @@ fun AnalyticsPage() {
                             backgroundColor(FlagentTheme.inputBg(themeMode))
                             color(FlagentTheme.text(themeMode))
                             fontSize(13.px)
-                            width(160.px)
+                            width(180.px)
                         }
                     }
                 }

@@ -291,9 +291,11 @@ fun ExperimentsPage() {
                 }
                 Span({
                     style {
-                        marginLeft(8.px)
+                        marginLeft(4.px)
                         color(FlagentTheme.textLight(themeMode))
                         fontSize(14.px)
+                        property("white-space", "nowrap")
+                        property("flex-shrink", "0")
                     }
                 }) {
                     Text("${sortedFlags.size} ${LocalizedStrings.experimentsCount}")

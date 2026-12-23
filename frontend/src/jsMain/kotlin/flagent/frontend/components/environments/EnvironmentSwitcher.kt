@@ -19,9 +19,7 @@ import org.jetbrains.compose.web.css.color
 import org.jetbrains.compose.web.css.fontSize
 import org.jetbrains.compose.web.css.padding
 import org.jetbrains.compose.web.css.px
-import org.jetbrains.compose.web.dom.Option
-import org.jetbrains.compose.web.dom.Select
-import org.jetbrains.compose.web.dom.Text
+import org.jetbrains.compose.web.dom.*
 
 @Composable
 fun EnvironmentSwitcher() {
@@ -31,6 +29,7 @@ fun EnvironmentSwitcher() {
     }
     val selected = SelectedEnvironment.id
     Select({
+        classes("env-switcher")
         attr("aria-label", LocalizedStrings.environmentsNav)
         attr("value", selected?.toString() ?: "")
         onChange {
@@ -43,7 +42,7 @@ fun EnvironmentSwitcher() {
             backgroundColor(FlagentTheme.Overlay)
             color(Color.white)
             fontSize(13.px)
-            property("max-width", "180px")
+            property("max-width", "160px")
         }
     }) {
         Option(value = "") { Text(LocalizedStrings.environmentsAll) }

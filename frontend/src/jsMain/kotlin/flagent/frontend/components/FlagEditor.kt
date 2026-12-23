@@ -76,12 +76,14 @@ fun FlagEditor(flagId: Int?) {
     }
     
     Div({
+        classes("flag-detail-page")
         style {
             marginTop(0.px)
             padding(0.px)
         }
     }) {
         Button({
+            classes("flagent-back")
             attr("aria-label", LocalizedStrings.backToFlags)
             onClick { Router.navigateTo(Route.FlagsList) }
             style {
@@ -197,7 +199,7 @@ fun FlagEditor(flagId: Int?) {
                                     display(DisplayStyle.InlineBlock)
                                 }
                             }) {
-                                Text("${LocalizedStrings.flagId}: ${f.id}" + (f.updatedAt?.split(".")?.get(0)?.let { " · Updated $it" } ?: ""))
+                                Text("${LocalizedStrings.flagId}: ${f.id}" + (f.updatedAt?.replace("T", " ")?.substringBefore(".")?.substringBefore("Z")?.let { " · Updated $it" } ?: ""))
                             }
                         }
                         ToggleSwitch(
@@ -1484,6 +1486,7 @@ private fun VariantsSection(
                 }
             }) {
                 Input(InputType.Text) {
+                    classes("variant-create-input")
                     attr("placeholder", LocalizedStrings.enterVariantKeyPlaceholder)
                     value(newVariantKey.value)
                     onInput { event -> newVariantKey.value = event.value }
@@ -1493,9 +1496,7 @@ private fun VariantsSection(
                         }
                     }
                     style {
-                        flex(1)
-                        property("min-width", "140px")
-                        padding(12.px, 16.px)
+                        padding(10.px, 12.px)
                         border {
                             width(1.px)
                             style(LineStyle.Solid)
@@ -2480,7 +2481,8 @@ private fun SegmentCard(
                         onInput { event -> description.value = event.value }
                         style {
                             width(100.percent)
-                            padding(5.px)
+                            property("max-width", "560px")
+                            padding(8.px, 12.px)
                             border {
                                 width(1.px)
                                 style(LineStyle.Solid)

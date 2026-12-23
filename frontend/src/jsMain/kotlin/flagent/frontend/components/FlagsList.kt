@@ -112,6 +112,11 @@ private const val SAVED_VIEWS_KEY = "flagent_saved_views"
 private fun encodeUriComponent(str: String): String = js("encodeURIComponent")(str).toString()
 private fun decodeUriComponent(str: String): String = js("decodeURIComponent")(str).toString()
 
+private fun formatConsoleTimestamp(value: String?): String {
+    if (value.isNullOrBlank()) return "—"
+    return value.replace("T", " ").substringBefore(".").substringBefore("Z")
+}
+
 private data class SavedView(
     val name: String,
     val searchQuery: String,
@@ -248,7 +253,7 @@ private fun FlagTableRow(
             attr("class", "flag-col-secondary")
             style { padding(8.px, 10.px); color(FlagentTheme.textLight(themeMode)); fontSize(13.px) }
         }) {
-            Text(flag.updatedAt?.split(".")?.get(0) ?: "—")
+            Text(formatConsoleTimestamp(flag.updatedAt))
         }
         Td({
             attr("class", "flag-col-status")
@@ -872,13 +877,13 @@ fun FlagsList() {
                     }
                     style {
                         padding(8.px, 12.px)
-                        backgroundColor(FlagentTheme.Success)
+                        backgroundColor(FlagentTheme.Primary)
                         color(Color.white)
                         property("opacity", if (createFlagDisabled) "0.45" else "1")
                         border {
                             width(1.px)
                             style(LineStyle.Solid)
-                            color(FlagentTheme.Success)
+                            color(FlagentTheme.Primary)
                         }
                         borderRadius(FlagentTheme.RadiusControl)
                         cursor(if (createFlagDisabled) "not-allowed" else "pointer")
@@ -892,7 +897,7 @@ fun FlagsList() {
                         property("transition", "all 0.3s cubic-bezier(0.4, 0, 0.2, 1)")
                         property(
                             "box-shadow",
-                            if (createFlagDisabled) "none" else "0 4px 12px rgba(16, 185, 129, 0.3)"
+                            if (createFlagDisabled) "none" else "0 4px 12px rgba(14, 165, 233, 0.28)"
                         )
                     }
                     onMouseEnter {
@@ -901,7 +906,7 @@ fun FlagsList() {
                             element.style.transform = "translateY(-2px) scale(1.02)"
                             element.style.setProperty(
                                 "box-shadow",
-                                "0 6px 16px rgba(16, 185, 129, 0.4)"
+                                "0 6px 16px rgba(14, 165, 233, 0.4)"
                             )
                         }
                     }
@@ -910,7 +915,7 @@ fun FlagsList() {
                         element.style.transform = "translateY(0) scale(1)"
                         element.style.setProperty(
                             "box-shadow",
-                            if (createFlagDisabled) "none" else "0 4px 12px rgba(16, 185, 129, 0.3)"
+                            if (createFlagDisabled) "none" else "0 4px 12px rgba(14, 165, 233, 0.28)"
                         )
                     }
                 }) {
@@ -1027,6 +1032,7 @@ fun FlagsList() {
             }
             }
             Input(InputType.Text) {
+                classes("flags-key-input")
                 attr("placeholder", LocalizedStrings.keyExactPlaceholder)
                 value(keyFilter.value)
                 onInput { event -> keyFilter.value = event.value }
@@ -2210,7 +2216,7 @@ fun FlagsList() {
                                                         color(FlagentTheme.cardBorder(themeMode))
                                                     }
                                                 }
-                                            }) { Text(flag.updatedAt?.split(".")?.get(0) ?: "") }
+                                            }) { Text(formatConsoleTimestamp(flag.updatedAt)) }
                                             Td({
                                                 style {
                                                     padding(14.px, 12.px)

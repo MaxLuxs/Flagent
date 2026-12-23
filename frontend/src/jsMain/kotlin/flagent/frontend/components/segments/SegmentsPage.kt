@@ -373,7 +373,7 @@ private fun SegmentsTable(
     sortAscending: Boolean,
     onSort: ((String) -> Unit)?
 ) {
-    val columns = "minmax(160px, 1.5fr) 72px minmax(120px, 1.4fr) 140px 120px 112px"
+    val columns = "minmax(180px, 1.6fr) 64px minmax(160px, 1.4fr) 130px 120px 108px"
     Div({
         classes("flagent-table-wrap")
         style {

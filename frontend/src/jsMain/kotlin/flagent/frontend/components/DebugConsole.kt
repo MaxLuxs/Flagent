@@ -512,8 +512,9 @@ private fun SingleEvaluationSection(initialFlagKey: String?) {
                     }
                 }
                 Pre({
+                    classes("debug-json")
                     style {
-                        padding(15.px)
+                        padding(12.px, 14.px, 16.px, 14.px)
                         backgroundColor(FlagentTheme.inputBg(themeMode))
                         border {
                             width(1.px)
@@ -522,9 +523,9 @@ private fun SingleEvaluationSection(initialFlagKey: String?) {
                         }
                         borderRadius(FlagentTheme.RadiusControl)
                         overflow("auto")
-                        maxHeight(400.px)
                         fontFamily("monospace")
                         fontSize(13.px)
+                        lineHeight("1.45")
                         whiteSpace("pre-wrap")
                         property("word-wrap", "break-word")
                         property("overflow-wrap", "anywhere")
@@ -826,8 +827,9 @@ private fun BatchEvaluationSection(initialFlagKey: String?) {
                 }
             } else if (result.value != null) {
                 Pre({
+                    classes("debug-json")
                     style {
-                        padding(15.px)
+                        padding(12.px, 14.px, 16.px, 14.px)
                         backgroundColor(FlagentTheme.inputBg(themeMode))
                         border {
                             width(1.px)
@@ -836,9 +838,9 @@ private fun BatchEvaluationSection(initialFlagKey: String?) {
                         }
                         borderRadius(FlagentTheme.RadiusControl)
                         overflow("auto")
-                        maxHeight(400.px)
                         fontFamily("monospace")
                         fontSize(13.px)
+                        lineHeight("1.45")
                         whiteSpace("pre-wrap")
                         property("word-wrap", "break-word")
                         property("overflow-wrap", "anywhere")

@@ -383,12 +383,7 @@ fun Dashboard(tenantViewModel: TenantViewModel? = null) {
                     }
                     if (overview.timeSeries.isNotEmpty() || overview.topFlags.isNotEmpty()) {
                         Div({
-                            style {
-                                display(DisplayStyle.Grid)
-                                property("grid-template-columns", "repeat(auto-fit, minmax(320px, 1fr))")
-                                gap(20.px)
-                                alignItems(AlignItems.Start)
-                            }
+                            classes("dashboard-charts")
                         }) {
                             if (overview.timeSeries.isNotEmpty()) {
                                 Div({ style { minHeight(280.px) } }) {
@@ -440,7 +435,6 @@ fun Dashboard(tenantViewModel: TenantViewModel? = null) {
                             property("box-shadow", FlagentTheme.ShadowCard)
                             property("border", "1px solid ${FlagentTheme.cardBorder(themeMode)}")
                             marginBottom(20.px)
-                            property("max-width", "400px")
                         }
                     }) {
                         StatusDistributionChart(
@@ -791,9 +785,17 @@ private fun DashboardLayoutToolbar(
                 color(if (customize) Color.white else FlagentTheme.text(themeMode))
                 border(1.px, LineStyle.Solid, FlagentTheme.cardBorder(themeMode))
                 borderRadius(FlagentTheme.RadiusControl)
+                display(DisplayStyle.Flex)
+                alignItems(AlignItems.Center)
+                gap(6.px)
             }
             onClick { onToggle() }
         }) {
+            Icon(
+                if (customize) "check" else "tune",
+                size = 16.px,
+                color = if (customize) Color.white else FlagentTheme.text(themeMode)
+            )
             Text(if (customize) LocalizedStrings.dashboardCustomizeDone else LocalizedStrings.dashboardCustomize)
         }
     }

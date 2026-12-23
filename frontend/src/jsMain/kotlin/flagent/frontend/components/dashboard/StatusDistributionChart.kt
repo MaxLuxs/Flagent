@@ -49,7 +49,7 @@ fun StatusDistributionChart(
     Div({
         style {
             width(100.percent)
-            height(260.px)
+            height(240.px)
             position(Position.Relative)
         }
     }) {
@@ -91,7 +91,7 @@ private fun createPieChart(
             maintainAspectRatio: false,
             plugins: {
                 title: { display: true, text: '', font: { size: 16, weight: 'bold' }, color: '' },
-                legend: { display: true, position: 'bottom', labels: { color: '', padding: 16 } }
+                legend: { display: true, position: 'bottom', labels: { color: '', padding: 12, boxWidth: 12 } }
             },
             cutout: '55%'
         }
