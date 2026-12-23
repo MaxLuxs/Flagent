@@ -36,7 +36,7 @@ fun Pagination(
                 backgroundColor(if (currentPage == 1) FlagentTheme.inputBg(themeMode) else FlagentTheme.Primary)
                 color(if (currentPage == 1) FlagentTheme.textLight(themeMode) else Color.white)
                 border(0.px)
-                borderRadius(6.px)
+                borderRadius(FlagentTheme.RadiusControl)
                 cursor(if (currentPage == 1) "not-allowed" else "pointer")
                 fontWeight(500)
             }
@@ -63,7 +63,7 @@ fun Pagination(
                         backgroundColor(if (page == currentPage) FlagentTheme.Primary else Color.transparent)
                         color(if (page == currentPage) Color.white else FlagentTheme.textLight(themeMode))
                         border(1.px, LineStyle.Solid, FlagentTheme.inputBorder(themeMode))
-                        borderRadius(6.px)
+                        borderRadius(FlagentTheme.RadiusControl)
                         cursor("pointer")
                         fontWeight(if (page == currentPage) 600 else 400)
                         minWidth(40.px)
@@ -85,7 +85,7 @@ fun Pagination(
                 backgroundColor(if (currentPage == totalPages) FlagentTheme.inputBg(themeMode) else FlagentTheme.Primary)
                 color(if (currentPage == totalPages) FlagentTheme.textLight(themeMode) else Color.white)
                 border(0.px)
-                borderRadius(6.px)
+                borderRadius(FlagentTheme.RadiusControl)
                 cursor(if (currentPage == totalPages) "not-allowed" else "pointer")
                 fontWeight(500)
             }

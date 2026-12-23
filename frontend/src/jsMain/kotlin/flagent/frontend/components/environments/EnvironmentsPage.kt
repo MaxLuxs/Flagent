@@ -88,7 +88,7 @@ fun EnvironmentsPage() {
                     backgroundColor(FlagentTheme.Primary)
                     color(Color.white)
                     border(0.px)
-                    borderRadius(6.px)
+                    borderRadius(FlagentTheme.RadiusControl)
                     cursor("pointer")
                     fontSize(14.px)
                 }

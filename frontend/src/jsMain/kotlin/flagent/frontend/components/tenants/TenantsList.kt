@@ -255,7 +255,7 @@ fun TenantsList(tenantViewModel: TenantViewModel? = null) {
                             backgroundColor(FlagentTheme.cardBg(themeMode))
                             color(FlagentTheme.text(themeMode))
                             border(1.px, LineStyle.Solid, FlagentTheme.inputBorder(themeMode))
-                            borderRadius(6.px)
+                            borderRadius(FlagentTheme.RadiusControl)
                             fontSize(14.px)
                         }
                     }
@@ -299,7 +299,7 @@ fun TenantsList(tenantViewModel: TenantViewModel? = null) {
                             backgroundColor(FlagentTheme.Primary)
                             color(Color.white)
                             border(0.px)
-                            borderRadius(6.px)
+                            borderRadius(FlagentTheme.RadiusControl)
                             cursor(if (useKeyLoading.value) "wait" else "pointer")
                             fontSize(14.px)
                         }
@@ -338,7 +338,7 @@ fun TenantsList(tenantViewModel: TenantViewModel? = null) {
                     backgroundColor(FlagentTheme.Primary)
                     color(Color.white)
                     border(0.px)
-                    borderRadius(6.px)
+                    borderRadius(FlagentTheme.RadiusControl)
                     cursor("pointer")
                     fontSize(14.px)
                 }
@@ -445,7 +445,7 @@ fun TenantsList(tenantViewModel: TenantViewModel? = null) {
                     marginBottom(16.px)
                     backgroundColor(FlagentTheme.errorBg(themeMode))
                     color(FlagentTheme.errorText(themeMode))
-                    borderRadius(6.px)
+                    borderRadius(FlagentTheme.RadiusControl)
                     fontSize(14.px)
                 }
             }) {
@@ -487,7 +487,7 @@ fun TenantsList(tenantViewModel: TenantViewModel? = null) {
                             backgroundColor(FlagentTheme.inputBg(themeMode))
                             color(FlagentTheme.text(themeMode))
                             border(1.px, LineStyle.Solid, FlagentTheme.inputBorder(themeMode))
-                            borderRadius(6.px)
+                            borderRadius(FlagentTheme.RadiusControl)
                             fontSize(14.px)
                         }
                     }
@@ -502,7 +502,7 @@ fun TenantsList(tenantViewModel: TenantViewModel? = null) {
                         backgroundColor(FlagentTheme.inputBg(themeMode))
                         color(FlagentTheme.text(themeMode))
                         border(1.px, LineStyle.Solid, FlagentTheme.inputBorder(themeMode))
-                        borderRadius(6.px)
+                        borderRadius(FlagentTheme.RadiusControl)
                         fontSize(14.px)
                         minWidth(120.px)
                     }
@@ -523,7 +523,7 @@ fun TenantsList(tenantViewModel: TenantViewModel? = null) {
                         backgroundColor(FlagentTheme.inputBg(themeMode))
                         color(FlagentTheme.text(themeMode))
                         border(1.px, LineStyle.Solid, FlagentTheme.inputBorder(themeMode))
-                        borderRadius(6.px)
+                        borderRadius(FlagentTheme.RadiusControl)
                         fontSize(14.px)
                         minWidth(120.px)
                     }
@@ -551,7 +551,7 @@ fun TenantsList(tenantViewModel: TenantViewModel? = null) {
                         backgroundColor(FlagentTheme.inputBg(themeMode))
                         color(FlagentTheme.text(themeMode))
                         border(1.px, LineStyle.Solid, FlagentTheme.inputBorder(themeMode))
-                        borderRadius(6.px)
+                        borderRadius(FlagentTheme.RadiusControl)
                         fontSize(14.px)
                         minWidth(130.px)
                     }
@@ -988,7 +988,7 @@ private fun CreateTenantModal(
                             backgroundColor(FlagentTheme.inputBg(themeMode))
                             color(FlagentTheme.text(themeMode))
                             border(1.px, LineStyle.Solid, FlagentTheme.cardBorder(themeMode))
-                            borderRadius(6.px)
+                            borderRadius(FlagentTheme.RadiusControl)
                             fontSize(13.px)
                             property("font-family", "monospace")
                         }
@@ -1013,7 +1013,7 @@ private fun CreateTenantModal(
                             backgroundColor(if (copyFeedback.value) FlagentTheme.Success else FlagentTheme.Primary)
                             color(Color.white)
                             border(0.px)
-                            borderRadius(6.px)
+                            borderRadius(FlagentTheme.RadiusControl)
                             cursor("pointer")
                             fontSize(14.px)
                         }
@@ -1053,7 +1053,7 @@ private fun CreateTenantModal(
                         margin(0.px)
                         padding(8.px, 12.px)
                         backgroundColor(FlagentTheme.errorBg(themeMode))
-                        borderRadius(6.px)
+                        borderRadius(FlagentTheme.RadiusControl)
                     }
                 }) {
                     Text(err)
@@ -1076,7 +1076,7 @@ private fun CreateTenantModal(
                         backgroundColor(FlagentTheme.inputBg(themeMode))
                         color(FlagentTheme.text(themeMode))
                         border(1.px, LineStyle.Solid, FlagentTheme.inputBorder(themeMode))
-                        borderRadius(6.px)
+                        borderRadius(FlagentTheme.RadiusControl)
                     }
                 }
             }
@@ -1097,7 +1097,7 @@ private fun CreateTenantModal(
                         backgroundColor(FlagentTheme.inputBg(themeMode))
                         color(FlagentTheme.text(themeMode))
                         border(1.px, LineStyle.Solid, FlagentTheme.inputBorder(themeMode))
-                        borderRadius(6.px)
+                        borderRadius(FlagentTheme.RadiusControl)
                     }
                 }
             }
@@ -1120,7 +1120,7 @@ private fun CreateTenantModal(
                         backgroundColor(FlagentTheme.inputBg(themeMode))
                         color(FlagentTheme.text(themeMode))
                         border(1.px, LineStyle.Solid, FlagentTheme.inputBorder(themeMode))
-                        borderRadius(6.px)
+                        borderRadius(FlagentTheme.RadiusControl)
                     }
                 }) {
                     Option(value = "STARTER") { Text("STARTER") }
@@ -1146,7 +1146,7 @@ private fun CreateTenantModal(
                         backgroundColor(FlagentTheme.inputBg(themeMode))
                         color(FlagentTheme.text(themeMode))
                         border(1.px, LineStyle.Solid, FlagentTheme.inputBorder(themeMode))
-                        borderRadius(6.px)
+                        borderRadius(FlagentTheme.RadiusControl)
                     }
                 }
             }
@@ -1223,7 +1223,7 @@ private fun CreateApiKeyModal(
                             backgroundColor(FlagentTheme.inputBg(themeMode))
                             color(FlagentTheme.text(themeMode))
                             border(1.px, LineStyle.Solid, FlagentTheme.cardBorder(themeMode))
-                            borderRadius(6.px)
+                            borderRadius(FlagentTheme.RadiusControl)
                             fontSize(13.px)
                             property("font-family", "monospace")
                         }
@@ -1248,7 +1248,7 @@ private fun CreateApiKeyModal(
                             backgroundColor(if (copyFeedback.value) FlagentTheme.Success else FlagentTheme.Primary)
                             color(Color.white)
                             border(0.px)
-                            borderRadius(6.px)
+                            borderRadius(FlagentTheme.RadiusControl)
                             cursor("pointer")
                             fontSize(14.px)
                         }
@@ -1263,7 +1263,7 @@ private fun CreateApiKeyModal(
                         backgroundColor(FlagentTheme.cardBorder(themeMode))
                         color(FlagentTheme.text(themeMode))
                         border(1.px, LineStyle.Solid, FlagentTheme.inputBorder(themeMode))
-                        borderRadius(6.px)
+                        borderRadius(FlagentTheme.RadiusControl)
                         cursor("pointer")
                         fontSize(14.px)
                     }
@@ -1326,7 +1326,7 @@ private fun CreateApiKeyModal(
                         backgroundColor(FlagentTheme.inputBg(themeMode))
                         color(FlagentTheme.text(themeMode))
                         border(1.px, LineStyle.Solid, FlagentTheme.inputBorder(themeMode))
-                        borderRadius(6.px)
+                        borderRadius(FlagentTheme.RadiusControl)
                     }
                 }
             }

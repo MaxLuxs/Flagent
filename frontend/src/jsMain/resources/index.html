@@ -147,10 +147,48 @@
             align-self: flex-start;
             width: auto;
         }
+        .flag-settings-form {
+            max-width: 840px;
+        }
         .flag-settings-form input,
         .flag-settings-form textarea,
         .flag-settings-form select {
-            max-width: 720px;
+            max-width: 100%;
+        }
+        .flags-create-input {
+            flex: 1 1 280px;
+            max-width: 420px;
+        }
+        .flags-toolbar {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .flags-toolbar-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+        .flags-search-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex: 1 1 280px;
+            max-width: 420px;
+        }
+        .flags-search-input {
+            flex: 1 1 auto;
+            min-width: 0;
+            width: 100%;
+        }
+        .toolbar-search {
+            flex: 1 1 280px;
+            max-width: 420px;
+            width: 100%;
+        }
+        .settings-value {
+            max-width: 560px;
         }
         .flagent-table-wrap {
             overflow-x: auto;
@@ -378,6 +416,16 @@
                 padding-left: 0 !important;
                 padding-top: 16px !important;
                 border-top: 1px solid rgba(255,255,255,0.08);
+            }
+            .flags-create-input,
+            .flags-search-wrap,
+            .flags-search-input,
+            .toolbar-search,
+            .settings-value,
+            .flag-settings-form {
+                max-width: 100% !important;
+                width: 100%;
+                flex-basis: 100%;
             }
         }
         

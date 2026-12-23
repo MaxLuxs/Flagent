@@ -68,7 +68,7 @@ fun FirebaseSettings(themeMode: ThemeMode) {
                 style {
                     padding(12.px)
                     backgroundColor(FlagentTheme.errorBg(themeMode))
-                    borderRadius(6.px)
+                    borderRadius(FlagentTheme.RadiusControl)
                     color(FlagentTheme.errorText(themeMode))
                     marginBottom(16.px)
                 }

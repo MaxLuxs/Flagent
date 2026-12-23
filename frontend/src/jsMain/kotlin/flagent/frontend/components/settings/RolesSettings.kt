@@ -80,7 +80,7 @@ fun RolesSettings(themeMode: flagent.frontend.state.ThemeMode) {
                 style {
                     padding(12.px)
                     backgroundColor(FlagentTheme.errorBg(themeMode))
-                    borderRadius(6.px)
+                    borderRadius(FlagentTheme.RadiusControl)
                     color(FlagentTheme.errorText(themeMode))
                     marginBottom(15.px)
                 }
@@ -113,7 +113,7 @@ fun RolesSettings(themeMode: flagent.frontend.state.ThemeMode) {
                     style {
                         padding(12.px)
                         backgroundColor(FlagentTheme.inputBg(themeMode))
-                        borderRadius(6.px)
+                        borderRadius(FlagentTheme.RadiusControl)
                         marginBottom(8.px)
                     }
                 }) {
@@ -151,7 +151,7 @@ fun RolesSettings(themeMode: flagent.frontend.state.ThemeMode) {
                     style {
                         padding(12.px)
                         backgroundColor(FlagentTheme.inputBg(themeMode))
-                        borderRadius(6.px)
+                        borderRadius(FlagentTheme.RadiusControl)
                         marginBottom(8.px)
                         display(DisplayStyle.Flex)
                         justifyContent(JustifyContent.SpaceBetween)

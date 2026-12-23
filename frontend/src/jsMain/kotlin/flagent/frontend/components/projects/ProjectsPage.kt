@@ -76,7 +76,7 @@ private fun ProjectsListView() {
                     backgroundColor(FlagentTheme.Primary)
                     color(Color.white)
                     border(0.px)
-                    borderRadius(6.px)
+                    borderRadius(FlagentTheme.RadiusControl)
                     cursor("pointer")
                     fontSize(14.px)
                 }
@@ -122,11 +122,11 @@ private fun ProjectsListView() {
                                 )
                             }
                         }
-                        style { padding(8.px, 16.px); backgroundColor(FlagentTheme.Primary); color(Color.white); border(0.px); borderRadius(6.px); cursor("pointer"); marginRight(8.px) }
+                        style { padding(8.px, 16.px); backgroundColor(FlagentTheme.Primary); color(Color.white); border(0.px); borderRadius(FlagentTheme.RadiusControl); cursor("pointer"); marginRight(8.px) }
                     }) { Text("Create") }
                     Button({
                         onClick { showCreate = false }
-                        style { padding(8.px, 16.px); backgroundColor(FlagentTheme.inputBg(themeMode)); color(FlagentTheme.text(themeMode)); border(1.px, LineStyle.Solid, FlagentTheme.cardBorder(themeMode)); borderRadius(6.px); cursor("pointer") }
+                        style { padding(8.px, 16.px); backgroundColor(FlagentTheme.inputBg(themeMode)); color(FlagentTheme.text(themeMode)); border(1.px, LineStyle.Solid, FlagentTheme.cardBorder(themeMode)); borderRadius(FlagentTheme.RadiusControl); cursor("pointer") }
                     }) { Text("Cancel") }
                 }
             }

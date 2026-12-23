@@ -401,9 +401,9 @@ private fun SingleEvaluationSection(initialFlagKey: String?) {
                         style {
                             width(100.percent)
                             padding(10.px)
-                            minHeight(88.px)
+                            minHeight(120.px)
                             fontFamily("monospace")
-                            fontSize(12.px)
+                            fontSize(13.px)
                             backgroundColor(FlagentTheme.inputBg(themeMode))
                             color(FlagentTheme.text(themeMode))
                             border {
@@ -524,7 +524,7 @@ private fun SingleEvaluationSection(initialFlagKey: String?) {
                         overflow("auto")
                         maxHeight(400.px)
                         fontFamily("monospace")
-                        fontSize(12.px)
+                        fontSize(13.px)
                         whiteSpace("pre-wrap")
                         property("word-wrap", "break-word")
                         property("overflow-wrap", "anywhere")
@@ -693,9 +693,9 @@ private fun BatchEvaluationSection(initialFlagKey: String?) {
                             width(0.px)
                             style(LineStyle.None)
                         }
-                        borderRadius(3.px)
+                        borderRadius(FlagentTheme.RadiusControl)
                         cursor(if (loading.value) "not-allowed" else "pointer")
-                        fontSize(12.px)
+                        fontSize(13.px)
                     }
                 }) {
                     Text(if (loading.value) LocalizedStrings.loading else LocalizedStrings.evaluateBatch)
@@ -719,7 +719,7 @@ private fun BatchEvaluationSection(initialFlagKey: String?) {
                             padding(10.px)
                             minHeight(200.px)
                             fontFamily("monospace")
-                            fontSize(12.px)
+                            fontSize(13.px)
                             backgroundColor(FlagentTheme.inputBg(themeMode))
                             color(FlagentTheme.text(themeMode))
                             border {
@@ -838,7 +838,7 @@ private fun BatchEvaluationSection(initialFlagKey: String?) {
                         overflow("auto")
                         maxHeight(400.px)
                         fontFamily("monospace")
-                        fontSize(12.px)
+                        fontSize(13.px)
                         whiteSpace("pre-wrap")
                         property("word-wrap", "break-word")
                         property("overflow-wrap", "anywhere")

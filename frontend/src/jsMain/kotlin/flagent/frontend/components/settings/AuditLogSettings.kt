@@ -165,7 +165,7 @@ fun AuditLogSettings(themeMode: ThemeMode) {
                     backgroundColor(FlagentTheme.Primary)
                     color(Color.white)
                     border(0.px)
-                    borderRadius(6.px)
+                    borderRadius(FlagentTheme.RadiusControl)
                     cursor("pointer")
                     fontSize(13.px)
                     fontWeight("500")
@@ -180,7 +180,7 @@ fun AuditLogSettings(themeMode: ThemeMode) {
                     backgroundColor(FlagentTheme.inputBg(themeMode))
                     color(FlagentTheme.text(themeMode))
                     border(1.px, org.jetbrains.compose.web.css.LineStyle.Solid, FlagentTheme.inputBorder(themeMode))
-                    borderRadius(6.px)
+                    borderRadius(FlagentTheme.RadiusControl)
                     cursor("pointer")
                     fontSize(13.px)
                 }
@@ -192,7 +192,7 @@ fun AuditLogSettings(themeMode: ThemeMode) {
                     backgroundColor(FlagentTheme.inputBg(themeMode))
                     color(FlagentTheme.text(themeMode))
                     border(1.px, org.jetbrains.compose.web.css.LineStyle.Solid, FlagentTheme.inputBorder(themeMode))
-                    borderRadius(6.px)
+                    borderRadius(FlagentTheme.RadiusControl)
                     cursor("pointer")
                     fontSize(13.px)
                 }
@@ -205,7 +205,7 @@ fun AuditLogSettings(themeMode: ThemeMode) {
                 style {
                     padding(12.px)
                     backgroundColor(FlagentTheme.errorBg(themeMode))
-                    borderRadius(6.px)
+                    borderRadius(FlagentTheme.RadiusControl)
                     color(FlagentTheme.errorText(themeMode))
                     marginBottom(12.px)
                 }
@@ -224,7 +224,7 @@ fun AuditLogSettings(themeMode: ThemeMode) {
                 style {
                     padding(20.px)
                     backgroundColor(FlagentTheme.inputBg(themeMode))
-                    borderRadius(6.px)
+                    borderRadius(FlagentTheme.RadiusControl)
                     textAlign("center")
                     color(FlagentTheme.textLight(themeMode))
                 }
@@ -302,7 +302,7 @@ private fun FilterField(
             onInput { onValue(it.value) }
             style {
                 padding(8.px, 10.px)
-                borderRadius(6.px)
+                borderRadius(FlagentTheme.RadiusControl)
                 border(1.px, org.jetbrains.compose.web.css.LineStyle.Solid, FlagentTheme.inputBorder(themeMode))
                 backgroundColor(FlagentTheme.inputBg(themeMode))
                 color(FlagentTheme.text(themeMode))
@@ -333,7 +333,7 @@ private fun DateField(
             onInput { onValue(it.value) }
             style {
                 padding(8.px, 10.px)
-                borderRadius(6.px)
+                borderRadius(FlagentTheme.RadiusControl)
                 border(1.px, org.jetbrains.compose.web.css.LineStyle.Solid, FlagentTheme.inputBorder(themeMode))
                 backgroundColor(FlagentTheme.inputBg(themeMode))
                 color(FlagentTheme.text(themeMode))

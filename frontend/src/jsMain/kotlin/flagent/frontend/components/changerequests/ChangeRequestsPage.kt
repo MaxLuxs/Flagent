@@ -123,7 +123,7 @@ fun ChangeRequestsPage() {
                     attr("placeholder", LocalizedStrings.changeRequestsFlagId)
                     style {
                         padding(8.px, 10.px)
-                        borderRadius(6.px)
+                        borderRadius(FlagentTheme.RadiusControl)
                         border(1.px, LineStyle.Solid, FlagentTheme.inputBorder(themeMode))
                         backgroundColor(FlagentTheme.inputBg(themeMode))
                         color(FlagentTheme.text(themeMode))
@@ -135,7 +135,7 @@ fun ChangeRequestsPage() {
                     onChange { enabledValue = it.target.value }
                     style {
                         padding(8.px, 10.px)
-                        borderRadius(6.px)
+                        borderRadius(FlagentTheme.RadiusControl)
                         border(1.px, LineStyle.Solid, FlagentTheme.inputBorder(themeMode))
                         backgroundColor(FlagentTheme.inputBg(themeMode))
                         color(FlagentTheme.text(themeMode))
@@ -150,7 +150,7 @@ fun ChangeRequestsPage() {
                         backgroundColor(FlagentTheme.Primary)
                         color(Color.white)
                         border(0.px)
-                        borderRadius(6.px)
+                        borderRadius(FlagentTheme.RadiusControl)
                         cursor("pointer")
                     }
                     onClick {
@@ -177,7 +177,7 @@ fun ChangeRequestsPage() {
                     padding(12.px)
                     backgroundColor(FlagentTheme.errorBg(themeMode))
                     color(FlagentTheme.errorText(themeMode))
-                    borderRadius(6.px)
+                    borderRadius(FlagentTheme.RadiusControl)
                     marginBottom(12.px)
                 }
             }) { Text(error!!) }
@@ -259,7 +259,7 @@ private fun ActionButton(label: String, onClick: () -> Unit) {
             backgroundColor(FlagentTheme.Primary)
             color(Color.white)
             border(0.px)
-            borderRadius(6.px)
+            borderRadius(FlagentTheme.RadiusControl)
             cursor("pointer")
             fontSize(13.px)
         }

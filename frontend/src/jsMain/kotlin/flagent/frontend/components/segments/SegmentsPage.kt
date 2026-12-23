@@ -245,12 +245,11 @@ fun SegmentsPage() {
                 }
             }) {
                 Div({
+                    classes("toolbar-search")
                     style {
                         display(DisplayStyle.Flex)
                         alignItems(AlignItems.Center)
                         gap(8.px)
-                        flex(1)
-                        property("min-width", "200px")
                     }
                 }) {
                     Span({

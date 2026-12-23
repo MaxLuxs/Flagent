@@ -69,7 +69,7 @@ fun ExperimentCard(flag: FlagResponse) {
                 Span({
                     style {
                         padding(2.px, 8.px)
-                        borderRadius(6.px)
+                        borderRadius(FlagentTheme.RadiusControl)
                         fontSize(11.px)
                         fontWeight("500")
                         marginTop(6.px)
@@ -126,7 +126,7 @@ fun ExperimentCard(flag: FlagResponse) {
                 Span({
                     style {
                         padding(4.px, 8.px)
-                        borderRadius(6.px)
+                        borderRadius(FlagentTheme.RadiusControl)
                         fontSize(12.px)
                         backgroundColor(FlagentTheme.inputBg(themeMode))
                         color(FlagentTheme.text(themeMode))
@@ -151,7 +151,7 @@ fun ExperimentCard(flag: FlagResponse) {
                         backgroundColor(FlagentTheme.Primary)
                         color(Color.white)
                         border(0.px)
-                        borderRadius(6.px)
+                        borderRadius(FlagentTheme.RadiusControl)
                         cursor("pointer")
                         fontSize(12.px)
                     }
@@ -167,7 +167,7 @@ fun ExperimentCard(flag: FlagResponse) {
                     backgroundColor(FlagentTheme.inputBg(themeMode))
                     color(FlagentTheme.text(themeMode))
                     border(1.px, LineStyle.Solid, FlagentTheme.cardBorder(themeMode))
-                    borderRadius(6.px)
+                    borderRadius(FlagentTheme.RadiusControl)
                     cursor("pointer")
                     fontSize(12.px)
                 }

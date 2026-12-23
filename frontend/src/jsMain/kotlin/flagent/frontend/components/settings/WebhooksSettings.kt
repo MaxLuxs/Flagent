@@ -88,7 +88,7 @@ fun WebhooksSettings() {
                 style {
                     padding(12.px)
                     backgroundColor(FlagentTheme.errorBg(themeMode))
-                    borderRadius(6.px)
+                    borderRadius(FlagentTheme.RadiusControl)
                     color(FlagentTheme.errorText(themeMode))
                     marginBottom(15.px)
                 }
@@ -112,7 +112,7 @@ fun WebhooksSettings() {
                     backgroundColor(FlagentTheme.Primary)
                     color(Color.white)
                     border(0.px)
-                    borderRadius(6.px)
+                    borderRadius(FlagentTheme.RadiusControl)
                     cursor("pointer")
                     fontSize(14.px)
                     fontWeight("500")
@@ -126,7 +126,7 @@ fun WebhooksSettings() {
                     style {
                         padding(20.px)
                         backgroundColor(FlagentTheme.inputBg(themeMode))
-                        borderRadius(6.px)
+                        borderRadius(FlagentTheme.RadiusControl)
                         textAlign("center")
                         color(FlagentTheme.textLight(themeMode))
                     }
@@ -139,7 +139,7 @@ fun WebhooksSettings() {
                         style {
                             padding(12.px)
                             backgroundColor(FlagentTheme.inputBg(themeMode))
-                            borderRadius(6.px)
+                            borderRadius(FlagentTheme.RadiusControl)
                             marginBottom(10.px)
                         }
                     }) {
@@ -323,7 +323,7 @@ private fun WebhookEditDialog(
                         padding(12.px)
                         marginBottom(12.px)
                         backgroundColor(FlagentTheme.errorBg(themeMode))
-                        borderRadius(6.px)
+                        borderRadius(FlagentTheme.RadiusControl)
                         color(FlagentTheme.errorText(themeMode))
                         fontSize(14.px)
                     }
@@ -347,7 +347,7 @@ private fun WebhookEditDialog(
                         width(100.percent)
                         padding(10.px)
                         border(1.px, LineStyle.Solid, FlagentTheme.inputBorder(themeMode))
-                        borderRadius(6.px)
+                        borderRadius(FlagentTheme.RadiusControl)
                         backgroundColor(FlagentTheme.inputBg(themeMode))
                         color(FlagentTheme.text(themeMode))
                     }
@@ -405,7 +405,7 @@ private fun WebhookEditDialog(
                         width(100.percent)
                         padding(10.px)
                         border(1.px, LineStyle.Solid, FlagentTheme.inputBorder(themeMode))
-                        borderRadius(6.px)
+                        borderRadius(FlagentTheme.RadiusControl)
                         backgroundColor(FlagentTheme.inputBg(themeMode))
                         color(FlagentTheme.text(themeMode))
                     }
@@ -432,7 +432,7 @@ private fun WebhookEditDialog(
                         backgroundColor(FlagentTheme.inputBg(themeMode))
                         color(FlagentTheme.text(themeMode))
                         border(0.px)
-                        borderRadius(6.px)
+                        borderRadius(FlagentTheme.RadiusControl)
                         cursor("pointer")
                     }
                 }) { Text(LocalizedStrings.cancel) }
@@ -447,7 +447,7 @@ private fun WebhookEditDialog(
                         backgroundColor(FlagentTheme.Primary)
                         color(Color.white)
                         border(0.px)
-                        borderRadius(6.px)
+                        borderRadius(FlagentTheme.RadiusControl)
                         cursor("pointer")
                     }
                 }) { Text(LocalizedStrings.save) }

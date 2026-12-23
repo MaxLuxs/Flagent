@@ -91,7 +91,7 @@ fun AdminUsersSettings(themeMode: ThemeMode) {
                 style {
                     padding(12.px)
                     backgroundColor(FlagentTheme.errorBg(themeMode))
-                    borderRadius(6.px)
+                    borderRadius(FlagentTheme.RadiusControl)
                     color(FlagentTheme.errorText(themeMode))
                     marginBottom(15.px)
                 }
@@ -108,7 +108,7 @@ fun AdminUsersSettings(themeMode: ThemeMode) {
                 backgroundColor(FlagentTheme.Primary)
                 color(Color.white)
                 border(0.px)
-                borderRadius(6.px)
+                borderRadius(FlagentTheme.RadiusControl)
                 cursor("pointer")
                 fontSize(14.px)
                 fontWeight("500")
@@ -139,7 +139,7 @@ fun AdminUsersSettings(themeMode: ThemeMode) {
                 style {
                     marginTop(20.px)
                     property("border", "1px solid ${FlagentTheme.cardBorder(themeMode)}")
-                    borderRadius(6.px)
+                    borderRadius(FlagentTheme.RadiusControl)
                     overflow("hidden")
                 }
             }) {
@@ -194,7 +194,7 @@ fun AdminUsersSettings(themeMode: ThemeMode) {
                                 style {
                                     display(DisplayStyle.Flex); alignItems(AlignItems.Center)
                                     padding(6.px, 10.px); border(1.px, LineStyle.Solid, FlagentTheme.inputBorder(themeMode))
-                                    borderRadius(6.px); backgroundColor(FlagentTheme.inputBg(themeMode))
+                                    borderRadius(FlagentTheme.RadiusControl); backgroundColor(FlagentTheme.inputBg(themeMode))
                                     color(FlagentTheme.text(themeMode)); cursor("pointer"); fontSize(13.px)
                                 }
                             }) {
@@ -207,7 +207,7 @@ fun AdminUsersSettings(themeMode: ThemeMode) {
                                     style {
                                         display(DisplayStyle.Flex); alignItems(AlignItems.Center)
                                         padding(6.px, 10.px); border(1.px, LineStyle.Solid, FlagentTheme.inputBorder(themeMode))
-                                        borderRadius(6.px); backgroundColor(FlagentTheme.inputBg(themeMode))
+                                        borderRadius(FlagentTheme.RadiusControl); backgroundColor(FlagentTheme.inputBg(themeMode))
                                         color(FlagentTheme.text(themeMode)); cursor("pointer"); fontSize(13.px)
                                     }
                                 }) {
@@ -220,7 +220,7 @@ fun AdminUsersSettings(themeMode: ThemeMode) {
                                     style {
                                         display(DisplayStyle.Flex); alignItems(AlignItems.Center)
                                         padding(6.px, 10.px); border(1.px, LineStyle.Solid, FlagentTheme.inputBorder(themeMode))
-                                        borderRadius(6.px); backgroundColor(FlagentTheme.inputBg(themeMode))
+                                        borderRadius(FlagentTheme.RadiusControl); backgroundColor(FlagentTheme.inputBg(themeMode))
                                         color(FlagentTheme.text(themeMode)); cursor("pointer"); fontSize(13.px)
                                     }
                                 }) {
@@ -233,7 +233,7 @@ fun AdminUsersSettings(themeMode: ThemeMode) {
                                 style {
                                     display(DisplayStyle.Flex); alignItems(AlignItems.Center)
                                     padding(6.px, 10.px); border(1.px, LineStyle.Solid, FlagentTheme.inputBorder(themeMode))
-                                    borderRadius(6.px); backgroundColor(FlagentTheme.inputBg(themeMode))
+                                    borderRadius(FlagentTheme.RadiusControl); backgroundColor(FlagentTheme.inputBg(themeMode))
                                     color(FlagentTheme.errorText(themeMode)); cursor("pointer"); fontSize(13.px)
                                 }
                             }) {
@@ -319,7 +319,7 @@ private fun AddUserModal(themeMode: ThemeMode, onClose: () -> Unit, onSuccess: (
                 onInput { email = it.value }
                 placeholder(LocalizedStrings.emailPlaceholder)
                 style {
-                    width(100.percent); padding(10.px, 12.px); borderRadius(6.px)
+                    width(100.percent); padding(10.px, 12.px); borderRadius(FlagentTheme.RadiusControl)
                     border(1.px, LineStyle.Solid, FlagentTheme.inputBorder(themeMode))
                     backgroundColor(FlagentTheme.inputBg(themeMode)); color(FlagentTheme.text(themeMode)); fontSize(14.px)
                 }
@@ -329,7 +329,7 @@ private fun AddUserModal(themeMode: ThemeMode, onClose: () -> Unit, onSuccess: (
                 onInput { password = it.value }
                 placeholder(LocalizedStrings.passwordPlaceholder)
                 style {
-                    width(100.percent); padding(10.px, 12.px); marginTop(12.px); borderRadius(6.px)
+                    width(100.percent); padding(10.px, 12.px); marginTop(12.px); borderRadius(FlagentTheme.RadiusControl)
                     border(1.px, LineStyle.Solid, FlagentTheme.inputBorder(themeMode))
                     backgroundColor(FlagentTheme.inputBg(themeMode)); color(FlagentTheme.text(themeMode)); fontSize(14.px)
                 }
@@ -339,7 +339,7 @@ private fun AddUserModal(themeMode: ThemeMode, onClose: () -> Unit, onSuccess: (
                 onInput { name = it.value }
                 placeholder(LocalizedStrings.namePlaceholder)
                 style {
-                    width(100.percent); padding(10.px, 12.px); marginTop(12.px); borderRadius(6.px)
+                    width(100.percent); padding(10.px, 12.px); marginTop(12.px); borderRadius(FlagentTheme.RadiusControl)
                     border(1.px, LineStyle.Solid, FlagentTheme.inputBorder(themeMode))
                     backgroundColor(FlagentTheme.inputBg(themeMode)); color(FlagentTheme.text(themeMode)); fontSize(14.px)
                 }
@@ -356,7 +356,7 @@ private fun AddUserModal(themeMode: ThemeMode, onClose: () -> Unit, onSuccess: (
                     onClick { onClose() }
                     style {
                         padding(10.px, 20.px); backgroundColor(FlagentTheme.inputBg(themeMode)); color(FlagentTheme.text(themeMode))
-                        border(1.px, LineStyle.Solid, FlagentTheme.inputBorder(themeMode)); borderRadius(6.px); cursor("pointer"); fontSize(14.px)
+                        border(1.px, LineStyle.Solid, FlagentTheme.inputBorder(themeMode)); borderRadius(FlagentTheme.RadiusControl); cursor("pointer"); fontSize(14.px)
                     }
                 }) { Text(LocalizedStrings.cancel) }
                 Button({
@@ -379,7 +379,7 @@ private fun AddUserModal(themeMode: ThemeMode, onClose: () -> Unit, onSuccess: (
                     }
                     style {
                         padding(10.px, 20.px); backgroundColor(FlagentTheme.Primary); color(Color.white)
-                        border(0.px); borderRadius(6.px); cursor("pointer"); fontSize(14.px)
+                        border(0.px); borderRadius(FlagentTheme.RadiusControl); cursor("pointer"); fontSize(14.px)
                         if (saving) property("opacity", "0.7")
                     }
                 }) { Text(if (saving) LocalizedStrings.saving else LocalizedStrings.save) }
@@ -402,7 +402,7 @@ private fun EditUserModal(themeMode: ThemeMode, user: AdminUserResponse, onClose
                 onInput { name = it.value }
                 placeholder(LocalizedStrings.namePlaceholder)
                 style {
-                    width(100.percent); padding(10.px, 12.px); borderRadius(6.px)
+                    width(100.percent); padding(10.px, 12.px); borderRadius(FlagentTheme.RadiusControl)
                     border(1.px, LineStyle.Solid, FlagentTheme.inputBorder(themeMode))
                     backgroundColor(FlagentTheme.inputBg(themeMode)); color(FlagentTheme.text(themeMode)); fontSize(14.px)
                 }
@@ -412,7 +412,7 @@ private fun EditUserModal(themeMode: ThemeMode, user: AdminUserResponse, onClose
                 onInput { newPassword = it.value }
                 placeholder(LocalizedStrings.newPasswordPlaceholder)
                 style {
-                    width(100.percent); padding(10.px, 12.px); marginTop(12.px); borderRadius(6.px)
+                    width(100.percent); padding(10.px, 12.px); marginTop(12.px); borderRadius(FlagentTheme.RadiusControl)
                     border(1.px, LineStyle.Solid, FlagentTheme.inputBorder(themeMode))
                     backgroundColor(FlagentTheme.inputBg(themeMode)); color(FlagentTheme.text(themeMode)); fontSize(14.px)
                 }
@@ -429,7 +429,7 @@ private fun EditUserModal(themeMode: ThemeMode, user: AdminUserResponse, onClose
                     onClick { onClose() }
                     style {
                         padding(10.px, 20.px); backgroundColor(FlagentTheme.inputBg(themeMode)); color(FlagentTheme.text(themeMode))
-                        border(1.px, LineStyle.Solid, FlagentTheme.inputBorder(themeMode)); borderRadius(6.px); cursor("pointer"); fontSize(14.px)
+                        border(1.px, LineStyle.Solid, FlagentTheme.inputBorder(themeMode)); borderRadius(FlagentTheme.RadiusControl); cursor("pointer"); fontSize(14.px)
                     }
                 }) { Text(LocalizedStrings.cancel) }
                 Button({
@@ -448,7 +448,7 @@ private fun EditUserModal(themeMode: ThemeMode, user: AdminUserResponse, onClose
                     }
                     style {
                         padding(10.px, 20.px); backgroundColor(FlagentTheme.Primary); color(Color.white)
-                        border(0.px); borderRadius(6.px); cursor("pointer"); fontSize(14.px)
+                        border(0.px); borderRadius(FlagentTheme.RadiusControl); cursor("pointer"); fontSize(14.px)
                         if (saving) property("opacity", "0.7")
                     }
                 }) { Text(if (saving) LocalizedStrings.saving else LocalizedStrings.save) }

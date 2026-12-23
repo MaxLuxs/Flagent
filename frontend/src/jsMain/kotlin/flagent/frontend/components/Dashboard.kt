@@ -426,10 +426,10 @@ fun Dashboard(tenantViewModel: TenantViewModel? = null) {
                 }
                 // Status distribution (from current flags stats)
                 val statusSlices = listOf(
-                    StatusSlice(LocalizedStrings.statusEnabledLabel, stats!!.enabledFlags, FlagentTheme.Success.toString()),
-                    StatusSlice(LocalizedStrings.statusDisabledLabel, stats!!.disabledFlags, FlagentTheme.Error.toString()),
-                    StatusSlice(LocalizedStrings.statusWithSegments, stats!!.flagsWithSegments, FlagentTheme.Primary.toString()),
-                    StatusSlice(LocalizedStrings.statusExperiments, stats!!.flagsWithVariants, FlagentTheme.Secondary.toString())
+                    StatusSlice(LocalizedStrings.statusEnabledLabel, stats!!.enabledFlags, "#10B981"),
+                    StatusSlice(LocalizedStrings.statusDisabledLabel, stats!!.disabledFlags, "#EF4444"),
+                    StatusSlice(LocalizedStrings.statusWithSegments, stats!!.flagsWithSegments, "#0EA5E9"),
+                    StatusSlice(LocalizedStrings.statusExperiments, stats!!.flagsWithVariants, "#14B8A6")
                 ).filter { it.count > 0 }
                 if (statusSlices.isNotEmpty()) {
                     Div({

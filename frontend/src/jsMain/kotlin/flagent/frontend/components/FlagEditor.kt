@@ -1721,7 +1721,7 @@ private fun VariantCard(
                         attr("disabled", "true")
                     }
                     style {
-                        padding(5.px, 10.px)
+                        padding(8.px, 12.px)
                         backgroundColor(if (saving.value || !attachmentValid.value) FlagentTheme.NeutralLighter else FlagentTheme.Success)
                         color(Color.white)
                         border {
@@ -1741,7 +1741,7 @@ private fun VariantCard(
                         attr("disabled", "true")
                     }
                     style {
-                        padding(5.px, 10.px)
+                        padding(8.px, 12.px)
                         backgroundColor(if (deleting.value) FlagentTheme.NeutralLighter else FlagentTheme.Error)
                         color(Color.white)
                         border {
@@ -1780,13 +1780,15 @@ private fun VariantCard(
                 onInput { event -> key.value = event.value }
                 style {
                     width(100.percent)
-                    padding(5.px)
+                    property("max-width", "420px")
+                    padding(8.px, 12.px)
                     border {
                         width(1.px)
                         style(LineStyle.Solid)
                         color(FlagentTheme.inputBorder(themeMode))
                     }
                     borderRadius(FlagentTheme.RadiusControl)
+                    fontSize(14.px)
                 }
             }
         }

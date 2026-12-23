@@ -197,7 +197,7 @@ fun ExperimentInsightsCard(insights: ExperimentInsightsResponse?) {
                     Span({
                         style {
                             padding(6.px, 12.px)
-                            borderRadius(6.px)
+                            borderRadius(FlagentTheme.RadiusControl)
                             backgroundColor(if (insights.isSignificant) FlagentTheme.successBg(themeMode) else FlagentTheme.warningBg(themeMode))
                             color(if (insights.isSignificant) FlagentTheme.Success else FlagentTheme.Warning)
                             fontSize(13.px)

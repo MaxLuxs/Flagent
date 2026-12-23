@@ -68,7 +68,7 @@ fun AnomalyAlertsList(flagId: Int? = null) {
                     marginTop(16.px)
                     padding(12.px)
                     backgroundColor(FlagentTheme.errorBg(themeMode))
-                    borderRadius(6.px)
+                    borderRadius(FlagentTheme.RadiusControl)
                     color(FlagentTheme.errorText(themeMode))
                     fontSize(14.px)
                 }
@@ -87,7 +87,7 @@ private fun AlertCard(alert: flagent.frontend.api.AnomalyAlertResponse, viewMode
             padding(16.px)
             border(1.px, LineStyle.Solid, getSeverityColor(alert.severity, themeMode))
             backgroundColor(getSeverityBgColor(alert.severity, themeMode))
-            borderRadius(6.px)
+            borderRadius(FlagentTheme.RadiusControl)
             marginBottom(12.px)
             opacity(if (alert.resolved) 0.6 else 1.0)
         }
@@ -169,7 +169,7 @@ private fun AlertCard(alert: flagent.frontend.api.AnomalyAlertResponse, viewMode
                         backgroundColor(FlagentTheme.Primary)
                         color(Color.white)
                         border(0.px)
-                        borderRadius(6.px)
+                        borderRadius(FlagentTheme.RadiusControl)
                         cursor("pointer")
                         fontSize(12.px)
                     }

@@ -59,7 +59,7 @@ fun SmartRolloutConfig(flagId: Int) {
                     backgroundColor(FlagentTheme.Primary)
                     color(Color.white)
                     border(0.px)
-                    borderRadius(6.px)
+                    borderRadius(FlagentTheme.RadiusControl)
                     cursor("pointer")
                     fontSize(14.px)
                 }
@@ -93,7 +93,7 @@ fun SmartRolloutConfig(flagId: Int) {
                     marginTop(16.px)
                     padding(12.px)
                     backgroundColor(FlagentTheme.errorBg(themeMode))
-                    borderRadius(6.px)
+                    borderRadius(FlagentTheme.RadiusControl)
                     color(FlagentTheme.errorText(themeMode))
                     fontSize(14.px)
                 }
@@ -111,7 +111,7 @@ private fun RolloutConfigCard(config: flagent.frontend.api.SmartRolloutConfigRes
         style {
             padding(16.px)
             border(1.px, LineStyle.Solid, FlagentTheme.cardBorder(themeMode))
-            borderRadius(6.px)
+            borderRadius(FlagentTheme.RadiusControl)
             marginBottom(12.px)
         }
     }) {
@@ -188,7 +188,7 @@ private fun RolloutConfigCard(config: flagent.frontend.api.SmartRolloutConfigRes
                 backgroundColor(FlagentTheme.Secondary)
                 color(Color.white)
                 border(0.px)
-                borderRadius(6.px)
+                borderRadius(FlagentTheme.RadiusControl)
                 cursor("pointer")
                 fontSize(12.px)
             }

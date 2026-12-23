@@ -87,7 +87,7 @@ fun MetricsDashboard(flagId: Int, initialMetricType: String? = null) {
                 style {
                     padding(10.px, 16.px)
                     border(1.px, LineStyle.Solid, FlagentTheme.Border)
-                    borderRadius(6.px)
+                    borderRadius(FlagentTheme.RadiusControl)
                     fontSize(14.px)
                 }
             }) {
@@ -121,7 +121,7 @@ fun MetricsDashboard(flagId: Int, initialMetricType: String? = null) {
                     backgroundColor(FlagentTheme.Primary)
                     color(Color.white)
                     border(0.px)
-                    borderRadius(6.px)
+                    borderRadius(FlagentTheme.RadiusControl)
                     cursor("pointer")
                     fontSize(14.px)
                 }
@@ -144,7 +144,7 @@ fun MetricsDashboard(flagId: Int, initialMetricType: String? = null) {
                     backgroundColor(FlagentTheme.Primary)
                     color(Color.white)
                     border(0.px)
-                    borderRadius(6.px)
+                    borderRadius(FlagentTheme.RadiusControl)
                     cursor("pointer")
                     fontSize(14.px)
                 }
@@ -308,7 +308,7 @@ fun MetricsDashboard(flagId: Int, initialMetricType: String? = null) {
                     marginTop(16.px)
                     padding(12.px)
                     backgroundColor(FlagentTheme.errorBg(themeMode))
-                    borderRadius(6.px)
+                    borderRadius(FlagentTheme.RadiusControl)
                     color(FlagentTheme.errorText(themeMode))
                     fontSize(14.px)
                 }
@@ -325,7 +325,7 @@ private fun MetricCard(themeMode: flagent.frontend.state.ThemeMode, label: Strin
         style {
             padding(16.px)
             backgroundColor(FlagentTheme.inputBg(themeMode))
-            borderRadius(6.px)
+            borderRadius(FlagentTheme.RadiusControl)
             border(1.px, LineStyle.Solid, FlagentTheme.inputBorder(themeMode))
         }
     }) {

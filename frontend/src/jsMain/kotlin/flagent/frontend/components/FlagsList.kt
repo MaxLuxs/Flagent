@@ -840,12 +840,11 @@ fun FlagsList() {
                 }
             }) {
                 Input(InputType.Text) {
+                    classes("flags-create-input")
                     attr("placeholder", LocalizedStrings.enterFlagDescriptionPlaceholder)
                     value(newFlagDescription.value)
                     onInput { event -> newFlagDescription.value = event.value }
                     style {
-                        flex(1)
-                        property("min-width", "180px")
                         padding(8.px, 10.px)
                         border {
                             width(1.px)
@@ -974,13 +973,10 @@ fun FlagsList() {
 
         // Search and Filter Section
         Div({
+            classes("flags-toolbar")
             style {
-                display(DisplayStyle.Flex)
-                flexWrap(FlexWrap.Wrap)
-                gap(8.px)
                 marginBottom(10.px)
-                alignItems(AlignItems.Center)
-                padding(8.px)
+                padding(10.px)
                 backgroundColor(FlagentTheme.cardBg(themeMode))
                 border {
                     width(1.px)
@@ -991,17 +987,23 @@ fun FlagsList() {
                 property("box-shadow", "0 1px 3px ${FlagentTheme.Shadow}")
             }
         }) {
+            Div({
+                classes("flags-toolbar-row")
+            }) {
+            Div({
+                classes("flags-search-wrap")
+            }) {
             Icon(
                 name = "search",
                 size = 20.px,
                 color = FlagentTheme.textLight(themeMode)
             )
             Input(InputType.Text) {
+                classes("flags-search-input")
                 attr("placeholder", LocalizedStrings.searchFlagsDetailedPlaceholder)
                 value(searchQuery.value)
                 onInput { event -> searchQuery.value = event.value }
                 style {
-                    flex(1)
                     minWidth(160.px)
                     padding(8.px, 10.px)
                     border {
@@ -1022,6 +1024,7 @@ fun FlagsList() {
                     (it.target as org.w3c.dom.HTMLElement).style.borderColor =
                         FlagentTheme.cardBorder(themeMode).toString()
                 }
+            }
             }
             Input(InputType.Text) {
                 attr("placeholder", LocalizedStrings.keyExactPlaceholder)
@@ -1077,6 +1080,10 @@ fun FlagsList() {
                 Option(value = "enabled") { Text(LocalizedStrings.enabledFlags) }
                 Option(value = "disabled") { Text(LocalizedStrings.disabledFlags) }
             }
+            }
+            Div({
+                classes("flags-toolbar-row")
+            }) {
             Span({
                 style {
                     display(DisplayStyle.Flex)
@@ -1223,6 +1230,7 @@ fun FlagsList() {
                         Text("+ ${tag.value}")
                     }
                 }
+            }
             }
         }
         P({

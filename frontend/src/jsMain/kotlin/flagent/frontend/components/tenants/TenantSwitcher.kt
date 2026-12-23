@@ -36,7 +36,7 @@ fun TenantSwitcher(viewModel: TenantViewModel) {
                 backgroundColor(Color.transparent)
                 color(Color.white)
                 border(1.px, LineStyle.Solid, Color("rgba(255, 255, 255, 0.3)"))
-                borderRadius(6.px)
+                borderRadius(FlagentTheme.RadiusControl)
                 cursor("pointer")
                 fontSize(14.px)
             }
@@ -61,7 +61,7 @@ fun TenantSwitcher(viewModel: TenantViewModel) {
                     property("right", "0")
                     backgroundColor(FlagentTheme.cardBg(themeMode))
                     property("border", "1px solid ${FlagentTheme.cardBorder(themeMode)}")
-                    borderRadius(6.px)
+                    borderRadius(FlagentTheme.RadiusControl)
                     property("backdrop-filter", "blur(12px)")
                     property("box-shadow", "0 4px 12px rgba(0, 0, 0, 0.3)")
                     minWidth(200.px)

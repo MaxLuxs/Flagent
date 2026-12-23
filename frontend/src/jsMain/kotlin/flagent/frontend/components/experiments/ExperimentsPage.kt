@@ -133,7 +133,7 @@ fun ExperimentsPage() {
                 style {
                     padding(20.px)
                     backgroundColor(FlagentTheme.Error)
-                    borderRadius(8.px)
+                    borderRadius(FlagentTheme.RadiusCard)
                     color(Color.white)
                 }
             }) {
@@ -193,12 +193,11 @@ fun ExperimentsPage() {
                 }
             }) {
                 Div({
+                    classes("toolbar-search")
                     style {
                         display(DisplayStyle.Flex)
                         alignItems(AlignItems.Center)
                         gap(8.px)
-                        flex(1)
-                        property("min-width", "200px")
                     }
                 }) {
                     Span({
@@ -212,7 +211,7 @@ fun ExperimentsPage() {
                         style {
                             flex(1)
                             padding(8.px, 12.px)
-                            borderRadius(6.px)
+                            borderRadius(FlagentTheme.RadiusControl)
                             border(1.px, LineStyle.Solid, FlagentTheme.inputBorder(themeMode))
                             backgroundColor(FlagentTheme.inputBg(themeMode))
                             color(FlagentTheme.text(themeMode))
@@ -229,7 +228,7 @@ fun ExperimentsPage() {
                         style {
                             padding(6.px, 12.px)
                             fontSize(13.px)
-                            borderRadius(6.px)
+                            borderRadius(FlagentTheme.RadiusControl)
                             border(1.px, LineStyle.Solid, if (statusFilter == filter) FlagentTheme.Primary else FlagentTheme.cardBorder(themeMode))
                             backgroundColor(if (statusFilter == filter) FlagentTheme.Primary else FlagentTheme.inputBg(themeMode))
                             color(if (statusFilter == filter) Color.white else FlagentTheme.text(themeMode))
@@ -264,7 +263,7 @@ fun ExperimentsPage() {
                     style {
                         padding(6.px, 12.px)
                         fontSize(13.px)
-                        borderRadius(6.px)
+                        borderRadius(FlagentTheme.RadiusControl)
                         border(1.px, LineStyle.Solid, if (viewCards) FlagentTheme.Primary else FlagentTheme.cardBorder(themeMode))
                         backgroundColor(if (viewCards) FlagentTheme.Primary else FlagentTheme.inputBg(themeMode))
                         color(if (viewCards) Color.white else FlagentTheme.text(themeMode))
@@ -279,7 +278,7 @@ fun ExperimentsPage() {
                     style {
                         padding(6.px, 12.px)
                         fontSize(13.px)
-                        borderRadius(6.px)
+                        borderRadius(FlagentTheme.RadiusControl)
                         border(1.px, LineStyle.Solid, if (!viewCards) FlagentTheme.Primary else FlagentTheme.cardBorder(themeMode))
                         backgroundColor(if (!viewCards) FlagentTheme.Primary else FlagentTheme.inputBg(themeMode))
                         color(if (!viewCards) Color.white else FlagentTheme.text(themeMode))
@@ -352,7 +351,7 @@ fun ExperimentsPage() {
                 Div({
                     style {
                         backgroundColor(FlagentTheme.cardBg(themeMode))
-                        borderRadius(8.px)
+                        borderRadius(FlagentTheme.RadiusCard)
                         padding(40.px)
                         property("box-shadow", FlagentTheme.ShadowCard)
                         textAlign("center")
@@ -393,7 +392,7 @@ fun ExperimentsPage() {
                                 backgroundColor(FlagentTheme.inputBg(themeMode))
                                 color(FlagentTheme.text(themeMode))
                                 border(0.px)
-                                borderRadius(6.px)
+                                borderRadius(FlagentTheme.RadiusControl)
                                 cursor("pointer")
                                 fontSize(14.px)
                             }
@@ -409,7 +408,7 @@ fun ExperimentsPage() {
                             backgroundColor(FlagentTheme.Primary)
                             color(Color.white)
                             border(0.px)
-                            borderRadius(6.px)
+                            borderRadius(FlagentTheme.RadiusControl)
                             cursor("pointer")
                             fontSize(14.px)
                         }
@@ -433,7 +432,7 @@ fun ExperimentsPage() {
                                 marginBottom(12.px)
                                 padding(12.px, 16.px)
                                 backgroundColor(FlagentTheme.inputBg(themeMode))
-                                borderRadius(8.px)
+                                borderRadius(FlagentTheme.RadiusCard)
                                 property("border-left", "4px solid ${FlagentTheme.Primary}")
                             }
                         }) {
@@ -457,7 +456,7 @@ fun ExperimentsPage() {
                             Div({
                                 style {
                                     backgroundColor(FlagentTheme.cardBg(themeMode))
-                                    borderRadius(8.px)
+                                    borderRadius(FlagentTheme.RadiusCard)
                                     overflow("hidden")
                                     property("box-shadow", "0 1px 3px ${FlagentTheme.Shadow}")
                                 }
@@ -510,7 +509,7 @@ fun ExperimentsPage() {
                                                     Span({
                                                         style {
                                                             padding(4.px, 8.px)
-                                                            borderRadius(6.px)
+                                                            borderRadius(FlagentTheme.RadiusControl)
                                                             backgroundColor(if (flag.enabled) FlagentTheme.successBg(themeMode) else FlagentTheme.inputBg(themeMode))
                                                             color(if (flag.enabled) FlagentTheme.Success else FlagentTheme.textLight(themeMode))
                                                         }
@@ -520,7 +519,7 @@ fun ExperimentsPage() {
                                                     Div({ style { display(DisplayStyle.Flex); gap(8.px); flexWrap(FlexWrap.Wrap) } }) {
                                                         if (AppConfig.Features.enableMetrics) {
                                                             Button({
-                                                                style { padding(6.px, 10.px); backgroundColor(FlagentTheme.Primary); color(Color.white); border(0.px); borderRadius(6.px); cursor("pointer"); fontSize(12.px) }
+                                                                style { padding(6.px, 10.px); backgroundColor(FlagentTheme.Primary); color(Color.white); border(0.px); borderRadius(FlagentTheme.RadiusControl); cursor("pointer"); fontSize(12.px) }
                                                                 onClick { Router.navigateTo(Route.FlagMetrics(flag.id)) }
                                                             }) {
                                                                 Icon("bar_chart", size = 14.px, color = FlagentTheme.Background)
@@ -528,7 +527,7 @@ fun ExperimentsPage() {
                                                             }
                                                         }
                                                         Button({
-                                                            style { padding(6.px, 10.px); backgroundColor(FlagentTheme.inputBg(themeMode)); color(FlagentTheme.text(themeMode)); border(1.px, LineStyle.Solid, FlagentTheme.cardBorder(themeMode)); borderRadius(6.px); cursor("pointer"); fontSize(12.px) }
+                                                            style { padding(6.px, 10.px); backgroundColor(FlagentTheme.inputBg(themeMode)); color(FlagentTheme.text(themeMode)); border(1.px, LineStyle.Solid, FlagentTheme.cardBorder(themeMode)); borderRadius(FlagentTheme.RadiusControl); cursor("pointer"); fontSize(12.px) }
                                                             onClick { Router.navigateTo(Route.FlagDetail(flag.id)) }
                                                         }) {
                                                             Icon("settings", size = 14.px)
@@ -560,7 +559,7 @@ fun ExperimentsPage() {
             Div({
                 style {
                     backgroundColor(FlagentTheme.cardBg(themeMode))
-                    borderRadius(8.px)
+                    borderRadius(FlagentTheme.RadiusCard)
                     overflow("hidden")
                     property("box-shadow", "0 1px 3px ${FlagentTheme.Shadow}")
                 }
@@ -695,7 +694,7 @@ fun ExperimentsPage() {
                                     Span({
                                         style {
                                             padding(4.px, 8.px)
-                                            borderRadius(6.px)
+                                            borderRadius(FlagentTheme.RadiusControl)
                                             backgroundColor(if (flag.enabled) FlagentTheme.successBg(themeMode) else FlagentTheme.inputBg(themeMode))
                                             color(if (flag.enabled) FlagentTheme.Success else FlagentTheme.textLight(themeMode))
                                         }
@@ -718,7 +717,7 @@ fun ExperimentsPage() {
                                                     backgroundColor(FlagentTheme.Primary)
                                                     color(Color.white)
                                                     border(0.px)
-                                                    borderRadius(6.px)
+                                                    borderRadius(FlagentTheme.RadiusControl)
                                                     cursor("pointer")
                                                     fontSize(12.px)
                                                 }
@@ -734,7 +733,7 @@ fun ExperimentsPage() {
                                                 backgroundColor(FlagentTheme.inputBg(themeMode))
                                                 color(FlagentTheme.text(themeMode))
                                                 border(1.px, LineStyle.Solid, FlagentTheme.cardBorder(themeMode))
-                                                borderRadius(6.px)
+                                                borderRadius(FlagentTheme.RadiusControl)
                                                 cursor("pointer")
                                                 fontSize(12.px)
                                             }
