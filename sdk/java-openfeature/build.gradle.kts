@@ -18,7 +18,7 @@ repositories {
 }
 
 dependencies {
-    implementation("dev.openfeature:sdk:1.15.1")
+    implementation("dev.openfeature:sdk:1.23.0")
     implementation("com.fasterxml.jackson.core:jackson-databind:2.23.1")
     testImplementation("org.junit.jupiter:junit-jupiter:6.1.3")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher:6.1.3")
