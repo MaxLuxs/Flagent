@@ -72,8 +72,8 @@ For production, use published packages. Version: see root [VERSION](https://gith
 
 ```yaml
 dependencies:
-  flagent_client: ^0.4.1
-  flagent_enhanced: ^0.4.1
+  flagent_client: ^0.5.0
+  flagent_enhanced: ^0.5.0
 ```
 
 ## License

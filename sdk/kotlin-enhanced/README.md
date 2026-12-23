@@ -28,7 +28,7 @@ repositories {
 }
 
 dependencies {
-    implementation("com.flagent:kotlin-enhanced:0.4.1")
+    implementation("com.flagent:kotlin-enhanced:0.5.0")
 }
 ```
 

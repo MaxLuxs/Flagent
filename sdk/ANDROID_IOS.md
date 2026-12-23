@@ -17,7 +17,7 @@
 
 ```kotlin
 dependencies {
-    implementation("com.flagent:kotlin-enhanced:0.4.1")
+    implementation("com.flagent:kotlin-enhanced:0.5.0")
 }
 ```
 
@@ -56,7 +56,7 @@ lifecycleScope.launch {
 SPM резолвит корневой `Package.swift`. Тег релиза: `v0.4.1`.
 
 ```swift
-.package(url: "https://github.com/MaxLuxs/Flagent.git", from: "0.4.1")
+.package(url: "https://github.com/MaxLuxs/Flagent.git", from: "0.5.0")
 ```
 
 Продукты: `FlagentClient`, `FlagentEnhanced`, `FlagentDebugUI`. Для локальной сборки можно указать путь:
