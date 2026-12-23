@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-23
+
+### Added
+- `@FeatureFlag` and a KSP processor that generates a selector for the enabled and disabled implementations
+- JVM `FlagentOfficialProvider` implements the official OpenFeature Kotlin SDK
+- Swift sample installs `FlagentCrashReporter` and reports a crash with active flag keys
+- Crash reporters send `activeFlagKeys` and the ingest key headers
+- Android and Swift CI jobs fail when sample evaluation is not HTTP 200
+
+### Changed
+- Offline bootstrap keeps the last stored snapshot when the network fetch fails, including an expired snapshot
+- Swift offline bootstrap reads the current export JSON shape, so a cached snapshot still evaluates flags
+- Kotlin SDK README states that published JVM artifacts require JDK 25
+
 ## [0.4.1] - 2026-12-23
 
 ### Added
@@ -165,7 +179,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Security
 - Added CodeQL security scanning workflow
 
-[Unreleased]: https://github.com/MaxLuxs/Flagent/compare/v0.4.1...HEAD
+[Unreleased]: https://github.com/MaxLuxs/Flagent/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/MaxLuxs/Flagent/compare/v0.4.1...v0.5.0
 [0.4.1]: https://github.com/MaxLuxs/Flagent/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/MaxLuxs/Flagent/compare/v0.2.1...v0.4.0
 [0.2.1]: https://github.com/MaxLuxs/Flagent/compare/v0.2.0...v0.2.1

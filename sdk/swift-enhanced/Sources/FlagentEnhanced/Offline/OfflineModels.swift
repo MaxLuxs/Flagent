@@ -3,7 +3,7 @@ import FlagentClient
 import AnyCodable
 
 /// Snapshot of flags for local evaluation.
-struct OfflineFlagSnapshot {
+struct OfflineFlagSnapshot: Codable {
     let flags: [Int64: OfflineLocalFlag]
     let revision: String?
     let fetchedAtMs: Int64
@@ -22,7 +22,7 @@ struct OfflineFlagSnapshot {
     }
 }
 
-struct OfflineLocalFlag {
+struct OfflineLocalFlag: Codable {
     let id: Int64
     let key: String
     let enabled: Bool
@@ -38,7 +38,7 @@ struct OfflineLocalFlag {
     }
 }
 
-struct OfflineLocalSegment {
+struct OfflineLocalSegment: Codable {
     let id: Int64
     let rank: Int
     let rolloutPercent: Int
@@ -54,7 +54,7 @@ struct OfflineLocalSegment {
     }
 }
 
-struct OfflineLocalVariant {
+struct OfflineLocalVariant: Codable {
     let id: Int64
     let key: String
     let attachment: [String: AnyCodable]?
@@ -66,7 +66,7 @@ struct OfflineLocalVariant {
     }
 }
 
-struct OfflineLocalConstraint {
+struct OfflineLocalConstraint: Codable {
     let id: Int64
     let property: String
     let operator_: String
@@ -80,7 +80,7 @@ struct OfflineLocalConstraint {
     }
 }
 
-struct OfflineLocalDistribution {
+struct OfflineLocalDistribution: Codable {
     let id: Int64
     let variantID: Int64
     let percent: Int

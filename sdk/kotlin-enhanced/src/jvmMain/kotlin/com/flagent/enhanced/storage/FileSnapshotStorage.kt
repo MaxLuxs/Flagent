@@ -41,9 +41,7 @@ internal class FileSnapshotStorage(
         try {
             if (!snapshotFile.exists()) return@withContext null
             val jsonString = snapshotFile.readText()
-            val snapshot = json.decodeFromString<FlagSnapshot>(jsonString)
-            if (snapshot.isExpired()) return@withContext null
-            snapshot
+            json.decodeFromString<FlagSnapshot>(jsonString)
         } catch (e: Exception) {
             System.err.println("Failed to load snapshot: ${e.message}")
             null

@@ -78,9 +78,9 @@ struct SnapshotFetcher {
 
     private func parseExportJSON(_ json: [String: AnyCodable]) -> [Int64: OfflineLocalFlag] {
         var flags: [Int64: OfflineLocalFlag] = [:]
-        if let flagsArray = json["flags"]?.value as? [[String: AnyCodable]] {
+        if let flagsArray = json["flags"]?.value as? [Any] {
             for flagEl in flagsArray {
-                let flagObj = flagEl
+                guard let flagObj = Self.dictionary(flagEl) else { continue }
                 guard let flagId = int64(from: flagObj["id"]) else { continue }
                 if let f = parseFlagObject(flagObj, flagId: flagId) {
                     flags[flagId] = f
@@ -89,7 +89,7 @@ struct SnapshotFetcher {
         } else {
             for (key, value) in json {
                 guard let flagId = Int64(key) else { continue }
-                guard let flagObj = (value.value as? [String: AnyCodable]) else { continue }
+                guard let flagObj = Self.dictionary(value.value) else { continue }
                 if let f = parseFlagObject(flagObj, flagId: flagId) {
                     flags[flagId] = f
                 }
@@ -98,16 +98,32 @@ struct SnapshotFetcher {
         return flags
     }
 
+    private static func dictionary(_ value: Any?) -> [String: AnyCodable]? {
+        if let typed = value as? [String: AnyCodable] { return typed }
+        if let raw = value as? [String: Any] {
+            return raw.mapValues { AnyCodable($0) }
+        }
+        return nil
+    }
+
+    private static func array(_ value: Any?) -> [Any]? {
+        if let typed = value as? [Any] { return typed }
+        if let typed = value as? [AnyCodable] { return typed.map { $0.value } }
+        return nil
+    }
+
     private func parseFlagObject(_ flagObj: [String: AnyCodable], flagId: Int64) -> OfflineLocalFlag? {
         let segments: [OfflineLocalSegment] = {
-            guard let arr = flagObj["segments"]?.value as? [[String: AnyCodable]] else { return [] }
+            guard let arr = Self.array(flagObj["segments"]?.value) else { return [] }
             return arr.compactMap { segEl in
+                guard let segEl = Self.dictionary(segEl) else { return nil }
                 let id = int64(from: segEl["id"]) ?? 0
                 let rank = int(from: segEl["rank"]) ?? 0
                 let rolloutPercent = int(from: segEl["rolloutPercent"]) ?? 100
                 let constraints: [OfflineLocalConstraint] = {
-                    guard let cArr = segEl["constraints"]?.value as? [[String: AnyCodable]] else { return [] }
-                    return cArr.compactMap { c in
+                    guard let cArr = Self.array(segEl["constraints"]?.value) else { return [] }
+                    return cArr.compactMap { raw in
+                        guard let c = Self.dictionary(raw) else { return nil }
                         guard let cid = int64(from: c["id"]),
                               let prop = c["property"]?.value as? String,
                               let val = c["value"]?.value as? String else { return nil }
@@ -116,8 +132,9 @@ struct SnapshotFetcher {
                     }
                 }()
                 let distributions: [OfflineLocalDistribution] = {
-                    guard let dArr = segEl["distributions"]?.value as? [[String: AnyCodable]] else { return [] }
-                    return dArr.compactMap { d in
+                    guard let dArr = Self.array(segEl["distributions"]?.value) else { return [] }
+                    return dArr.compactMap { raw in
+                        guard let d = Self.dictionary(raw) else { return nil }
                         guard let did = int64(from: d["id"]),
                               let vid = int64(from: d["variantId"]) ?? int64(from: d["variantID"]),
                               let pct = int(from: d["percent"]) else { return nil }
@@ -128,11 +145,12 @@ struct SnapshotFetcher {
             }
         }()
         let variants: [OfflineLocalVariant] = {
-            guard let vArr = flagObj["variants"]?.value as? [[String: AnyCodable]] else { return [] }
-            return vArr.compactMap { v in
+            guard let vArr = Self.array(flagObj["variants"]?.value) else { return [] }
+            return vArr.compactMap { raw in
+                guard let v = Self.dictionary(raw) else { return nil }
                 guard let vid = int64(from: v["id"]),
                       let key = v["key"]?.value as? String else { return nil }
-                let attachment = v["attachment"]?.value as? [String: AnyCodable]
+                let attachment = Self.dictionary(v["attachment"]?.value)
                 return OfflineLocalVariant(id: vid, key: key, attachment: attachment)
             }
         }()

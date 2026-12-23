@@ -17,7 +17,7 @@
 
 ```kotlin
 dependencies {
-    implementation("com.flagent:kotlin-enhanced:0.4.1")
+    implementation("com.flagent:kotlin-enhanced:0.5.0")
 }
 ```
 
@@ -53,10 +53,10 @@ lifecycleScope.launch {
 
 ## iOS — Swift enhanced client
 
-SPM резолвит корневой `Package.swift`. Тег релиза: `v0.4.1`.
+SPM резолвит корневой `Package.swift`. Тег релиза: `v0.5.0`.
 
 ```swift
-.package(url: "https://github.com/MaxLuxs/Flagent.git", from: "0.4.1")
+.package(url: "https://github.com/MaxLuxs/Flagent.git", from: "0.5.0")
 ```
 
 Продукты: `FlagentClient`, `FlagentEnhanced`, `FlagentDebugUI`. Для локальной сборки можно указать путь:
@@ -103,4 +103,4 @@ Task {
 
 ## Рекомендация
 
-Для приложений используйте enhanced-клиент (Kotlin `Flagent.builder()` / Swift `Flagent.builder()`), не сырой generated API. OpenFeature-подобный слой: `kotlin-openfeature`.
+Для приложений используйте enhanced-клиент (Kotlin `Flagent.builder()` / Swift `Flagent.builder()`), не сырой generated API. На JVM официальный OpenFeature provider живёт в `kotlin-openfeature`. Офлайн: после успешного bootstrap следующий запуск без сети берёт сохранённый snapshot. На Android до первого offline bootstrap вызовите `FlagentAndroid.init(context)`.

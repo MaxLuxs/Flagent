@@ -72,7 +72,7 @@ DataRecorder (async)
 ```
 
 The same `/api/v1/evaluation` endpoint is also used by the
-OpenFeature-like Kotlin Multiplatform client (`kotlin-openfeature`), which
+Kotlin OpenFeature module (`kotlin-openfeature`), which
 adapts the OpenFeature evaluation model to this HTTP API.
 
 ## Caching

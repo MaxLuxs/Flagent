@@ -215,14 +215,67 @@ final class RolloutAlgorithmTests: XCTestCase {
 @available(macOS 10.15, iOS 13.0, *)
 final class OfflineFlagentManagerTests: XCTestCase {
     func testNotBootstrappedEvaluateThrows() async {
-        let manager = OfflineFlagentManager(config: OfflineFlagentConfig(snapshotTtlMs: 60_000))
+        let manager = OfflineFlagentManager(
+            fetcher: FailingSnapshotFetcher(),
+            config: OfflineFlagentConfig(snapshotTtlMs: 60_000, enablePersistence: false)
+        )
         do {
             _ = try await manager.evaluate(flagKey: "f", entityID: "e1")
-            XCTFail("Expected notBootstrapped or network error")
+            XCTFail("Expected bootstrap to fail without a stored snapshot")
         } catch {
-            // Either notBootstrapped (no snapshot) or network error when bootstrap runs
-            XCTAssertTrue(error is OfflineFlagentError || (error as NSError).domain != "")
+            XCTAssertFalse(error is OfflineFlagentError)
         }
+    }
+
+    func testBootstrapUsesStoredSnapshotWhenFetchFails() async throws {
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("flagent-offline-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: dir) }
+
+        let config = OfflineFlagentConfig(
+            snapshotTtlMs: 1,
+            enablePersistence: true,
+            storagePath: dir.path
+        )
+        let online = OfflineFlagentManager(fetcher: StaticSnapshotFetcher(), config: config)
+        try await online.bootstrap()
+        try await Task.sleep(nanoseconds: 5_000_000)
+
+        let offline = OfflineFlagentManager(fetcher: FailingSnapshotFetcher(), config: config)
+        try await offline.bootstrap()
+        let result = try await offline.evaluate(flagKey: "offline_flag", entityID: "user123")
+        XCTAssertEqual(result.variantKey, "variant_a")
+    }
+}
+
+private struct StaticSnapshotFetcher: SnapshotFetching {
+    func fetchSnapshot() async throws -> OfflineFlagSnapshot {
+        let segment = OfflineLocalSegment(
+            id: 10,
+            rank: 1,
+            rolloutPercent: 100,
+            constraints: [],
+            distributions: [OfflineLocalDistribution(id: 100, variantID: 20, percent: 100)]
+        )
+        let flag = OfflineLocalFlag(
+            id: 1,
+            key: "offline_flag",
+            enabled: true,
+            segments: [segment],
+            variants: [OfflineLocalVariant(id: 20, key: "variant_a")]
+        )
+        return OfflineFlagSnapshot(
+            flags: [1: flag],
+            revision: "test",
+            fetchedAtMs: Int64(Date().timeIntervalSince1970 * 1000),
+            ttlMs: 1
+        )
+    }
+}
+
+private struct FailingSnapshotFetcher: SnapshotFetching {
+    func fetchSnapshot() async throws -> OfflineFlagSnapshot {
+        throw NSError(domain: "flagent", code: 1)
     }
 }
 

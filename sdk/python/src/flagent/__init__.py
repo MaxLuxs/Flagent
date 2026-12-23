@@ -22,7 +22,7 @@ from .exceptions import (
 # Re-export generated models for advanced usage
 from flagent._generated.models import Flag, EvalContext
 
-__version__ = "0.4.1"
+__version__ = "0.5.0"
 __all__ = [
     "create_client",
     "FlagentClient",

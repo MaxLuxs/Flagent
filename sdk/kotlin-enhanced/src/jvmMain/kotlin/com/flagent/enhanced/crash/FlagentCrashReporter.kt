@@ -30,7 +30,8 @@ class FlagentCrashReporter(
     private val platform: String = "jvm",
     private val appVersion: String? = null,
     private val deviceInfo: String? = null,
-    httpClient: HttpClient? = null
+    httpClient: HttpClient? = null,
+    private val activeFlagKeys: () -> List<String> = { emptyList() }
 ) {
     private val client = httpClient ?: HttpClient(CIO) {
         install(ContentNegotiation) {
@@ -52,6 +53,7 @@ class FlagentCrashReporter(
                 deviceInfo = deviceInfo,
                 breadcrumbs = null,
                 customKeys = null,
+                activeFlagKeys = activeFlagKeys().ifEmpty { null },
                 timestamp = System.currentTimeMillis()
             )
             runBlocking {
@@ -95,6 +97,7 @@ class FlagentCrashReporter(
         val deviceInfo: String? = null,
         val breadcrumbs: String? = null,
         val customKeys: String? = null,
+        val activeFlagKeys: List<String>? = null,
         val timestamp: Long
     )
 }

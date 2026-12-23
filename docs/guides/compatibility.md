@@ -143,10 +143,10 @@ Supported operators for segment constraints:
 
 4. **SDK integration** – Use Flagent SDKs (Kotlin, Java, JavaScript, Swift, Python, Go) or direct HTTP calls.
 
-5. **OpenFeature-style client** – For Kotlin Multiplatform you can use the
-   `kotlin-openfeature` module, which exposes an OpenFeature-like API and
-   internally talks to the same `/api/v1/evaluation` endpoint via the
-   generated Kotlin client.
+5. **OpenFeature client** – On the JVM, `kotlin-openfeature` provides
+   `FlagentOfficialProvider` for the official OpenFeature Kotlin SDK.
+   Other Kotlin Multiplatform targets use the same module's Flagent client
+   against `/api/v1/evaluation`.
 
 ### Example: cURL Evaluation
 
@@ -171,10 +171,10 @@ curl -X POST http://localhost:18000/api/v1/evaluation \
 ## OpenFeature and standardization
 
 Flagent is compatible with the OpenFeature model of evaluation: a provider
-interface, evaluation context, and typed flag values. The
-`kotlin-openfeature` KMP module provides an OpenFeature-like client that
-adapts requests to Flagent's `/evaluation` endpoint and maps responses into
-typed results (`boolean`, `string`, `int`, `double`, and JSON object).
+interface, evaluation context, and typed flag values. On the JVM,
+`FlagentOfficialProvider` implements the official OpenFeature Kotlin SDK
+and evaluates flags with `/evaluation`. The same module keeps a
+multiplatform client for Android, Apple, and JS targets.
 
 This makes it easier to:
 

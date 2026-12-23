@@ -27,4 +27,4 @@ boolean enabled = client.getBooleanValue(
 
 Boolean evaluation is true when Flagent returns a variant key. String, number, and object values come from `variantAttachment` when present.
 
-The Kotlin module `kotlin-openfeature` is a separate experimental facade. It does not implement the official OpenFeature SDK.
+The Kotlin module `kotlin-openfeature` provides `FlagentOfficialProvider` for the official OpenFeature Kotlin SDK on the JVM.

@@ -12,6 +12,8 @@ export interface FlagentCrashReporterConfig {
   platform?: string;
   /** Optional app version string */
   appVersion?: string;
+  /** Flag keys that were active when the crash was sent */
+  activeFlagKeys?: () => string[];
 }
 
 interface CrashPayload {
@@ -22,6 +24,7 @@ interface CrashPayload {
   deviceInfo?: string;
   breadcrumbs?: string | null;
   customKeys?: string | null;
+  activeFlagKeys?: string[];
   timestamp: number;
 }
 
@@ -30,6 +33,7 @@ export class FlagentCrashReporter {
   private readonly apiKey?: string;
   private readonly platform: string;
   private readonly appVersion?: string;
+  private readonly activeFlagKeys?: () => string[];
   private onErrorHandler?: (event: ErrorEvent) => void;
   private onRejectionHandler?: (event: PromiseRejectionEvent) => void;
 
@@ -38,6 +42,7 @@ export class FlagentCrashReporter {
     this.apiKey = config.apiKey;
     this.platform = config.platform ?? 'web';
     this.appVersion = config.appVersion;
+    this.activeFlagKeys = config.activeFlagKeys;
   }
 
   /** Install crash reporter. Call early in app startup. */
@@ -79,8 +84,13 @@ export class FlagentCrashReporter {
       timestamp: Date.now(),
       ...payload,
     };
+    const keys = this.activeFlagKeys?.() ?? [];
+    if (keys.length > 0) full.activeFlagKeys = keys;
     const headers: Record<string, string> = { 'Content-Type': 'application/json' };
-    if (this.apiKey) headers['X-API-Key'] = this.apiKey;
+    if (this.apiKey) {
+      headers['X-API-Key'] = this.apiKey;
+      headers['X-Flagent-Ingest-Key'] = this.apiKey;
+    }
     fetch(`${this.baseUrl}/api/v1/crashes`, {
       method: 'POST',
       headers,

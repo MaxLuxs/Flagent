@@ -1,101 +1,41 @@
-# Flagent Kotlin OpenFeature-like client (KMP)
+# Flagent Kotlin OpenFeature provider
 
-`kotlin-openfeature` is a Kotlin Multiplatform module that provides an
-OpenFeature-like client API on top of the existing Flagent Kotlin client
-(`:kotlin-client`). It exposes a small, typed interface for resolving flags
-and experiments while delegating network I/O and serialization to the
-generated Flagent SDK.
+`kotlin-openfeature` ships two clients:
 
-## Targets
+- JVM: `FlagentOfficialProvider` implements the official OpenFeature Kotlin SDK (`dev.openfeature.kotlin-sdk`).
+- Other Kotlin Multiplatform targets: `FlagentOpenFeatureProvider` evaluates the same Flagent `/evaluation` API through `:kotlin-client`.
 
-The module is KMP and supports:
-
-- JVM / Android
-- iOS (arm64 + simulator)
-- JavaScript (IR)
-- LinuxX64, MingwX64, MacosX64
-
-All resolution logic lives in `commonMain`; platforms only provide HTTP
-engines via `:kotlin-client`.
-
-## Dependency
-
-Gradle (Kotlin DSL), consuming from the same Maven repository as other
-Flagent artifacts:
+## JVM
 
 ```kotlin
-dependencies {
-    implementation("com.flagent:kotlin-openfeature:<version>")
-}
-```
-
-Replace `<version>` with the value from the root `VERSION` file or the latest
-release on GitHub.
-
-## Basic usage
-
-```kotlin
-import com.flagent.client.infrastructure.ApiClient
-import com.flagent.openfeature.DefaultOpenFeatureClient
-import com.flagent.openfeature.EvaluationContext
-import com.flagent.openfeature.AttributeValue
+import com.flagent.openfeature.FlagentOfficialProvider
 import com.flagent.openfeature.FlagentOpenFeatureConfig
-import com.flagent.openfeature.FlagentOpenFeatureProvider
+import dev.openfeature.kotlin.sdk.ImmutableContext
+import dev.openfeature.kotlin.sdk.OpenFeatureAPI
 
-suspend fun example() {
-    val provider = FlagentOpenFeatureProvider(
-        FlagentOpenFeatureConfig(
-            baseUrl = "http://localhost:18000/api/v1",
-            authConfig = { api: ApiClient ->
-                // Configure authentication if needed, for example:
-                // api.setApiKey("your-api-key", paramName = "X-API-Key")
-            }
-        )
-    )
-
-    val client = DefaultOpenFeatureClient(provider)
-
-    val ctx = EvaluationContext(
-        targetingKey = "user-123",
-        attributes = mapOf(
-            "country" to AttributeValue.StringValue("BY"),
-            "beta" to AttributeValue.BooleanValue(true),
-            "age" to AttributeValue.IntValue(30),
-        )
-    )
-
-    val enabled = client.getBooleanValue(
-        key = "new_checkout",
-        defaultValue = false,
-        context = ctx
-    )
-
-    val maxItems = client.getIntValue(
-        key = "cart_max_items",
-        defaultValue = 20,
-        context = ctx
-    )
-
-    val discount = client.getDoubleValue(
-        key = "discount_rate",
-        defaultValue = 0.0,
-        context = ctx
-    )
-}
+OpenFeatureAPI.setProviderAndWait(
+    FlagentOfficialProvider(FlagentOpenFeatureConfig(baseUrl = "http://localhost:18000/api/v1"))
+)
+OpenFeatureAPI.setEvaluationContextAndWait(ImmutableContext("user-123"))
+val enabled = OpenFeatureAPI.getClient().getBooleanValue("new_checkout", false)
 ```
 
-## How it works
+Boolean evaluation is true when Flagent returns a variant key. String, number, and object values come from `variantAttachment` when present.
 
-- `FlagentOpenFeatureProvider` calls the Flagent `/evaluation` endpoint via
-  the generated `EvaluationApi` from `:kotlin-client`.
-- Request context is built from `EvaluationContext` and `AttributeValue`
-  into a JSON payload understood by the backend.
-- Responses are mapped to `FlagEvaluationDetails<T>` with:
-  - `value` (or default on error),
-  - `variant` (for experiments),
-  - `reason` (`TARGETING_MATCH`, `DEFAULT`, `ERROR`, `UNKNOWN`),
-  - optional `errorCode`.
+The JVM artifacts are built for JDK 25.
 
-The goal is to provide a thin, OpenFeature-inspired facade without
-duplicating the underlying HTTP or serialization logic.
+## Kotlin Multiplatform
 
+```kotlin
+val provider = FlagentOpenFeatureProvider(
+    FlagentOpenFeatureConfig(baseUrl = "http://localhost:18000/api/v1")
+)
+val client = DefaultOpenFeatureClient(provider)
+val enabled = client.getBooleanValue(
+    key = "new_checkout",
+    defaultValue = false,
+    context = EvaluationContext(targetingKey = "user-123")
+)
+```
+
+See `samples/kotlin` for the official provider and `samples/android` for the multiplatform client.

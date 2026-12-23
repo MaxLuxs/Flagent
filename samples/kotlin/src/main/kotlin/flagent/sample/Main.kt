@@ -2,6 +2,10 @@ package flagent.sample
 
 import com.flagent.client.models.EvaluationEntity
 import com.flagent.enhanced.entry.Flagent
+import com.flagent.openfeature.FlagentOfficialProvider
+import com.flagent.openfeature.FlagentOpenFeatureConfig
+import dev.openfeature.kotlin.sdk.ImmutableContext
+import dev.openfeature.kotlin.sdk.OpenFeatureAPI
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
@@ -68,6 +72,14 @@ fun main() = runBlocking {
         batchResults.forEachIndexed { i, r ->
             println("  [${i + 1}] flagKey=${r.flagKey}, variantKey=${r.variantKey}, entityID=${r.evalContext?.entityID}")
         }
+        println()
+        println("Example 4: Official OpenFeature provider")
+        println("------------------------------------------------------------")
+        OpenFeatureAPI.setProviderAndWait(FlagentOfficialProvider(FlagentOpenFeatureConfig(baseUrl = baseUrl)))
+        OpenFeatureAPI.setEvaluationContextAndWait(ImmutableContext("user123"))
+        val openFeatureEnabled = OpenFeatureAPI.getClient().getBooleanValue("my_feature_flag", false)
+        println("  OpenFeature getBooleanValue(my_feature_flag) = $openFeatureEnabled")
+        OpenFeatureAPI.shutdown()
         println()
         println("Done. The SDK supports caching and debug logs (enableDebug = true).")
     } catch (e: Exception) {

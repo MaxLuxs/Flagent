@@ -14,7 +14,7 @@ Enhanced Kotlin client library for Flagent API with caching, management, and con
 
 ## Installation
 
-Published JVM artifacts are on GitHub Packages and need a GitHub token with `read:packages`. They are not on Maven Central yet. Use the version from the [latest release](https://github.com/MaxLuxs/Flagent/releases) (`0.4.1` at the time of writing).
+Published JVM artifacts are on GitHub Packages and need a GitHub token with `read:packages`. They are not on Maven Central yet. Use the version from the [latest release](https://github.com/MaxLuxs/Flagent/releases) (`0.5.0` at the time of writing).
 
 ```kotlin
 repositories {
@@ -28,7 +28,7 @@ repositories {
 }
 
 dependencies {
-    implementation("com.flagent:kotlin-enhanced:0.4.1")
+    implementation("com.flagent:kotlin-enhanced:0.5.0")
 }
 ```
 
@@ -55,7 +55,11 @@ if (client.isEnabled("new_feature", "user123")) {
 }
 ```
 
+JVM artifacts are built for JDK 25.
+
 ### Offline / client-side (local snapshot evaluation)
+
+Call `FlagentAndroid.init(context)` on Android before the first offline bootstrap so the snapshot is stored under the app files directory. If the next bootstrap cannot reach the server, evaluation uses that stored snapshot, including after the TTL expires.
 
 ```kotlin
 import com.flagent.enhanced.entry.Flagent

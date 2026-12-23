@@ -112,7 +112,7 @@ fun Navbar(authViewModel: AuthViewModel? = null, tenantViewModel: TenantViewMode
                         fontWeight("500")
                     }
                 }) {
-                    Text("v0.4.1")
+                    Text("v0.5.0")
                 }
             }
             Div({
