@@ -30,7 +30,7 @@ Version: see root [VERSION](https://github.com/MaxLuxs/Flagent/blob/main/VERSION
 
 Apps should use [swift-enhanced](../swift-enhanced/) (`Flagent.builder()`) rather than the generated `EvaluationAPI`.
 
-SPM resolves the root `Package.swift`. Release tags use the `v0.4.1` form.
+SPM resolves the root `Package.swift`. Release tags use the `v0.5.0` form.
 
 ```swift
 .package(url: "https://github.com/MaxLuxs/Flagent.git", from: "0.5.0")

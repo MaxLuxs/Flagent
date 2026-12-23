@@ -6,7 +6,7 @@ Enhanced Swift client library for Flagent API with caching and a unified entry p
 
 Version: see root [VERSION](https://github.com/MaxLuxs/Flagent/blob/main/VERSION) or [Releases](https://github.com/MaxLuxs/Flagent/releases).
 
-SPM resolves the root `Package.swift` (release tags are `v0.4.1`):
+SPM resolves the root `Package.swift` (release tags are `v0.5.0`):
 
 ```swift
 dependencies: [

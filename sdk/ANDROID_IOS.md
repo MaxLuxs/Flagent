@@ -53,7 +53,7 @@ lifecycleScope.launch {
 
 ## iOS — Swift enhanced client
 
-SPM резолвит корневой `Package.swift`. Тег релиза: `v0.4.1`.
+SPM резолвит корневой `Package.swift`. Тег релиза: `v0.5.0`.
 
 ```swift
 .package(url: "https://github.com/MaxLuxs/Flagent.git", from: "0.5.0")
