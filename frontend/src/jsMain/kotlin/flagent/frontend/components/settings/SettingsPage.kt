@@ -84,7 +84,7 @@ fun SettingsPage() {
                 width(200.px)
                 flexShrink(0)
                 backgroundColor(FlagentTheme.cardBg(themeMode))
-                borderRadius(8.px)
+                borderRadius(FlagentTheme.RadiusCard)
                 padding(8.px)
                 property("box-shadow", "0 1px 3px ${FlagentTheme.Shadow}")
                 property("border", "1px solid ${FlagentTheme.cardBorder(themeMode)}")
@@ -257,7 +257,7 @@ private fun SettingsTab(
             backgroundColor(if (isActive) FlagentTheme.inputBg(themeMode) else Color.transparent)
             color(if (isActive) FlagentTheme.Primary else FlagentTheme.text(themeMode))
             border(0.px)
-            borderRadius(6.px)
+            borderRadius(FlagentTheme.RadiusControl)
             cursor("pointer")
             fontSize(14.px)
             fontWeight(if (isActive) "600" else "500")
@@ -272,7 +272,7 @@ private fun SettingsTab(
         Icon(
             icon,
             size = 18.px,
-            color = if (isActive) FlagentTheme.Primary else FlagentTheme.textLight(themeMode)
+            color = if (isActive) FlagentTheme.Primary else FlagentTheme.text(themeMode)
         )
         Text(label)
     }
@@ -283,7 +283,7 @@ private fun GeneralSettings(themeMode: flagent.frontend.state.ThemeMode) {
     Div({
         style {
             backgroundColor(FlagentTheme.cardBg(themeMode))
-            borderRadius(8.px)
+            borderRadius(FlagentTheme.RadiusCard)
             padding(20.px)
             property("box-shadow", FlagentTheme.ShadowCard)
         }
@@ -467,7 +467,7 @@ private fun GeneralSettings(themeMode: flagent.frontend.state.ThemeMode) {
                         backgroundColor(FlagentTheme.Primary)
                         color(Color.white)
                         border(0.px)
-                        borderRadius(6.px)
+                        borderRadius(FlagentTheme.RadiusControl)
                         cursor("pointer")
                         fontSize(13.px)
                         display(DisplayStyle.Flex)
@@ -566,7 +566,7 @@ private fun LanguageOptionButton(
     Button({
         style {
             padding(8.px, 14.px)
-            borderRadius(999.px)
+            borderRadius(FlagentTheme.RadiusControl)
             border(
                 1.px,
                 LineStyle.Solid,
@@ -617,14 +617,15 @@ private fun SettingItem(
             Text(description)
         }
         Code({
+            classes("settings-value")
             style {
                 display(DisplayStyle.Block)
                 padding(8.px, 12.px)
                 backgroundColor(FlagentTheme.inputBg(themeMode))
                 color(FlagentTheme.text(themeMode))
-                borderRadius(4.px)
+                borderRadius(FlagentTheme.RadiusControl)
                 fontSize(13.px)
-                fontFamily("'Monaco', 'Courier New', monospace")
+                fontFamily("'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif")
             }
         }) {
             Text(value)
@@ -650,7 +651,7 @@ private fun FeatureBadge(
                     themeMode
                 )
             )
-            borderRadius(6.px)
+            borderRadius(FlagentTheme.RadiusControl)
             fontSize(13.px)
         }
     }) {
@@ -688,7 +689,7 @@ private fun SsoSettings(themeMode: flagent.frontend.state.ThemeMode) {
     Div({
         style {
             backgroundColor(FlagentTheme.cardBg(themeMode))
-            borderRadius(8.px)
+            borderRadius(FlagentTheme.RadiusCard)
             padding(20.px)
             property("box-shadow", FlagentTheme.ShadowCard)
         }
@@ -716,7 +717,7 @@ private fun SsoSettings(themeMode: flagent.frontend.state.ThemeMode) {
                 style {
                     padding(12.px)
                     backgroundColor(FlagentTheme.errorBg(themeMode))
-                    borderRadius(6.px)
+                    borderRadius(FlagentTheme.RadiusControl)
                     color(FlagentTheme.errorText(themeMode))
                     marginBottom(15.px)
                 }
@@ -749,7 +750,7 @@ private fun SsoSettings(themeMode: flagent.frontend.state.ThemeMode) {
                 style {
                     padding(20.px)
                     backgroundColor(FlagentTheme.inputBg(themeMode))
-                    borderRadius(6.px)
+                    borderRadius(FlagentTheme.RadiusControl)
                     textAlign("center")
                     color(FlagentTheme.textLight(themeMode))
                 }
@@ -762,7 +763,7 @@ private fun SsoSettings(themeMode: flagent.frontend.state.ThemeMode) {
                     style {
                         padding(12.px)
                         backgroundColor(FlagentTheme.inputBg(themeMode))
-                        borderRadius(6.px)
+                        borderRadius(FlagentTheme.RadiusControl)
                         marginBottom(10.px)
                         display(DisplayStyle.Flex)
                         justifyContent(JustifyContent.SpaceBetween)
@@ -809,7 +810,7 @@ private fun SlackSettings(themeMode: flagent.frontend.state.ThemeMode) {
     Div({
         style {
             backgroundColor(FlagentTheme.cardBg(themeMode))
-            borderRadius(8.px)
+            borderRadius(FlagentTheme.RadiusCard)
             padding(20.px)
             property("box-shadow", FlagentTheme.ShadowCard)
         }
@@ -845,7 +846,7 @@ private fun SlackSettings(themeMode: flagent.frontend.state.ThemeMode) {
                 style {
                     padding(12.px)
                     backgroundColor(FlagentTheme.errorBg(themeMode))
-                    borderRadius(6.px)
+                    borderRadius(FlagentTheme.RadiusControl)
                     color(FlagentTheme.errorText(themeMode))
                     marginBottom(15.px)
                 }
@@ -859,7 +860,7 @@ private fun SlackSettings(themeMode: flagent.frontend.state.ThemeMode) {
                     style {
                         padding(12.px)
                         backgroundColor(FlagentTheme.inputBg(themeMode))
-                        borderRadius(6.px)
+                        borderRadius(FlagentTheme.RadiusControl)
                         marginBottom(15.px)
                         display(DisplayStyle.Flex)
                         justifyContent(JustifyContent.SpaceBetween)
@@ -911,7 +912,7 @@ private fun SlackSettings(themeMode: flagent.frontend.state.ThemeMode) {
                         )
                         color(Color.white)
                         border(0.px)
-                        borderRadius(6.px)
+                        borderRadius(FlagentTheme.RadiusControl)
                         cursor(if (status.enabled && !testSending.value) "pointer" else "not-allowed")
                         fontSize(14.px)
                         fontWeight("500")
@@ -924,7 +925,7 @@ private fun SlackSettings(themeMode: flagent.frontend.state.ThemeMode) {
                         style {
                             marginTop(12.px)
                             padding(10.px)
-                            borderRadius(6.px)
+                            borderRadius(FlagentTheme.RadiusControl)
                             fontSize(14.px)
                             color(
                                 if (msg.contains("sent") || msg.contains("success")) FlagentTheme.Success else FlagentTheme.textLight(
@@ -952,7 +953,7 @@ private fun BillingSettings(themeMode: flagent.frontend.state.ThemeMode) {
     Div({
         style {
             backgroundColor(FlagentTheme.cardBg(themeMode))
-            borderRadius(8.px)
+            borderRadius(FlagentTheme.RadiusCard)
             padding(20.px)
             property("box-shadow", FlagentTheme.ShadowCard)
         }
@@ -980,7 +981,7 @@ private fun BillingSettings(themeMode: flagent.frontend.state.ThemeMode) {
                 style {
                     padding(12.px)
                     backgroundColor(FlagentTheme.errorBg(themeMode))
-                    borderRadius(6.px)
+                    borderRadius(FlagentTheme.RadiusControl)
                     color(FlagentTheme.errorText(themeMode))
                     marginBottom(15.px)
                 }
@@ -1014,7 +1015,7 @@ private fun BillingSettings(themeMode: flagent.frontend.state.ThemeMode) {
                 style {
                     padding(16.px)
                     backgroundColor(FlagentTheme.inputBg(themeMode))
-                    borderRadius(6.px)
+                    borderRadius(FlagentTheme.RadiusControl)
                     marginBottom(15.px)
                 }
             }) {
@@ -1050,7 +1051,7 @@ private fun BillingSettings(themeMode: flagent.frontend.state.ThemeMode) {
                     backgroundColor(FlagentTheme.Primary)
                     color(Color.white)
                     border(0.px)
-                    borderRadius(6.px)
+                    borderRadius(FlagentTheme.RadiusControl)
                     cursor("pointer")
                     fontSize(14.px)
                     fontWeight("500")
@@ -1064,7 +1065,7 @@ private fun BillingSettings(themeMode: flagent.frontend.state.ThemeMode) {
                 style {
                     padding(16.px)
                     backgroundColor(FlagentTheme.inputBg(themeMode))
-                    borderRadius(6.px)
+                    borderRadius(FlagentTheme.RadiusControl)
                     marginBottom(15.px)
                     color(FlagentTheme.textLight(themeMode))
                 }
@@ -1077,7 +1078,7 @@ private fun BillingSettings(themeMode: flagent.frontend.state.ThemeMode) {
                     backgroundColor(FlagentTheme.Primary)
                     color(Color.white)
                     border(0.px)
-                    borderRadius(6.px)
+                    borderRadius(FlagentTheme.RadiusControl)
                     cursor("pointer")
                     fontSize(14.px)
                     fontWeight("500")

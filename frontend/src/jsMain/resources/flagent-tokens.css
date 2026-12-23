@@ -48,7 +48,8 @@
   --flagent-radius-sm: 8px;
   --flagent-radius-md: 14px;
   --flagent-radius-lg: 24px;
-  --flagent-radius-card: 16px;
+  --flagent-radius-card: 12px;
+  --flagent-radius-control: 8px;
   --flagent-radius-pill: 999px;
   --flagent-typography-fontFamily: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
   --flagent-typography-fontFamilyMono: monospace;

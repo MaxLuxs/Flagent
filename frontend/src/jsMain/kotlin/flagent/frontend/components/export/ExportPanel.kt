@@ -49,7 +49,7 @@ fun ExportPanel() {
                 style {
                     padding(12.px)
                     backgroundColor(FlagentTheme.errorBg(themeMode))
-                    borderRadius(6.px)
+                    borderRadius(FlagentTheme.RadiusControl)
                     color(FlagentTheme.errorText(themeMode))
                     marginBottom(16.px)
                 }
@@ -206,7 +206,7 @@ private fun ExportCard(
         style {
             padding(16.px)
             border(1.px, LineStyle.Solid, FlagentTheme.cardBorder(themeMode))
-            borderRadius(6.px)
+            borderRadius(FlagentTheme.RadiusControl)
             display(DisplayStyle.Flex)
             justifyContent(JustifyContent.SpaceBetween)
             alignItems(AlignItems.Center)
@@ -252,7 +252,7 @@ private fun ExportCard(
                 backgroundColor(if (loading) FlagentTheme.NeutralLighter else FlagentTheme.Primary)
                 color(if (loading) FlagentTheme.Neutral else Color.white)
                 border(0.px)
-                borderRadius(6.px)
+                borderRadius(FlagentTheme.RadiusControl)
                 cursor(if (loading) "not-allowed" else "pointer")
                 fontSize(14.px)
                 fontWeight(500)

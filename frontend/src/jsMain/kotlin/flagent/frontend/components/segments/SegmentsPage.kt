@@ -11,6 +11,7 @@ import flagent.frontend.i18n.LocalizedStrings
 import flagent.frontend.navigation.Route
 import flagent.frontend.navigation.Router
 import flagent.frontend.state.LocalThemeMode
+import flagent.frontend.state.ThemeMode
 import flagent.frontend.theme.FlagentTheme
 import flagent.frontend.util.ErrorHandler
 import org.jetbrains.compose.web.attributes.InputType
@@ -207,7 +208,7 @@ fun SegmentsPage() {
                             backgroundColor(FlagentTheme.inputBg(themeMode))
                             color(FlagentTheme.text(themeMode))
                             border(0.px)
-                            borderRadius(6.px)
+                            borderRadius(FlagentTheme.RadiusControl)
                             cursor("pointer")
                             fontSize(14.px)
                         }
@@ -223,7 +224,7 @@ fun SegmentsPage() {
                             backgroundColor(FlagentTheme.Primary)
                             color(Color.white)
                             border(0.px)
-                            borderRadius(6.px)
+                            borderRadius(FlagentTheme.RadiusControl)
                             cursor("pointer")
                             fontSize(14.px)
                         }
@@ -244,18 +245,14 @@ fun SegmentsPage() {
                 }
             }) {
                 Div({
+                    classes("toolbar-search")
                     style {
                         display(DisplayStyle.Flex)
                         alignItems(AlignItems.Center)
                         gap(8.px)
-                        flex(1)
-                        property("min-width", "200px")
                     }
                 }) {
-                    Span({
-                        classes("material-icons")
-                        style { fontSize(20.px); color(FlagentTheme.textLight(themeMode)) }
-                    }) { Text("search") }
+                    Icon("search", size = 20.px, color = FlagentTheme.textLight(themeMode))
                     Input(InputType.Text) {
                         value(searchQuery)
                         onInput { event -> searchQuery = event.value }
@@ -263,7 +260,7 @@ fun SegmentsPage() {
                         style {
                             flex(1)
                             padding(8.px, 12.px)
-                            borderRadius(6.px)
+                            borderRadius(FlagentTheme.RadiusControl)
                             border(1.px, LineStyle.Solid, FlagentTheme.inputBorder(themeMode))
                             backgroundColor(FlagentTheme.inputBg(themeMode))
                             color(FlagentTheme.text(themeMode))
@@ -279,7 +276,7 @@ fun SegmentsPage() {
                     }
                     style {
                         padding(8.px, 12.px)
-                        borderRadius(6.px)
+                        borderRadius(FlagentTheme.RadiusControl)
                         border(1.px, LineStyle.Solid, FlagentTheme.inputBorder(themeMode))
                         backgroundColor(FlagentTheme.inputBg(themeMode))
                         color(FlagentTheme.text(themeMode))
@@ -333,93 +330,13 @@ fun SegmentsPage() {
                                 property("box-shadow", "0 1px 3px ${FlagentTheme.Shadow}")
                             }
                         }) {
-                            Table({
-                                style { width(100.percent); property("border-collapse", "collapse") }
-                            }) {
-                                Thead {
-                                    Tr({
-                                        style {
-                                            backgroundColor(FlagentTheme.inputBg(themeMode))
-                                            property("border-bottom", "1px solid ${FlagentTheme.cardBorder(themeMode)}")
-                                        }
-                                    }) {
-                                        listOf(
-                                            LocalizedStrings.flagKey,
-                                            "ID",
-                                            LocalizedStrings.description,
-                                            LocalizedStrings.rolloutPercent,
-                                            LocalizedStrings.constraints,
-                                            LocalizedStrings.action
-                                        ).forEach { h ->
-                                            Th({
-                                                style {
-                                                    padding(10.px, 12.px)
-                                                    textAlign("left")
-                                                    fontSize(12.px)
-                                                    fontWeight(600)
-                                                    color(FlagentTheme.textLight(themeMode))
-                                                    property("text-transform", "uppercase")
-                                                }
-                                            }) { Text(h) }
-                                        }
-                                    }
-                                }
-                                Tbody {
-                                    list.forEach { (segment, flag) ->
-                                        Tr({
-                                            style {
-                                                property("border-bottom", "1px solid ${FlagentTheme.cardBorder(themeMode)}")
-                                                property("transition", "background-color 0.15s")
-                                            }
-                                            onMouseEnter { (it.target as org.w3c.dom.HTMLElement).style.backgroundColor = FlagentTheme.inputBg(themeMode).toString() }
-                                            onMouseLeave { (it.target as org.w3c.dom.HTMLElement).style.backgroundColor = "transparent" }
-                                        }) {
-                                            Td({
-                                                style { padding(10.px, 12.px); fontSize(14.px); color(FlagentTheme.Primary); cursor("pointer") }
-                                                onClick { Router.navigateTo(Route.FlagDetail(flag.id)) }
-                                            }) { Text(flag.key.ifBlank { "Flag #${flag.id}" }) }
-                                            Td({ style { padding(10.px, 12.px); fontSize(14.px); color(FlagentTheme.textLight(themeMode)) } }) {
-                                                Text(segment.id.toString())
-                                            }
-                                            Td({
-                                                style {
-                                                    padding(10.px, 12.px)
-                                                    fontSize(14.px)
-                                                    property("max-width", "240px")
-                                                    property("overflow", "hidden")
-                                                    property("text-overflow", "ellipsis")
-                                                    property("white-space", "nowrap")
-                                                }
-                                            }) {
-                                                Text(segment.description?.ifBlank { "—" } ?: "—")
-                                            }
-                                            Td({ style { padding(10.px, 12.px); fontSize(14.px) } }) {
-                                                Text("${segment.rolloutPercent}%")
-                                            }
-                                            Td({ style { padding(10.px, 12.px); fontSize(14.px) } }) {
-                                                Text(segment.constraints.size.toString())
-                                            }
-                                            Td({ style { padding(10.px, 12.px) } }) {
-                                                Button({
-                                                    style {
-                                                        padding(6.px, 10.px)
-                                                        backgroundColor(FlagentTheme.inputBg(themeMode))
-                                                        color(FlagentTheme.text(themeMode))
-                                                        border(1.px, LineStyle.Solid, FlagentTheme.cardBorder(themeMode))
-                                                        borderRadius(6.px)
-                                                        cursor("pointer")
-                                                        fontSize(12.px)
-                                                    }
-                                                    onClick { Router.navigateTo(Route.FlagDetail(flag.id)) }
-                                                }) {
-                                                    Icon("settings", size = 14.px)
-                                                    Text(" ${LocalizedStrings.edit}")
-                                                }
-                                            }
-                                        }
-                                    }
-                                }
-                            }
+                            SegmentsTable(
+                                themeMode = themeMode,
+                                rows = list,
+                                sortColumn = null,
+                                sortAscending = true,
+                                onSort = null
+                            )
                         }
                     }
                 }
@@ -432,198 +349,180 @@ fun SegmentsPage() {
                         property("box-shadow", "0 1px 3px ${FlagentTheme.Shadow}")
                     }
                 }) {
-                    Table({
-                        style { width(100.percent); property("border-collapse", "collapse") }
+                    SegmentsTable(
+                        themeMode = themeMode,
+                        rows = sortedSegments,
+                        sortColumn = sortColumn,
+                        sortAscending = sortAscending,
+                        onSort = { sortBy(it) }
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun SegmentsTable(
+    themeMode: ThemeMode,
+    rows: List<SegmentWithFlag>,
+    sortColumn: String?,
+    sortAscending: Boolean,
+    onSort: ((String) -> Unit)?
+) {
+    Div({
+        classes("flagent-table-wrap")
+        style {
+            width(100.percent)
+            overflowX("auto")
+        }
+    }) {
+        Table({
+            style {
+                width(100.percent)
+                property("border-collapse", "collapse")
+                property("min-width", "760px")
+            }
+        }) {
+            Thead {
+                Tr({
+                    style {
+                        backgroundColor(FlagentTheme.inputBg(themeMode))
+                        property("border-bottom", "1px solid ${FlagentTheme.cardBorder(themeMode)}")
+                    }
+                }) {
+                    SegmentsHeaderCell(themeMode, LocalizedStrings.flagKey, "flagKey", sortColumn, sortAscending, onSort)
+                    SegmentsHeaderCell(themeMode, "ID", "id", sortColumn, sortAscending, onSort)
+                    SegmentsHeaderCell(themeMode, LocalizedStrings.description, "description", sortColumn, sortAscending, onSort)
+                    SegmentsHeaderCell(themeMode, LocalizedStrings.rolloutPercent, "rolloutPercent", sortColumn, sortAscending, onSort)
+                    SegmentsHeaderCell(themeMode, LocalizedStrings.constraints, "constraints", sortColumn, sortAscending, onSort)
+                    SegmentsHeaderCell(themeMode, LocalizedStrings.action, null, sortColumn, sortAscending, onSort)
+                }
+            }
+            Tbody {
+                rows.forEach { (segment, flag) ->
+                    Tr({
+                        style {
+                            property("border-bottom", "1px solid ${FlagentTheme.cardBorder(themeMode)}")
+                        }
                     }) {
-                        Thead {
-                            Tr({
+                        Td({
+                            style {
+                                padding(10.px, 12.px)
+                                fontSize(13.px)
+                                color(FlagentTheme.Primary)
+                                cursor("pointer")
+                                property("font-family", "'JetBrains Mono', 'SF Mono', ui-monospace, Menlo, monospace")
+                            }
+                            onClick { Router.navigateTo(Route.FlagDetail(flag.id)) }
+                        }) {
+                            Text(flag.key.ifBlank { "Flag #${flag.id}" })
+                        }
+                        Td({
+                            style {
+                                padding(10.px, 12.px)
+                                fontSize(14.px)
+                                color(FlagentTheme.textLight(themeMode))
+                            }
+                        }) {
+                            Text(segment.id.toString())
+                        }
+                        Td({
+                            style {
+                                padding(10.px, 12.px)
+                                fontSize(14.px)
+                                color(FlagentTheme.text(themeMode))
+                                property("max-width", "240px")
+                                property("overflow", "hidden")
+                                property("text-overflow", "ellipsis")
+                                property("white-space", "nowrap")
+                            }
+                        }) {
+                            Text(segment.description?.ifBlank { "—" } ?: "—")
+                        }
+                        Td({
+                            style {
+                                padding(10.px, 12.px)
+                                fontSize(14.px)
+                                color(FlagentTheme.text(themeMode))
+                            }
+                        }) {
+                            Text("${segment.rolloutPercent}%")
+                        }
+                        Td({
+                            style {
+                                padding(10.px, 12.px)
+                                fontSize(14.px)
+                                color(FlagentTheme.text(themeMode))
+                            }
+                        }) {
+                            Text(segment.constraints.size.toString())
+                        }
+                        Td({
+                            style {
+                                padding(8.px, 12.px)
+                            }
+                        }) {
+                            Button({
                                 style {
+                                    padding(6.px, 10.px)
                                     backgroundColor(FlagentTheme.inputBg(themeMode))
-                                    property("border-bottom", "1px solid ${FlagentTheme.cardBorder(themeMode)}")
+                                    color(FlagentTheme.text(themeMode))
+                                    border(1.px, LineStyle.Solid, FlagentTheme.cardBorder(themeMode))
+                                    borderRadius(FlagentTheme.RadiusControl)
+                                    cursor("pointer")
+                                    fontSize(12.px)
+                                    display(DisplayStyle.Flex)
+                                    alignItems(AlignItems.Center)
+                                    gap(4.px)
                                 }
+                                onClick { Router.navigateTo(Route.FlagDetail(flag.id)) }
                             }) {
-                                Th({
-                                    style {
-                                        padding(10.px, 12.px)
-                                        textAlign("left")
-                                        fontSize(12.px)
-                                        fontWeight(600)
-                                        color(FlagentTheme.textLight(themeMode))
-                                        property("text-transform", "uppercase")
-                                        cursor("pointer")
-                                    }
-                                    onClick { sortBy("flagKey") }
-                                }) {
-                                    Span({ style { display(DisplayStyle.Flex); alignItems(AlignItems.Center); gap(4.px) } }) {
-                                        Text(LocalizedStrings.flagKey)
-                                        if (sortColumn == "flagKey") {
-                                            Span({ style { fontSize(12.px); color(FlagentTheme.Primary) } }) {
-                                                Text(if (sortAscending) "↑" else "↓")
-                                            }
-                                        }
-                                    }
-                                }
-                                Th({
-                                    style {
-                                        padding(10.px, 12.px)
-                                        textAlign("left")
-                                        fontSize(12.px)
-                                        fontWeight(600)
-                                        color(FlagentTheme.textLight(themeMode))
-                                        property("text-transform", "uppercase")
-                                        cursor("pointer")
-                                    }
-                                    onClick { sortBy("id") }
-                                }) {
-                                    Span({ style { display(DisplayStyle.Flex); alignItems(AlignItems.Center); gap(4.px) } }) {
-                                        Text("ID")
-                                        if (sortColumn == "id") {
-                                            Span({ style { fontSize(12.px); color(FlagentTheme.Primary) } }) {
-                                                Text(if (sortAscending) "↑" else "↓")
-                                            }
-                                        }
-                                    }
-                                }
-                                Th({
-                                    style {
-                                        padding(10.px, 12.px)
-                                        textAlign("left")
-                                        fontSize(12.px)
-                                        fontWeight(600)
-                                        color(FlagentTheme.textLight(themeMode))
-                                        property("text-transform", "uppercase")
-                                        cursor("pointer")
-                                    }
-                                    onClick { sortBy("description") }
-                                }) {
-                                    Span({ style { display(DisplayStyle.Flex); alignItems(AlignItems.Center); gap(4.px) } }) {
-                                        Text(LocalizedStrings.description)
-                                        if (sortColumn == "description") {
-                                            Span({ style { fontSize(12.px); color(FlagentTheme.Primary) } }) {
-                                                Text(if (sortAscending) "↑" else "↓")
-                                            }
-                                        }
-                                    }
-                                }
-                                Th({
-                                    style {
-                                        padding(10.px, 12.px)
-                                        textAlign("left")
-                                        fontSize(12.px)
-                                        fontWeight(600)
-                                        color(FlagentTheme.textLight(themeMode))
-                                        property("text-transform", "uppercase")
-                                        cursor("pointer")
-                                    }
-                                    onClick { sortBy("rolloutPercent") }
-                                }) {
-                                    Span({ style { display(DisplayStyle.Flex); alignItems(AlignItems.Center); gap(4.px) } }) {
-                                        Text(LocalizedStrings.rolloutPercent)
-                                        if (sortColumn == "rolloutPercent") {
-                                            Span({ style { fontSize(12.px); color(FlagentTheme.Primary) } }) {
-                                                Text(if (sortAscending) "↑" else "↓")
-                                            }
-                                        }
-                                    }
-                                }
-                                Th({
-                                    style {
-                                        padding(10.px, 12.px)
-                                        textAlign("left")
-                                        fontSize(12.px)
-                                        fontWeight(600)
-                                        color(FlagentTheme.textLight(themeMode))
-                                        property("text-transform", "uppercase")
-                                        cursor("pointer")
-                                    }
-                                    onClick { sortBy("constraints") }
-                                }) {
-                                    Span({ style { display(DisplayStyle.Flex); alignItems(AlignItems.Center); gap(4.px) } }) {
-                                        Text(LocalizedStrings.constraints)
-                                        if (sortColumn == "constraints") {
-                                            Span({ style { fontSize(12.px); color(FlagentTheme.Primary) } }) {
-                                                Text(if (sortAscending) "↑" else "↓")
-                                            }
-                                        }
-                                    }
-                                }
-                                Th({
-                                    style {
-                                        padding(10.px, 12.px)
-                                        textAlign("left")
-                                        fontSize(12.px)
-                                        fontWeight(600)
-                                        color(FlagentTheme.textLight(themeMode))
-                                        property("text-transform", "uppercase")
-                                    }
-                                }) { Text(LocalizedStrings.action) }
+                                Icon("settings", size = 14.px)
+                                Text(LocalizedStrings.edit)
                             }
                         }
                     }
-                    Tbody {
-                        sortedSegments.forEach { (segment, flag) ->
-                            Tr({
-                                style {
-                                    property("border-bottom", "1px solid ${FlagentTheme.cardBorder(themeMode)}")
-                                    property("transition", "background-color 0.15s")
-                                }
-                                onMouseEnter { (it.target as org.w3c.dom.HTMLElement).style.backgroundColor = FlagentTheme.inputBg(themeMode).toString() }
-                                onMouseLeave { (it.target as org.w3c.dom.HTMLElement).style.backgroundColor = "transparent" }
-                            }) {
-                                Td({
-                                    style {
-                                        padding(10.px, 12.px)
-                                        fontSize(14.px)
-                                        color(FlagentTheme.Primary)
-                                        cursor("pointer")
-                                    }
-                                    onClick { Router.navigateTo(Route.FlagDetail(flag.id)) }
-                                }) {
-                                    Text(flag.key.ifBlank { "Flag #${flag.id}" })
-                                }
-                                Td({ style { padding(10.px, 12.px); fontSize(14.px); color(FlagentTheme.textLight(themeMode)) } }) {
-                                    Text(segment.id.toString())
-                                }
-                                Td({
-                                    style {
-                                        padding(10.px, 12.px)
-                                        fontSize(14.px)
-                                        property("max-width", "240px")
-                                        property("overflow", "hidden")
-                                        property("text-overflow", "ellipsis")
-                                        property("white-space", "nowrap")
-                                    }
-                                }) {
-                                    Text(segment.description?.ifBlank { "—" } ?: "—")
-                                }
-                                Td({ style { padding(10.px, 12.px); fontSize(14.px) } }) {
-                                    Text("${segment.rolloutPercent}%")
-                                }
-                                Td({ style { padding(10.px, 12.px); fontSize(14.px) } }) {
-                                    Text(segment.constraints.size.toString())
-                                }
-                                Td({
-                                    style { padding(10.px, 12.px) }
-                                }) {
-                                    Button({
-                                        style {
-                                            padding(6.px, 10.px)
-                                            backgroundColor(FlagentTheme.inputBg(themeMode))
-                                            color(FlagentTheme.text(themeMode))
-                                            border(1.px, LineStyle.Solid, FlagentTheme.cardBorder(themeMode))
-                                            borderRadius(6.px)
-                                            cursor("pointer")
-                                            fontSize(12.px)
-                                        }
-                                        onClick { Router.navigateTo(Route.FlagDetail(flag.id)) }
-                                    }) {
-                                        Icon("settings", size = 14.px)
-                                        Text(" ${LocalizedStrings.edit}")
-                                    }
-                                }
-                            }
-                        }
-                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun SegmentsHeaderCell(
+    themeMode: ThemeMode,
+    label: String,
+    sortKey: String?,
+    sortColumn: String?,
+    sortAscending: Boolean,
+    onSort: ((String) -> Unit)?
+) {
+    Th({
+        style {
+            padding(10.px, 12.px)
+            fontSize(12.px)
+            fontWeight(600)
+            color(FlagentTheme.textLight(themeMode))
+            property("text-transform", "uppercase")
+            textAlign("left")
+            if (sortKey != null && onSort != null) cursor("pointer")
+        }
+        if (sortKey != null && onSort != null) {
+            onClick { onSort(sortKey) }
+        }
+    }) {
+        Span({
+            style {
+                display(DisplayStyle.Flex)
+                alignItems(AlignItems.Center)
+                gap(4.px)
+            }
+        }) {
+            Text(label)
+            if (sortKey != null && sortColumn == sortKey) {
+                Span({ style { fontSize(12.px); color(FlagentTheme.Primary) } }) {
+                    Text(if (sortAscending) "↑" else "↓")
                 }
             }
         }

@@ -101,9 +101,10 @@ private fun createBarChart(
                 legend: { display: false },
                 tooltip: { callbacks: { title: function(items) { return items[0].chart.data.fullKeys[items[0].dataIndex]; } } }
             },
+            layout: { padding: { left: 4, right: 8, top: 0, bottom: 0 } },
             scales: {
                 x: { beginAtZero: true, grid: { color: '' }, ticks: { color: '' } },
-                y: { grid: { color: '' }, ticks: { color: '', autoSkip: false, font: { size: 11 } } }
+                y: { grid: { color: '' }, ticks: { color: '', autoSkip: false, font: { size: 11 } }, afterFit: function(scale) { scale.width = Math.max(scale.width, 108); } }
             }
         }
     })""")

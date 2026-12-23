@@ -224,7 +224,7 @@ private fun TopNavbar(
                         backgroundColor(Color.transparent)
                         color(Color.white)
                         border(0.px)
-                        borderRadius(FlagentTheme.RadiusPill)
+                        borderRadius(FlagentTheme.RadiusControl)
                         cursor("pointer")
                         display(DisplayStyle.Flex)
                         alignItems(AlignItems.Center)
@@ -243,11 +243,14 @@ private fun TopNavbar(
                     property("transition", "opacity 0.2s ease")
                 }
                 onClick { e -> e.preventDefault(); Router.navigateTo(Route.Home) }
-                onMouseEnter { (it.target as org.w3c.dom.HTMLElement).style.opacity = "0.9" }
-                onMouseLeave { (it.target as org.w3c.dom.HTMLElement).style.opacity = "1" }
+                onMouseEnter { (it.currentTarget as org.w3c.dom.HTMLElement).style.opacity = "0.9" }
+                onMouseLeave { (it.currentTarget as org.w3c.dom.HTMLElement).style.opacity = "1" }
             }) {
                 FlagentMark(40)
-                Span(attrs = { style { fontWeight("600"); fontSize(18.px) } }) { Text("Flagent") }
+                Span(attrs = {
+                    classes("app-nav-brand-text")
+                    style { fontWeight("600"); fontSize(18.px) }
+                }) { Text("Flagent") }
                 Span(attrs = {
                     classes("app-nav-version")
                     style {
@@ -279,7 +282,7 @@ private fun TopNavbar(
                         backgroundColor(Color.transparent)
                         color(Color("rgba(255,255,255,0.85)"))
                         border(0.px)
-                        borderRadius(FlagentTheme.RadiusPill)
+                        borderRadius(FlagentTheme.RadiusControl)
                         cursor("pointer")
                         fontSize(13.px)
                         display(DisplayStyle.Flex)
@@ -288,18 +291,21 @@ private fun TopNavbar(
                         property("transition", "all 0.2s ease")
                     }
                     onMouseEnter {
-                        val el = it.target as org.w3c.dom.HTMLElement
+                        val el = it.currentTarget as org.w3c.dom.HTMLElement
                         el.style.backgroundColor = "rgba(255,255,255,0.1)"
                         el.style.color = "white"
                     }
                     onMouseLeave {
-                        val el = it.target as org.w3c.dom.HTMLElement
+                        val el = it.currentTarget as org.w3c.dom.HTMLElement
                         el.style.backgroundColor = "transparent"
                         el.style.color = "rgba(255,255,255,0.85)"
                     }
                 }) {
-                    Icon("search", size = 18.px, color = FlagentTheme.Background)
-                    Span(attrs = { style { opacity(0.9) } }) { Text("⌘K") }
+                    Icon("search", size = 18.px)
+                    Span(attrs = {
+                        classes("app-nav-cmd-label")
+                        style { opacity(0.9) }
+                    }) { Text("⌘K") }
                 }
                 NavbarLink(AppConfig.docsUrl, "menu_book", flagent.frontend.i18n.LocalizedStrings.docs, external = true)
                 A(href = AppConfig.blogUrl, attrs = {
@@ -314,16 +320,16 @@ private fun TopNavbar(
                         alignItems(AlignItems.Center)
                         gap(6.px)
                         padding(8.px, 12.px)
-                        borderRadius(FlagentTheme.RadiusPill)
+                        borderRadius(FlagentTheme.RadiusControl)
                         property("transition", "all 0.2s ease")
                     }
                     onMouseEnter {
-                        val el = it.target as org.w3c.dom.HTMLElement
+                        val el = it.currentTarget as org.w3c.dom.HTMLElement
                         el.style.backgroundColor = "rgba(255,255,255,0.1)"
                         el.style.color = "white"
                     }
                     onMouseLeave {
-                        val el = it.target as org.w3c.dom.HTMLElement
+                        val el = it.currentTarget as org.w3c.dom.HTMLElement
                         el.style.backgroundColor = "transparent"
                         el.style.color = "rgba(255,255,255,0.85)"
                     }
@@ -336,17 +342,17 @@ private fun TopNavbar(
                         backgroundColor(Color.transparent)
                         color(Color("rgba(255,255,255,0.9)"))
                         border(0.px)
-                        borderRadius(FlagentTheme.RadiusPill)
+                        borderRadius(FlagentTheme.RadiusControl)
                         cursor("pointer")
                         fontSize(18.px)
                         display(DisplayStyle.Flex)
                         alignItems(AlignItems.Center)
                         property("transition", "all 0.2s ease")
                     }
-                    onMouseEnter { (it.target as org.w3c.dom.HTMLElement).style.backgroundColor = "rgba(255,255,255,0.1)" }
-                    onMouseLeave { (it.target as org.w3c.dom.HTMLElement).style.backgroundColor = "transparent" }
+                    onMouseEnter { (it.currentTarget as org.w3c.dom.HTMLElement).style.backgroundColor = "rgba(255,255,255,0.1)" }
+                    onMouseLeave { (it.currentTarget as org.w3c.dom.HTMLElement).style.backgroundColor = "transparent" }
                 }) {
-                    Icon(if (themeMode == ThemeMode.Dark) "light_mode" else "dark_mode", size = 20.px, color = FlagentTheme.Background)
+                    Icon(if (themeMode == ThemeMode.Dark) "light_mode" else "dark_mode", size = 20.px)
                 }
                 if ((AppConfig.requiresAuth || BackendOnboardingState.allowTenantsAndLogin) && authViewModel != null) {
                     if (authViewModel.isAuthenticated) {
@@ -378,7 +384,7 @@ private fun TopNavbar(
                                 backgroundColor(Color.transparent)
                                 color(Color.white)
                                 border(1.px, LineStyle.Solid, Color("rgba(255,255,255,0.4)"))
-                                borderRadius(FlagentTheme.RadiusPill)
+                                borderRadius(FlagentTheme.RadiusControl)
                                 cursor("pointer")
                                 fontSize(13.px)
                                 fontWeight("600")
@@ -387,12 +393,12 @@ private fun TopNavbar(
                                 property("transition", "all 0.2s ease")
                             }
                             onMouseEnter {
-                                val el = it.target as org.w3c.dom.HTMLElement
+                                val el = it.currentTarget as org.w3c.dom.HTMLElement
                                 el.style.backgroundColor = "rgba(255,255,255,0.1)"
                                 el.style.borderColor = "rgba(255,255,255,0.6)"
                             }
                             onMouseLeave {
-                                val el = it.target as org.w3c.dom.HTMLElement
+                                val el = it.currentTarget as org.w3c.dom.HTMLElement
                                 el.style.backgroundColor = "transparent"
                                 el.style.borderColor = "rgba(255,255,255,0.4)"
                             }
@@ -407,14 +413,14 @@ private fun TopNavbar(
                                 alignItems(AlignItems.Center)
                                 gap(6.px)
                                 padding(8.px, 12.px)
-                                borderRadius(FlagentTheme.RadiusPill)
+                                borderRadius(FlagentTheme.RadiusControl)
                                 property("transition", "all 0.2s ease")
                             }
                             onClick { e -> e.preventDefault(); Router.navigateTo(Route.Login) }
-                            onMouseEnter { (it.target as org.w3c.dom.HTMLElement).style.backgroundColor = "rgba(255,255,255,0.1)" }
-                            onMouseLeave { (it.target as org.w3c.dom.HTMLElement).style.backgroundColor = "transparent" }
+                            onMouseEnter { (it.currentTarget as org.w3c.dom.HTMLElement).style.backgroundColor = "rgba(255,255,255,0.1)" }
+                            onMouseLeave { (it.currentTarget as org.w3c.dom.HTMLElement).style.backgroundColor = "transparent" }
                         }) {
-                            Icon("login", size = 18.px, color = FlagentTheme.Background)
+                            Icon("login", size = 18.px)
                             Text(flagent.frontend.i18n.LocalizedStrings.loginButton)
                         }
                     }
@@ -466,8 +472,8 @@ private fun ShellFooter() {
                     textDecoration("none")
                     property("transition", "color 0.15s")
                 }
-                onMouseEnter { (it.target as org.w3c.dom.HTMLElement).style.color = FlagentTheme.Primary.toString() }
-                onMouseLeave { (it.target as org.w3c.dom.HTMLElement).style.color = linkColor }
+                onMouseEnter { (it.currentTarget as org.w3c.dom.HTMLElement).style.color = FlagentTheme.Primary.toString() }
+                onMouseLeave { (it.currentTarget as org.w3c.dom.HTMLElement).style.color = linkColor }
             }) { Text(flagent.frontend.i18n.LocalizedStrings.docs) }
             A(href = AppConfig.githubUrl, attrs = {
                 attr("target", "_blank")
@@ -477,8 +483,8 @@ private fun ShellFooter() {
                     textDecoration("none")
                     property("transition", "color 0.15s")
                 }
-                onMouseEnter { (it.target as org.w3c.dom.HTMLElement).style.color = FlagentTheme.Primary.toString() }
-                onMouseLeave { (it.target as org.w3c.dom.HTMLElement).style.color = linkColor }
+                onMouseEnter { (it.currentTarget as org.w3c.dom.HTMLElement).style.color = FlagentTheme.Primary.toString() }
+                onMouseLeave { (it.currentTarget as org.w3c.dom.HTMLElement).style.color = linkColor }
             }) { Text(flagent.frontend.i18n.LocalizedStrings.github) }
             Span(attrs = { style { color(textColor) } }) {
                 Text("© ${js("new Date().getFullYear()") as Int} Flagent")
@@ -503,21 +509,21 @@ private fun NavbarLink(url: String, icon: String, label: String, external: Boole
             alignItems(AlignItems.Center)
             gap(6.px)
             padding(8.px, 12.px)
-            borderRadius(FlagentTheme.RadiusPill)
+            borderRadius(FlagentTheme.RadiusControl)
             property("transition", "all 0.2s ease")
         }
         onMouseEnter {
-            val el = it.target as org.w3c.dom.HTMLElement
+            val el = it.currentTarget as org.w3c.dom.HTMLElement
             el.style.backgroundColor = "rgba(255,255,255,0.1)"
             el.style.color = "white"
         }
         onMouseLeave {
-            val el = it.target as org.w3c.dom.HTMLElement
+            val el = it.currentTarget as org.w3c.dom.HTMLElement
             el.style.backgroundColor = "transparent"
             el.style.color = "rgba(255,255,255,0.85)"
         }
     }) {
-        Icon(icon, size = 18.px, color = FlagentTheme.Background)
+        Icon(icon, size = 18.px)
         Text(label)
     }
 }
@@ -593,7 +599,7 @@ private fun Sidebar(
                             fontSize(10.px)
                             fontWeight("bold")
                             padding(2.px, 5.px)
-                            borderRadius(FlagentTheme.RadiusPill)
+                            borderRadius(FlagentTheme.RadiusControl)
                             minWidth(16.px)
                             textAlign("center")
                         }
@@ -694,7 +700,7 @@ private fun SidebarLink(
             gap(10.px)
             padding(10.px, if (collapsed) 0.px else 16.px)
             textDecoration("none")
-            color(if (isActive) FlagentTheme.PrimaryLight else FlagentTheme.textLight(themeMode))
+            color(if (isActive) FlagentTheme.Primary else FlagentTheme.textLight(themeMode))
             fontWeight(if (isActive) "600" else "500")
             fontSize(14.px)
             property("border-left", if (isActive) "3px solid ${FlagentTheme.Primary}" else "3px solid transparent")
@@ -702,11 +708,11 @@ private fun SidebarLink(
             property("transition", "all 0.15s")
         }
         onMouseEnter {
-            val el = it.target as org.w3c.dom.HTMLElement
-            if (!isActive) el.style.backgroundColor = "rgba(255,255,255,0.06)"
+            val el = it.currentTarget as org.w3c.dom.HTMLElement
+            if (!isActive) el.style.backgroundColor = if (themeMode == ThemeMode.Dark) "rgba(255,255,255,0.06)" else "rgba(15,23,42,0.06)"
         }
         onMouseLeave {
-            val el = it.target as org.w3c.dom.HTMLElement
+            val el = it.currentTarget as org.w3c.dom.HTMLElement
             if (!isActive) el.style.backgroundColor = "transparent"
         }
         onClick { e ->
@@ -715,7 +721,7 @@ private fun SidebarLink(
             onNavigate()
         }
     }) {
-        Icon(icon, size = 20.px, color = if (isActive) FlagentTheme.PrimaryLight else FlagentTheme.textLight(themeMode))
+        Icon(icon, size = 20.px, color = if (isActive) FlagentTheme.Primary else FlagentTheme.textLight(themeMode))
         if (!collapsed) Text(label)
     }
 }

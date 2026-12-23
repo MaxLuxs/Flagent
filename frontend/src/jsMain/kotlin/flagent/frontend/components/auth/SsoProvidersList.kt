@@ -105,7 +105,7 @@ private fun SsoProviderCard(themeMode: ThemeMode, provider: SsoProvider) {
         style {
             padding(16.px)
             border(1.px, LineStyle.Solid, FlagentTheme.cardBorder(themeMode))
-            borderRadius(6.px)
+            borderRadius(FlagentTheme.RadiusControl)
             marginBottom(12.px)
         }
     }) {

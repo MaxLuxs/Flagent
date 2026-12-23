@@ -51,7 +51,7 @@ fun AnalyticsPage() {
     var analyticsOverviewPrevious by remember { mutableStateOf<AnalyticsOverviewResponse?>(null) }
     var isLoading by remember { mutableStateOf(true) }
     var error by remember { mutableStateOf<String?>(null) }
-    var activeTab by remember { mutableStateOf("events") }
+    var activeTab by remember { mutableStateOf("overview") }
     var timeRange by remember { mutableStateOf("24h") }
     var compareWithPrevious by remember { mutableStateOf(false) }
     var flagsSearchQuery by remember { mutableStateOf("") }
@@ -226,7 +226,7 @@ fun AnalyticsPage() {
                         style {
                             padding(8.px, 14.px)
                             border(1.px, LineStyle.Solid, FlagentTheme.cardBorder(themeMode))
-                            borderRadius(6.px)
+                            borderRadius(FlagentTheme.RadiusControl)
                             cursor("pointer")
                             fontSize(13.px)
                             backgroundColor(if (timeRange == value) FlagentTheme.Primary else Color.transparent)
@@ -292,10 +292,26 @@ fun AnalyticsPage() {
                     Input(InputType.Text) {
                         value(eventsFilterPlatform)
                         onInput { eventsFilterPlatform = it.target.value }
+                        classes("analytics-filter", "analytics-filter-platform")
                         attr("placeholder", "Platform (e.g. android, ios, web)")
                         style {
                             padding(6.px, 10.px)
-                            borderRadius(6.px)
+                            borderRadius(FlagentTheme.RadiusControl)
+                            border(1.px, LineStyle.Solid, FlagentTheme.inputBorder(themeMode))
+                            backgroundColor(FlagentTheme.inputBg(themeMode))
+                            color(FlagentTheme.text(themeMode))
+                            fontSize(13.px)
+                            width(240.px)
+                        }
+                    }
+                    Input(InputType.Text) {
+                        value(eventsFilterAppVersion)
+                        onInput { eventsFilterAppVersion = it.target.value }
+                        classes("analytics-filter")
+                        attr("placeholder", "App version")
+                        style {
+                            padding(6.px, 10.px)
+                            borderRadius(FlagentTheme.RadiusControl)
                             border(1.px, LineStyle.Solid, FlagentTheme.inputBorder(themeMode))
                             backgroundColor(FlagentTheme.inputBg(themeMode))
                             color(FlagentTheme.text(themeMode))
@@ -304,31 +320,18 @@ fun AnalyticsPage() {
                         }
                     }
                     Input(InputType.Text) {
-                        value(eventsFilterAppVersion)
-                        onInput { eventsFilterAppVersion = it.target.value }
-                        attr("placeholder", "App version")
-                        style {
-                            padding(6.px, 10.px)
-                            borderRadius(6.px)
-                            border(1.px, LineStyle.Solid, FlagentTheme.inputBorder(themeMode))
-                            backgroundColor(FlagentTheme.inputBg(themeMode))
-                            color(FlagentTheme.text(themeMode))
-                            fontSize(13.px)
-                            width(120.px)
-                        }
-                    }
-                    Input(InputType.Text) {
                         value(eventsFilterEventName)
                         onInput { eventsFilterEventName = it.target.value }
+                        classes("analytics-filter")
                         attr("placeholder", "Event name")
                         style {
                             padding(6.px, 10.px)
-                            borderRadius(6.px)
+                            borderRadius(FlagentTheme.RadiusControl)
                             border(1.px, LineStyle.Solid, FlagentTheme.inputBorder(themeMode))
                             backgroundColor(FlagentTheme.inputBg(themeMode))
                             color(FlagentTheme.text(themeMode))
                             fontSize(13.px)
-                            width(160.px)
+                            width(180.px)
                         }
                     }
                 }
@@ -383,7 +386,7 @@ fun AnalyticsPage() {
                             backgroundColor(FlagentTheme.Primary)
                             color(Color.white)
                             border(0.px)
-                            borderRadius(6.px)
+                            borderRadius(FlagentTheme.RadiusControl)
                             cursor("pointer")
                             fontSize(14.px)
                         }
@@ -496,7 +499,7 @@ fun AnalyticsPage() {
                                                     padding(6.px, 10.px)
                                                     backgroundColor(FlagentTheme.Primary)
                                                     color(Color.white)
-                                                    borderRadius(6.px)
+                                                    borderRadius(FlagentTheme.RadiusControl)
                                                     fontSize(12.px)
                                                     textDecoration("none")
                                                 }
@@ -505,7 +508,7 @@ fun AnalyticsPage() {
                                                     Router.navigateTo(Route.FlagMetrics(tf.flagId))
                                                 }
                                             }) {
-                                                Icon("bar_chart", size = 14.px, color = FlagentTheme.Background)
+                                                Icon("bar_chart", size = 14.px)
                                                 Text(LocalizedStrings.viewMetrics)
                                             }
                                         }
@@ -719,7 +722,7 @@ fun AnalyticsPage() {
                             attr("placeholder", "Event name (e.g. screen_view, purchase)")
                             style {
                                 padding(8.px, 12.px)
-                                borderRadius(6.px)
+                                borderRadius(FlagentTheme.RadiusControl)
                                 border(1.px, LineStyle.Solid, FlagentTheme.inputBorder(themeMode))
                                 backgroundColor(FlagentTheme.inputBg(themeMode))
                                 color(FlagentTheme.text(themeMode))
@@ -733,7 +736,7 @@ fun AnalyticsPage() {
                                 backgroundColor(FlagentTheme.Primary)
                                 color(Color.white)
                                 border(0.px)
-                                borderRadius(6.px)
+                                borderRadius(FlagentTheme.RadiusControl)
                                 cursor("pointer")
                                 fontSize(14.px)
                             }
@@ -765,7 +768,7 @@ fun AnalyticsPage() {
                                         gap(6.px)
                                         padding(6.px, 10.px)
                                         backgroundColor(FlagentTheme.inputBg(themeMode))
-                                        borderRadius(6.px)
+                                        borderRadius(FlagentTheme.RadiusControl)
                                         fontSize(13.px)
                                         color(FlagentTheme.text(themeMode))
                                     }
@@ -806,7 +809,7 @@ fun AnalyticsPage() {
                             onInput { funnelEntityDimension = (it.target as org.w3c.dom.HTMLSelectElement).value }
                             style {
                                 padding(6.px, 10.px)
-                                borderRadius(6.px)
+                                borderRadius(FlagentTheme.RadiusControl)
                                 border(1.px, LineStyle.Solid, FlagentTheme.inputBorder(themeMode))
                                 backgroundColor(FlagentTheme.inputBg(themeMode))
                                 color(FlagentTheme.text(themeMode))
@@ -824,7 +827,7 @@ fun AnalyticsPage() {
                                 style {
                                     padding(6.px, 12.px)
                                     border(1.px, LineStyle.Solid, FlagentTheme.cardBorder(themeMode))
-                                    borderRadius(6.px)
+                                    borderRadius(FlagentTheme.RadiusControl)
                                     cursor("pointer")
                                     fontSize(13.px)
                                     backgroundColor(if (funnelTimeRange == value) FlagentTheme.Primary else Color.transparent)
@@ -841,7 +844,7 @@ fun AnalyticsPage() {
                             attr("placeholder", "Platform (optional)")
                             style {
                                 padding(6.px, 10.px)
-                                borderRadius(6.px)
+                                borderRadius(FlagentTheme.RadiusControl)
                                 border(1.px, LineStyle.Solid, FlagentTheme.inputBorder(themeMode))
                                 backgroundColor(FlagentTheme.inputBg(themeMode))
                                 color(FlagentTheme.text(themeMode))
@@ -855,7 +858,7 @@ fun AnalyticsPage() {
                             attr("placeholder", "App version (optional)")
                             style {
                                 padding(6.px, 10.px)
-                                borderRadius(6.px)
+                                borderRadius(FlagentTheme.RadiusControl)
                                 border(1.px, LineStyle.Solid, FlagentTheme.inputBorder(themeMode))
                                 backgroundColor(FlagentTheme.inputBg(themeMode))
                                 color(FlagentTheme.text(themeMode))
@@ -869,7 +872,7 @@ fun AnalyticsPage() {
                             style {
                                 padding(12.px)
                                 backgroundColor(FlagentTheme.errorBg(themeMode))
-                                borderRadius(6.px)
+                                borderRadius(FlagentTheme.RadiusControl)
                                 color(FlagentTheme.errorText(themeMode))
                                 fontSize(13.px)
                                 marginBottom(12.px)
@@ -885,7 +888,7 @@ fun AnalyticsPage() {
                             backgroundColor(FlagentTheme.Primary)
                             color(Color.white)
                             border(0.px)
-                            borderRadius(6.px)
+                            borderRadius(FlagentTheme.RadiusControl)
                             cursor("pointer")
                             fontSize(14.px)
                         }
@@ -951,7 +954,7 @@ fun AnalyticsPage() {
                                         alignItems(AlignItems.Center)
                                         padding(12.px, 16.px)
                                         backgroundColor(FlagentTheme.inputBg(themeMode))
-                                        borderRadius(6.px)
+                                        borderRadius(FlagentTheme.RadiusControl)
                                         border(1.px, LineStyle.Solid, FlagentTheme.cardBorder(themeMode))
                                     }
                                 }) {
@@ -1008,7 +1011,7 @@ fun AnalyticsPage() {
                         backgroundColor(FlagentTheme.Primary)
                         color(Color.white)
                         border(0.px)
-                        borderRadius(6.px)
+                        borderRadius(FlagentTheme.RadiusControl)
                         cursor("pointer")
                         fontSize(14.px)
                     }
@@ -1086,7 +1089,7 @@ fun AnalyticsPage() {
                             backgroundColor(FlagentTheme.inputBg(themeMode))
                             color(FlagentTheme.text(themeMode))
                             border(0.px)
-                            borderRadius(6.px)
+                            borderRadius(FlagentTheme.RadiusControl)
                             cursor("pointer")
                             fontSize(14.px)
                         }
@@ -1118,10 +1121,7 @@ fun AnalyticsPage() {
                         property("min-width", "200px")
                     }
                 }) {
-                    Span({
-                        classes("material-icons")
-                        style { fontSize(20.px); color(FlagentTheme.textLight(themeMode)) }
-                    }) { Text("search") }
+                    Icon("search", size = 20.px, color = FlagentTheme.textLight(themeMode))
                     Input(InputType.Text) {
                         value(flagsSearchQuery)
                         onInput { event -> flagsSearchQuery = event.value }
@@ -1129,7 +1129,7 @@ fun AnalyticsPage() {
                         style {
                             flex(1)
                             padding(8.px, 12.px)
-                            borderRadius(6.px)
+                            borderRadius(FlagentTheme.RadiusControl)
                             border(1.px, LineStyle.Solid, FlagentTheme.inputBorder(themeMode))
                             backgroundColor(FlagentTheme.inputBg(themeMode))
                             color(FlagentTheme.text(themeMode))
@@ -1146,7 +1146,7 @@ fun AnalyticsPage() {
                         style {
                             padding(6.px, 12.px)
                             fontSize(13.px)
-                            borderRadius(6.px)
+                            borderRadius(FlagentTheme.RadiusControl)
                             border(1.px, LineStyle.Solid, if (flagsStatusFilter == status) FlagentTheme.Primary else FlagentTheme.cardBorder(themeMode))
                             backgroundColor(if (flagsStatusFilter == status) FlagentTheme.Primary else FlagentTheme.inputBg(themeMode))
                             color(if (flagsStatusFilter == status) Color.white else FlagentTheme.text(themeMode))
@@ -1166,7 +1166,7 @@ fun AnalyticsPage() {
                             padding(6.px, 10.px)
                             backgroundColor(FlagentTheme.PrimaryLight)
                             color(FlagentTheme.PrimaryDark)
-                            borderRadius(16.px)
+                            borderRadius(FlagentTheme.RadiusControl)
                             fontSize(12.px)
                             cursor("pointer")
                         }
@@ -1184,7 +1184,7 @@ fun AnalyticsPage() {
                             backgroundColor(FlagentTheme.inputBg(themeMode))
                             color(FlagentTheme.text(themeMode))
                             border(1.px, LineStyle.Solid, FlagentTheme.cardBorder(themeMode))
-                            borderRadius(16.px)
+                            borderRadius(FlagentTheme.RadiusControl)
                             fontSize(12.px)
                             cursor("pointer")
                         }
@@ -1431,7 +1431,7 @@ fun AnalyticsPage() {
                                     Span({
                                         style {
                                             padding(4.px, 8.px)
-                                            borderRadius(6.px)
+                                            borderRadius(FlagentTheme.RadiusControl)
                                             backgroundColor(if (flag.enabled) FlagentTheme.successBg(themeMode) else FlagentTheme.inputBg(themeMode))
                                             color(if (flag.enabled) FlagentTheme.Success else FlagentTheme.textLight(themeMode))
                                         }
@@ -1481,7 +1481,7 @@ fun AnalyticsPage() {
                                                 padding(6.px, 10.px)
                                                 backgroundColor(FlagentTheme.Primary)
                                                 color(Color.white)
-                                                borderRadius(6.px)
+                                                borderRadius(FlagentTheme.RadiusControl)
                                                 fontSize(12.px)
                                                 textDecoration("none")
                                                 property("width", "fit-content")
@@ -1492,7 +1492,7 @@ fun AnalyticsPage() {
                                                 Router.navigateTo(Route.FlagMetrics(flag.id))
                                             }
                                         }) {
-                                            Icon("bar_chart", size = 14.px, color = FlagentTheme.Background)
+                                            Icon("bar_chart", size = 14.px)
                                             Text(LocalizedStrings.viewMetrics)
                                         }
                                     }
@@ -1599,7 +1599,7 @@ private fun AnalyticsExportButtons(
             style {
                 padding(8.px, 14.px)
                 border(1.px, LineStyle.Solid, FlagentTheme.cardBorder(themeMode))
-                borderRadius(6.px)
+                borderRadius(FlagentTheme.RadiusControl)
                 cursor("pointer")
                 fontSize(13.px)
                 backgroundColor(Color.transparent)
@@ -1620,7 +1620,7 @@ private fun AnalyticsExportButtons(
             style {
                 padding(8.px, 14.px)
                 border(1.px, LineStyle.Solid, FlagentTheme.cardBorder(themeMode))
-                borderRadius(6.px)
+                borderRadius(FlagentTheme.RadiusControl)
                 cursor("pointer")
                 fontSize(13.px)
                 backgroundColor(Color.transparent)
@@ -1655,7 +1655,7 @@ private fun AnalyticsEventsExportButtons(
             style {
                 padding(8.px, 14.px)
                 border(1.px, LineStyle.Solid, FlagentTheme.cardBorder(themeMode))
-                borderRadius(6.px)
+                borderRadius(FlagentTheme.RadiusControl)
                 cursor("pointer")
                 fontSize(13.px)
                 backgroundColor(Color.transparent)
@@ -1676,7 +1676,7 @@ private fun AnalyticsEventsExportButtons(
             style {
                 padding(8.px, 14.px)
                 border(1.px, LineStyle.Solid, FlagentTheme.cardBorder(themeMode))
-                borderRadius(6.px)
+                borderRadius(FlagentTheme.RadiusControl)
                 cursor("pointer")
                 fontSize(13.px)
                 backgroundColor(Color.transparent)

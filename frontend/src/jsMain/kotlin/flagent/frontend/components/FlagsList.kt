@@ -112,6 +112,11 @@ private const val SAVED_VIEWS_KEY = "flagent_saved_views"
 private fun encodeUriComponent(str: String): String = js("encodeURIComponent")(str).toString()
 private fun decodeUriComponent(str: String): String = js("decodeURIComponent")(str).toString()
 
+private fun formatConsoleTimestamp(value: String?): String {
+    if (value.isNullOrBlank()) return "—"
+    return value.replace("T", " ").substringBefore(".").substringBefore("Z")
+}
+
 private data class SavedView(
     val name: String,
     val searchQuery: String,
@@ -141,13 +146,13 @@ private fun FlagTableRow(
             property("transition", "all 0.2s")
         }
         onMouseEnter {
-            val element = it.target as org.w3c.dom.HTMLElement
+            val element = it.currentTarget as org.w3c.dom.HTMLElement
             element.style.backgroundColor = FlagentTheme.inputBg(themeMode).toString()
             element.style.setProperty("box-shadow", FlagentTheme.ShadowCard)
             element.style.transform = "translateY(-1px)"
         }
         onMouseLeave {
-            val element = it.target as org.w3c.dom.HTMLElement
+            val element = it.currentTarget as org.w3c.dom.HTMLElement
             element.style.backgroundColor =
                 if (rowIndex % 2 == 0) FlagentTheme.cardBg(themeMode).toString() else FlagentTheme.inputBg(themeMode).toString()
             element.style.setProperty("box-shadow", "none")
@@ -179,7 +184,14 @@ private fun FlagTableRow(
                 property("white-space", "normal")
             }
         }) {
-            Div({ style { fontWeight("600"); fontSize(14.px); color(FlagentTheme.Primary) } }) {
+            Div({
+                style {
+                    fontWeight("600")
+                    fontSize(13.px)
+                    color(FlagentTheme.Primary)
+                    fontFamily("'JetBrains Mono', 'SF Mono', ui-monospace, Menlo, monospace")
+                }
+            }) {
                 Text(flag.key.ifBlank { "flag_${flag.id}" }.replace("_", "_\u200B"))
             }
             if (flag.description.isNotBlank()) {
@@ -248,7 +260,7 @@ private fun FlagTableRow(
             attr("class", "flag-col-secondary")
             style { padding(8.px, 10.px); color(FlagentTheme.textLight(themeMode)); fontSize(13.px) }
         }) {
-            Text(flag.updatedAt?.split(".")?.get(0) ?: "—")
+            Text(formatConsoleTimestamp(flag.updatedAt))
         }
         Td({
             attr("class", "flag-col-status")
@@ -773,7 +785,7 @@ fun FlagsList() {
                 }
             }) {
                 Icon("insights", size = 18.px, color = FlagentTheme.textLight(themeMode))
-                Text("$effectiveTotalCount ${LocalizedStrings.featureFlags.lowercase()}")
+                Text(LocalizedStrings.featureFlagCount(effectiveTotalCount))
             }
         }
 
@@ -793,14 +805,12 @@ fun FlagsList() {
                 property("transition", "all 0.3s cubic-bezier(0.4, 0, 0.2, 1)")
             }
             onMouseEnter {
-                val element = it.target as org.w3c.dom.HTMLElement
+                val element = it.currentTarget as org.w3c.dom.HTMLElement
                 element.style.setProperty("box-shadow", "0 8px 20px rgba(0, 0, 0, 0.12)")
-                element.style.transform = "translateY(-2px)"
             }
             onMouseLeave {
-                val element = it.target as org.w3c.dom.HTMLElement
+                val element = it.currentTarget as org.w3c.dom.HTMLElement
                 element.style.setProperty("box-shadow", "0 4px 12px rgba(0, 0, 0, 0.08)")
-                element.style.transform = "translateY(0)"
             }
         }) {
             Div({
@@ -842,28 +852,27 @@ fun FlagsList() {
                 }
             }) {
                 Input(InputType.Text) {
+                    classes("flags-create-input")
                     attr("placeholder", LocalizedStrings.enterFlagDescriptionPlaceholder)
                     value(newFlagDescription.value)
                     onInput { event -> newFlagDescription.value = event.value }
                     style {
-                        flex(1)
-                        property("min-width", "180px")
                         padding(8.px, 10.px)
                         border {
                             width(1.px)
                             style(LineStyle.Solid)
                             color(FlagentTheme.cardBorder(themeMode))
                         }
-                        borderRadius(FlagentTheme.RadiusPill)
+                        borderRadius(FlagentTheme.RadiusControl)
                         fontSize(14.px)
                         property("transition", "border-color 0.2s")
                     }
                     onFocus {
-                        (it.target as org.w3c.dom.HTMLElement).style.borderColor =
+                        (it.currentTarget as org.w3c.dom.HTMLElement).style.borderColor =
                             FlagentTheme.Primary.toString()
                     }
                     onBlur {
-                        (it.target as org.w3c.dom.HTMLElement).style.borderColor =
+                        (it.currentTarget as org.w3c.dom.HTMLElement).style.borderColor =
                             FlagentTheme.cardBorder(themeMode).toString()
                     }
                 }
@@ -875,52 +884,52 @@ fun FlagsList() {
                     }
                     style {
                         padding(8.px, 12.px)
-                        backgroundColor(
-                            if (createFlagDisabled) {
-                                FlagentTheme.inputBg(themeMode)
-                            } else {
-                                FlagentTheme.Success
-                            }
-                        )
-                        color(if (createFlagDisabled) FlagentTheme.textLight(themeMode) else Color.white)
+                        backgroundColor(FlagentTheme.Primary)
+                        color(Color.white)
+                        property("opacity", if (createFlagDisabled) "0.45" else "1")
                         border {
                             width(1.px)
                             style(LineStyle.Solid)
-                            color(if (createFlagDisabled) FlagentTheme.cardBorder(themeMode) else FlagentTheme.Success)
+                            color(FlagentTheme.Primary)
                         }
-                        borderRadius(FlagentTheme.RadiusPill)
+                        borderRadius(FlagentTheme.RadiusControl)
                         cursor(if (createFlagDisabled) "not-allowed" else "pointer")
                         fontWeight("600")
                         fontSize(14.px)
+                        display(DisplayStyle.Flex)
+                        alignItems(AlignItems.Center)
+                        gap(6.px)
+                        property("white-space", "nowrap")
+                        property("flex-shrink", "0")
                         property("transition", "all 0.3s cubic-bezier(0.4, 0, 0.2, 1)")
                         property(
                             "box-shadow",
-                            if (createFlagDisabled) "none" else "0 4px 12px rgba(16, 185, 129, 0.3)"
+                            if (createFlagDisabled) "none" else "0 4px 12px rgba(14, 165, 233, 0.28)"
                         )
                     }
                     onMouseEnter {
                         if (!createFlagDisabled) {
-                            val element = it.target as org.w3c.dom.HTMLElement
+                            val element = it.currentTarget as org.w3c.dom.HTMLElement
                             element.style.transform = "translateY(-2px) scale(1.02)"
                             element.style.setProperty(
                                 "box-shadow",
-                                "0 6px 16px rgba(16, 185, 129, 0.4)"
+                                "0 6px 16px rgba(14, 165, 233, 0.4)"
                             )
                         }
                     }
                     onMouseLeave {
-                        val element = it.target as org.w3c.dom.HTMLElement
+                        val element = it.currentTarget as org.w3c.dom.HTMLElement
                         element.style.transform = "translateY(0) scale(1)"
                         element.style.setProperty(
                             "box-shadow",
-                            if (createFlagDisabled) "none" else "0 4px 12px rgba(16, 185, 129, 0.3)"
+                            if (createFlagDisabled) "none" else "0 4px 12px rgba(14, 165, 233, 0.28)"
                         )
                     }
                 }) {
                     Icon(
-                        name = if (creatingFlag.value) "hourglass_empty" else "auto_awesome",
+                        name = if (creatingFlag.value) "hourglass_empty" else "add",
                         size = 18.px,
-                        color = if (createFlagDisabled) FlagentTheme.textLight(themeMode) else Color.white
+                        color = Color.white
                     )
                     Text(if (creatingFlag.value) LocalizedStrings.creating else LocalizedStrings.createFlag)
                 }
@@ -935,23 +944,28 @@ fun FlagsList() {
                             style(LineStyle.Solid)
                             color(FlagentTheme.cardBorder(themeMode))
                         }
-                        borderRadius(FlagentTheme.RadiusPill)
+                        borderRadius(FlagentTheme.RadiusControl)
                         fontSize(14.px)
                         cursor("pointer")
+                        display(DisplayStyle.Flex)
+                        alignItems(AlignItems.Center)
+                        gap(4.px)
+                        property("white-space", "nowrap")
+                        property("flex-shrink", "0")
                         property("transition", "all 0.2s")
                     }
                     onMouseEnter {
-                        val el = it.target as org.w3c.dom.HTMLElement
+                        val el = it.currentTarget as org.w3c.dom.HTMLElement
                         el.style.borderColor = FlagentTheme.Primary.toString()
                         el.style.color = FlagentTheme.Primary.toString()
                     }
                     onMouseLeave {
-                        val el = it.target as org.w3c.dom.HTMLElement
+                        val el = it.currentTarget as org.w3c.dom.HTMLElement
                         el.style.borderColor = FlagentTheme.cardBorder(themeMode).toString()
                         el.style.color = FlagentTheme.text(themeMode).toString()
                     }
                 }) {
-                    Icon(name = "expand_more", size = 18.px, color = FlagentTheme.textLight(themeMode))
+                    Icon(name = "expand_more", size = 18.px)
                     Text(LocalizedStrings.moreOptions)
                 }
             }
@@ -971,13 +985,10 @@ fun FlagsList() {
 
         // Search and Filter Section
         Div({
+            classes("flags-toolbar")
             style {
-                display(DisplayStyle.Flex)
-                flexWrap(FlexWrap.Wrap)
-                gap(8.px)
                 marginBottom(10.px)
-                alignItems(AlignItems.Center)
-                padding(8.px)
+                padding(10.px)
                 backgroundColor(FlagentTheme.cardBg(themeMode))
                 border {
                     width(1.px)
@@ -988,17 +999,23 @@ fun FlagsList() {
                 property("box-shadow", "0 1px 3px ${FlagentTheme.Shadow}")
             }
         }) {
+            Div({
+                classes("flags-toolbar-row")
+            }) {
+            Div({
+                classes("flags-search-wrap")
+            }) {
             Icon(
                 name = "search",
                 size = 20.px,
                 color = FlagentTheme.textLight(themeMode)
             )
             Input(InputType.Text) {
+                classes("flags-search-input")
                 attr("placeholder", LocalizedStrings.searchFlagsDetailedPlaceholder)
                 value(searchQuery.value)
                 onInput { event -> searchQuery.value = event.value }
                 style {
-                    flex(1)
                     minWidth(160.px)
                     padding(8.px, 10.px)
                     border {
@@ -1006,21 +1023,23 @@ fun FlagsList() {
                         style(LineStyle.Solid)
                         color(FlagentTheme.cardBorder(themeMode))
                     }
-                    borderRadius(FlagentTheme.RadiusPill)
+                    borderRadius(FlagentTheme.RadiusControl)
                     fontSize(14.px)
                     color(FlagentTheme.text(themeMode))
                     property("transition", "border-color 0.2s")
                 }
                 onFocus {
-                    (it.target as org.w3c.dom.HTMLElement).style.borderColor =
+                    (it.currentTarget as org.w3c.dom.HTMLElement).style.borderColor =
                         FlagentTheme.Primary.toString()
                 }
                 onBlur {
-                    (it.target as org.w3c.dom.HTMLElement).style.borderColor =
+                    (it.currentTarget as org.w3c.dom.HTMLElement).style.borderColor =
                         FlagentTheme.cardBorder(themeMode).toString()
                 }
             }
+            }
             Input(InputType.Text) {
+                classes("flags-key-input")
                 attr("placeholder", LocalizedStrings.keyExactPlaceholder)
                 value(keyFilter.value)
                 onInput { event -> keyFilter.value = event.value }
@@ -1032,17 +1051,17 @@ fun FlagsList() {
                         style(LineStyle.Solid)
                         color(FlagentTheme.cardBorder(themeMode))
                     }
-                    borderRadius(FlagentTheme.RadiusPill)
+                    borderRadius(FlagentTheme.RadiusControl)
                     fontSize(14.px)
                     color(FlagentTheme.text(themeMode))
                     property("transition", "border-color 0.2s")
                 }
                 onFocus {
-                    (it.target as org.w3c.dom.HTMLElement).style.borderColor =
+                    (it.currentTarget as org.w3c.dom.HTMLElement).style.borderColor =
                         FlagentTheme.Primary.toString()
                 }
                 onBlur {
-                    (it.target as org.w3c.dom.HTMLElement).style.borderColor =
+                    (it.currentTarget as org.w3c.dom.HTMLElement).style.borderColor =
                         FlagentTheme.cardBorder(themeMode).toString()
                 }
             }
@@ -1062,7 +1081,7 @@ fun FlagsList() {
                         style(LineStyle.Solid)
                         color(FlagentTheme.cardBorder(themeMode))
                     }
-                    borderRadius(FlagentTheme.RadiusPill)
+                    borderRadius(FlagentTheme.RadiusControl)
                     fontSize(14.px)
                     backgroundColor(FlagentTheme.cardBg(themeMode))
                     color(FlagentTheme.text(themeMode))
@@ -1074,6 +1093,10 @@ fun FlagsList() {
                 Option(value = "enabled") { Text(LocalizedStrings.enabledFlags) }
                 Option(value = "disabled") { Text(LocalizedStrings.disabledFlags) }
             }
+            }
+            Div({
+                classes("flags-toolbar-row")
+            }) {
             Span({
                 style {
                     display(DisplayStyle.Flex)
@@ -1121,14 +1144,14 @@ fun FlagsList() {
                             backgroundColor(FlagentTheme.inputBg(themeMode))
                             color(FlagentTheme.text(themeMode))
                             border { width(1.px); style(LineStyle.Solid); color(FlagentTheme.cardBorder(themeMode)) }
-                            borderRadius(16.px)
+                            borderRadius(FlagentTheme.RadiusControl)
                             cursor("pointer")
                         }
                         onMouseEnter {
-                            (it.target as org.w3c.dom.HTMLElement).style.backgroundColor = FlagentTheme.cardBorder(themeMode).toString()
+                            (it.currentTarget as org.w3c.dom.HTMLElement).style.backgroundColor = FlagentTheme.cardBorder(themeMode).toString()
                         }
                         onMouseLeave {
-                            (it.target as org.w3c.dom.HTMLElement).style.backgroundColor = FlagentTheme.inputBg(themeMode).toString()
+                            (it.currentTarget as org.w3c.dom.HTMLElement).style.backgroundColor = FlagentTheme.inputBg(themeMode).toString()
                         }
                     }) {
                         Text(LocalizedStrings.clearFilters)
@@ -1153,7 +1176,7 @@ fun FlagsList() {
                                 padding(6.px, 10.px)
                                 backgroundColor(FlagentTheme.PrimaryLight)
                                 color(FlagentTheme.PrimaryDark)
-                                borderRadius(16.px)
+                                borderRadius(FlagentTheme.RadiusControl)
                                 fontSize(12.px)
                                 cursor("pointer")
                             }
@@ -1175,7 +1198,7 @@ fun FlagsList() {
                     style {
                         padding(8.px, 12.px)
                         border { width(1.px); style(LineStyle.Solid); color(FlagentTheme.cardBorder(themeMode)) }
-                        borderRadius(FlagentTheme.RadiusPill)
+                        borderRadius(FlagentTheme.RadiusControl)
                         fontSize(13.px)
                         backgroundColor(FlagentTheme.cardBg(themeMode))
                         color(FlagentTheme.text(themeMode))
@@ -1196,7 +1219,7 @@ fun FlagsList() {
                         backgroundColor(FlagentTheme.inputBg(themeMode))
                         color(FlagentTheme.text(themeMode))
                         border { width(1.px); style(LineStyle.Solid); color(FlagentTheme.cardBorder(themeMode)) }
-                        borderRadius(FlagentTheme.RadiusPill)
+                        borderRadius(FlagentTheme.RadiusControl)
                         cursor("pointer")
                         fontSize(13.px)
                     }
@@ -1211,7 +1234,7 @@ fun FlagsList() {
                             backgroundColor(FlagentTheme.inputBg(themeMode))
                             color(FlagentTheme.text(themeMode))
                             border { width(1.px); style(LineStyle.Solid); color(FlagentTheme.cardBorder(themeMode)) }
-                            borderRadius(16.px)
+                            borderRadius(FlagentTheme.RadiusControl)
                             fontSize(12.px)
                             cursor("pointer")
                         }
@@ -1220,6 +1243,7 @@ fun FlagsList() {
                         Text("+ ${tag.value}")
                     }
                 }
+            }
             }
         }
         P({
@@ -1269,7 +1293,7 @@ fun FlagsList() {
                         backgroundColor(FlagentTheme.Success)
                         color(Color.white)
                         border(0.px)
-                        borderRadius(FlagentTheme.RadiusPill)
+                        borderRadius(FlagentTheme.RadiusControl)
                         cursor("pointer")
                         fontSize(13.px)
                         fontWeight("600")
@@ -1287,7 +1311,7 @@ fun FlagsList() {
                         backgroundColor(FlagentTheme.Error)
                         color(Color.white)
                         border(0.px)
-                        borderRadius(FlagentTheme.RadiusPill)
+                        borderRadius(FlagentTheme.RadiusControl)
                         cursor("pointer")
                         fontSize(13.px)
                         fontWeight("600")
@@ -1302,7 +1326,7 @@ fun FlagsList() {
                         backgroundColor(FlagentTheme.cardBg(themeMode))
                         color(FlagentTheme.text(themeMode))
                         border(1.px, LineStyle.Solid, FlagentTheme.cardBorder(themeMode))
-                        borderRadius(FlagentTheme.RadiusPill)
+                        borderRadius(FlagentTheme.RadiusControl)
                         cursor("pointer")
                         fontSize(13.px)
                     }
@@ -1332,7 +1356,7 @@ fun FlagsList() {
                         style {
                             padding(10.px, 14.px)
                             border { width(1.px); style(LineStyle.Solid); color(FlagentTheme.cardBorder(themeMode)) }
-                            borderRadius(FlagentTheme.RadiusPill)
+                            borderRadius(FlagentTheme.RadiusControl)
                             fontSize(14.px)
                         }
                     }
@@ -1345,7 +1369,7 @@ fun FlagsList() {
                             backgroundColor(FlagentTheme.Primary)
                             color(Color.white)
                             border(0.px)
-                            borderRadius(FlagentTheme.RadiusPill)
+                            borderRadius(FlagentTheme.RadiusControl)
                             cursor("pointer")
                             fontWeight("600")
                         }
@@ -1372,7 +1396,7 @@ fun FlagsList() {
                                 backgroundColor(FlagentTheme.inputBg(themeMode))
                                 color(FlagentTheme.text(themeMode))
                                 border { width(1.px); style(LineStyle.Solid); color(FlagentTheme.cardBorder(themeMode)) }
-                                borderRadius(FlagentTheme.RadiusPill)
+                                borderRadius(FlagentTheme.RadiusControl)
                                 cursor("pointer")
                                 fontSize(13.px)
                             }
@@ -1390,7 +1414,7 @@ fun FlagsList() {
                                 backgroundColor(FlagentTheme.inputBg(themeMode))
                                 color(FlagentTheme.text(themeMode))
                                 border { width(1.px); style(LineStyle.Solid); color(FlagentTheme.cardBorder(themeMode)) }
-                                borderRadius(FlagentTheme.RadiusPill)
+                                borderRadius(FlagentTheme.RadiusControl)
                                 cursor("pointer")
                                 fontSize(13.px)
                             }
@@ -1428,7 +1452,7 @@ fun FlagsList() {
                                 backgroundColor(FlagentTheme.inputBg(themeMode))
                                 color(FlagentTheme.text(themeMode))
                                 border { width(1.px); style(LineStyle.Solid); color(FlagentTheme.cardBorder(themeMode)) }
-                                borderRadius(FlagentTheme.RadiusPill)
+                                borderRadius(FlagentTheme.RadiusControl)
                                 cursor("pointer")
                                 fontSize(13.px)
                             }
@@ -1463,7 +1487,7 @@ fun FlagsList() {
                     color(FlagentTheme.Error)
                     padding(10.px)
                     property("background-color", "rgba(239, 68, 68, 0.1)")
-                    borderRadius(FlagentTheme.RadiusPill)
+                    borderRadius(FlagentTheme.RadiusControl)
                 }
             }) {
                 Text("${LocalizedStrings.error}: $err")
@@ -1639,7 +1663,7 @@ fun FlagsList() {
                                 style {
                                     backgroundColor(FlagentTheme.inputBg(themeMode))
                                     property("border-bottom", "2px solid ${FlagentTheme.cardBorder(themeMode)}")
-                                    color(FlagentTheme.text(themeMode))
+                                    color(FlagentTheme.textLight(themeMode))
                                 }
                             }) {
                                 Th({
@@ -1648,7 +1672,7 @@ fun FlagsList() {
                                         padding(10.px, 12.px)
                                         width(40.px)
                                         textAlign("center")
-                                        color(FlagentTheme.text(themeMode))
+                                        color(FlagentTheme.textLight(themeMode))
                                     }
                                 }) {
                                     Input(InputType.Checkbox) {
@@ -1672,17 +1696,19 @@ fun FlagsList() {
                                         cursor("pointer")
                                         property("user-select", "none")
                                         fontWeight("600")
-                                        fontSize(13.px)
-                                        color(FlagentTheme.text(themeMode))
+                                        fontSize(12.px)
+                                        color(FlagentTheme.textLight(themeMode))
                                         textAlign("left")
+                                        property("text-transform", "uppercase")
+                                        property("letter-spacing", "0.04em")
                                         property("transition", "background-color 0.2s")
                                     }
                                     onMouseEnter {
-                                        (it.target as org.w3c.dom.HTMLElement).style.backgroundColor =
+                                        (it.currentTarget as org.w3c.dom.HTMLElement).style.backgroundColor =
                                             FlagentTheme.inputBg(themeMode).toString()
                                     }
                                     onMouseLeave {
-                                        (it.target as org.w3c.dom.HTMLElement).style.backgroundColor =
+                                        (it.currentTarget as org.w3c.dom.HTMLElement).style.backgroundColor =
                                             FlagentTheme.inputBg(themeMode).toString()
                                     }
                                 }) {
@@ -1696,7 +1722,7 @@ fun FlagsList() {
                                         Icon(
                                             name = "key",
                                             size = 16.px,
-                                            color = FlagentTheme.text(themeMode)
+                                            color = FlagentTheme.textLight(themeMode)
                                         )
                                         Text(LocalizedStrings.flagKey)
                                         if (sortColumn.value == "key") {
@@ -1714,17 +1740,19 @@ fun FlagsList() {
                                         cursor("pointer")
                                         property("user-select", "none")
                                         fontWeight("600")
-                                        fontSize(13.px)
-                                        color(FlagentTheme.text(themeMode))
+                                        fontSize(12.px)
+                                        color(FlagentTheme.textLight(themeMode))
                                         textAlign("left")
+                                        property("text-transform", "uppercase")
+                                        property("letter-spacing", "0.04em")
                                         property("transition", "background-color 0.2s")
                                     }
                                     onMouseEnter {
-                                        (it.target as org.w3c.dom.HTMLElement).style.backgroundColor =
+                                        (it.currentTarget as org.w3c.dom.HTMLElement).style.backgroundColor =
                                             FlagentTheme.inputBg(themeMode).toString()
                                     }
                                     onMouseLeave {
-                                        (it.target as org.w3c.dom.HTMLElement).style.backgroundColor =
+                                        (it.currentTarget as org.w3c.dom.HTMLElement).style.backgroundColor =
                                             FlagentTheme.inputBg(themeMode).toString()
                                     }
                                 }) {
@@ -1738,7 +1766,7 @@ fun FlagsList() {
                                         Icon(
                                             name = "label",
                                             size = 16.px,
-                                            color = FlagentTheme.text(themeMode)
+                                            color = FlagentTheme.textLight(themeMode)
                                         )
                                         Text(LocalizedStrings.nameLabel)
                                         if (sortColumn.value == "description") {
@@ -1753,9 +1781,11 @@ fun FlagsList() {
                                     style {
                                         padding(10.px, 12.px)
                                         fontWeight("600")
-                                        fontSize(13.px)
-                                        color(FlagentTheme.text(themeMode))
+                                        fontSize(12.px)
+                                        color(FlagentTheme.textLight(themeMode))
                                         textAlign("left")
+                                        property("text-transform", "uppercase")
+                                        property("letter-spacing", "0.04em")
                                     }
                                 }) {
                                     Span({
@@ -1768,7 +1798,7 @@ fun FlagsList() {
                                         Icon(
                                             name = "local_offer",
                                             size = 16.px,
-                                            color = FlagentTheme.text(themeMode)
+                                            color = FlagentTheme.textLight(themeMode)
                                         )
                                         Text(LocalizedStrings.tags)
                                     }
@@ -1781,17 +1811,19 @@ fun FlagsList() {
                                         cursor("pointer")
                                         property("user-select", "none")
                                         fontWeight("600")
-                                        fontSize(13.px)
-                                        color(FlagentTheme.text(themeMode))
+                                        fontSize(12.px)
+                                        color(FlagentTheme.textLight(themeMode))
                                         textAlign("left")
+                                        property("text-transform", "uppercase")
+                                        property("letter-spacing", "0.04em")
                                         property("transition", "background-color 0.2s")
                                     }
                                     onMouseEnter {
-                                        (it.target as org.w3c.dom.HTMLElement).style.backgroundColor =
+                                        (it.currentTarget as org.w3c.dom.HTMLElement).style.backgroundColor =
                                             FlagentTheme.inputBg(themeMode).toString()
                                     }
                                     onMouseLeave {
-                                        (it.target as org.w3c.dom.HTMLElement).style.backgroundColor =
+                                        (it.currentTarget as org.w3c.dom.HTMLElement).style.backgroundColor =
                                             FlagentTheme.inputBg(themeMode).toString()
                                     }
                                 }) {
@@ -1805,7 +1837,7 @@ fun FlagsList() {
                                         Icon(
                                             name = "person",
                                             size = 16.px,
-                                            color = FlagentTheme.text(themeMode)
+                                            color = FlagentTheme.textLight(themeMode)
                                         )
                                         Text(LocalizedStrings.lastUpdatedBy)
                                         if (sortColumn.value == "updatedBy") {
@@ -1828,17 +1860,19 @@ fun FlagsList() {
                                         cursor("pointer")
                                         property("user-select", "none")
                                         fontWeight("600")
-                                        fontSize(13.px)
-                                        color(FlagentTheme.text(themeMode))
+                                        fontSize(12.px)
+                                        color(FlagentTheme.textLight(themeMode))
                                         textAlign("left")
+                                        property("text-transform", "uppercase")
+                                        property("letter-spacing", "0.04em")
                                         property("transition", "background-color 0.2s")
                                     }
                                     onMouseEnter {
-                                        (it.target as org.w3c.dom.HTMLElement).style.backgroundColor =
+                                        (it.currentTarget as org.w3c.dom.HTMLElement).style.backgroundColor =
                                             FlagentTheme.inputBg(themeMode).toString()
                                     }
                                     onMouseLeave {
-                                        (it.target as org.w3c.dom.HTMLElement).style.backgroundColor =
+                                        (it.currentTarget as org.w3c.dom.HTMLElement).style.backgroundColor =
                                             FlagentTheme.inputBg(themeMode).toString()
                                     }
                                 }) {
@@ -1852,7 +1886,7 @@ fun FlagsList() {
                                         Icon(
                                             name = "schedule",
                                             size = 16.px,
-                                            color = FlagentTheme.text(themeMode)
+                                            color = FlagentTheme.textLight(themeMode)
                                         )
                                         Text(LocalizedStrings.updatedAt)
                                         if (sortColumn.value == "updatedAt") {
@@ -1873,8 +1907,10 @@ fun FlagsList() {
                                         padding(10.px, 12.px)
                                         textAlign("center")
                                         fontWeight("600")
-                                        fontSize(13.px)
-                                        color(FlagentTheme.text(themeMode))
+                                        fontSize(12.px)
+                                        color(FlagentTheme.textLight(themeMode))
+                                        property("text-transform", "uppercase")
+                                        property("letter-spacing", "0.04em")
                                     }
                                 }) {
                                     Span({
@@ -1888,7 +1924,7 @@ fun FlagsList() {
                                         Icon(
                                             name = "power_settings_new",
                                             size = 16.px,
-                                            color = FlagentTheme.text(themeMode)
+                                            color = FlagentTheme.textLight(themeMode)
                                         )
                                         Text(LocalizedStrings.status)
                                     }
@@ -1919,34 +1955,28 @@ fun FlagsList() {
                         }
                     }
                 }
-                Div({
-                    style {
-                        display(DisplayStyle.Flex)
-                        alignItems(AlignItems.Center)
-                        justifyContent(JustifyContent.SpaceBetween)
-                        padding(8.px, 10.px)
-                        border {
-                            width(1.px)
-                            style(LineStyle.Solid)
-                            color(FlagentTheme.cardBorder(themeMode))
-                        }
-                        property("border-top", "none")
-                        backgroundColor(FlagentTheme.inputBg(themeMode))
-                    }
-                }) {
-                    Span({
+                if (totalPages > 1) {
+                    Div({
                         style {
-                            fontSize(13.px)
-                            color(FlagentTheme.textLight(themeMode))
+                            display(DisplayStyle.Flex)
+                            alignItems(AlignItems.Center)
+                            justifyContent(JustifyContent.FlexEnd)
+                            padding(8.px, 10.px)
+                            border {
+                                width(1.px)
+                                style(LineStyle.Solid)
+                                color(FlagentTheme.cardBorder(themeMode))
+                            }
+                            property("border-top", "none")
+                            backgroundColor(FlagentTheme.inputBg(themeMode))
                         }
                     }) {
-                        Text("$totalItemsForPagination ${LocalizedStrings.featureFlags.lowercase()}")
+                        Pagination(
+                            currentPage = currentPage.value,
+                            totalPages = totalPages,
+                            onPageChange = { currentPage.value = it }
+                        )
                     }
-                    Pagination(
-                        currentPage = currentPage.value,
-                        totalPages = totalPages,
-                        onPageChange = { currentPage.value = it }
-                    )
                 }
             }
 
@@ -1974,13 +2004,14 @@ fun FlagsList() {
                     }
                     style {
                         padding(8.px, 12.px)
-                        backgroundColor(FlagentTheme.Neutral)
-                        color(Color.white)
+                        backgroundColor(FlagentTheme.inputBg(themeMode))
+                        color(FlagentTheme.text(themeMode))
                         border {
-                            width(0.px)
-                            style(LineStyle.None)
+                            width(1.px)
+                            style(LineStyle.Solid)
+                            color(FlagentTheme.cardBorder(themeMode))
                         }
-                        borderRadius(FlagentTheme.RadiusPill)
+                        borderRadius(FlagentTheme.RadiusControl)
                         cursor("pointer")
                         marginBottom(15.px)
                         fontWeight("600")
@@ -1991,20 +2022,18 @@ fun FlagsList() {
                         property("transition", "all 0.2s")
                     }
                     onMouseEnter {
-                        val element = it.target as org.w3c.dom.HTMLElement
-                        element.style.backgroundColor = FlagentTheme.NeutralLight.toString()
-                        element.style.setProperty("box-shadow", "0 2px 4px ${FlagentTheme.Shadow}")
+                        val element = it.currentTarget as org.w3c.dom.HTMLElement
+                        element.style.borderColor = FlagentTheme.Primary.toString()
                     }
                     onMouseLeave {
-                        val element = it.target as org.w3c.dom.HTMLElement
-                        element.style.backgroundColor = FlagentTheme.Neutral.toString()
-                        element.style.setProperty("box-shadow", "none")
+                        val element = it.currentTarget as org.w3c.dom.HTMLElement
+                        element.style.borderColor = FlagentTheme.cardBorder(themeMode).toString()
                     }
                 }) {
                     Icon(
                         name = if (showDeletedFlags.value) "expand_more" else "chevron_right",
                         size = 20.px,
-                        color = FlagentTheme.cardBg(themeMode)
+                        color = FlagentTheme.textLight(themeMode)
                     )
                     Text(if (showDeletedFlags.value) LocalizedStrings.deletedFlags else LocalizedStrings.showDeletedFlags)
                 }
@@ -2019,7 +2048,7 @@ fun FlagsList() {
                                 textAlign("center")
                                 color(FlagentTheme.textLight(themeMode))
                                 backgroundColor(FlagentTheme.inputBg(themeMode))
-                                borderRadius(FlagentTheme.RadiusPill)
+                                borderRadius(FlagentTheme.RadiusControl)
                             }
                         }) {
                             Icon(
@@ -2178,7 +2207,7 @@ fun FlagsList() {
                                                                 margin(2.px, 5.px)
                                                                 backgroundColor(FlagentTheme.Accent)
                                                                 color(Color.white)
-                                                                borderRadius(3.px)
+                                                                borderRadius(FlagentTheme.RadiusControl)
                                                                 fontSize(12.px)
                                                             }
                                                         }) {
@@ -2206,7 +2235,7 @@ fun FlagsList() {
                                                         color(FlagentTheme.cardBorder(themeMode))
                                                     }
                                                 }
-                                            }) { Text(flag.updatedAt?.split(".")?.get(0) ?: "") }
+                                            }) { Text(formatConsoleTimestamp(flag.updatedAt)) }
                                             Td({
                                                 style {
                                                     padding(14.px, 12.px)
@@ -2227,7 +2256,7 @@ fun FlagsList() {
                                                             width(0.px)
                                                             style(LineStyle.None)
                                                         }
-                                                        borderRadius(FlagentTheme.RadiusPill)
+                                                        borderRadius(FlagentTheme.RadiusControl)
                                                         cursor("pointer")
                                                         fontWeight("600")
                                                         fontSize(13.px)
@@ -2239,7 +2268,7 @@ fun FlagsList() {
                                                     }
                                                     onMouseEnter {
                                                         val element =
-                                                            it.target as org.w3c.dom.HTMLElement
+                                                            it.currentTarget as org.w3c.dom.HTMLElement
                                                         element.style.transform = "translateY(-1px)"
                                                         element.style.setProperty(
                                                             "box-shadow",
@@ -2248,7 +2277,7 @@ fun FlagsList() {
                                                     }
                                                     onMouseLeave {
                                                         val element =
-                                                            it.target as org.w3c.dom.HTMLElement
+                                                            it.currentTarget as org.w3c.dom.HTMLElement
                                                         element.style.transform = "translateY(0)"
                                                         element.style.setProperty(
                                                             "box-shadow",
@@ -2259,7 +2288,7 @@ fun FlagsList() {
                                                     Icon(
                                                         name = "restore",
                                                         size = 18.px,
-                                                        color = FlagentTheme.cardBg(themeMode)
+                                                        color = Color.white
                                                     )
                                                     Text(LocalizedStrings.restore)
                                                 }
@@ -2273,7 +2302,7 @@ fun FlagsList() {
                                                             width(0.px)
                                                             style(LineStyle.None)
                                                         }
-                                                        borderRadius(FlagentTheme.RadiusPill)
+                                                        borderRadius(FlagentTheme.RadiusControl)
                                                         cursor("pointer")
                                                         fontWeight("600")
                                                         fontSize(13.px)
@@ -2285,7 +2314,7 @@ fun FlagsList() {
                                                     }
                                                     onMouseEnter {
                                                         val element =
-                                                            it.target as org.w3c.dom.HTMLElement
+                                                            it.currentTarget as org.w3c.dom.HTMLElement
                                                         element.style.transform = "translateY(-1px)"
                                                         element.style.setProperty(
                                                             "box-shadow",
@@ -2294,7 +2323,7 @@ fun FlagsList() {
                                                     }
                                                     onMouseLeave {
                                                         val element =
-                                                            it.target as org.w3c.dom.HTMLElement
+                                                            it.currentTarget as org.w3c.dom.HTMLElement
                                                         element.style.transform = "translateY(0)"
                                                         element.style.setProperty(
                                                             "box-shadow",

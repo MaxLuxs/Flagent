@@ -168,7 +168,7 @@ private fun PlanCard(
                 backgroundColor(if (isCurrent) FlagentTheme.cardBorder(themeMode) else FlagentTheme.Primary)
                 color(if (isCurrent) FlagentTheme.textLight(themeMode) else Color.white)
                 border(0.px)
-                borderRadius(6.px)
+                borderRadius(FlagentTheme.RadiusControl)
                 cursor(if (isCurrent) "not-allowed" else "pointer")
                 fontSize(14.px)
                 fontWeight(500)

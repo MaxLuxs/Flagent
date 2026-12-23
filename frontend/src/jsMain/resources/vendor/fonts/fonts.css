@@ -109,6 +109,7 @@
   white-space: nowrap;
   word-wrap: normal;
   direction: ltr;
+  color: inherit;
   -webkit-font-feature-settings: 'liga';
   -webkit-font-smoothing: antialiased;
 }

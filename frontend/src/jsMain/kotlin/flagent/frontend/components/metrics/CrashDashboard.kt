@@ -195,7 +195,7 @@ fun CrashDashboard() {
                 style {
                     padding(8.px, 16.px)
                     border(0.px)
-                    borderRadius(6.px)
+                    borderRadius(FlagentTheme.RadiusControl)
                     cursor("pointer")
                     fontSize(14.px)
                     backgroundColor(if (activeTab == "overview") FlagentTheme.Primary else Color.transparent)
@@ -207,7 +207,7 @@ fun CrashDashboard() {
                 style {
                     padding(8.px, 16.px)
                     border(0.px)
-                    borderRadius(6.px)
+                    borderRadius(FlagentTheme.RadiusControl)
                     cursor("pointer")
                     fontSize(14.px)
                     backgroundColor(if (activeTab == "reports") FlagentTheme.Primary else Color.transparent)
@@ -225,7 +225,7 @@ fun CrashDashboard() {
                 style {
                     padding(8.px, 16.px)
                     border(0.px)
-                    borderRadius(6.px)
+                    borderRadius(FlagentTheme.RadiusControl)
                     cursor("pointer")
                     fontSize(14.px)
                     backgroundColor(if (activeTab == "flags") FlagentTheme.Primary else Color.transparent)
@@ -259,7 +259,7 @@ fun CrashDashboard() {
                         style {
                             padding(6.px, 12.px)
                             border(1.px, LineStyle.Solid, FlagentTheme.cardBorder(themeMode))
-                            borderRadius(6.px)
+                            borderRadius(FlagentTheme.RadiusControl)
                             cursor("pointer")
                             fontSize(13.px)
                             backgroundColor(if (timeRange == value) FlagentTheme.Primary else Color.transparent)
@@ -391,7 +391,7 @@ fun CrashDashboard() {
                                             alignItems(AlignItems.Center)
                                             padding(8.px, 12.px)
                                             backgroundColor(FlagentTheme.cardBg(themeMode))
-                                            borderRadius(6.px)
+                                            borderRadius(FlagentTheme.RadiusControl)
                                         }
                                     }) {
                                         Span({ style { color(FlagentTheme.text(themeMode)); fontSize(14.px) } }) {
@@ -439,7 +439,7 @@ fun CrashDashboard() {
                                             alignItems(AlignItems.Center)
                                             padding(8.px, 12.px)
                                             backgroundColor(FlagentTheme.cardBg(themeMode))
-                                            borderRadius(6.px)
+                                            borderRadius(FlagentTheme.RadiusControl)
                                         }
                                     }) {
                                         Span({ style { color(FlagentTheme.text(themeMode)); fontSize(14.px) } }) {
@@ -468,7 +468,7 @@ fun CrashDashboard() {
                     style {
                         padding(16.px)
                         backgroundColor(FlagentTheme.errorBg(themeMode))
-                        borderRadius(6.px)
+                        borderRadius(FlagentTheme.RadiusControl)
                         color(FlagentTheme.errorText(themeMode))
                         fontSize(14.px)
                         marginBottom(16.px)
@@ -499,7 +499,7 @@ fun CrashDashboard() {
                             backgroundColor(FlagentTheme.Primary)
                             color(Color.white)
                             border(0.px)
-                            borderRadius(6.px)
+                            borderRadius(FlagentTheme.RadiusControl)
                             cursor("pointer")
                             fontSize(14.px)
                         }
@@ -542,7 +542,7 @@ fun CrashDashboard() {
                                 style {
                                     marginBottom(8.px)
                                     backgroundColor(FlagentTheme.inputBg(themeMode))
-                                    borderRadius(6.px)
+                                    borderRadius(FlagentTheme.RadiusControl)
                                     border(1.px, LineStyle.Solid, FlagentTheme.cardBorder(themeMode))
                                 }
                             }) {
@@ -579,7 +579,7 @@ fun CrashDashboard() {
                                                 marginLeft(16.px)
                                                 marginBottom(8.px)
                                                 backgroundColor(FlagentTheme.cardBg(themeMode))
-                                                borderRadius(6.px)
+                                                borderRadius(FlagentTheme.RadiusControl)
                                                 border(1.px, LineStyle.Solid, FlagentTheme.cardBorder(themeMode))
                                                 cursor("pointer")
                                             }
@@ -641,7 +641,7 @@ fun CrashDashboard() {
                                 style {
                                     padding(16.px)
                                     backgroundColor(FlagentTheme.inputBg(themeMode))
-                                    borderRadius(6.px)
+                                    borderRadius(FlagentTheme.RadiusControl)
                                     border(1.px, LineStyle.Solid, FlagentTheme.cardBorder(themeMode))
                                     cursor("pointer")
                                 }
@@ -727,7 +727,7 @@ fun CrashDashboard() {
                             justifyContent(JustifyContent.SpaceBetween)
                             padding(16.px)
                             backgroundColor(FlagentTheme.inputBg(themeMode))
-                            borderRadius(6.px)
+                            borderRadius(FlagentTheme.RadiusControl)
                             border(1.px, LineStyle.Solid, FlagentTheme.cardBorder(themeMode))
                             textDecoration("none")
                             color(FlagentTheme.text(themeMode))
@@ -808,7 +808,7 @@ private fun CrashActiveFlagsSection(
                             gap(6.px)
                             padding(6.px, 10.px)
                             backgroundColor(FlagentTheme.inputBg(themeMode))
-                            borderRadius(6.px)
+                            borderRadius(FlagentTheme.RadiusControl)
                             border(1.px, LineStyle.Solid, FlagentTheme.cardBorder(themeMode))
                         }
                     }) {
@@ -852,7 +852,7 @@ private fun CrashActiveFlagsSection(
                             padding(6.px, 10.px)
                             backgroundColor(FlagentTheme.inputBg(themeMode))
                             color(FlagentTheme.text(themeMode))
-                            borderRadius(6.px)
+                            borderRadius(FlagentTheme.RadiusControl)
                             fontSize(12.px)
                         }
                     }) {
@@ -915,7 +915,7 @@ private fun CrashStackSection(themeMode: ThemeMode, stackTrace: String) {
                 padding(12.px)
                 backgroundColor(FlagentTheme.cardBg(themeMode))
                 color(FlagentTheme.text(themeMode))
-                borderRadius(6.px)
+                borderRadius(FlagentTheme.RadiusControl)
                 fontSize(12.px)
                 overflow("auto")
                 maxHeight(300.px)

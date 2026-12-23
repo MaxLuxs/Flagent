@@ -142,6 +142,7 @@ object FlagentTheme {
     val RadiusSm = 8.px
     val RadiusMd = 14.px
     val RadiusLg = 24.px
-    val RadiusCard = 16.px
+    val RadiusCard = 12.px
+    val RadiusControl = 8.px
     val RadiusPill = 999.px
 }

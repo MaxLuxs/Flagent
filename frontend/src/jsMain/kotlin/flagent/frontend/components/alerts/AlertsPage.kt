@@ -5,6 +5,7 @@ import flagent.frontend.components.CircularProgress
 import flagent.frontend.components.Icon
 import flagent.frontend.components.common.EmptyState
 import flagent.frontend.config.AppConfig
+import flagent.frontend.i18n.LocalizedStrings
 import flagent.frontend.navigation.Route
 import flagent.frontend.navigation.Router
 import flagent.frontend.state.LocalThemeMode
@@ -34,7 +35,7 @@ fun AlertsPage() {
     
     Div({
         style {
-            padding(20.px)
+            padding(0.px)
         }
     }) {
         // Header
@@ -49,13 +50,17 @@ fun AlertsPage() {
             Div {
                 H1({
                     style {
-                        fontSize(28.px)
+                        fontSize(20.px)
                         fontWeight("bold")
                         color(FlagentTheme.text(themeMode))
                         margin(0.px)
+                        display(DisplayStyle.Flex)
+                        alignItems(AlignItems.Center)
+                        gap(8.px)
                     }
                 }) {
-                    Text("🚨 Anomaly Alerts")
+                    Icon("notifications", size = 22.px, color = FlagentTheme.Primary)
+                    Text(LocalizedStrings.anomalyAlerts)
                 }
                 P({
                     style {
@@ -74,7 +79,7 @@ fun AlertsPage() {
                     backgroundColor(FlagentTheme.Primary)
                     color(Color.white)
                     border(0.px)
-                    borderRadius(6.px)
+                    borderRadius(FlagentTheme.RadiusControl)
                     cursor("pointer")
                     fontSize(14.px)
                     fontWeight("500")
@@ -83,7 +88,7 @@ fun AlertsPage() {
                     viewModel.loadUnresolvedAlerts()
                 }
             }) {
-                Icon("refresh", size = 16.px, color = FlagentTheme.Background)
+                Icon("refresh", size = 16.px)
                 Text(" Refresh")
             }
         }
@@ -230,7 +235,7 @@ fun AlertsPage() {
                                     backgroundColor(FlagentTheme.Success)
                                     color(Color.white)
                                     border(0.px)
-                                    borderRadius(6.px)
+                                    borderRadius(FlagentTheme.RadiusControl)
                                     cursor("pointer")
                                     fontSize(14.px)
                                     fontWeight("500")
@@ -241,7 +246,7 @@ fun AlertsPage() {
                                     }
                                 }
                             }) {
-                                Icon("check", size = 16.px, color = FlagentTheme.Background)
+                                Icon("check", size = 16.px)
                                 Text(" Resolve")
                             }
                         }

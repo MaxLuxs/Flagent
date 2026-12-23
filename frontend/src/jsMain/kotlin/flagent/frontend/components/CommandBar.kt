@@ -246,7 +246,7 @@ fun CommandBar(
                         color(FlagentTheme.textLight(themeMode))
                         padding(4.px, 8.px)
                         backgroundColor(FlagentTheme.inputBg(themeMode))
-                        borderRadius(6.px)
+                        borderRadius(FlagentTheme.RadiusControl)
                     }
                 }) {
                     Text(if ((js("typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform)") as Boolean)) "⌘K" else "Ctrl+K")

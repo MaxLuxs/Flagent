@@ -237,8 +237,7 @@ fun LandingNavbar() {
                     }) {
                         Icon(
                             if (themeMode == ThemeMode.Dark) "light_mode" else "dark_mode",
-                            size = 18.px,
-                            color = FlagentTheme.Background
+                            size = 18.px
                         )
                         Span(attrs = {
                             style {

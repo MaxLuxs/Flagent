@@ -76,34 +76,41 @@ fun FlagEditor(flagId: Int?) {
     }
     
     Div({
+        classes("flag-detail-page")
         style {
             marginTop(0.px)
             padding(0.px)
         }
     }) {
         Button({
+            classes("flagent-back")
             attr("aria-label", LocalizedStrings.backToFlags)
             onClick { Router.navigateTo(Route.FlagsList) }
             style {
                 display(DisplayStyle.Flex)
                 alignItems(AlignItems.Center)
                 gap(6.px)
-                marginBottom(8.px)
-                padding(6.px, 10.px)
-                backgroundColor(FlagentTheme.cardBg(themeMode))
-                color(FlagentTheme.text(themeMode))
+                marginBottom(12.px)
+                padding(6.px, 8.px)
+                backgroundColor(Color.transparent)
+                color(FlagentTheme.textLight(themeMode))
                 border {
-                    width(1.px)
-                    style(LineStyle.Solid)
-                    color(FlagentTheme.cardBorder(themeMode))
+                    width(0.px)
+                    style(LineStyle.None)
                 }
-                borderRadius(FlagentTheme.RadiusPill)
+                borderRadius(FlagentTheme.RadiusControl)
                 cursor("pointer")
-                fontSize(14.px)
-                fontWeight("600")
+                fontSize(13.px)
+                fontWeight("500")
+            }
+            onMouseEnter {
+                (it.target as HTMLElement).style.color = FlagentTheme.text(themeMode).toString()
+            }
+            onMouseLeave {
+                (it.target as HTMLElement).style.color = FlagentTheme.textLight(themeMode).toString()
             }
         }) {
-            Text("←")
+            Icon("arrow_back", size = 18.px)
             Text(LocalizedStrings.backToFlags)
         }
         if (loading.value) {
@@ -114,7 +121,7 @@ fun FlagEditor(flagId: Int?) {
                     color(FlagentTheme.Error)
                     padding(10.px)
                     property("background-color", "rgba(239, 68, 68, 0.1)")
-                    borderRadius(FlagentTheme.RadiusPill)
+                    borderRadius(FlagentTheme.RadiusControl)
                 }
             }) {
                 Text("${LocalizedStrings.error}: ${error.value}")
@@ -192,7 +199,7 @@ fun FlagEditor(flagId: Int?) {
                                     display(DisplayStyle.InlineBlock)
                                 }
                             }) {
-                                Text("${LocalizedStrings.flagId}: ${f.id}" + (f.updatedAt?.split(".")?.get(0)?.let { " · Updated $it" } ?: ""))
+                                Text("${LocalizedStrings.flagId}: ${f.id}" + (f.updatedAt?.replace("T", " ")?.substringBefore(".")?.substringBefore("Z")?.let { " · Updated $it" } ?: ""))
                             }
                         }
                         ToggleSwitch(
@@ -258,7 +265,7 @@ fun FlagEditor(flagId: Int?) {
                         }
                         onMouseEnter {
                             if (activeTab != "Config") {
-                                (it.target as HTMLElement).style.color = FlagentTheme.Text.toString()
+                                (it.target as HTMLElement).style.color = FlagentTheme.text(themeMode).toString()
                             }
                         }
                         onMouseLeave {
@@ -296,7 +303,7 @@ fun FlagEditor(flagId: Int?) {
                         }
                         onMouseEnter {
                             if (activeTab != "History") {
-                                (it.target as HTMLElement).style.color = FlagentTheme.Text.toString()
+                                (it.target as HTMLElement).style.color = FlagentTheme.text(themeMode).toString()
                             }
                         }
                         onMouseLeave {
@@ -373,7 +380,7 @@ private fun FlagEditorTabButton(themeMode: flagent.frontend.state.ThemeMode, lab
             marginBottom((-2).px)
         }
         onMouseEnter {
-            if (!isActive) (it.target as HTMLElement).style.color = FlagentTheme.Text.toString()
+            if (!isActive) (it.target as HTMLElement).style.color = FlagentTheme.text(themeMode).toString()
         }
         onMouseLeave {
             if (!isActive) (it.target as HTMLElement).style.color = FlagentTheme.textLight(themeMode).toString()
@@ -396,9 +403,10 @@ private fun CreateFlagForm() {
     val error = remember { mutableStateOf<String?>(null) }
     
     Div({
+        classes("form-narrow")
         style {
             width(100.percent)
-            padding(12.px)
+            padding(16.px)
             backgroundColor(FlagentTheme.cardBg(themeMode))
             border {
                 width(1.px)
@@ -428,10 +436,12 @@ private fun CreateFlagForm() {
             Text("Creates a boolean flag with variant on and 100% rollout. Enable it on the next page before evaluation.")
         }
         Div({
+            classes("form-narrow")
             style {
                 display(DisplayStyle.Flex)
                 flexDirection(FlexDirection.Column)
                 gap(14.px)
+                alignItems(AlignItems.Stretch)
             }
         }) {
             Label {
@@ -458,7 +468,7 @@ private fun CreateFlagForm() {
                             style(LineStyle.Solid)
                             color(FlagentTheme.inputBorder(themeMode))
                         }
-                        borderRadius(FlagentTheme.RadiusPill)
+                        borderRadius(FlagentTheme.RadiusControl)
                         fontSize(14.px)
                     }
                 }
@@ -488,7 +498,7 @@ private fun CreateFlagForm() {
                             style(LineStyle.Solid)
                             color(FlagentTheme.inputBorder(themeMode))
                         }
-                        borderRadius(FlagentTheme.RadiusPill)
+                        borderRadius(FlagentTheme.RadiusControl)
                         fontSize(14.px)
                     }
                 }
@@ -500,7 +510,7 @@ private fun CreateFlagForm() {
                         color(FlagentTheme.Error)
                         padding(10.px)
                         property("background-color", "rgba(239, 68, 68, 0.1)")
-                        borderRadius(FlagentTheme.RadiusPill)
+                        borderRadius(FlagentTheme.RadiusControl)
                     }
                 }) {
                     Text("${LocalizedStrings.error}: ${error.value}")
@@ -541,19 +551,25 @@ private fun CreateFlagForm() {
                 }
                 style {
                     padding(10.px, 16.px)
-                    backgroundColor(if (createDisabled) FlagentTheme.inputBg(themeMode) else FlagentTheme.Primary)
-                    color(if (createDisabled) FlagentTheme.textLight(themeMode) else Color.white)
+                    backgroundColor(FlagentTheme.Primary)
+                    color(Color.white)
+                    property("opacity", if (createDisabled) "0.45" else "1")
                     border {
                         width(1.px)
                         style(LineStyle.Solid)
-                        color(if (createDisabled) FlagentTheme.cardBorder(themeMode) else FlagentTheme.Primary)
+                        color(FlagentTheme.Primary)
                     }
-                    borderRadius(FlagentTheme.RadiusPill)
+                    borderRadius(FlagentTheme.RadiusControl)
                     fontWeight("600")
                     fontSize(14.px)
                     cursor(if (createDisabled) "not-allowed" else "pointer")
+                    display(DisplayStyle.Flex)
+                    alignItems(AlignItems.Center)
+                    gap(6.px)
+                    property("width", "auto")
                 }
             }) {
+                Icon("add", size = 18.px, color = Color.white)
                 Text(if (saving.value) LocalizedStrings.creating else LocalizedStrings.createFlag)
             }
         }
@@ -739,6 +755,7 @@ private fun FlagSettingsCard(
     }
     
     Div({
+        classes("flag-settings-form")
         style {
             padding(12.px)
             border {
@@ -792,18 +809,23 @@ private fun FlagSettingsCard(
                 }
                 style {
                     padding(8.px, 16.px)
-                    backgroundColor(if (saving.value) FlagentTheme.NeutralLighter else FlagentTheme.Primary)
+                    backgroundColor(FlagentTheme.Primary)
                     color(Color.white)
+                    property("opacity", if (saving.value) "0.45" else "1")
                     border {
                         width(0.px)
                         style(LineStyle.None)
                     }
-                    borderRadius(FlagentTheme.RadiusPill)
+                    borderRadius(FlagentTheme.RadiusControl)
                     cursor(if (saving.value) "not-allowed" else "pointer")
                     fontSize(14.px)
                     fontWeight("600")
+                    display(DisplayStyle.Flex)
+                    alignItems(AlignItems.Center)
+                    gap(6.px)
                 }
             }) {
+                Icon("save", size = 16.px, color = Color.white)
                 Text(if (saving.value) LocalizedStrings.saving else LocalizedStrings.saveFlag)
             }
         }
@@ -814,7 +836,7 @@ private fun FlagSettingsCard(
                     color(FlagentTheme.Error)
                     padding(10.px)
                     property("background-color", "rgba(239, 68, 68, 0.1)")
-                    borderRadius(FlagentTheme.RadiusPill)
+                    borderRadius(FlagentTheme.RadiusControl)
                     marginBottom(15.px)
                 }
             }) {
@@ -867,7 +889,7 @@ private fun FlagSettingsCard(
                                 style(LineStyle.Solid)
                                 color(FlagentTheme.inputBorder(themeMode))
                             }
-                            borderRadius(FlagentTheme.RadiusPill)
+                            borderRadius(FlagentTheme.RadiusControl)
                             fontSize(14.px)
                             property("transition", "border-color 0.2s")
                         }
@@ -949,7 +971,7 @@ private fun FlagSettingsCard(
                         Icon(
                             name = "description",
                             size = 16.px,
-                            color = FlagentTheme.Text
+                            color = FlagentTheme.text(themeMode)
                         )
                         Text(LocalizedStrings.flagDescriptionWithColon)
                     }
@@ -964,7 +986,7 @@ private fun FlagSettingsCard(
                                 style(LineStyle.Solid)
                                 color(FlagentTheme.inputBorder(themeMode))
                             }
-                            borderRadius(FlagentTheme.RadiusPill)
+                            borderRadius(FlagentTheme.RadiusControl)
                             fontSize(14.px)
                             property("transition", "border-color 0.2s")
                         }
@@ -1004,7 +1026,7 @@ private fun FlagSettingsCard(
                             Icon(
                                 name = "category",
                                 size = 16.px,
-                                color = FlagentTheme.Text
+                                color = FlagentTheme.text(themeMode)
                             )
                             Text(LocalizedStrings.entityType)
                             InfoTooltip(
@@ -1031,7 +1053,7 @@ private fun FlagSettingsCard(
                                         style(LineStyle.Solid)
                                         color(FlagentTheme.inputBorder(themeMode))
                                     }
-                                    borderRadius(FlagentTheme.RadiusPill)
+                                    borderRadius(FlagentTheme.RadiusControl)
                                     fontSize(14.px)
                                     property("transition", "border-color 0.2s")
                                 }
@@ -1089,7 +1111,7 @@ private fun FlagSettingsCard(
                     backgroundColor(FlagentTheme.inputBg(themeMode))
                     color(FlagentTheme.text(themeMode))
                     border(1.px, LineStyle.Solid, FlagentTheme.inputBorder(themeMode))
-                    borderRadius(FlagentTheme.RadiusPill)
+                    borderRadius(FlagentTheme.RadiusControl)
                     fontSize(14.px)
                 }
             }
@@ -1138,7 +1160,7 @@ private fun FlagSettingsCard(
                             width(0.px)
                             style(LineStyle.None)
                         }
-                        borderRadius(3.px)
+                        borderRadius(FlagentTheme.RadiusControl)
                         cursor("pointer")
                         fontSize(12.px)
                     }
@@ -1192,7 +1214,7 @@ private fun FlagSettingsCard(
                             padding(5.px, 10.px)
                             backgroundColor(FlagentTheme.Accent)
                             color(Color.white)
-                            borderRadius(3.px)
+                            borderRadius(FlagentTheme.RadiusControl)
                             fontSize(12.px)
                             display(DisplayStyle.Flex)
                             alignItems(AlignItems.Center)
@@ -1253,7 +1275,7 @@ private fun FlagSettingsCard(
                                     style(LineStyle.Solid)
                                     color(FlagentTheme.inputBorder(themeMode))
                                 }
-                                borderRadius(3.px)
+                                borderRadius(FlagentTheme.RadiusControl)
                             }
                         }
                         // Autocomplete suggestions
@@ -1275,13 +1297,13 @@ private fun FlagSettingsCard(
                             onClick { addTag() }
                             style {
                                 padding(5.px, 10.px)
-                                backgroundColor(FlagentTheme.Success)
+                                backgroundColor(FlagentTheme.Primary)
                                 color(Color.white)
                                 border {
                                     width(0.px)
                                     style(LineStyle.None)
                                 }
-                                borderRadius(3.px)
+                                borderRadius(FlagentTheme.RadiusControl)
                                 cursor("pointer")
                             }
                         }) {
@@ -1300,7 +1322,7 @@ private fun FlagSettingsCard(
                                     width(0.px)
                                     style(LineStyle.None)
                                 }
-                                borderRadius(3.px)
+                                borderRadius(FlagentTheme.RadiusControl)
                                 cursor("pointer")
                             }
                         }) {
@@ -1319,7 +1341,7 @@ private fun FlagSettingsCard(
                             width(0.px)
                             style(LineStyle.None)
                         }
-                        borderRadius(3.px)
+                        borderRadius(FlagentTheme.RadiusControl)
                         cursor("pointer")
                         fontSize(12.px)
                     }
@@ -1414,7 +1436,7 @@ private fun VariantsSection(
                     color(FlagentTheme.Error)
                     padding(10.px)
                     property("background-color", "rgba(239, 68, 68, 0.1)")
-                    borderRadius(FlagentTheme.RadiusPill)
+                    borderRadius(FlagentTheme.RadiusControl)
                     marginBottom(15.px)
                 }
             }) {
@@ -1427,7 +1449,7 @@ private fun VariantsSection(
                 style {
                     padding(12.px)
                     backgroundColor(FlagentTheme.inputBg(themeMode))
-                    borderRadius(FlagentTheme.RadiusPill)
+                    borderRadius(FlagentTheme.RadiusControl)
                     textAlign("center")
                     color(FlagentTheme.textLight(themeMode))
                     marginBottom(15.px)
@@ -1464,6 +1486,7 @@ private fun VariantsSection(
                 }
             }) {
                 Input(InputType.Text) {
+                    classes("variant-create-input")
                     attr("placeholder", LocalizedStrings.enterVariantKeyPlaceholder)
                     value(newVariantKey.value)
                     onInput { event -> newVariantKey.value = event.value }
@@ -1473,15 +1496,13 @@ private fun VariantsSection(
                         }
                     }
                     style {
-                        flex(1)
-                        property("min-width", "140px")
-                        padding(12.px, 16.px)
+                        padding(10.px, 12.px)
                         border {
                             width(1.px)
                             style(LineStyle.Solid)
                             color(FlagentTheme.inputBorder(themeMode))
                         }
-                        borderRadius(FlagentTheme.RadiusPill)
+                        borderRadius(FlagentTheme.RadiusControl)
                         fontSize(14.px)
                         property("transition", "border-color 0.2s")
                     }
@@ -1500,14 +1521,14 @@ private fun VariantsSection(
                     }
                     style {
                         padding(12.px, 20.px)
-                        backgroundColor(if (variantDisabled) FlagentTheme.inputBg(themeMode) else FlagentTheme.Success)
+                        backgroundColor(if (variantDisabled) FlagentTheme.inputBg(themeMode) else FlagentTheme.Primary)
                         color(if (variantDisabled) FlagentTheme.textLight(themeMode) else Color.white)
                         border {
                             width(1.px)
                             style(LineStyle.Solid)
-                            color(if (variantDisabled) FlagentTheme.cardBorder(themeMode) else FlagentTheme.Success)
+                            color(if (variantDisabled) FlagentTheme.cardBorder(themeMode) else FlagentTheme.Primary)
                         }
-                        borderRadius(FlagentTheme.RadiusPill)
+                        borderRadius(FlagentTheme.RadiusControl)
                         cursor(if (variantDisabled) "not-allowed" else "pointer")
                         fontWeight("600")
                         fontSize(14.px)
@@ -1683,7 +1704,7 @@ private fun VariantCard(
                     padding(5.px, 10.px)
                     backgroundColor(FlagentTheme.Primary)
                     color(Color.white)
-                    borderRadius(3.px)
+                    borderRadius(FlagentTheme.RadiusControl)
                     fontSize(12.px)
                 }
             }) {
@@ -1701,14 +1722,14 @@ private fun VariantCard(
                         attr("disabled", "true")
                     }
                     style {
-                        padding(5.px, 10.px)
-                        backgroundColor(if (saving.value || !attachmentValid.value) FlagentTheme.NeutralLighter else FlagentTheme.Success)
+                        padding(8.px, 12.px)
+                        backgroundColor(if (saving.value || !attachmentValid.value) FlagentTheme.NeutralLighter else FlagentTheme.Primary)
                         color(Color.white)
                         border {
                             width(0.px)
                             style(LineStyle.None)
                         }
-                        borderRadius(3.px)
+                        borderRadius(FlagentTheme.RadiusControl)
                         cursor(if (saving.value || !attachmentValid.value) "not-allowed" else "pointer")
                         fontSize(12.px)
                     }
@@ -1721,14 +1742,14 @@ private fun VariantCard(
                         attr("disabled", "true")
                     }
                     style {
-                        padding(5.px, 10.px)
+                        padding(8.px, 12.px)
                         backgroundColor(if (deleting.value) FlagentTheme.NeutralLighter else FlagentTheme.Error)
                         color(Color.white)
                         border {
                             width(0.px)
                             style(LineStyle.None)
                         }
-                        borderRadius(3.px)
+                        borderRadius(FlagentTheme.RadiusControl)
                         cursor(if (deleting.value) "not-allowed" else "pointer")
                         fontSize(12.px)
                     }
@@ -1744,7 +1765,7 @@ private fun VariantCard(
                     color(FlagentTheme.Error)
                     padding(10.px)
                     property("background-color", "rgba(239, 68, 68, 0.1)")
-                    borderRadius(FlagentTheme.RadiusPill)
+                    borderRadius(FlagentTheme.RadiusControl)
                     marginBottom(15.px)
                 }
             }) {
@@ -1760,13 +1781,15 @@ private fun VariantCard(
                 onInput { event -> key.value = event.value }
                 style {
                     width(100.percent)
-                    padding(5.px)
+                    property("max-width", "420px")
+                    padding(8.px, 12.px)
                     border {
                         width(1.px)
                         style(LineStyle.Solid)
                         color(FlagentTheme.inputBorder(themeMode))
                     }
-                    borderRadius(3.px)
+                    borderRadius(FlagentTheme.RadiusControl)
+                    fontSize(14.px)
                 }
             }
         }
@@ -1787,7 +1810,7 @@ private fun VariantCard(
                         width(0.px)
                         style(LineStyle.None)
                     }
-                    borderRadius(3.px)
+                    borderRadius(FlagentTheme.RadiusControl)
                     cursor("pointer")
                     fontSize(12.px)
                 }
@@ -1993,7 +2016,7 @@ private fun SegmentsSection(
                             width(0.px)
                             style(LineStyle.None)
                         }
-                        borderRadius(3.px)
+                        borderRadius(FlagentTheme.RadiusControl)
                         cursor(if (reordering.value) "not-allowed" else "pointer")
                         fontSize(12.px)
                     }
@@ -2009,13 +2032,13 @@ private fun SegmentsSection(
                     }
                     style {
                         padding(5.px, 10.px)
-                        backgroundColor(FlagentTheme.Success)
+                        backgroundColor(FlagentTheme.Primary)
                         color(Color.white)
                         border {
                             width(0.px)
                             style(LineStyle.None)
                         }
-                        borderRadius(3.px)
+                        borderRadius(FlagentTheme.RadiusControl)
                         cursor("pointer")
                         fontSize(12.px)
                     }
@@ -2031,7 +2054,7 @@ private fun SegmentsSection(
                     color(FlagentTheme.Error)
                     padding(10.px)
                     property("background-color", "rgba(239, 68, 68, 0.1)")
-                    borderRadius(FlagentTheme.RadiusPill)
+                    borderRadius(FlagentTheme.RadiusControl)
                     marginBottom(15.px)
                 }
             }) {
@@ -2044,7 +2067,7 @@ private fun SegmentsSection(
                 style {
                     padding(12.px)
                     backgroundColor(FlagentTheme.inputBg(themeMode))
-                    borderRadius(FlagentTheme.RadiusPill)
+                    borderRadius(FlagentTheme.RadiusControl)
                     textAlign("center")
                     color(FlagentTheme.textLight(themeMode))
                     marginBottom(15.px)
@@ -2095,7 +2118,7 @@ private fun SegmentsSection(
                             color(FlagentTheme.Error)
                             padding(10.px)
                             property("background-color", "rgba(239, 68, 68, 0.1)")
-                            borderRadius(FlagentTheme.RadiusPill)
+                            borderRadius(FlagentTheme.RadiusControl)
                             marginBottom(15.px)
                         }
                     }) {
@@ -2132,7 +2155,7 @@ private fun SegmentsSection(
                                     style(LineStyle.Solid)
                                     color(FlagentTheme.inputBorder(themeMode))
                                 }
-                                borderRadius(FlagentTheme.RadiusPill)
+                                borderRadius(FlagentTheme.RadiusControl)
                             }
                         }
                     }
@@ -2292,7 +2315,7 @@ private fun SegmentCard(
                 style(LineStyle.Solid)
                 color(FlagentTheme.inputBorder(themeMode))
             }
-            borderRadius(FlagentTheme.RadiusPill)
+            borderRadius(FlagentTheme.RadiusControl)
             backgroundColor(FlagentTheme.inputBg(themeMode))
             property("transition", "all 0.2s ease")
         }
@@ -2335,7 +2358,7 @@ private fun SegmentCard(
                     padding(5.px, 10.px)
                     backgroundColor(FlagentTheme.Primary)
                     color(Color.white)
-                    borderRadius(3.px)
+                    borderRadius(FlagentTheme.RadiusControl)
                     fontSize(12.px)
                 }
             }) {
@@ -2355,13 +2378,13 @@ private fun SegmentCard(
                     }
                     style {
                         padding(5.px, 10.px)
-                        backgroundColor(if (saving.value) FlagentTheme.NeutralLighter else FlagentTheme.Success)
+                        backgroundColor(if (saving.value) FlagentTheme.NeutralLighter else FlagentTheme.Primary)
                         color(Color.white)
                         border {
                             width(0.px)
                             style(LineStyle.None)
                         }
-                        borderRadius(3.px)
+                        borderRadius(FlagentTheme.RadiusControl)
                         cursor(if (saving.value) "not-allowed" else "pointer")
                         fontSize(12.px)
                     }
@@ -2378,7 +2401,7 @@ private fun SegmentCard(
                         backgroundColor(if (duplicating.value) FlagentTheme.NeutralLighter else FlagentTheme.Primary)
                         color(Color.white)
                         border { width(0.px); style(LineStyle.None) }
-                        borderRadius(3.px)
+                        borderRadius(FlagentTheme.RadiusControl)
                         cursor(if (duplicating.value) "not-allowed" else "pointer")
                         fontSize(12.px)
                     }
@@ -2392,7 +2415,7 @@ private fun SegmentCard(
                         backgroundColor(FlagentTheme.Primary)
                         color(Color.white)
                         border { width(0.px); style(LineStyle.None) }
-                        borderRadius(3.px)
+                        borderRadius(FlagentTheme.RadiusControl)
                         cursor("pointer")
                         fontSize(12.px)
                     }
@@ -2412,7 +2435,7 @@ private fun SegmentCard(
                             width(0.px)
                             style(LineStyle.None)
                         }
-                        borderRadius(3.px)
+                        borderRadius(FlagentTheme.RadiusControl)
                         cursor(if (deleting.value) "not-allowed" else "pointer")
                         fontSize(12.px)
                     }
@@ -2428,7 +2451,7 @@ private fun SegmentCard(
                     color(FlagentTheme.Error)
                     padding(10.px)
                     property("background-color", "rgba(239, 68, 68, 0.1)")
-                    borderRadius(FlagentTheme.RadiusPill)
+                    borderRadius(FlagentTheme.RadiusControl)
                     marginBottom(15.px)
                 }
             }) {
@@ -2458,13 +2481,14 @@ private fun SegmentCard(
                         onInput { event -> description.value = event.value }
                         style {
                             width(100.percent)
-                            padding(5.px)
+                            property("max-width", "560px")
+                            padding(8.px, 12.px)
                             border {
                                 width(1.px)
                                 style(LineStyle.Solid)
                                 color(FlagentTheme.inputBorder(themeMode))
                             }
-                            borderRadius(3.px)
+                            borderRadius(FlagentTheme.RadiusControl)
                         }
                     }
                 }
@@ -2504,7 +2528,7 @@ private fun SegmentCard(
                                 style(LineStyle.Solid)
                                 color(FlagentTheme.inputBorder(themeMode))
                             }
-                            borderRadius(3.px)
+                            borderRadius(FlagentTheme.RadiusControl)
                         }
                     }
                 }
@@ -2625,7 +2649,7 @@ private fun ConstraintsSection(
                 style {
                     padding(10.px)
                     backgroundColor(FlagentTheme.inputBg(themeMode))
-                    borderRadius(FlagentTheme.RadiusPill)
+                    borderRadius(FlagentTheme.RadiusControl)
                     textAlign("center")
                     color(FlagentTheme.textLight(themeMode))
                     marginBottom(10.px)
@@ -2666,7 +2690,7 @@ private fun ConstraintsSection(
                         style(LineStyle.Solid)
                         color(FlagentTheme.inputBorder(themeMode))
                     }
-                    borderRadius(3.px)
+                    borderRadius(FlagentTheme.RadiusControl)
                 }
             }
             Select(attrs = {
@@ -2683,7 +2707,7 @@ private fun ConstraintsSection(
                         style(LineStyle.Solid)
                         color(FlagentTheme.inputBorder(themeMode))
                     }
-                    borderRadius(3.px)
+                    borderRadius(FlagentTheme.RadiusControl)
                 }
             }) {
                 operators.forEach { (value, label) ->
@@ -2703,7 +2727,7 @@ private fun ConstraintsSection(
                         style(LineStyle.Solid)
                         color(FlagentTheme.inputBorder(themeMode))
                     }
-                    borderRadius(3.px)
+                    borderRadius(FlagentTheme.RadiusControl)
                 }
             }
             val constraintDisabled = creating.value || newConstraintProperty.value.isBlank() || newConstraintValue.value.isBlank()
@@ -2721,7 +2745,7 @@ private fun ConstraintsSection(
                         style(LineStyle.Solid)
                         color(if (constraintDisabled) FlagentTheme.cardBorder(themeMode) else FlagentTheme.Primary)
                     }
-                    borderRadius(3.px)
+                    borderRadius(FlagentTheme.RadiusControl)
                     cursor(if (constraintDisabled) "not-allowed" else "pointer")
                     fontSize(12.px)
                 }
@@ -2778,7 +2802,7 @@ private fun ConstraintRow(
                 style(LineStyle.Solid)
                 color(FlagentTheme.inputBorder(themeMode))
             }
-            borderRadius(FlagentTheme.RadiusPill)
+            borderRadius(FlagentTheme.RadiusControl)
             backgroundColor(FlagentTheme.cardBg(themeMode))
             marginBottom(10.px)
             property("box-shadow", "0 1px 3px ${FlagentTheme.Shadow}")
@@ -2793,7 +2817,7 @@ private fun ConstraintRow(
                 marginBottom(10.px)
                 padding(8.px)
                 backgroundColor(FlagentTheme.inputBg(themeMode))
-                borderRadius(FlagentTheme.RadiusPill)
+                borderRadius(FlagentTheme.RadiusControl)
             }
         }) {
             Span({
@@ -2801,7 +2825,7 @@ private fun ConstraintRow(
                     padding(4.px, 8.px)
                     backgroundColor(FlagentTheme.Primary)
                     color(Color.white)
-                    borderRadius(FlagentTheme.RadiusPill)
+                    borderRadius(FlagentTheme.RadiusControl)
                     fontSize(12.px)
                     fontWeight("600")
                     minWidth(60.px)
@@ -2815,7 +2839,7 @@ private fun ConstraintRow(
                     padding(4.px, 10.px)
                     backgroundColor(FlagentTheme.Secondary)
                     color(Color.white)
-                    borderRadius(FlagentTheme.RadiusPill)
+                    borderRadius(FlagentTheme.RadiusControl)
                     fontSize(14.px)
                     fontWeight("bold")
                     minWidth(40.px)
@@ -2830,7 +2854,7 @@ private fun ConstraintRow(
                     padding(4.px, 8.px)
                     backgroundColor(FlagentTheme.Neutral)
                     color(Color.white)
-                    borderRadius(FlagentTheme.RadiusPill)
+                    borderRadius(FlagentTheme.RadiusControl)
                     fontSize(12.px)
                     fontWeight("500")
                     flex(1)
@@ -2863,7 +2887,7 @@ private fun ConstraintRow(
                         style(LineStyle.Solid)
                         color(FlagentTheme.inputBorder(themeMode))
                     }
-                    borderRadius(FlagentTheme.RadiusPill)
+                    borderRadius(FlagentTheme.RadiusControl)
                     fontSize(12.px)
                 }
             }
@@ -2881,7 +2905,7 @@ private fun ConstraintRow(
                         style(LineStyle.Solid)
                         color(FlagentTheme.inputBorder(themeMode))
                     }
-                    borderRadius(FlagentTheme.RadiusPill)
+                    borderRadius(FlagentTheme.RadiusControl)
                     fontSize(12.px)
                 }
             }) {
@@ -2902,7 +2926,7 @@ private fun ConstraintRow(
                         style(LineStyle.Solid)
                         color(FlagentTheme.inputBorder(themeMode))
                     }
-                    borderRadius(FlagentTheme.RadiusPill)
+                    borderRadius(FlagentTheme.RadiusControl)
                     fontSize(12.px)
                 }
             }
@@ -2917,13 +2941,13 @@ private fun ConstraintRow(
                 }
                 style {
                     padding(6.px, 12.px)
-                    backgroundColor(if (saving.value) FlagentTheme.NeutralLighter else FlagentTheme.Success)
+                    backgroundColor(if (saving.value) FlagentTheme.NeutralLighter else FlagentTheme.Primary)
                     color(Color.white)
                     border {
                         width(0.px)
                         style(LineStyle.None)
                     }
-                    borderRadius(FlagentTheme.RadiusPill)
+                    borderRadius(FlagentTheme.RadiusControl)
                     cursor(if (saving.value) "not-allowed" else "pointer")
                     fontSize(12.px)
                     fontWeight("500")
@@ -2941,7 +2965,7 @@ private fun ConstraintRow(
                         width(0.px)
                         style(LineStyle.None)
                     }
-                    borderRadius(FlagentTheme.RadiusPill)
+                    borderRadius(FlagentTheme.RadiusControl)
                     cursor("pointer")
                     fontSize(12.px)
                     fontWeight("500")
@@ -2996,7 +3020,7 @@ private fun DistributionsSection(
                         width(0.px)
                         style(LineStyle.None)
                     }
-                    borderRadius(3.px)
+                    borderRadius(FlagentTheme.RadiusControl)
                     cursor("pointer")
                     fontSize(12.px)
                 }
@@ -3010,7 +3034,7 @@ private fun DistributionsSection(
                 style {
                     padding(10.px)
                     property("background-color", "rgba(239, 68, 68, 0.1)")
-                    borderRadius(FlagentTheme.RadiusPill)
+                    borderRadius(FlagentTheme.RadiusControl)
                     textAlign("center")
                     color(FlagentTheme.textLight(themeMode))
                 }
@@ -3115,7 +3139,7 @@ private fun DistributionCard(distribution: flagent.api.model.DistributionRespons
             backgroundColor = FlagentTheme.inputBg(themeMode),
             showLabel = true,
             labelSize = 18.px,
-            labelColor = FlagentTheme.Text
+            labelColor = FlagentTheme.text(themeMode)
         )
     }
 }
@@ -3194,7 +3218,7 @@ private fun DistributionEditDialog(
                     color(FlagentTheme.Error)
                     padding(10.px)
                     property("background-color", "rgba(239, 68, 68, 0.1)")
-                    borderRadius(FlagentTheme.RadiusPill)
+                    borderRadius(FlagentTheme.RadiusControl)
                     marginBottom(15.px)
                 }
             }) {
@@ -3208,7 +3232,7 @@ private fun DistributionEditDialog(
                     color(FlagentTheme.Error)
                     padding(10.px)
                     property("background-color", "rgba(239, 68, 68, 0.1)")
-                    borderRadius(FlagentTheme.RadiusPill)
+                    borderRadius(FlagentTheme.RadiusControl)
                     marginBottom(15.px)
                 }
             }) {
@@ -3232,7 +3256,7 @@ private fun DistributionEditDialog(
                             style(LineStyle.Solid)
                             color(FlagentTheme.inputBorder(themeMode))
                         }
-                        borderRadius(FlagentTheme.RadiusPill)
+                        borderRadius(FlagentTheme.RadiusControl)
                         backgroundColor(FlagentTheme.inputBg(themeMode))
                     }
                 }) {
@@ -3318,7 +3342,7 @@ private fun FlagDeleteCard(flagId: Int) {
                 style(LineStyle.Solid)
                 color(FlagentTheme.inputBorder(themeMode))
             }
-            borderRadius(FlagentTheme.RadiusPill)
+            borderRadius(FlagentTheme.RadiusControl)
             backgroundColor(FlagentTheme.cardBg(themeMode))
         }
     }) {
@@ -3341,7 +3365,7 @@ private fun FlagDeleteCard(flagId: Int) {
                         style(LineStyle.Solid)
                         color(FlagentTheme.Warning)
                     }
-                    borderRadius(FlagentTheme.RadiusPill)
+                    borderRadius(FlagentTheme.RadiusControl)
                     marginBottom(15.px)
                 }
             }) {
@@ -3378,7 +3402,7 @@ private fun FlagDeleteCard(flagId: Int) {
                                 width(0.px)
                                 style(LineStyle.None)
                             }
-                            borderRadius(FlagentTheme.RadiusPill)
+                            borderRadius(FlagentTheme.RadiusControl)
                             cursor(if (deleting.value) "not-allowed" else "pointer")
                         }
                     }) {
@@ -3394,7 +3418,7 @@ private fun FlagDeleteCard(flagId: Int) {
                                 width(0.px)
                                 style(LineStyle.None)
                             }
-                            borderRadius(FlagentTheme.RadiusPill)
+                            borderRadius(FlagentTheme.RadiusControl)
                             cursor("pointer")
                         }
                     }) {
@@ -3423,7 +3447,7 @@ private fun FlagDeleteCard(flagId: Int) {
                         width(0.px)
                         style(LineStyle.None)
                     }
-                    borderRadius(FlagentTheme.RadiusPill)
+                    borderRadius(FlagentTheme.RadiusControl)
                     cursor("pointer")
                 }
             }) {

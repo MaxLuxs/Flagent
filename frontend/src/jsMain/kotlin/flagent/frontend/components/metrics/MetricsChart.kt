@@ -228,8 +228,8 @@ private fun createOverviewChart(
     val data = sorted.map { it.count.toInt() }.toTypedArray()
     val Chart = js("window.Chart")
     val config = js("""({
-        type: 'bar',
-        data: { labels: [], datasets: [{ label: 'Evaluations', data: [], backgroundColor: 'rgba(14, 165, 233, 0.6)', borderColor: 'rgb(14, 165, 233)', borderWidth: 1 }] },
+        type: 'line',
+        data: { labels: [], datasets: [{ label: 'Evaluations', data: [], backgroundColor: 'rgba(14, 165, 233, 0.18)', borderColor: 'rgb(14, 165, 233)', borderWidth: 2, fill: true, tension: 0.35, pointRadius: 4, pointHoverRadius: 6 }] },
         options: {
             responsive: true,
             maintainAspectRatio: false,
@@ -237,7 +237,10 @@ private fun createOverviewChart(
             title: { display: true, text: '', color: 'rgba(255,255,255,0.9)' },
             legend: { display: false }
         },
-            scales: { y: { beginAtZero: true }, x: {} }
+            scales: {
+                y: { beginAtZero: true, grid: { color: 'rgba(255,255,255,0.08)' }, ticks: { color: 'rgba(255,255,255,0.7)', precision: 0 } },
+                x: { grid: { display: false }, ticks: { color: 'rgba(255,255,255,0.7)' } }
+            }
         }
     })""")
     config.data.labels = labels

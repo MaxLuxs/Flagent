@@ -60,4 +60,15 @@ class ChartFlagLabelTest {
         val keys = listOf("flag_a", "flag_b")
         assertEquals(keys, distinctFlagChartLabels(keys))
     }
+
+    @Test
+    fun uniqueDescriptionsStayReadableWhenNarrow() {
+        val labels = distinctFlagChartLabels(
+            keys = listOf("new_checkout", "second_flag"),
+            descriptions = listOf("New checkout flow", "Second flag"),
+            maxLen = 16,
+        )
+        assertEquals("New checkout fl…", labels[0])
+        assertEquals("Second flag", labels[1])
+    }
 }

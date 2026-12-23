@@ -152,7 +152,7 @@ fun Navbar(authViewModel: AuthViewModel? = null, tenantViewModel: TenantViewMode
                                 alignItems(AlignItems.Center)
                                 gap(6.px)
                                 padding(8.px, 12.px)
-                                borderRadius(FlagentTheme.RadiusPill)
+                                borderRadius(FlagentTheme.RadiusControl)
                                 property("transition", "background-color 0.2s")
                             }
                             onMouseEnter {
@@ -166,7 +166,7 @@ fun Navbar(authViewModel: AuthViewModel? = null, tenantViewModel: TenantViewMode
                                 Router.navigateTo(Route.Alerts)
                             }
                         }) {
-                            Icon("notifications", size = 18.px, color = FlagentTheme.Background)
+                            Icon("notifications", size = 18.px)
                             Text(LocalizedStrings.alertsNav)
                         }
                         
@@ -182,7 +182,7 @@ fun Navbar(authViewModel: AuthViewModel? = null, tenantViewModel: TenantViewMode
                                     fontSize(11.px)
                                     fontWeight("bold")
                                     padding(2.px, 6.px)
-                                    borderRadius(FlagentTheme.RadiusPill)
+                                    borderRadius(FlagentTheme.RadiusControl)
                                     minWidth(18.px)
                                     textAlign("center")
                                 }
@@ -223,7 +223,7 @@ fun Navbar(authViewModel: AuthViewModel? = null, tenantViewModel: TenantViewMode
                                 backgroundColor(Color("transparent"))
                                 color(Color.white)
                                 border(1.px, LineStyle.Solid, FlagentTheme.Background)
-                                borderRadius(FlagentTheme.RadiusPill)
+                                borderRadius(FlagentTheme.RadiusControl)
                                 cursor("pointer")
                                 fontSize(14.px)
                                 fontWeight("600")
@@ -242,7 +242,7 @@ fun Navbar(authViewModel: AuthViewModel? = null, tenantViewModel: TenantViewMode
                                 alignItems(AlignItems.Center)
                                 gap(6.px)
                                 padding(8.px, 12.px)
-                                borderRadius(FlagentTheme.RadiusPill)
+                                borderRadius(FlagentTheme.RadiusControl)
                                 property("transition", "background-color 0.2s")
                             }
                             onMouseEnter {
@@ -256,7 +256,7 @@ fun Navbar(authViewModel: AuthViewModel? = null, tenantViewModel: TenantViewMode
                                 Router.navigateTo(Route.Login)
                             }
                         }) {
-                            Icon("login", size = 18.px, color = FlagentTheme.Background)
+                            Icon("login", size = 18.px)
                             Text(LocalizedStrings.loginButton)
                         }
                     }
@@ -273,7 +273,7 @@ fun Navbar(authViewModel: AuthViewModel? = null, tenantViewModel: TenantViewMode
                         alignItems(AlignItems.Center)
                         gap(6.px)
                         padding(8.px, 12.px)
-                        borderRadius(FlagentTheme.RadiusPill)
+                        borderRadius(FlagentTheme.RadiusControl)
                         property("transition", "background-color 0.2s")
                     }
                     onMouseEnter {
@@ -285,8 +285,7 @@ fun Navbar(authViewModel: AuthViewModel? = null, tenantViewModel: TenantViewMode
                 }) {
                     Icon(
                         name = "menu_book",
-                        size = 18.px,
-                        color = FlagentTheme.Background
+                        size = 18.px
                     )
                     Text(flagent.frontend.i18n.LocalizedStrings.docs)
                 }
@@ -307,7 +306,7 @@ private fun NavLink(label: String, icon: String, path: String) {
             alignItems(AlignItems.Center)
             gap(6.px)
             padding(8.px, 12.px)
-            borderRadius(FlagentTheme.RadiusPill)
+            borderRadius(FlagentTheme.RadiusControl)
             property("transition", "background-color 0.2s")
         }
         onMouseEnter {
@@ -321,7 +320,7 @@ private fun NavLink(label: String, icon: String, path: String) {
             Router.navigateToPath(path)
         }
     }) {
-        Icon(icon, size = 18.px, color = FlagentTheme.Background)
+        Icon(icon, size = 18.px)
         Text(label)
     }
 }

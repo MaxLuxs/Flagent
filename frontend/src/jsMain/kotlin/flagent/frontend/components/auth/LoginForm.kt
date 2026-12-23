@@ -212,7 +212,7 @@ fun LoginForm(
                     property("backdrop-filter", "blur(20px)")
                     property("-webkit-backdrop-filter", "blur(20px)")
                     property("border", "1px solid rgba(255, 255, 255, 0.08)")
-                    borderRadius(16.px)
+                    borderRadius(FlagentTheme.RadiusCard)
                     property(
                         "box-shadow",
                         "0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255,255,255,0.05)"
@@ -246,7 +246,7 @@ fun LoginForm(
                             backgroundColor(Color.transparent)
                             color(Color("rgba(255,255,255,0.8)"))
                             border(1.px, LineStyle.Solid, Color("rgba(255,255,255,0.3)"))
-                            borderRadius(FlagentTheme.RadiusCard)
+                            borderRadius(FlagentTheme.RadiusControl)
                             cursor("pointer")
                             fontSize(13.px)
                             fontWeight(500)
@@ -338,7 +338,7 @@ fun LoginForm(
                                 padding(14.px, 16.px)
                                 property("background", "rgba(255,255,255,0.06)")
                                 property("border", "1px solid rgba(255,255,255,0.12)")
-                                borderRadius(FlagentTheme.RadiusCard)
+                                borderRadius(FlagentTheme.RadiusControl)
                                 fontSize(15.px)
                                 color(Color.white)
                                 property("box-sizing", "border-box")
@@ -391,7 +391,7 @@ fun LoginForm(
                                     padding(14.px, 44.px, 14.px, 16.px)
                                     property("background", "rgba(255,255,255,0.06)")
                                     property("border", "1px solid rgba(255,255,255,0.12)")
-                                    borderRadius(FlagentTheme.RadiusCard)
+                                    borderRadius(FlagentTheme.RadiusControl)
                                     fontSize(15.px)
                                     color(Color.white)
                                     property("box-sizing", "border-box")
@@ -419,6 +419,8 @@ fun LoginForm(
                                 }
                             }
                             Button(attrs = {
+                                attr("type", "button")
+                                attr("aria-label", if (passwordVisible.value) "Hide password" else "Show password")
                                 style {
                                     position(Position.Absolute)
                                     property("top", "50%")
@@ -498,7 +500,7 @@ fun LoginForm(
                             )
                             color(Color.white)
                             border(0.px)
-                            borderRadius(FlagentTheme.RadiusCard)
+                            borderRadius(FlagentTheme.RadiusControl)
                             cursor(if (viewModel.isLoading) "not-allowed" else "pointer")
                             fontSize(15.px)
                             fontWeight(600)
@@ -534,7 +536,7 @@ fun LoginForm(
                                 padding(12.px)
                                 backgroundColor(FlagentTheme.errorBg(themeMode))
                                 property("border", "1px solid var(--flagent-color-error)")
-                                borderRadius(FlagentTheme.RadiusCard)
+                                borderRadius(FlagentTheme.RadiusControl)
                                 color(FlagentTheme.errorText(themeMode))
                                 fontSize(13.px)
                             }
@@ -679,7 +681,7 @@ fun LoginForm(
                                     backgroundColor(Color.transparent)
                                     color(FlagentTheme.PrimaryLight)
                                     border(1.px, LineStyle.Solid, Color("rgba(14, 165, 233, 0.5)"))
-                                    borderRadius(FlagentTheme.RadiusCard)
+                                    borderRadius(FlagentTheme.RadiusControl)
                                     cursor("pointer")
                                     fontSize(14.px)
                                     fontWeight(500)
@@ -707,7 +709,7 @@ fun LoginForm(
                                         padding(12.px)
                                         backgroundColor(Color("rgba(14, 165, 233, 0.12)"))
                                         property("border", "1px solid rgba(14, 165, 233, 0.35)")
-                                        borderRadius(FlagentTheme.RadiusCard)
+                                        borderRadius(FlagentTheme.RadiusControl)
                                         color(Color("rgba(255,255,255,0.88)"))
                                         fontSize(12.px)
                                     }
@@ -743,7 +745,7 @@ fun LoginForm(
                                                     backgroundColor(Color.transparent)
                                                     color(FlagentTheme.PrimaryLight)
                                                     border(1.px, LineStyle.Solid, Color("rgba(14, 165, 233, 0.5)"))
-                                                    borderRadius(FlagentTheme.RadiusCard)
+                                                    borderRadius(FlagentTheme.RadiusControl)
                                                     cursor("pointer")
                                                     fontSize(13.px)
                                                 }
@@ -781,7 +783,7 @@ fun LoginForm(
                                         backgroundColor(Color("rgba(15,23,42,0.85)"))
                                         color(Color("rgba(248,250,252,0.95)"))
                                         border(1.px, LineStyle.Solid, Color("rgba(148,163,184,0.8)"))
-                                        borderRadius(FlagentTheme.RadiusCard)
+                                        borderRadius(FlagentTheme.RadiusControl)
                                         cursor("pointer")
                                         fontSize(14.px)
                                         fontWeight(500)

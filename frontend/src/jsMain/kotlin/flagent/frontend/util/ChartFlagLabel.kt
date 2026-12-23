@@ -15,6 +15,8 @@ fun distinctFlagChartLabels(
     if (keys.isEmpty()) return emptyList()
     val desc = keys.indices.map { i -> descriptions.getOrNull(i)?.trim().orEmpty() }
     if (desc.all { it.isNotEmpty() } && desc.toSet().size == desc.size) {
+        val fitted = desc.map { fitStart(it, maxLen) }
+        if (fitted.toSet().size == fitted.size) return fitted
         return uniqueTailLabels(desc, maxLen)
     }
     return uniqueTailLabels(keys, maxLen)
@@ -61,20 +63,26 @@ private fun uniqueSegmentTails(values: List<String>): List<String>? {
 }
 
 private fun uniqueCharSuffixes(values: List<String>, maxLen: Int): List<String> {
-    val longest = values.maxOf { it.length }
-    for (take in 1..longest) {
-        val labels = values.map { value -> endLabel(value, take) }
-        if (labels.toSet().size == labels.size) {
-            val fitted = labels.map { fitEnd(it.removePrefix("…"), maxLen) }
-            return if (fitted.toSet().size == fitted.size) fitted else labels
+    val budget = (maxLen - 1).coerceAtLeast(1)
+    for (take in budget downTo 1) {
+        val labels = values.map { value ->
+            if (value.length <= maxLen) value else endLabel(value, take)
+        }
+        if (labels.toSet().size == labels.size && labels.all { it.length <= maxLen }) {
+            return labels
         }
     }
-    return values.mapIndexed { index, value -> "${endLabel(value, maxLen.coerceAtLeast(1))} #${index + 1}" }
+    return values.mapIndexed { index, value -> "${fitEnd(value, (maxLen - 3).coerceAtLeast(1))} #${index + 1}" }
 }
 
 private fun fitEnd(label: String, maxLen: Int): String {
     if (label.length <= maxLen) return label
     return endLabel(label, (maxLen - 1).coerceAtLeast(1))
+}
+
+private fun fitStart(label: String, maxLen: Int): String {
+    if (label.length <= maxLen) return label
+    return label.take((maxLen - 1).coerceAtLeast(1)) + "…"
 }
 
 private fun endLabel(value: String, take: Int): String {

@@ -76,7 +76,7 @@ fun ImportPanel() {
                 style {
                     padding(12.px)
                     backgroundColor(FlagentTheme.errorBg(themeMode))
-                    borderRadius(6.px)
+                    borderRadius(FlagentTheme.RadiusControl)
                     color(FlagentTheme.errorText(themeMode))
                     marginBottom(16.px)
                 }
@@ -102,7 +102,7 @@ fun ImportPanel() {
                 style {
                     padding(8.px, 12.px)
                     border(1.px, LineStyle.Solid, FlagentTheme.inputBorder(themeMode))
-                    borderRadius(6.px)
+                    borderRadius(FlagentTheme.RadiusControl)
                     fontSize(14.px)
                     backgroundColor(FlagentTheme.inputBg(themeMode))
                     color(FlagentTheme.text(themeMode))
@@ -124,7 +124,7 @@ fun ImportPanel() {
                 minHeight(200.px)
                 padding(12.px)
                 border(1.px, LineStyle.Solid, FlagentTheme.inputBorder(themeMode))
-                borderRadius(6.px)
+                borderRadius(FlagentTheme.RadiusControl)
                 fontSize(14.px)
                 fontFamily("'Monaco', 'Courier New', monospace")
                 backgroundColor(FlagentTheme.inputBg(themeMode))
@@ -141,7 +141,7 @@ fun ImportPanel() {
                 backgroundColor(if (loading.value) FlagentTheme.NeutralLighter else FlagentTheme.Primary)
                 color(Color.white)
                 border(0.px)
-                borderRadius(6.px)
+                borderRadius(FlagentTheme.RadiusControl)
                 cursor(if (loading.value) "not-allowed" else "pointer")
                 fontSize(14.px)
                 fontWeight(500)
@@ -156,7 +156,7 @@ fun ImportPanel() {
                     marginTop(20.px)
                     padding(16.px)
                     backgroundColor(FlagentTheme.inputBg(themeMode))
-                    borderRadius(6.px)
+                    borderRadius(FlagentTheme.RadiusControl)
                     border(1.px, LineStyle.Solid, FlagentTheme.cardBorder(themeMode))
                 }
             }) {
