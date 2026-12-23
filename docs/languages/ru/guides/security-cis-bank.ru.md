@@ -45,7 +45,7 @@
 
 | Контроль | Статус | Факт |
 | --- | --- | --- |
-| Пин образа Compose / Helm / k8s | Есть | Compose, Helm и k8s по умолчанию берут `ghcr.io/maxluxs/flagent:v0.4.0`. |
+| Пин образа Compose / Helm / k8s | Есть | Compose, Helm и k8s по умолчанию берут `ghcr.io/maxluxs/flagent:v0.7.0`. |
 | JWT в Helm и обязательные секреты | Есть | Chart включает JWT. Пароль и JWT secret по умолчанию пустые, не `changeme`. |
 | runAsUser в Helm / k8s | Есть | Chart и `k8s/deployment.yaml` ставят `runAsUser`/`fsGroup` 65532. |
 | TLS Postgres | Частично | `k8s/deployment.yaml` и `helm/flagent/values-prod.yaml` используют `sslmode=require`. В chart по умолчанию `disable`, потому что встроенный Postgres subchart без TLS. |

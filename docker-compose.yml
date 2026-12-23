@@ -1,4 +1,4 @@
-# Pin the published v0.4.0 image. Override with FLAGENT_IMAGE.
+# Pin the published v0.7.0 image. Override with FLAGENT_IMAGE.
 # Required secrets (no admin/admin happy path):
 #   FLAGENT_ADMIN_PASSWORD, FLAGENT_JWT_AUTH_SECRET (>=32 chars, not a placeholder),
 #   POSTGRES_PASSWORD
@@ -28,7 +28,7 @@ services:
       - no-new-privileges:true
 
   backend:
-    image: ${FLAGENT_IMAGE:-ghcr.io/maxluxs/flagent:v0.4.0}
+    image: ${FLAGENT_IMAGE:-ghcr.io/maxluxs/flagent:v0.7.0}
     container_name: flagent-backend
     restart: unless-stopped
     ports:

@@ -5,7 +5,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
-IMAGE="${FLAGENT_IMAGE:-ghcr.io/maxluxs/flagent:v0.4.0}"
+IMAGE="${FLAGENT_IMAGE:-ghcr.io/maxluxs/flagent:v0.7.0}"
 BASE="${BACKEND_URL:-http://localhost:18000}"
 EMAIL="${FLAGENT_ADMIN_EMAIL:-admin@local}"
 PASSWORD="${FLAGENT_ADMIN_PASSWORD:-qs-admin-password-not-default}"
