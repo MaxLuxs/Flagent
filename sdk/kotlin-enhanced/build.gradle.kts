@@ -10,7 +10,7 @@ plugins {
 
 group = "com.flagent"
 // version inherited from root (VERSION file)
-// Fallback when not building from source: com.flagent:kotlin-client:0.5.0
+// Fallback when not building from source: com.flagent:kotlin-client:0.5.1
 
 repositories {
     mavenCentral()
