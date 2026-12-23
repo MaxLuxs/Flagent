@@ -15,7 +15,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
 
     # Use github.actor (user) namespace to avoid "installation not allowed to Create organization package"
     # when repo is under an org. For org-level package, grant workflow permissions in org/repo settings.

@@ -13,7 +13,7 @@ jobs:
   release-validation:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Set up Go
         uses: actions/setup-go@v5
         with:
@@ -54,7 +54,7 @@ jobs:
   release-validation-android:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Set up JDK 25
         uses: actions/setup-java@v4
         with:
@@ -82,7 +82,7 @@ jobs:
   release-validation-swift:
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Build Swift SDKs
         run: |
           swift build && swift test
@@ -108,7 +108,7 @@ jobs:
         ports:
           - 5432:5432
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-java@v4
         with:
           java-version: '25'
@@ -161,7 +161,7 @@ jobs:
     needs: [release-validation, release-validation-android, release-validation-swift, load-test-gate]
     steps:
       - name: Check out source code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       
       - name: Set up JDK 25
         uses: actions/setup-java@v4
