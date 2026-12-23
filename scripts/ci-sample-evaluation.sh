@@ -17,7 +17,8 @@ if ! curl -sf "$BASE/api/v1/health" >/dev/null; then
     ./gradlew :backend:run --no-daemon
   ) >"$LOG" 2>&1 &
   started=1
-  for _ in $(seq 1 90); do
+  # Cold macos runners compile :backend:run past 3 minutes.
+  for _ in $(seq 1 240); do
     if curl -sf "$BASE/api/v1/health" >/dev/null; then
       break
     fi
