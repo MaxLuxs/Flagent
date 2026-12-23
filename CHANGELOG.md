@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-23
+
 ### Added
 - Pending change requests notify Slack and webhooks subscribed to `change_request.pending`
 - The server starts `AiRolloutScheduler` for anomaly detection, smart rollout, and 30-day cleanup
@@ -163,7 +165,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Security
 - Added CodeQL security scanning workflow
 
-[Unreleased]: https://github.com/MaxLuxs/Flagent/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/MaxLuxs/Flagent/compare/v0.4.1...HEAD
+[0.4.1]: https://github.com/MaxLuxs/Flagent/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/MaxLuxs/Flagent/compare/v0.2.1...v0.4.0
 [0.2.1]: https://github.com/MaxLuxs/Flagent/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/MaxLuxs/Flagent/compare/v0.1.7...v0.2.0

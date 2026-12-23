@@ -17,14 +17,14 @@ From the Flagent repo (when published to Maven):
 <dependency>
   <groupId>com.flagent</groupId>
   <artifactId>flagent-spring-boot-starter</artifactId>
-  <version>0.2.1</version>
+  <version>0.4.1</version>
 </dependency>
 ```
 
 Or Gradle:
 
 ```kotlin
-implementation("com.flagent:flagent-spring-boot-starter:0.2.1")
+implementation("com.flagent:flagent-spring-boot-starter:0.4.1")
 ```
 
 ## Configuration

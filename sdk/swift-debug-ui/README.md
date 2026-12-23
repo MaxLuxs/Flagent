@@ -6,11 +6,11 @@ Debug UI library for Flagent Enhanced SDK using SwiftUI.
 
 Version: see root [VERSION](https://github.com/MaxLuxs/Flagent/blob/main/VERSION) or [Releases](https://github.com/MaxLuxs/Flagent/releases).
 
-SPM resolves the root `Package.swift` (release tags are `v0.4.0`):
+SPM resolves the root `Package.swift` (release tags are `v0.4.1`):
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/MaxLuxs/Flagent.git", from: "0.4.0"),
+    .package(url: "https://github.com/MaxLuxs/Flagent.git", from: "0.4.1"),
 ]
 ```
 
