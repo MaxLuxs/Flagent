@@ -1,0 +1,49 @@
+name: FlagentDebugHost
+options:
+  bundleIdPrefix: com.flagent
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+packages:
+  FlagentDebugUI:
+    path: ../../sdk/swift-debug-ui
+  FlagentEnhanced:
+    path: ../../sdk/swift-enhanced
+  FlagentClient:
+    path: ../../sdk/swift
+targets:
+  FlagentDebugHost:
+    type: application
+    platform: iOS
+    sources:
+      - FlagentDebugHost
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.flagent.debug.host
+        INFOPLIST_FILE: FlagentDebugHost/Info.plist
+        TARGETED_DEVICE_FAMILY: "1,2"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Flagent Debug
+        CURRENT_PROJECT_VERSION: 1
+        MARKETING_VERSION: 0.7.0
+        SWIFT_VERSION: "5.0"
+    dependencies:
+      - package: FlagentDebugUI
+        product: FlagentDebugUI
+      - package: FlagentEnhanced
+        product: FlagentEnhanced
+      - package: FlagentClient
+        product: FlagentClient
+  FlagentDebugHostUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - FlagentDebugHostUITests
+    dependencies:
+      - target: FlagentDebugHost
+    settings:
+      base:
+        TEST_TARGET_NAME: FlagentDebugHost
+        PRODUCT_BUNDLE_IDENTIFIER: com.flagent.debug.host.uitests
+        GENERATE_INFOPLIST_FILE: YES

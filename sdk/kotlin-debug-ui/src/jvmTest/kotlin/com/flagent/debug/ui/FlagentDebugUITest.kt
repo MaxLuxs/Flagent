@@ -43,6 +43,8 @@ class FlagentDebugUITest {
         }
 
         rule.onNodeWithTag("evaluate-button").assertIsDisplayed()
+        rule.onNodeWithTag("tab-cache").performClick()
+        rule.waitForIdle()
         rule.onNodeWithTag("clear-cache-button").assertIsDisplayed()
         rule.onNodeWithTag("evict-expired-button").assertIsDisplayed()
     }
@@ -56,6 +58,8 @@ class FlagentDebugUITest {
             FlagentDebugUI.DebugScreen(manager = manager)
         }
 
+        rule.onNodeWithTag("tab-cache").performClick()
+        rule.waitForIdle()
         rule.onNodeWithTag("clear-cache-button").performClick()
         rule.waitForIdle()
 
@@ -71,6 +75,8 @@ class FlagentDebugUITest {
             FlagentDebugUI.DebugScreen(manager = manager)
         }
 
+        rule.onNodeWithTag("tab-cache").performClick()
+        rule.waitForIdle()
         rule.onNodeWithTag("evict-expired-button").performClick()
         rule.waitForIdle()
 
@@ -99,7 +105,7 @@ class FlagentDebugUITest {
         rule.waitForIdle()
 
         rule.onNodeWithTag("result-card").assertIsDisplayed()
-        rule.onNodeWithText("variantKey: control").assertIsDisplayed()
+        rule.onNodeWithText("control").assertIsDisplayed()
     }
 
     @Test
@@ -142,7 +148,7 @@ class FlagentDebugUITest {
 
         rule.onNodeWithTag("flags-card").assertIsDisplayed()
         rule.onNodeWithTag("refresh-flags-button").assertIsDisplayed()
-        rule.onNodeWithText("Flags").assertIsDisplayed()
+        rule.onNodeWithTag("tab-flags").assertIsDisplayed()
         rule.onNodeWithText("feature_a").assertIsDisplayed()
     }
 
@@ -203,7 +209,7 @@ class FlagentDebugUITest {
         rule.waitForIdle()
         Thread.sleep(600)
         rule.onNodeWithTag("result-card").assertIsDisplayed()
-        rule.onNodeWithText("variantKey: disabled").assertIsDisplayed()
+        rule.onNodeWithText("disabled").assertIsDisplayed()
         coVerify(exactly = 0) {
             manager.evaluate(flagKey = any(), flagID = any(), entityID = any(), entityType = any(), entityContext = any(), enableDebug = any())
         }
@@ -225,7 +231,7 @@ class FlagentDebugUITest {
 
         rule.onNodeWithTag("override-f1").performClick()
         rule.waitForIdle()
-        rule.onNodeWithText("control").performClick()
+        rule.onNodeWithTag("override-option-control").performClick()
         rule.waitForIdle()
 
         rule.onNodeWithTag("clear-override-f1").assertIsDisplayed()

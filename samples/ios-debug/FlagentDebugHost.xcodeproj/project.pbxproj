@@ -1,0 +1,467 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		19D91AF92DDF14AADFB3C596 /* FlagentDebugUI in Frameworks */ = {isa = PBXBuildFile; productRef = C39EB5BC09BD497EEE9FBE35 /* FlagentDebugUI */; };
+		AFF28D0AF98B5AA1F5F9255C /* FlagentEnhanced in Frameworks */ = {isa = PBXBuildFile; productRef = EEF61FB4F847D9A7A2542513 /* FlagentEnhanced */; };
+		B115DD827C0FDF67BF90B309 /* FlagentClient in Frameworks */ = {isa = PBXBuildFile; productRef = A175A21226E614092AF8CE74 /* FlagentClient */; };
+		C1B83B68FD92A4FA54B68CA9 /* FlagentDebugHostApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26E57050869AAF528EAEE1D5 /* FlagentDebugHostApp.swift */; };
+		D4D675C069B4EACD5B2614F0 /* DebugConsoleUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FC3335A6D620561CD6D545E /* DebugConsoleUITests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		1133A3CF34C0EDA64BD6192F /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = EB21EC34A1E07C660CD97CAE /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 4EBD83A6A46FEB7518F727E5;
+			remoteInfo = FlagentDebugHost;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		265FF102E2B92B5804A285FF /* FlagentDebugHostUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = FlagentDebugHostUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		26E57050869AAF528EAEE1D5 /* FlagentDebugHostApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlagentDebugHostApp.swift; sourceTree = "<group>"; };
+		458ADD85F8041596D60FC5D5 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		6D212FDBCA84B0D3A958822D /* swift-enhanced */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "swift-enhanced"; path = "../../sdk/swift-enhanced"; sourceTree = SOURCE_ROOT; };
+		7ED384182D5CEC60E36580DB /* swift-debug-ui */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "swift-debug-ui"; path = "../../sdk/swift-debug-ui"; sourceTree = SOURCE_ROOT; };
+		9FC3335A6D620561CD6D545E /* DebugConsoleUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugConsoleUITests.swift; sourceTree = "<group>"; };
+		AED3E9E58CB58B9BD19BC2C8 /* swift */ = {isa = PBXFileReference; lastKnownFileType = folder; name = swift; path = ../../sdk/swift; sourceTree = SOURCE_ROOT; };
+		B612D2F5E9BE06C5ED3BB749 /* FlagentDebugHost.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = FlagentDebugHost.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		CD75D7211502D5EF62CC4788 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				19D91AF92DDF14AADFB3C596 /* FlagentDebugUI in Frameworks */,
+				AFF28D0AF98B5AA1F5F9255C /* FlagentEnhanced in Frameworks */,
+				B115DD827C0FDF67BF90B309 /* FlagentClient in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		5E821208EABA0C5B8F1E2AAC /* FlagentDebugHost */ = {
+			isa = PBXGroup;
+			children = (
+				26E57050869AAF528EAEE1D5 /* FlagentDebugHostApp.swift */,
+				458ADD85F8041596D60FC5D5 /* Info.plist */,
+			);
+			path = FlagentDebugHost;
+			sourceTree = "<group>";
+		};
+		5ECCAF0CCA4EB73F2CC84473 = {
+			isa = PBXGroup;
+			children = (
+				5E821208EABA0C5B8F1E2AAC /* FlagentDebugHost */,
+				7C229958A2148EF2E4B26FA5 /* FlagentDebugHostUITests */,
+				D774983A2FBB11B6170D395A /* Packages */,
+				DD33D2EB774E750CE5D87815 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		7C229958A2148EF2E4B26FA5 /* FlagentDebugHostUITests */ = {
+			isa = PBXGroup;
+			children = (
+				9FC3335A6D620561CD6D545E /* DebugConsoleUITests.swift */,
+			);
+			path = FlagentDebugHostUITests;
+			sourceTree = "<group>";
+		};
+		D774983A2FBB11B6170D395A /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				AED3E9E58CB58B9BD19BC2C8 /* swift */,
+				7ED384182D5CEC60E36580DB /* swift-debug-ui */,
+				6D212FDBCA84B0D3A958822D /* swift-enhanced */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		DD33D2EB774E750CE5D87815 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				B612D2F5E9BE06C5ED3BB749 /* FlagentDebugHost.app */,
+				265FF102E2B92B5804A285FF /* FlagentDebugHostUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		4EBD83A6A46FEB7518F727E5 /* FlagentDebugHost */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 68501986DC39CB485E90E48B /* Build configuration list for PBXNativeTarget "FlagentDebugHost" */;
+			buildPhases = (
+				77246761BA4C0B554FCB2F00 /* Sources */,
+				CD75D7211502D5EF62CC4788 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = FlagentDebugHost;
+			packageProductDependencies = (
+				C39EB5BC09BD497EEE9FBE35 /* FlagentDebugUI */,
+				EEF61FB4F847D9A7A2542513 /* FlagentEnhanced */,
+				A175A21226E614092AF8CE74 /* FlagentClient */,
+			);
+			productName = FlagentDebugHost;
+			productReference = B612D2F5E9BE06C5ED3BB749 /* FlagentDebugHost.app */;
+			productType = "com.apple.product-type.application";
+		};
+		6951EF95027099A09E392D06 /* FlagentDebugHostUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A39D9D10CBEAFFD69CFD3129 /* Build configuration list for PBXNativeTarget "FlagentDebugHostUITests" */;
+			buildPhases = (
+				C40B445795966EF2AEBBEDA8 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				DBCAB0DA7CC9AB36B4E51430 /* PBXTargetDependency */,
+			);
+			name = FlagentDebugHostUITests;
+			packageProductDependencies = (
+			);
+			productName = FlagentDebugHostUITests;
+			productReference = 265FF102E2B92B5804A285FF /* FlagentDebugHostUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		EB21EC34A1E07C660CD97CAE /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					6951EF95027099A09E392D06 = {
+						TestTargetID = 4EBD83A6A46FEB7518F727E5;
+					};
+				};
+			};
+			buildConfigurationList = 37A2F537CDC55C5DD6AAA770 /* Build configuration list for PBXProject "FlagentDebugHost" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 5ECCAF0CCA4EB73F2CC84473;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				7EB4E0019FBD97A0A347AD0E /* XCLocalSwiftPackageReference "../../sdk/swift" */,
+				0098F56306A4A8087BE6C762 /* XCLocalSwiftPackageReference "../../sdk/swift-debug-ui" */,
+				D037D3CCE7F7C52D1A547C14 /* XCLocalSwiftPackageReference "../../sdk/swift-enhanced" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = DD33D2EB774E750CE5D87815 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				4EBD83A6A46FEB7518F727E5 /* FlagentDebugHost */,
+				6951EF95027099A09E392D06 /* FlagentDebugHostUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		77246761BA4C0B554FCB2F00 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C1B83B68FD92A4FA54B68CA9 /* FlagentDebugHostApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C40B445795966EF2AEBBEDA8 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D4D675C069B4EACD5B2614F0 /* DebugConsoleUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		DBCAB0DA7CC9AB36B4E51430 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 4EBD83A6A46FEB7518F727E5 /* FlagentDebugHost */;
+			targetProxy = 1133A3CF34C0EDA64BD6192F /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		1B16E4C892C4DBDCCA9E418C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		741F0C96FB77EFC11DCE2AA5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		7DB4338A21AD4EAA539F2D89 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = FlagentDebugHost/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Flagent Debug";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.7.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.flagent.debug.host;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		9F70179A18D930C609FB7691 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.flagent.debug.host.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = FlagentDebugHost;
+			};
+			name = Debug;
+		};
+		D3CB56B3A71D1F7C000FBEF0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.flagent.debug.host.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = FlagentDebugHost;
+			};
+			name = Release;
+		};
+		FE50991BA4E9DB203DC96483 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = FlagentDebugHost/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Flagent Debug";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.7.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.flagent.debug.host;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		37A2F537CDC55C5DD6AAA770 /* Build configuration list for PBXProject "FlagentDebugHost" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1B16E4C892C4DBDCCA9E418C /* Debug */,
+				741F0C96FB77EFC11DCE2AA5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		68501986DC39CB485E90E48B /* Build configuration list for PBXNativeTarget "FlagentDebugHost" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7DB4338A21AD4EAA539F2D89 /* Debug */,
+				FE50991BA4E9DB203DC96483 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A39D9D10CBEAFFD69CFD3129 /* Build configuration list for PBXNativeTarget "FlagentDebugHostUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9F70179A18D930C609FB7691 /* Debug */,
+				D3CB56B3A71D1F7C000FBEF0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		0098F56306A4A8087BE6C762 /* XCLocalSwiftPackageReference "../../sdk/swift-debug-ui" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = "../../sdk/swift-debug-ui";
+		};
+		7EB4E0019FBD97A0A347AD0E /* XCLocalSwiftPackageReference "../../sdk/swift" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../../sdk/swift;
+		};
+		D037D3CCE7F7C52D1A547C14 /* XCLocalSwiftPackageReference "../../sdk/swift-enhanced" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = "../../sdk/swift-enhanced";
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		A175A21226E614092AF8CE74 /* FlagentClient */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FlagentClient;
+		};
+		C39EB5BC09BD497EEE9FBE35 /* FlagentDebugUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FlagentDebugUI;
+		};
+		EEF61FB4F847D9A7A2542513 /* FlagentEnhanced */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FlagentEnhanced;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = EB21EC34A1E07C660CD97CAE /* Project object */;
+}

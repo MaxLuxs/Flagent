@@ -58,10 +58,11 @@ DebugView(manager: manager, flagsProvider: flagsProvider)
 
 ## Features
 
-- **Flags list** — when `flagsProvider` is set, loads and shows all flags; Refresh and Clear all overrides; per-flag Override picker (variant or disabled)
-- **Local overrides** — set variant per flag for testing; overrides apply to Evaluate
-- Evaluation form (flag key/ID, entity ID/type, enable debug)
-- Result display with variant and segment info
-- Eval debug log when debug is enabled
+- **Flags / Evaluate / Cache** tabs
+- Flags load from the public eval-cache snapshot when `flagsProvider` is omitted
+- Search, On/Off/Overrides filters, A–Z / Z–A, group by tag or key prefix
+- Tap a flag to evaluate; Override chips apply and re-evaluate
+- Local overrides apply to Evaluate; Refresh and Clear all overrides
+- Evaluation form with flag-key suggestions, entity ID/type, enable debug
+- Result display with Copy; last evaluations are tappable
 - Clear cache and evict expired entries
-- Last evaluations list (recent results)
