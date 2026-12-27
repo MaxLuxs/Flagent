@@ -7,7 +7,7 @@ package flagent.domain.value
 data class EvaluationContext(
     val entityID: EntityID,
     val entityType: String? = null,
-    val entityContext: Map<String, Any>? = null
+    val entityContext: Map<String, *>? = null
 ) {
     /**
      * Get property value from entity context

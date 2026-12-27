@@ -13,6 +13,7 @@ const evalDuration = new Trend('eval_duration');
 
 const VUS = parseInt(__ENV.EVAL_VUS || '2000', 10);
 const DURATION = __ENV.EVAL_DURATION || '30s';
+const FLAG_KEYS = ['test_flag_1', 'test_flag_2', 'test_flag_3', 'test_flag_4', 'test_flag_5'];
 
 export const options = {
   scenarios: {
@@ -34,7 +35,7 @@ const BASE_URL = __ENV.BASE_URL || 'http://localhost:8000';
 
 function makeEvalBody(i) {
   return JSON.stringify({
-    flagID: (i % 5) + 1, // flags 1-5 created in setup
+    flagKey: FLAG_KEYS[i % FLAG_KEYS.length],
     entityID: `user_${i}`,
     entityType: 'user',
     entityContext: { country: 'US' },
@@ -59,10 +60,10 @@ export function evaluateFlag() {
 
   const success = check(response, {
     'status is 200': (r) => r.status === 200,
-    'has flagID': (r) => {
+    'assigned a variant': (r) => {
       try {
         const b = JSON.parse(r.body);
-        return b.flagID !== undefined || b.flag_key !== undefined;
+        return b.flagKey && b.variantID !== null && b.variantID !== undefined;
       } catch {
         return false;
       }
@@ -72,21 +73,60 @@ export function evaluateFlag() {
   errorRate.add(!success);
 }
 
-export function setup() {
-  console.log('Creating test flags for evaluation load test...');
-  for (let i = 1; i <= 5; i++) {
-    const res = http.post(
-      `${BASE_URL}/api/v1/flags`,
-      JSON.stringify({
-        key: `eval_flag_${i}`,
-        description: `Load test evaluation flag ${i}`,
-        enabled: true,
-      }),
-      { headers: { 'Content-Type': 'application/json' } }
-    );
-    if (res.status !== 201 && res.status !== 200) {
-      console.log(`Flag ${i} may already exist or creation failed: ${res.status}`);
+function findFlagId(key) {
+  const listed = http.get(`${BASE_URL}/api/v1/flags?key=${encodeURIComponent(key)}`);
+  if (listed.status !== 200) {
+    return null;
+  }
+  try {
+    const flags = JSON.parse(listed.body);
+    return Array.isArray(flags) && flags.length > 0 ? flags[0].id : null;
+  } catch {
+    return null;
+  }
+}
+
+function ensureEvalFlag(key, description) {
+  const created = http.post(
+    `${BASE_URL}/api/v1/flags`,
+    JSON.stringify({
+      key: key,
+      description: description,
+      template: 'simple_boolean_flag',
+    }),
+    { headers: { 'Content-Type': 'application/json' } }
+  );
+
+  let id = null;
+  if (created.status === 200 || created.status === 201) {
+    try {
+      id = JSON.parse(created.body).id;
+    } catch {
+      id = null;
     }
+  } else {
+    id = findFlagId(key);
+  }
+
+  if (id == null) {
+    console.log(`Could not create or find flag ${key}: ${created.status}`);
+    return;
+  }
+
+  const enabled = http.put(
+    `${BASE_URL}/api/v1/flags/${id}/enabled`,
+    JSON.stringify({ enabled: true }),
+    { headers: { 'Content-Type': 'application/json' } }
+  );
+  if (enabled.status !== 200) {
+    console.log(`Could not enable flag ${key}: ${enabled.status}`);
+  }
+}
+
+export function setup() {
+  console.log('Ensuring enabled boolean flags for evaluation load test...');
+  for (let i = 0; i < FLAG_KEYS.length; i++) {
+    ensureEvalFlag(FLAG_KEYS[i], `Load test evaluation flag ${i + 1}`);
   }
   console.log('Setup complete');
 }

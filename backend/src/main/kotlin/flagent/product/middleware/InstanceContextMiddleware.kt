@@ -40,7 +40,11 @@ class InstanceContextMiddleware(
                 ?.removePrefix("Bearer ")
                 ?.trim()
                 ?.takeIf { it.isNotBlank() }
-                ?: call.request.cookies[AppConfig.jwtAuthCookieTokenName]?.takeIf { it.isNotBlank() }
+                ?: if (call.request.headers[HttpHeaders.Cookie] != null) {
+                    call.request.cookies[AppConfig.jwtAuthCookieTokenName]?.takeIf { it.isNotBlank() }
+                } else {
+                    null
+                }
             val ctx = when {
                 isAdminApiKey(adminKey) -> InstanceScope.context(
                     userEmail = "admin-api-key",

@@ -163,4 +163,35 @@ class SharedFlagEvaluatorAdapterTest {
 
         assertNotNull(result.variantID)
     }
+
+    @Test
+    fun evaluate_reusesConvertedFlagOnSecondCall() {
+        val flag = Flag(
+            id = 7,
+            key = "cached_flag",
+            description = "",
+            enabled = true,
+            segments = listOf(
+                Segment(
+                    id = 1,
+                    flagId = 7,
+                    rank = 1,
+                    rolloutPercent = 100,
+                    constraints = emptyList(),
+                    distributions = listOf(
+                        Distribution(id = 1, segmentId = 1, variantId = 3, percent = 100)
+                    )
+                )
+            ),
+            variants = listOf(Variant(id = 3, flagId = 7, key = "on"))
+        )
+        val context = EvaluationContext(entityID = EntityID("user123"))
+
+        val first = adapter.evaluate(flag, context, enableDebug = false)
+        val second = adapter.evaluate(flag, context, enableDebug = false)
+
+        assertEquals(3, first.variantID)
+        assertEquals(first.variantID, second.variantID)
+        assertEquals(first.segmentID, second.segmentID)
+    }
 }
