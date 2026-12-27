@@ -136,10 +136,18 @@ jobs:
       - name: Seed flags
         run: |
           for i in 1 2 3 4 5; do
-            curl -s -X POST http://localhost:8000/api/v1/flags \
+            resp=$(curl -s -X POST http://localhost:8000/api/v1/flags \
               -H "Content-Type: application/json" \
-              -d "{\"key\":\"test_flag_$i\",\"description\":\"Load test flag $i\",\"enabled\":true}"
+              -d "{\"key\":\"test_flag_$i\",\"description\":\"Load test flag $i\",\"template\":\"simple_boolean_flag\"}")
+            id=$(echo "$resp" | jq -r '.id // empty')
+            if [ -z "$id" ]; then
+              id=$(curl -s "http://localhost:8000/api/v1/flags?key=test_flag_$i" | jq -r '.[0].id // empty')
+            fi
+            curl -s -X PUT "http://localhost:8000/api/v1/flags/${id}/enabled" \
+              -H "Content-Type: application/json" \
+              -d '{"enabled":true}' > /dev/null
           done
+          sleep 4
       - name: Install k6
         run: |
           curl -fsSL https://dl.k6.io/key.gpg | sudo gpg --dearmor -o /usr/share/keyrings/k6-archive-keyring.gpg

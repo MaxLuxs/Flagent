@@ -149,11 +149,18 @@ fun Routing.configureFlagRoutes(flagService: FlagService) {
                         mapOf("error" to (e.message ?: "Invalid request"))
                     )
                 } catch (e: Exception) {
-                    log.warn(e) { "Flag creation failed: ${e.message}" }
-                    call.respond(
-                        HttpStatusCode.InternalServerError,
-                        mapOf("error" to (e.message ?: "Internal server error"))
-                    )
+                    if (isDuplicateFlagKey(e)) {
+                        call.respond(
+                            HttpStatusCode.Conflict,
+                            mapOf("error" to "Flag key already exists")
+                        )
+                    } else {
+                        log.warn(e) { "Flag creation failed: ${e.message}" }
+                        call.respond(
+                            HttpStatusCode.InternalServerError,
+                            mapOf("error" to (e.message ?: "Internal server error"))
+                        )
+                    }
                 }
             }
 
@@ -335,6 +342,21 @@ fun Routing.configureFlagRoutes(flagService: FlagService) {
         }
     }
     }
+}
+
+private fun isDuplicateFlagKey(error: Throwable): Boolean {
+    var current: Throwable? = error
+    while (current != null) {
+        val message = current.message.orEmpty()
+        if (message.contains("idx_flag_key") ||
+            message.contains("duplicate key") ||
+            message.contains("UNIQUE constraint failed")
+        ) {
+            return true
+        }
+        current = current.cause
+    }
+    return false
 }
 
 // Mappers are now centralized in flagent.route.mapper.ResponseMappers

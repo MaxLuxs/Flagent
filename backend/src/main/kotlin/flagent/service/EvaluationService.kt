@@ -21,7 +21,6 @@ private val logger = KotlinLogging.logger {}
 /**
  * Evaluation service - orchestrates flag evaluation
  */
-@Suppress("UNCHECKED_CAST")
 class EvaluationService(
     private val evalCache: EvalCache,
     private val evaluateFlagUseCase: EvaluateFlagUseCase,
@@ -40,7 +39,7 @@ class EvaluationService(
         flagKey: String?,
         entityID: String?,
         entityType: String?,
-        entityContext: Map<String, Any>?,
+        entityContext: Map<String, *>?,
         enableDebug: Boolean,
         environmentId: Long? = null,
         clientId: String? = null
@@ -73,7 +72,7 @@ class EvaluationService(
         operator: String?,
         entityID: String?,
         entityType: String?,
-        entityContext: Map<String, Any>?,
+        entityContext: Map<String, *>?,
         enableDebug: Boolean,
         environmentId: Long? = null,
         clientId: String? = null
@@ -110,7 +109,7 @@ class EvaluationService(
         flagKey: String,
         entityID: String?,
         entityType: String?,
-        entityContext: Map<String, Any>?,
+        entityContext: Map<String, *>?,
         enableDebug: Boolean,
         clientId: String? = null
     ): EvalResult {
@@ -139,7 +138,11 @@ class EvaluationService(
 
         val useCaseResult = evaluateFlagUseCase.invoke(flag, context, enableDebug)
 
-        val variant = useCaseResult.variantID?.let { vid -> flag.variants.find { it.id == vid } }
+        val variant = if (useCaseResult.variantID == null) {
+            null
+        } else {
+            flag.variants.find { it.id == useCaseResult.variantID }
+        }
         val variantAttachmentJson = variant?.attachment?.let { map ->
             buildJsonObject { map.forEach { put(it.key, it.value) } }
         }
@@ -171,7 +174,7 @@ class EvaluationService(
             flagID = flag.id,
             flagKey = flag.key,
             flagSnapshotID = flag.snapshotId,
-            flagTags = flag.tags.map { it.value },
+            flagTags = if (flag.tags.isEmpty()) emptyList() else flag.tags.map { it.value },
             segmentID = useCaseResult.segmentID,
             variantID = useCaseResult.variantID,
             variantKey = variant?.key,
@@ -202,14 +205,16 @@ class EvaluationService(
         flagKey: String,
         entityID: String?,
         entityType: String?,
-        entityContext: Map<String, Any>?,
+        entityContext: Map<String, *>?,
         message: String
     ): EvalResult {
         return EvalResult(
             flagID = flagID,
             flagKey = flagKey,
             flagSnapshotID = flag?.snapshotId ?: 0,
-            flagTags = flag?.tags?.map { it.value } ?: emptyList(),
+            flagTags = flag?.tags?.let { tags ->
+                if (tags.isEmpty()) emptyList() else tags.map { it.value }
+            } ?: emptyList(),
             segmentID = null,
             variantID = null,
             variantKey = null,
@@ -227,14 +232,16 @@ class EvaluationService(
         )
     }
 
-    private fun mapToJsonObject(map: Map<String, Any>): JsonObject {
+    @Suppress("UNCHECKED_CAST")
+    private fun mapToJsonObject(map: Map<String, *>): JsonObject {
         return buildJsonObject {
             map.forEach { (key, value) ->
                 when (value) {
                     is String -> put(key, value)
                     is Number -> put(key, value)
                     is Boolean -> put(key, value)
-                    is Map<*, *> -> put(key, mapToJsonObject(value as Map<String, Any>))
+                    is Map<*, *> -> put(key, mapToJsonObject(value as Map<String, *>))
+                    null -> put(key, "")
                     else -> put(key, value.toString())
                 }
             }

@@ -352,6 +352,28 @@ class FlagRoutesTest {
     }
 
     @Test
+    fun `POST flags maps duplicate key to 409`() = testApplication {
+        val flagService = mockk<FlagService>()
+        coEvery { flagService.createFlag(any(), any()) } throws RuntimeException("duplicate key value violates unique constraint \"idx_flag_key\"")
+
+        application {
+            install(ContentNegotiation) {
+                json(Json { ignoreUnknownKeys = true })
+            }
+            routing {
+                configureFlagRoutes(flagService)
+            }
+        }
+
+        val resp = client.post("/api/v1/flags") {
+            contentType(ContentType.Application.Json)
+            setBody("""{"description":"dup","key":"dup_key"}""")
+        }
+        assertEquals(HttpStatusCode.Conflict, resp.status)
+        assertTrue(resp.bodyAsText().contains("already exists"))
+    }
+
+    @Test
     fun `POST flags maps generic exception to 500`() = testApplication {
         val flagService = mockk<FlagService>()
         coEvery { flagService.createFlag(any(), any()) } throws RuntimeException("boom")

@@ -24,7 +24,7 @@ class EvaluationEventRecorder(
 ) {
     private val scope = CoroutineScope(Dispatchers.IO + SupervisorJob())
     private val channel = Channel<EvaluationEventRecord>(Channel.UNLIMITED)
-    private val batchSize = 100
+    private val batchSize = 500
     private val batchTimeout = 1.seconds
 
     init {
@@ -45,6 +45,10 @@ class EvaluationEventRecorder(
                     if (event != null) {
                         batch.add(event)
                         lastBatchTime = System.currentTimeMillis()
+                        while (batch.size < batchSize) {
+                            val next = channel.tryReceive().getOrNull() ?: break
+                            batch.add(next)
+                        }
                     }
 
                     val shouldFlush = batch.size >= batchSize ||

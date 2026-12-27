@@ -104,12 +104,20 @@ jobs:
 
       - name: Setup test data
         run: |
-          # Create test flags (OSS: no X-API-Key; if backend requires tenant, create one and add -H "X-API-Key: $API_KEY" to curl and pass API_KEY to k6 via -e)
+          # Create enabled boolean flags. POST ignores enabled:true; flags start disabled.
           for i in {1..5}; do
-            curl -X POST http://localhost:8000/api/v1/flags \
+            resp=$(curl -s -X POST http://localhost:8000/api/v1/flags \
               -H "Content-Type: application/json" \
-              -d "{\"key\":\"test_flag_$i\",\"description\":\"Load test flag $i\",\"enabled\":true}"
+              -d "{\"key\":\"test_flag_$i\",\"description\":\"Load test flag $i\",\"template\":\"simple_boolean_flag\"}")
+            id=$(echo "$resp" | jq -r '.id // empty')
+            if [ -z "$id" ]; then
+              id=$(curl -s "http://localhost:8000/api/v1/flags?key=test_flag_$i" | jq -r '.[0].id // empty')
+            fi
+            curl -s -X PUT "http://localhost:8000/api/v1/flags/${id}/enabled" \
+              -H "Content-Type: application/json" \
+              -d '{"enabled":true}' > /dev/null
           done
+          sleep 4
 
           echo "Test data created"
 
@@ -139,7 +147,7 @@ jobs:
             -e BASE_URL=http://localhost:8000 \
             --out json=evaluation-results.json \
             --summary-export=evaluation-summary.json \
-            --summary-trend-stats='avg,min,med,max,p(90),p(95),p(99)' \
+            --summary-trend-stats='avg,min,med,max,p(50),p(90),p(95),p(99)' \
             --no-thresholds
 
       - name: Run Metrics Load Test
@@ -192,6 +200,7 @@ jobs:
 
           if [ -f evaluation-summary.json ]; then
             {
+              echo "eval_p50=$(k6_stat evaluation-summary.json http_req_duration 'p(50)')"
               echo "eval_p95=$(k6_stat evaluation-summary.json http_req_duration 'p(95)')"
               echo "eval_p99=$(k6_stat evaluation-summary.json http_req_duration 'p(99)')"
               echo "eval_rate=$(k6_rate evaluation-summary.json http_reqs)"
@@ -234,6 +243,9 @@ jobs:
             require_metric "${{ steps.parse_results.outputs.eval_error_rate }}" "eval_error_rate" || true
           fi
           if [ -n "${{ steps.parse_results.outputs.eval_p95 }}" ] && [ "${{ steps.parse_results.outputs.eval_p95 }}" != "null" ]; then
+            if [ -n "${{ steps.parse_results.outputs.eval_p50 }}" ] && [ "${{ steps.parse_results.outputs.eval_p50 }}" != "null" ]; then
+              echo "Evaluation API p50 (${{ steps.parse_results.outputs.eval_p50 }}ms); release gate requires p50<5"
+            fi
             if (( $(echo "${{ steps.parse_results.outputs.eval_p95 }} > 50" | bc -l 2>/dev/null || echo 0) )); then
               echo "❌ Evaluation API p95 (${{ steps.parse_results.outputs.eval_p95 }}ms) exceeds threshold (50ms)"
               FAILED=1

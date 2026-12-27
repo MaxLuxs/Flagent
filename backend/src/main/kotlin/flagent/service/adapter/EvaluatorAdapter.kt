@@ -21,7 +21,7 @@ object EvaluatorAdapter {
             id = flag.id,
             key = flag.key,
             enabled = flag.enabled,
-            segments = flag.segments.map { toEvaluableSegment(it) }
+            segments = flag.segments.sortedBy { it.rank }.map { toEvaluableSegment(it) }
         )
     }
 

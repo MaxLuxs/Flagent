@@ -36,7 +36,7 @@ fun Routing.configureEvaluationRoutes(evaluationService: EvaluationService) {
                 flagKey = request.flagKey,
                 entityID = request.entityID,
                 entityType = request.entityType,
-                entityContext = request.entityContext?.mapValues { it.value } as? Map<String, Any>,
+                entityContext = request.entityContext,
                 enableDebug = request.enableDebug,
                 environmentId = environmentId,
                 clientId = clientId
@@ -82,7 +82,7 @@ fun Routing.configureEvaluationRoutes(evaluationService: EvaluationService) {
                         operator = request.flagTagsOperator,
                         entityID = entity.entityID,
                         entityType = entity.entityType,
-                        entityContext = entity.entityContext?.mapValues { it.value } as? Map<String, Any>,
+                        entityContext = entity.entityContext,
                         enableDebug = request.enableDebug,
                         environmentId = environmentId,
                         clientId = clientId
@@ -99,7 +99,7 @@ fun Routing.configureEvaluationRoutes(evaluationService: EvaluationService) {
                         flagKey = null,
                         entityID = entity.entityID,
                         entityType = entity.entityType,
-                        entityContext = entity.entityContext?.mapValues { it.value } as? Map<String, Any>,
+                        entityContext = entity.entityContext,
                         enableDebug = request.enableDebug,
                         environmentId = environmentId,
                         clientId = clientId
@@ -116,7 +116,7 @@ fun Routing.configureEvaluationRoutes(evaluationService: EvaluationService) {
                         flagKey = flagKey,
                         entityID = entity.entityID,
                         entityType = entity.entityType,
-                        entityContext = entity.entityContext?.mapValues { it.value } as? Map<String, Any>,
+                        entityContext = entity.entityContext,
                         enableDebug = request.enableDebug,
                         environmentId = environmentId,
                         clientId = clientId
