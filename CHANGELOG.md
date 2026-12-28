@@ -7,15 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.1] - 2025-12-29
+
 ### Changed
 - GitHub load-test and release gates enforce evaluation p95, p99, and error rate only; p50 stays reported (product SLO p50<5ms on dedicated hardware)
 - Evaluation runs CPU work on `Dispatchers.Default`, precomputes segment distributions, and skips gzip for small JSON responses
-- Compose, Helm, k8s, and install docs pin the published `ghcr.io/maxluxs/flagent:v0.7.0` image
-- Runtime image leaves distroless Debian 13. Java 25 now runs on Debian forky packages with a patched libexpat, uid 65532, and no shell
-- Evaluation reuses the cached evaluable flag, skips debug-log mapping when debug is off, and batches metrics inserts more aggressively
-- Load tests evaluate enabled boolean flags by key and require a variant assignment
-- Duplicate flag keys return 409 instead of 500
-- Default `flagent` logger level is INFO
 
 ## [0.7.0] - 2026-12-23
 

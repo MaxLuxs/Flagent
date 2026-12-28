@@ -10,7 +10,7 @@ SPM resolves the root `Package.swift` (release tags are `v0.7.0`):
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/MaxLuxs/Flagent.git", from: "0.7.0"),
+    .package(url: "https://github.com/MaxLuxs/Flagent.git", from: "0.7.1"),
 ]
 ```
 
