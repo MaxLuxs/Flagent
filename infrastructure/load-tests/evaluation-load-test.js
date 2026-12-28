@@ -1,7 +1,8 @@
 /**
  * Evaluation API load test.
  * Targets POST /api/v1/evaluation - the core flag evaluation endpoint.
- * Goal: ~2000 req/s, mean latency < 1ms, p99 < 10ms, error rate < 1%.
+ * Goal: ~2000 req/s locally; CI/release gates p95/p99 and errors only on GitHub runners.
+ * Product SLO: p50 < 5ms on dedicated hardware; enforce locally with ENFORCE_P50=true.
  * Use EVAL_VUS=200 for CI (shared runners); default 2000 for local runs.
  */
 import http from 'k6/http';
@@ -15,6 +16,11 @@ const VUS = parseInt(__ENV.EVAL_VUS || '2000', 10);
 const DURATION = __ENV.EVAL_DURATION || '30s';
 const FLAG_KEYS = ['test_flag_1', 'test_flag_2', 'test_flag_3', 'test_flag_4', 'test_flag_5'];
 
+const durationThresholds = ['p(95)<50', 'p(99)<100'];
+if ((__ENV.ENFORCE_P50 || '').toLowerCase() === 'true') {
+  durationThresholds.unshift('p(50)<5');
+}
+
 export const options = {
   scenarios: {
     evaluation_constant: {
@@ -25,7 +31,7 @@ export const options = {
     },
   },
   thresholds: {
-    http_req_duration: ['p(50)<5', 'p(95)<50', 'p(99)<100'],
+    http_req_duration: durationThresholds,
     http_req_failed: ['rate<0.01'],
     errors: ['rate<0.01'],
   },

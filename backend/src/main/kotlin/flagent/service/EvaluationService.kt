@@ -9,6 +9,8 @@ import flagent.domain.value.EvaluationContext
 import flagent.integration.firebase.FirebaseAnalyticsReporter
 import flagent.recorder.DataRecordingService
 import flagent.recorder.EvaluationEventRecorder
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.buildJsonObject
@@ -112,10 +114,10 @@ class EvaluationService(
         entityContext: Map<String, *>?,
         enableDebug: Boolean,
         clientId: String? = null
-    ): EvalResult {
+    ): EvalResult = withContext(Dispatchers.Default) {
         val enableDebug = enableDebug && AppConfig.evalDebugEnabled
         if (flag == null) {
-            return createBlankResult(
+            return@withContext createBlankResult(
                 flag = null,
                 flagID = flagID,
                 flagKey = flagKey,
@@ -196,7 +198,7 @@ class EvaluationService(
         }
         evaluationEventRecorder?.record(flag.id, result.variantID, result.timestamp, clientId)
 
-        return result
+        result
     }
 
     private fun createBlankResult(

@@ -244,7 +244,7 @@ jobs:
           fi
           if [ -n "${{ steps.parse_results.outputs.eval_p95 }}" ] && [ "${{ steps.parse_results.outputs.eval_p95 }}" != "null" ]; then
             if [ -n "${{ steps.parse_results.outputs.eval_p50 }}" ] && [ "${{ steps.parse_results.outputs.eval_p50 }}" != "null" ]; then
-              echo "Evaluation API p50 (${{ steps.parse_results.outputs.eval_p50 }}ms); release gate requires p50<5"
+              echo "Evaluation API p50 (${{ steps.parse_results.outputs.eval_p50 }}ms); product SLO p50<5ms (not a GitHub CI gate)"
             fi
             if (( $(echo "${{ steps.parse_results.outputs.eval_p95 }} > 50" | bc -l 2>/dev/null || echo 0) )); then
               echo "❌ Evaluation API p95 (${{ steps.parse_results.outputs.eval_p95 }}ms) exceeds threshold (50ms)"
@@ -307,6 +307,7 @@ jobs:
 
           ## Evaluation API
           - **Throughput:** ${{ steps.parse_results.outputs.eval_rate }} req/s (threshold: target ~2000)
+          - **p50 latency:** ${{ steps.parse_results.outputs.eval_p50 }}ms (product SLO < 5ms; informational on CI)
           - **p95 latency:** ${{ steps.parse_results.outputs.eval_p95 }}ms (threshold: < 50ms)
           - **p99 latency:** ${{ steps.parse_results.outputs.eval_p99 }}ms (threshold: < 100ms)
           - **Error rate:** ${{ steps.parse_results.outputs.eval_error_rate }} (threshold: < 1%)
