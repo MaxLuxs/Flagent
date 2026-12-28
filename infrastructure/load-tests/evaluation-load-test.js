@@ -16,6 +16,11 @@ const VUS = parseInt(__ENV.EVAL_VUS || '2000', 10);
 const DURATION = __ENV.EVAL_DURATION || '30s';
 const FLAG_KEYS = ['test_flag_1', 'test_flag_2', 'test_flag_3', 'test_flag_4', 'test_flag_5'];
 
+const durationThresholds = ['p(95)<50', 'p(99)<100'];
+if ((__ENV.ENFORCE_P50 || '').toLowerCase() === 'true') {
+  durationThresholds.unshift('p(50)<5');
+}
+
 export const options = {
   scenarios: {
     evaluation_constant: {
@@ -33,11 +38,6 @@ export const options = {
 };
 
 const BASE_URL = __ENV.BASE_URL || 'http://localhost:8000';
-
-const durationThresholds = ['p(95)<50', 'p(99)<100'];
-if ((__ENV.ENFORCE_P50 || '').toLowerCase() === 'true') {
-  durationThresholds.unshift('p(50)<5');
-}
 
 function makeEvalBody(i) {
   return JSON.stringify({
