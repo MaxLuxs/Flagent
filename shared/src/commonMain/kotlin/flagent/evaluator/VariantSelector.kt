@@ -16,7 +16,7 @@ class VariantSelector {
         entityID: String,
         flagID: Int
     ): Int? {
-        val distributionArray = segment.prepareDistribution()
+        val distributionArray = segment.distributionArray()
         val (variantID, _) = distributionArray.rollout(
             entityID = entityID,
             salt = flagID.toString(),

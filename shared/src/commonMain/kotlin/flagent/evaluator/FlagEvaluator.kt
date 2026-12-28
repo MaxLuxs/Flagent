@@ -57,8 +57,11 @@ class FlagEvaluator(
         val rank: Int,
         val rolloutPercent: Int,
         val constraints: List<EvaluableConstraint>,
-        val distributions: List<EvaluableDistribution>
+        val distributions: List<EvaluableDistribution>,
+        val preparedDistribution: DistributionArray? = null,
     ) {
+        fun distributionArray(): DistributionArray = preparedDistribution ?: prepareDistribution()
+
         /**
          * Build distribution array with accumulated percents in 0-1000 scale (EVALUATION_SPEC).
          */
@@ -146,8 +149,12 @@ class FlagEvaluator(
             )
         }
         
-        // Evaluate segments in order (by rank)
-        val sortedSegments = flag.segments.sortedBy { it.rank }
+        val segments = flag.segments
+        val sortedSegments = if (segments.isEmpty() || segments.zipWithNext().all { (a, b) -> a.rank <= b.rank }) {
+            segments
+        } else {
+            segments.sortedBy { it.rank }
+        }
         val debugLogs = mutableListOf<SegmentDebugLog>()
         var variantID: Int? = null
         var segmentID: Int? = null
@@ -171,7 +178,7 @@ class FlagEvaluator(
             }
             
             // Select variant based on distribution
-            val distributionArray = segment.prepareDistribution()
+            val distributionArray = segment.distributionArray()
             val (selectedVariantID, rolloutMessage) = distributionArray.rollout(
                 entityID = context.entityID,
                 salt = flag.id.toString(),

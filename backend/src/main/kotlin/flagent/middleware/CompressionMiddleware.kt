@@ -12,6 +12,8 @@ fun Application.configureCompression() {
         install(Compression) {
             gzip {
                 priority = 1.0
+                // Evaluation JSON is small; skipping gzip saves CPU on the hot path.
+                minimumSize(1024)
             }
         }
     }

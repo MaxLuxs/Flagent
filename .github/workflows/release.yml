@@ -162,7 +162,15 @@ jobs:
             --no-thresholds
           k6 run infrastructure/load-tests/evaluation-load-test.js \
             -e EVAL_VUS=200 -e EVAL_DURATION=30s \
-            -e BASE_URL=http://localhost:8000
+            -e BASE_URL=http://localhost:8000 \
+            --summary-export=evaluation-summary.json \
+            --summary-trend-stats='avg,min,med,max,p(50),p(90),p(95),p(99)'
+          jq -r '
+            .metrics.http_req_duration as $x
+            | ($x["p(50)"] // $x.values["p(50)"] // "n/a") as $p50
+            | ($x["p(95)"] // $x.values["p(95)"] // "n/a") as $p95
+            | "Release gate eval: p50=\($p50)ms p95=\($p95)ms (gates: p95<50, p99<100, errors<1%; p50 informational SLO<5ms)"
+          ' evaluation-summary.json
 
   build-and-release:
     runs-on: ubuntu-latest

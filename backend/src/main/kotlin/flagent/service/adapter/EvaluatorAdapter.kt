@@ -29,13 +29,14 @@ object EvaluatorAdapter {
      * Convert domain Segment to EvaluableSegment
      */
     fun toEvaluableSegment(segment: Segment): FlagEvaluator.EvaluableSegment {
-        return FlagEvaluator.EvaluableSegment(
+        val evaluable = FlagEvaluator.EvaluableSegment(
             id = segment.id,
             rank = segment.rank,
             rolloutPercent = segment.rolloutPercent,
             constraints = segment.constraints.map { toEvaluableConstraint(it) },
             distributions = segment.distributions.map { toEvaluableDistribution(it) }
         )
+        return evaluable.copy(preparedDistribution = evaluable.prepareDistribution())
     }
 
     /**
