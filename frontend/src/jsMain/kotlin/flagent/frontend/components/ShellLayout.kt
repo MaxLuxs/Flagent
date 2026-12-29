@@ -191,7 +191,7 @@ private fun TopNavbar(
     val navHoverBg = if (darkNav) "rgba(255,255,255,0.1)" else "rgba(15,23,42,0.06)"
     val navMutedCss = if (darkNav) "rgba(255,255,255,0.82)" else "rgba(15,23,42,0.78)"
     val navFgCss = if (darkNav) "white" else FlagentTheme.text(themeMode).toString()
-    val version = remember { mutableStateOf("v0.7.0") }
+    val version = remember { mutableStateOf("v0.7.1") }
     LaunchedEffect(Unit) {
         try {
             val info = ApiClient.getInfo()
@@ -411,7 +411,7 @@ private fun TopNavbar(
 @Composable
 private fun ShellFooter() {
     val themeMode = LocalThemeMode.current
-    val version = remember { mutableStateOf("v0.7.0") }
+    val version = remember { mutableStateOf("v0.7.1") }
     LaunchedEffect(Unit) {
         try {
             val info = ApiClient.getInfo()
