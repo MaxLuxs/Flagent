@@ -42,7 +42,7 @@ datadog = "4.4.6"
 # Messaging
 kafka = "4.4.0"
 lz4-java = "1.16.0"  # at.yawk.lz4 fork (CVE-2025-12183, CVE-2025-66566)
-aws-kinesis = "2.61.4"
+aws-kinesis = "2.61.7"
 google-pubsub = "1.164.0"
 
 # Security
