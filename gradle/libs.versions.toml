@@ -60,7 +60,7 @@ google-auth = "1.61.0"
 mail = "2.0.2"
 
 # MCP (Model Context Protocol)
-mcp = "0.16.0"
+mcp = "0.17.0"
 
 # Koin (DI)
 koin = "4.2.2"
