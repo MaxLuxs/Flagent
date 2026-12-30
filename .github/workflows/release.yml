@@ -32,7 +32,7 @@ jobs:
           (cd sdk/javascript-enhanced && npm install && npm run build && npm test)
           (cd sdk/javascript-debug-ui && npm install && npm run build)
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.11'
       - name: Python SDK check and test
@@ -227,7 +227,7 @@ jobs:
           tar czvf "flagent-go-enhanced-sdk-$VERSION.tar.gz" -C sdk go-enhanced
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.11'
 
