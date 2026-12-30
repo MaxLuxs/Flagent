@@ -34,7 +34,7 @@ logback = "1.6.10"
 kotlin-logging = "3.0.5"
 
 # Monitoring & Metrics
-sentry = "8.69.0"
+sentry = "8.69.1"
 newrelic = "9.6.0"
 micrometer = "1.18.1"
 datadog = "4.4.6"
